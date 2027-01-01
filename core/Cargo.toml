@@ -52,7 +52,7 @@ zip = { workspace = true }
 # and numeric character references must decode without silent corruption. The
 # document preflight disables custom entity expansion and applies its own
 # depth/event/text/relationship ceilings.
-quick-xml = "0.42"
+quick-xml = "0.43"
 # GBK and Big5 caption input. The graph already builds this exact
 # version through quick-xml, so the edge adds no package. The double-byte
 # tables are about 43,000 entries, too large to hand-write and verify.
