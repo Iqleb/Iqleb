@@ -78,7 +78,7 @@ function stepsFor(changed) {
   return steps !== STEPS && under(changed, ...READERS) ? [...steps, "independent-readers"] : steps;
 }
 
-export function plan(changes, { quarantined = [], selectNodeSuites = () => "all", broadReason } = {}) {
+export function plan(changes, { quarantined = [], broadReason } = {}) {
   const paths = changes ?? [];
   const reasons = new Map(ALWAYS.map((step) => [step, ["always runs"]]));
   const broad = [];
@@ -108,7 +108,7 @@ export function plan(changes, { quarantined = [], selectNodeSuites = () => "all"
     families: [...new Set(paths.map(familyOf))].sort(),
     rustPackages: classify([]).rust_packages,
     testTargets: "all",
-    nodeSuites: broad.length > 0 ? "all" : selectNodeSuites(paths),
+    nodeSuites: "all",
     paths,
   };
 }

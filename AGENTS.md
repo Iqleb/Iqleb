@@ -128,10 +128,12 @@ An implementation session iterates with narrow tests (`cargo xtask test-map run`
 builds and runs [those its change can affect](docs/ci/test-map.md)), commits
 through the pre-commit gate, gets an independent review and fixes it, pushes and
 opens the PR. A PR that needs a mutation sweep runs it before the merge.
-The session then turns on auto-merge (`gh pr merge <n> --auto --merge`) and
+The session then turns on auto-merge
+(`gh pr merge <n> --auto --merge --match-head-commit <reviewed sha>`) and
 ends: the merge queue tests and merges the PR
-([public repository](docs/ci/public-repository.md)). A push after the review
-needs another review.
+([public repository](docs/ci/public-repository.md)). Before a later push, turn
+it off (`gh pr merge <n> --disable-auto`); the push needs another review before
+auto-merge is turned on again.
 
 Use the selected command's output as PR evidence. Changes under `src-tauri/**`,
 Windows-only code, or sparse packaging that the classifier does not accept

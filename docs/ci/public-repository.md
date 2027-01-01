@@ -14,7 +14,7 @@ All of it is [`ci.yml`](../../.github/workflows/ci.yml), on free standard runner
 | Merge queue | The same on Linux and Windows, on the merged result | The same as for a pull request |
 | Push to `main` | Linux and Windows: every lint and build check, and every test in four parallel parts | All |
 
-- `CI` is the one required check. A job that was skipped without the plan asking for it fails the check. An agent opens its pull request, turns on auto-merge (`gh pr merge <n> --auto --merge`) and stops; the merge queue does the rest.
+- `CI` is the one required check. A job that was skipped without the plan asking for it fails the check. An agent opens its pull request, turns on auto-merge (`gh pr merge <n> --auto --merge --match-head-commit <reviewed sha>`) and stops; the merge queue does the rest.
 - The [test map](test-map.md) chooses the affected tests. When it cannot judge a change, such as a new dependency, every test runs, which is much slower.
 - `scripts/ci/test-shards.mjs` splits the full tests. A new test target joins the last part by itself.
 - While one run on `main` is busy, only the newest later push waits, so one run can cover several merges.

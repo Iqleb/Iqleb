@@ -131,7 +131,7 @@ Detailed specifications for local pre-commit and preflight checks live in [`ci/l
 
 ## Solo-maintainer PR policy
 
-An implementation session gets an independent review and opens its PR with applicable manual evidence. It then turns on auto-merge (`gh pr merge <n> --auto --merge`) and ends, and the [merge queue](ci/public-repository.md#what-runs-when) merges.
+An implementation session gets an independent review and opens its PR with applicable manual evidence. It then turns on auto-merge (`gh pr merge <n> --auto --merge --match-head-commit <reviewed sha>`) and ends, and the [merge queue](ci/public-repository.md#what-runs-when) merges.
 
 Full specifications for `pr-evidence`, `--carry-test`, `merge-check`, `--batch`, and test timing summaries live in [`ci/solo-maintainer-policy.md`](ci/solo-maintainer-policy.md).
 

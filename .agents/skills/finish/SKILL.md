@@ -39,7 +39,8 @@ The session ends when auto-merge is on; the merge queue merges the PR.
 8. Do not turn on auto-merge while a report is PARTIAL or FAILED, a test was changed so
    that it passes, or the PR's own verification found a regression
    (`docs/contributing/workflow.md#closing-rules`), or when the head is not the
-   reviewed commit. Otherwise run `gh pr merge <num> --auto --merge` and go on:
+   reviewed commit. Otherwise run
+   `gh pr merge <pr> --auto --merge --match-head-commit <reviewed sha>` and go on:
    the merge queue tests and merges the PR.
 9. If `start` created your worktree, run
    `node <worktree>/scripts/agent-worktree.mjs finish <num>` from another
@@ -48,11 +49,12 @@ The session ends when auto-merge is on; the merge queue merges the PR.
    that `start` took, if any, and report its output lines. It refuses
    anything this session did not create and a branch that is not merged yet:
    leave that worktree and name it in the report. It never touches the primary
-   checkout. It also releases the session's claim on the issue; a session
-   with no worktree runs `node scripts/agent-issue.mjs release <num>`.
+   checkout. It also releases the session's claim on the issue; after a refusal,
+   or with no worktree, run `node scripts/agent-issue.mjs release <num>`.
 10. Unless this task was itself a captured learning, check whether it met
     `$capture-learning`'s bar, and run it if it did.
 
 Then post `SESSION-DONE: auto-merge #<pr>`, add `agent:done`, report the PR URL
-and end. When `CI` or the queue fails, fix on the same branch, get a review
-and turn on auto-merge again (`docs/contributing/workflow.md#finishing-a-session`).
+and end. When `CI` or the queue fails, run `gh pr merge <pr> --disable-auto` before
+any push, fix on the same branch, get a review and turn on auto-merge again as in
+step 8 (`docs/contributing/workflow.md#finishing-a-session`).

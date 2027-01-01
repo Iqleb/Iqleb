@@ -13,7 +13,8 @@ value of the gate is per change, not per commit.
 
 An implementation session runs narrow tests, commits through the pre-commit
 gate, gets an independent review and fixes it, pushes, opens the PR, then turns
-on auto-merge with `gh pr merge <n> --auto --merge`. The
+on auto-merge with
+`gh pr merge <n> --auto --merge --match-head-commit <reviewed sha>`. The
 [merge queue](../../ci/public-repository.md#what-runs-when) tests and merges it.
 [CONTRIBUTING.md](../../../CONTRIBUTING.md#before-opening-a-pr) explains the
 checks and the pre-commit gate.
@@ -577,8 +578,10 @@ comment whose first line is exactly one of these, together with the label
 | `SESSION-DONE: hunt complete (<n> issues: #a, #b)` | The last issue the hunter filed | A hunter |
 
 This comment does not say that the PR is merged: read its state on GitHub. When a
-PR fails `CI` or leaves the merge queue, a session fixes it on the same branch,
-gets a review and turns on auto-merge again.
+PR fails `CI` or leaves the merge queue, auto-merge can still be on and would merge
+an unreviewed repair. So a session first runs `gh pr merge <n> --disable-auto`, then
+fixes it on the same branch, pushes, gets a review and turns on auto-merge again
+with `--match-head-commit`.
 
 The orchestrator polls with one query that returns titles only, for example
 `list_issues` with `labels=agent:done` and `since=<last poll>`, or
