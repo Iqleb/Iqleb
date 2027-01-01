@@ -1,10 +1,14 @@
 # Website
 
-This page covers the static website of Iqleb and its update page: how to build
-it, what data it uses and how it is published. It lives in `website/` and is
-published to `https://iqleb.github.io/Iqleb/`.
+This page covers the update page of Iqleb: how to build it, what data it uses
+and how it is published. It lives in `website/` and is published to
+`https://iqleb.github.io/Iqleb/`. The front page there only sends visitors on to
+<https://iqleb.com/>, the main website, which has its own repository.
 
-The website is no part of any shipped program. Nothing in the app or the command
+Released versions of the app open the update page at this address, so it has to
+stay there.
+
+The site is no part of any shipped program. Nothing in the app or the command
 line builds, bundles or contacts it. The desktop app can ask the system to open
 the update page in the browser
 ([the update page in the security policy](../../SECURITY.md#the-update-page)).
@@ -13,7 +17,7 @@ the update page in the browser
 
 | Path | Contents |
 |---|---|
-| `website/src/` | Pages, styles and scripts, plain HTML, CSS and ES modules with no package |
+| `website/src/` | The update page and the front page that redirects, plain HTML, CSS and ES modules with no package |
 | `website/build.mjs` | Builds `website/dist` |
 | `website/data/formats.json` | Generated format data; edit `core-formats/src/` and run `cargo xtask gen-site-data` |
 | `website/test/` | `node:test` suites |
@@ -32,7 +36,8 @@ ES modules do not load from a `file:` address.
 
 The site uses no cookie, storage, analytics, external font or third-party
 request. Each page carries a content security policy that allows its own origin
-only.
+only. The front page sends the browser to `iqleb.com`; the update page only links
+to it.
 
 ## The update page
 
@@ -89,7 +94,7 @@ itself makes no network request. The file is not committed.
 ```
 
 Before the first release, and in a build without `--release`, it is
-`{"schema":1,"status":"none","releases":[]}`, and the pages offer no download. `downloads` comes from the asset list of the
+`{"schema":1,"status":"none","releases":[]}`, and the update page offers no download. `downloads` comes from the asset list of the
 release, never from a guessed name. Both macOS keys name the universal disk
 image, and are `null` in a release whose macOS job failed.
 

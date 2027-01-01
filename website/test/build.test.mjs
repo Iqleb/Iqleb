@@ -50,39 +50,23 @@ function build(name, inputs = {}) {
   return { out, read, latest: JSON.parse(read("latest.json")) };
 }
 
-test("builds an honest page before the first release", () => {
+test("builds without a release", () => {
   const { read, latest, out } = build("none");
   assert.deepEqual(latest, { schema: 1, status: "none", releases: [] });
-  const page = read("index.html");
-  assert.match(page, /There is no release yet/);
-  assert.match(page, /Windows code signing is not set up yet/);
-  assert.match(page, /Version 0\.1\.0 will have unsigned Windows files/);
-  assert.match(page, /macOS 13 or later as a disk image/);
-  assert.doesNotMatch(page, /\{\{/);
   assert.equal(read("formats.json"), readFileSync(formats, "utf8"));
   assert.ok(existsSync(path.join(out, "fonts/Inter-OFL.txt")));
 });
 
-test("renders the catalog and counts without JavaScript", () => {
-  const page = build("catalog").read("index.html");
-  assert.match(page, /reads 5 formats through 4 file extensions and writes 3 output formats/);
-  assert.match(page, /HTML &lt;document&gt; <span class="mark beta">beta<\/span>/);
-  assert.match(page, /HTML tables <span class="mark">read-only<\/span>/);
-  assert.match(page, /<h3>CSV<\/h3>/);
-  assert.match(page, /\.dat needs --fixed-widths &lt;LAYOUT&gt;/);
-  assert.match(page, /HEIC \(<code>\.heic<\/code>\) to png, jpg/);
+test("sends visitors of the front page to the main website", () => {
+  const page = build("front").read("index.html");
+  assert.match(page, /<meta http-equiv="refresh" content="0; url=https:\/\/iqleb\.com\/">/);
+  assert.match(page, /<link rel="canonical" href="https:\/\/iqleb\.com\/">/);
+  assert.match(page, /<a href="https:\/\/iqleb\.com\/">/);
+  assert.match(page, /<a href="update\.html">/);
 });
 
-test("lists a plain text document although its extension belongs to delimited text", () => {
-  const data = JSON.parse(readFileSync(formats, "utf8"));
-  data.outputs["plain-text"] = "to plain text";
-  data.formats.csv.routes.push({ to: "plain-text", maturity: "stable" });
-  data.formats.plaintext = { label: "plain text document", family: "document", routes: [{ to: "markdown", maturity: "stable" }] };
-  const file = path.join(work, "plaintext.json");
-  writeFileSync(file, JSON.stringify(data));
-  const page = build("plaintext", { formats: file }).read("index.html");
-  assert.match(page, /reads 6 formats/);
-  assert.match(page, /<h3>plain text document<\/h3><p class="extensions"><code>\.txt<\/code>/);
+test("never sends the update page elsewhere", () => {
+  assert.doesNotMatch(build("update").read("update.html"), /http-equiv="refresh"|rel="canonical"/);
 });
 
 test("describes a release from its assets and changelog", () => {
@@ -90,7 +74,7 @@ test("describes a release from its assets and changelog", () => {
   const changelogFile = path.join(work, "CHANGELOG.md");
   writeFileSync(releaseFile, JSON.stringify(release));
   writeFileSync(changelogFile, changelog);
-  const { latest, read } = build("released", { release: releaseFile, changelog: changelogFile });
+  const { latest } = build("released", { release: releaseFile, changelog: changelogFile });
   assert.equal(latest.version, "0.2.0");
   assert.equal(latest.checksumsUrl, "https://example.invalid/SHA256SUMS");
   assert.equal(latest.downloads["macos-arm64"].name, "Iqleb_0.2.0_universal.dmg");
@@ -99,7 +83,6 @@ test("describes a release from its assets and changelog", () => {
     ["0.2.0", { Added: 2, Fixed: 1 }],
     ["0.1.0", {}],
   ]);
-  assert.match(read("index.html"), /The latest release is/);
 });
 
 test("allows a release without macOS but not without Windows or Linux", () => {
@@ -119,11 +102,12 @@ test("publishes pages with a strict policy, no inline code and only local resour
     const html = read(page);
     assert.match(html, /Content-Security-Policy" content="default-src 'self';/);
     assert.doesNotMatch(html, /<style|\sstyle=|\son[a-z]+=|<script(?![^>]*\ssrc=)/);
-    assert.doesNotMatch(html, /(?:src=|<link[^>]*href=)"(?:https?:)?\/\//);
+    assert.doesNotMatch(html, /(?:src=|<link (?!rel="canonical")[^>]*href=)"(?:https?:)?\/\//);
     assert.doesNotMatch(html, /(?:src|href)="\//);
   }
   for (const file of readdirSync(out).filter((name) => /\.(mjs|css)$/.test(name))) {
     assert.doesNotMatch(read(file), /location\.search|localStorage|sessionStorage|document\.cookie|innerHTML|url\(["']?https?:/, file);
+    assert.doesNotMatch(read(file), /location\.(?:assign|replace)|location(?:\.href)?\s*=(?!=)/, file);
   }
 });
 
