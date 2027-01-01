@@ -178,7 +178,7 @@ jobs:
       # runner can already build. cargo-cyclonedx is unrelated to that build
       # — it reads Cargo.lock, not compiled output — but installing both
       # tools together in one step matches ci.yml's supply-chain job.
-      - uses: taiki-e/install-action@4fead11d320dd82fe0017341561c0da863a5896b # v2.91.7
+      - uses: taiki-e/install-action@72c3ce8c13229c05980c8b8d810f42bc12148908 # v2.91.12
         with:
           tool: cargo-auditable,cargo-cyclonedx@0.5.10
 
@@ -416,7 +416,7 @@ jobs:
       # cargo-auditable for the CLI build below. It can't reach the Tauri app
       # build a few steps down (`pnpm tauri build` invokes cargo internally,
       # not this workflow) — see the header's "Not done yet" note.
-      - uses: taiki-e/install-action@4fead11d320dd82fe0017341561c0da863a5896b # v2.91.7
+      - uses: taiki-e/install-action@72c3ce8c13229c05980c8b8d810f42bc12148908 # v2.91.12
         with:
           tool: cargo-auditable,cargo-cyclonedx@0.5.10
 
@@ -552,7 +552,7 @@ jobs:
           cache-key: release-macos
           targets: aarch64-apple-darwin,x86_64-apple-darwin
 
-      - uses: taiki-e/install-action@4fead11d320dd82fe0017341561c0da863a5896b # v2.91.7
+      - uses: taiki-e/install-action@72c3ce8c13229c05980c8b8d810f42bc12148908 # v2.91.12
         with:
           tool: cargo-auditable,cargo-cyclonedx@0.5.10
 
