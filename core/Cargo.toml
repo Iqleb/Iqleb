@@ -88,7 +88,7 @@ prost = "0.13"
 # `quick-xml`. `lz4_flex` is the 0.14 line that `orc-rust`, `arrow-ipc`
 # and `parquet` also resolve.
 snap = "1.1"
-lz4_flex = "0.14.2"
+lz4_flex = "1.0.0"
 # The intra-file-parallelism boundary scan (core/src/read/text_parallel.rs)
 # needs a fast search for the next `"`/`\n` byte, and this is exactly what
 # `memchr` is for — SIMD-accelerated, so the scan doesn't spend as much of
