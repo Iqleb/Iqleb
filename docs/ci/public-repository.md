@@ -45,7 +45,7 @@ These things outside the files of the repository have to keep working:
 - The `resvg` fork that `Cargo.toml` pins for `usvg` has to stay public too, until [the pin is removed](../engineering/dependency-policy.md#usvg-comes-from-a-fork).
 - The mailbox in `CODE_OF_CONDUCT.md` has to reach somebody who reads it. So does the topic Security of <https://iqleb.com/contact>.
 - The rules of `main` are imported from [`main.json`](../../.github/rulesets/main.json) under Settings, Rules, Rulesets. GitHub does not read later changes to the file. "Allow auto-merge" under Settings, General, has to stay on.
-- Private vulnerability reporting, secret scanning with push protection, and approval for workflow runs of all outside contributors have to stay on.
+- Private vulnerability reporting, secret scanning with push protection, and approval for workflow runs of first-time contributors have to stay on.
 
 ## Not covered
 

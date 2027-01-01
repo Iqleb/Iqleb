@@ -211,7 +211,7 @@ full output into the pull request; the template says what to write.
 
 The `CI` check tests the pull request and the merge
 queue merges it ([public repository](docs/ci/public-repository.md)). On a pull
-request from an outside contributor, `CI` starts only after a maintainer approves
+request from a first-time contributor, `CI` starts only after a maintainer approves
 the run.
 
 ### The commit hook
