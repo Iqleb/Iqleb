@@ -76,7 +76,7 @@ rust_xlsxwriter = { workspace = true }
 flate2 = { workspace = true }
 brotli = { workspace = true }
 zstd = { workspace = true }
-bzip2 = "0.5"
+bzip2 = "0.6"
 liblzma = { version = "0.4.9", default-features = false }
 prost = "0.13"
 # `read::orc::validate_schema_tree` decodes the ORC footer itself, ahead of
