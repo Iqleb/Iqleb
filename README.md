@@ -1,5 +1,9 @@
 <p align="center">
-  <img src="app-icon.svg" width="112" alt="">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset=".github/assets/logo-still.webp">
+    <source media="(prefers-color-scheme: dark)" srcset=".github/assets/logo-dark.webp">
+    <img src=".github/assets/logo-light.webp" width="400" alt="">
+  </picture>
 </p>
 
 <h1 align="center">Iqleb</h1>
@@ -20,8 +24,9 @@
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset=".github/assets/app-dark.png">
-    <img src=".github/assets/app-light.png" width="860" alt="The Iqleb desktop app shows the first rows of a Parquet file with 48,210 rows, ready to convert to XLSX.">
+    <source media="(prefers-reduced-motion: reduce)" srcset=".github/assets/app-dark.png">
+    <source media="(prefers-color-scheme: dark)" srcset=".github/assets/demo-dark.webp">
+    <img src=".github/assets/demo-light.webp" width="860" alt="The Iqleb desktop app previews a Parquet file with 48,210 rows, for conversion to XLSX. The moving version also turns a PNG picture into a JPG and converts four files together.">
   </picture>
 </p>
 

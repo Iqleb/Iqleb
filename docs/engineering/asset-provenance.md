@@ -1,6 +1,6 @@
 # Bundled asset provenance
 
-This page records where the committed assets come from: the sRGB profile, the web fonts, the app icons, the interface icons and the camera-RAW fuzz seeds. Every claim cites a file in the repository or an outside source that was read. Anything else is marked unknown.
+This page records where the committed assets come from: the sRGB profile, the web fonts, the app icons, the README pictures, the interface icons and the camera-RAW fuzz seeds. Every claim cites a file in the repository or an outside source that was read. Anything else is marked unknown.
 
 ## The sRGB profile
 
@@ -97,6 +97,19 @@ Unknown:
 
 - Which AI tools generated it.
 - Its license. [`LICENSE`](../../LICENSE) is MIT, "Copyright (c) 2026 Ahed Jneed"; no file says whether it covers the artwork or the name.
+
+## The README pictures
+
+The files are in `.github/assets/`. They are not shipped with the app. The four moving pictures are 2 to 3 MB each, so their paths are on `.agents/policy/large-file-allowlist.txt`.
+
+| Files | Contents |
+|---|---|
+| `logo-light.webp`, `logo-dark.webp` | The logo motion: the mark opens into a butterfly and folds back. Rendered on 2027-01-01 with the shader of the website's closing section, around the unchanged `app-icon.svg` |
+| `logo-still.webp` | The first frame of the logo motion, for readers who prefer reduced motion |
+| `demo-light.webp`, `demo-dark.webp` | The interface of Iqleb 0.1.0, captured on 2027-01-01 in a browser frame by frame, with a drawn mouse pointer |
+| `app-dark.png` | A still picture of the app, for readers who prefer reduced motion |
+
+In the demo, the previews, sizes, row counts and checks are the answers that the app gave for the same files on Windows. They are played back at a readable pace, so the demo does not show how long a conversion takes. The sample files are made up: two generated tables, a generated picture and a short note.
 
 ## The interface icons
 
