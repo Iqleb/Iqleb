@@ -3,8 +3,7 @@
 `scripts/sweep-evidence.mjs` answers one question offline: does a failing test
 command fail the same way on a pinned baseline as on the candidate?
 
-It changes no merge or release rule. It reads and writes no ref, lock or remote,
-and `merge-batch.mjs` does not call it ([merging](merging.md)).
+It changes no merge or release rule, and it reads and writes no ref or remote.
 
 ## Record both sides
 
@@ -102,8 +101,8 @@ other failure yourself too.
 
 The `--owner` of the candidate record owns the repair, whatever the verdict:
 
-1. Revert with `node scripts/merge-batch.mjs revert <pr>`, or repair and merge
-   it. For a `baseline` verdict the fault predates the pinned
+1. Revert the pull request or repair the fault, through a pull request and the
+   [merge queue](../ci/public-repository.md#what-runs-when). For a `baseline` verdict the fault predates the pinned
    range: file or update its issue and repair it there.
 2. If the owner cannot do either before the evidence expires, they say so on the
    issue and hand it to the maintainers. Expired evidence is recorded again,

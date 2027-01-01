@@ -30,8 +30,8 @@ commit pays the gate (about 3.5 minutes).
    parity, and TypeScript checks when `pnpm` is available. Diagnose failures
    and retry after fixing them.
 6. Treat that fast result as commit/development feedback, not PR evidence.
-   Before the merge, the affected tests run on the merged result
-   (`docs/contributing/merging.md`).
+   Before the merge, the merge queue runs the affected tests on the merged result
+   (`docs/ci/public-repository.md#what-runs-when`).
 7. Never use `--no-verify` unless the user explicitly authorizes a
    deliberately broken WIP checkpoint, and never use destructive Git recovery
    to discard user work.

@@ -33,7 +33,7 @@ usage: cargo xtask preflight [--profile <fast|full>] [--merged [--base <commit>]
                     session after the merge does not refuse it. Refuses a
                     commit that is not the newest one HEAD and origin/main
                     share: one outside either, or older than the last merge of
-                    origin/main. merge-batch passes the commit it merged.
+                    origin/main.
   --msrv            Full profile only. Also run the local equivalent of CI's
                     toolchain-selected check: `cargo +<declared MSRV> check
                     --workspace --locked --all-targets`. Never installs the

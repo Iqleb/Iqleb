@@ -9,14 +9,14 @@ Detailed specifications, gate definitions, and environment guides live under [`d
 | [`ci/README.md`](ci/README.md) | Pipeline architecture, job topology, caching, concurrency, and permissions. |
 | [`ci/gates.md`](ci/gates.md) | Specifications for CI jobs, PR body checks, and script gates. |
 | [`ci/local-preflight.md`](ci/local-preflight.md) | Local preflight checks: `staged-guard`, `other-platform`, `network-crates`, `pe-imports`, and `alloc-lint`. |
-| [`ci/host-resources.md`](ci/host-resources.md) | Disk budgets, sandbox resources, build job parallelism, test lanes, the merge benchmark, the Windows linker, and the builds that preflight steps share. |
+| [`ci/host-resources.md`](ci/host-resources.md) | Disk budgets, sandbox resources, build job parallelism, test lanes, the Windows linker, and the builds that preflight steps share. |
 | [`ci/solo-maintainer-policy.md`](ci/solo-maintainer-policy.md) | Solo-maintainer merge policy, `pr-evidence`, `--carry-test`, `merge-check`, and test timing output. |
 | [`ci/environment.md`](ci/environment.md) | Runner environments, toolchains (`RUSTUP_TOOLCHAIN`), system dependencies, `actionlint`, and coverage boundaries. |
-| [`ci/public-repository.md`](ci/public-repository.md) | What runs on pull requests, in the merge queue and on `main` once the repository is public, and how to switch it on. |
+| [`ci/public-repository.md`](ci/public-repository.md) | What runs on pull requests, in the merge queue and on `main`, the release environment, and what outside the repository has to keep working. |
 
 ## Current Actions status
 
-**Live checks: `CI`.** The jobs that pull requests, the merge queue, pushes to `main` and schedules start are skipped in a private repository and run in the public one. The [export](ci/public-repository.md) writes `CI` in this line for the public repository.
+**Live checks: `CI`.** The jobs that pull requests, the merge queue, pushes to `main` and schedules start run in the [public repository](ci/public-repository.md) and are skipped in a private one.
 
 This section alone states the current status. Active agent instructions and skills link here instead of copying status dates, and they read the `Live checks` line:
 
@@ -38,16 +38,12 @@ A run whose jobs fail before executing a step reflects runner unavailability, no
 
 `Dependabot Updates` runs shown by `gh run list` are GitHub's own update jobs (`dynamic`) and run no repository workflow file.
 
-### While the line reads `none`
+### What a green `CI` does not replace
 
-A pull request is merged on local evidence: an independent review, its affected tests on the merged result and an unchanged reviewed head ([merging](contributing/merging.md)).
-
-- Never wait for a workflow run or cite one as PR evidence.
 - Record the applicable manual platform checks and honest unexercised-platform notes.
 - For a change under `src-tauri/**`, include a Windows run of the real-app harness (`pnpm e2e --exe <built exe> --cli <built cli>`; see [Real-app tests](engineering/real-app-tests.md)).
-- Only the local MSRV check finds a break below the declared `rust-version`, and it runs only with `cargo xtask preflight --msrv`.
 
-Only the unavailable Actions signal is waived. Scope, issue ownership, merge conflicts, local verification failures, required manual testing, and every other repository rule still block delivery. Local Windows evidence must not be described as Linux or macOS coverage.
+Scope, issue ownership, merge conflicts, local verification failures, required manual testing, and every other repository rule still block delivery. Local Windows evidence must not be described as Linux or macOS coverage.
 
 ### Owner decisions
 
@@ -86,7 +82,7 @@ A `git` that is there but cannot start is reported with its OS error, not as a m
 
 #### A fixed base with `--base`
 
-`cargo xtask preflight --merged --base <commit>` uses that commit instead of the current `origin/main`. `merge-batch.mjs gate` passes the commit it merged, because its preflight can wait an hour for the build slot and a fetch in any worktree moves `origin/main` for all of them. Without the option, a preflight whose `HEAD` does not contain the moved `origin/main` refuses to start.
+`cargo xtask preflight --merged --base <commit>` uses that commit instead of the current `origin/main`. It is for a preflight that waits long for the build slot, because a fetch in any worktree moves `origin/main` for all of them. Without the option, a preflight whose `HEAD` does not contain the moved `origin/main` refuses to start.
 
 The option accepts only a commit that `git merge-base --all origin/main HEAD` prints: one in both, and not older than the last merge of `origin/main`. An older one could hide a change, because a PR that reverts a newer `main` commit has no diff against the commit before it.
 
@@ -135,7 +131,7 @@ Detailed specifications for local pre-commit and preflight checks live in [`ci/l
 
 ## Solo-maintainer PR policy
 
-An implementation session gets an independent review and opens its PR with applicable manual evidence. When the [`Live checks` line](#current-actions-status) names no check, it then merges the PR through GitHub as [merging](contributing/merging.md#what-a-merge-needs) describes. When the line names `CI`, it turns on auto-merge and ends, and the [merge queue](ci/public-repository.md#what-runs-when) merges.
+An implementation session gets an independent review and opens its PR with applicable manual evidence. It then turns on auto-merge (`gh pr merge <n> --auto --merge`) and ends, and the [merge queue](ci/public-repository.md#what-runs-when) merges.
 
 Full specifications for `pr-evidence`, `--carry-test`, `merge-check`, `--batch`, and test timing summaries live in [`ci/solo-maintainer-policy.md`](ci/solo-maintainer-policy.md).
 

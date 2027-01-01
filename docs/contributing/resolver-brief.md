@@ -18,7 +18,7 @@ A task prompt for an audit or hunter run links [Audit and hunter runs](workflow/
   - narrow test runs, or the comment-only classifier output;
   - the differential and the mutation table when they apply, with each mutant `not run` until the resolver runs the sweep;
   - for a reader PR, rules 12 to 17 below, and for a pre-flight, rule 19.
-- The merge: after the independent review the resolver merges the PR as [merging.md](merging.md#what-a-merge-needs) describes.
+- The merge: after the independent review the resolver turns on auto-merge ([verify and deliver](workflow/verification-and-delivery.md#verify-and-deliver)).
 - The shape of the final message: PR number and URL, shas, check result, files changed, and out-of-scope findings as numbered issues.
 - The head freeze: after `REVIEW_READY` at sha S the branch is frozen until the review of S is posted. A push needs a new `REVIEW_READY`.
 

@@ -323,7 +323,7 @@ The plan expands to everything for:
 - verification tooling (`scripts/`, `xtask/`, `.github/`, `.githooks/`, `.agents/`, `.claude/`, `.codex/`, any `AGENTS.md` or `CLAUDE.md`);
 - manifests, lockfiles, toolchain and build configuration.
 
-It always selects `node-script-tests`, `docs-lint`, `conflict-markers`, `test-hygiene`, `module-graph`, `test-registry`, `lock-packages`, `network-crates` and `third-party-notices`. The `node-script-tests` step narrows its suites itself; the plan has the hook `selectNodeSuites` for that selection, which the `plan` and `record` commands do not set, so they report `all`. Only `scripts/bench-merge.mjs` sets it.
+It always selects `node-script-tests`, `docs-lint`, `conflict-markers`, `test-hygiene`, `module-graph`, `test-registry`, `lock-packages`, `network-crates` and `third-party-notices`. The `node-script-tests` step narrows its suites itself; the plan has the hook `selectNodeSuites` for that selection, which the `plan` and `record` commands do not set, so they report `all`.
 
 The narrowed families are the `FAMILIES` table in the script: datasets, shared fixtures, mockdata, formats and generated files, locales, bundled notices, frontend, desktop, the design pages, the engine files a page test reads, Rust, the API surface list and prose. Prose selects `test`, because Rust tests read many documents. Any path under `core/`, `core-formats/` or `iqleb-image/`, the crates the independent-reader tests compile, adds `independent-readers`. Renames count both paths. A step that no changed path's family requires is excluded with that reason.
 

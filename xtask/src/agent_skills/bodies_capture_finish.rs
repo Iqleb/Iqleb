@@ -121,8 +121,8 @@ step has its own arguments, so run it only through `cargo xtask preflight`,
 never as a hand-typed `cargo test`.
 `cargo xtask preflight --merged` runs these commands and that test step
 plus frontend, Node script suite and generated-file checks.
-A merge needs only the tests that the change can affect, on the merged result
-(`docs/contributing/merging.md`), so for a PR iterate with narrow tests and do
+The merge queue runs the tests that the change can affect on the merged result
+(`docs/ci/public-repository.md#what-runs-when`), so for a PR iterate with narrow tests and do
 not run a full preflight only to merge
 (`docs/contributing/workflow.md#one-check-of-the-merged-tree-run-last`).
 It skips a step the diff against `origin/main` cannot reach and prints
@@ -172,8 +172,8 @@ commit pays the gate (about 3.5 minutes).
    parity, and TypeScript checks when `pnpm` is available. Diagnose failures
    and retry after fixing them.
 6. Treat that fast result as commit/development feedback, not PR evidence.
-   Before the merge, the affected tests run on the merged result
-   (`docs/contributing/merging.md`).
+   Before the merge, the merge queue runs the affected tests on the merged result
+   (`docs/ci/public-repository.md#what-runs-when`).
 7. Never use `--no-verify` unless the user explicitly authorizes a
    deliberately broken WIP checkpoint, and never use destructive Git recovery
    to discard user work.
@@ -208,7 +208,7 @@ pub(super) const BODY_FINISH: &str = r#"
 This workflow mutates remote GitHub state. Confirm the user's request covers
 push, PR creation and merge before each action not already authorized. Do it
 after the commit through the gate and the independent review with its fixes.
-The session ends after the merge (`docs/contributing/merging.md`).
+The session ends when auto-merge is on; the merge queue merges the PR.
 
 1. Do not merge `origin/main` for the evidence, or run the full preflight or
    `pr-evidence`. Merge
@@ -217,10 +217,10 @@ The session ends after the merge (`docs/contributing/merging.md`).
    authorization.
 2. Use `$pr-ready`. A PR that needs a mutation sweep lists its mutants in
    the body's `mutation-sweep-v1` block; run them and record the verdicts
-   before the merge.
+   before auto-merge.
 3. Read `docs/ci.md`'s canonical current Actions status: its `Live checks`
    line alone says which checks, if any, run on this branch. Never dispatch a
-   workflow, never claim a check, and wait only for a check that line lists.
+   workflow, never claim a check, and wait for no check that line does not list.
 4. Confirm the task's change fragment exists, or document why the change is
    internal.
 5. Check scope against the GitHub Issue and
@@ -235,27 +235,24 @@ The session ends after the merge (`docs/contributing/merging.md`).
    `#[cfg(windows)]` also need the manual-test record and the
    unexercised-platform note.
 7. Add no tool attribution to commits or PR text (`AGENTS.md`).
-8. Do not merge while a report is PARTIAL or FAILED, a test was changed so
+8. Do not turn on auto-merge while a report is PARTIAL or FAILED, a test was changed so
    that it passes, or the PR's own verification found a regression
-   (`docs/contributing/workflow.md#closing-rules`). When the line of step 3
-   names `CI`, turn on auto-merge (`gh pr merge <num> --auto --merge`) and go on
-   with step 9: the merge queue tests and merges the PR. Otherwise run
-   the affected tests on the reviewed commit merged with current `origin/main`,
-   then `gh pr merge <num> --merge --match-head-commit <reviewed sha>`
-   (`docs/contributing/merging.md#what-a-merge-needs`), and post the results as a
-   comment on the PR.
+   (`docs/contributing/workflow.md#closing-rules`), or when the head is not the
+   reviewed commit. Otherwise run `gh pr merge <num> --auto --merge` and go on:
+   the merge queue tests and merges the PR.
 9. If `start` created your worktree, run
    `node <worktree>/scripts/agent-worktree.mjs finish <num>` from another
    checkout of this repository, never from inside the worktree, adding
    `--abandoned` when the user abandoned the task and the `--owner <id>`
    that `start` took, if any, and report its output lines. It refuses
-   anything this session did not create and never touches the primary
+   anything this session did not create and a branch that is not merged yet:
+   leave that worktree and name it in the report. It never touches the primary
    checkout. It also releases the session's claim on the issue; a session
    with no worktree runs `node scripts/agent-issue.mjs release <num>`.
 10. Unless this task was itself a captured learning, check whether it met
     `$capture-learning`'s bar, and run it if it did.
 
-After the merge, post `SESSION-DONE: merged #<pr>`, add `agent:done`, report
-the PR URL, then end. When those tests fail, fix on the same branch, get a review
-and test again (`docs/contributing/workflow.md#finishing-a-session`).
+Then post `SESSION-DONE: auto-merge #<pr>`, add `agent:done`, report the PR URL
+and end. When `CI` or the queue fails, fix on the same branch, get a review
+and turn on auto-merge again (`docs/contributing/workflow.md#finishing-a-session`).
 "#;

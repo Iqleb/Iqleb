@@ -2,15 +2,11 @@
 
 `scripts/bench-sweep.mjs` measures a full sweep and compares two of them offline.
 It shows whether a speed change kept every named test and its outcome, and what it
-did to the time. It changes no gate, records no sweep
-ref and waives nothing: the merge rule stays [`merging.md`](../contributing/merging.md).
+did to the time. It changes no gate and waives nothing.
 
 ## Capture one run
 
-Capture in a clean checkout of the commit to measure, not in the pooled merge
-worktree. The command is the one `merge-batch.mjs sweep` runs, started directly,
-so that no `refs/verify/*` ref is written and an already recorded pass cannot
-skip the run. Keep the output folder outside the checkout; it must not exist yet.
+Capture in a clean checkout of the commit to measure. Keep the output folder outside the checkout; it must not exist yet.
 
 PowerShell, from the checkout:
 
@@ -128,7 +124,7 @@ additions that keep every earlier outcome.
 ## Read an existing log
 
 ```sh
-node scripts/bench-sweep.mjs inspect --log <sweep or merge-batch log> < /dev/null
+node scripts/bench-sweep.mjs inspect --log <sweep log> < /dev/null
 ```
 
 `inspect` reports what a log alone proves and exits 4 when that is incomplete. A

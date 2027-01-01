@@ -21,7 +21,6 @@ The `node-script-tests` job has no `changes` gate: it runs whenever `ci.yml` run
 
 The job runs `node --test` with these suites:
 
-- `scripts/bench-merge.test.mjs`
 - `scripts/bench-sweep.test.mjs`
 - `scripts/ci/change-impact.test.mjs`
 - `scripts/ci/classify-changes.test.mjs`
@@ -76,11 +75,8 @@ The job runs `node --test` with these suites:
 - `scripts/watch-command-names.test.mjs`
 - `scripts/watch-command-nested-wait.test.mjs`
 - `scripts/watch-command-orphan.test.mjs`
-- `scripts/merge-batch.test.mjs`
-- `scripts/public-export.test.mjs`
 - `website/test/build.test.mjs`
 - `website/test/resolve.test.mjs`
-- `scripts/merge-lock.test.mjs`
 - `scripts/sweep-evidence.test.mjs`
 - `scripts/diff-run.test.mjs`
 - `scripts/diff-fixtures.test.mjs`

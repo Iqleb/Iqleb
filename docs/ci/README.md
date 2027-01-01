@@ -17,7 +17,7 @@ The entry point is [`docs/ci.md`](../ci.md):
 | [`local-preflight.md`](local-preflight.md) | Local preflight checks: `staged-guard`, `other-platform`, `network-crates`, `pe-imports`, and `alloc-lint`. |
 | [`test-map.md`](test-map.md) | The recorded test map and `--affected`: how the tests that a change can affect are chosen. |
 | [`sweep-benchmark.md`](sweep-benchmark.md) | Capturing and comparing full sweeps: named test inventories, timings and host pressure. |
-| [`host-resources.md`](host-resources.md) | Disk budgets, sandbox resources, build job parallelism, test lanes, the merge benchmark, the Windows linker, and the builds that preflight steps share. |
+| [`host-resources.md`](host-resources.md) | Disk budgets, sandbox resources, build job parallelism, test lanes, the Windows linker, and the builds that preflight steps share. |
 | [`solo-maintainer-policy.md`](solo-maintainer-policy.md) | Solo-maintainer merge policy, `pr-evidence`, `--carry-test`, `merge-check`, and test timing output. |
 | [`environment.md`](environment.md) | Runner environments, toolchains (`RUSTUP_TOOLCHAIN`), system dependencies, `actionlint`, where to add a check, and coverage boundaries. |
 

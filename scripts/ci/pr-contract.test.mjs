@@ -11,7 +11,7 @@ const HEAD = "3ae427d9e30b445cda493a762bc3764309d7bd1f";
 const BASE = "183758d5ff6901ffdd074631ce5160c7fd7007d2";
 const fixture = (name) => fs.readFileSync(path.join(import.meta.dirname, "fixtures", name), "utf8");
 const TEMPLATE = fs.readFileSync(path.resolve(import.meta.dirname, "../../.github/pull_request_template.md"), "utf8");
-const GATE_FILES = ["scripts/merge-batch.mjs", ".claude/settings.json", "docs/contributing/merging.md"];
+const GATE_FILES = ["scripts/mutation-sweep.mjs", ".claude/settings.json", "docs/contributing/workflow/verification-and-delivery.md"];
 const WATCH_FILES = ["scripts/watch-command.mjs", "xtask/src/agent_skills/bodies_fragment_pr_ready.rs", "AGENTS.md"];
 const SWEEP = "Mutation sweep: not applicable - the diff adds no branch a sweep could mutate";
 const block = (body) => body.match(/^```mutation-sweep-v1\n[\s\S]*?\n```/m)[0];
@@ -115,7 +115,7 @@ test("a conversion change outside the readers asks for a differential or says wh
 
 test("a high-risk change needs a negative control in any language, and an older body does not", () => {
   const defect = /^no mutation-sweep-v1 block/;
-  for (const file of ["scripts/merge-batch.mjs", ".github/workflows/ci.yml", "Cargo.lock"]) {
+  for (const file of ["scripts/mutation-sweep.mjs", ".github/workflows/ci.yml", "Cargo.lock"]) {
     assert.match(pending(contract(), [file])[0], defect, file);
     assert.deepEqual(pending(contract({ extra: SWEEP }), [file]), [], file);
   }

@@ -51,8 +51,8 @@ Iqleb, and most pull requests don't need them either.
 
 | Page | What it covers |
 |---|---|
-| [Contributing index](contributing/README.md) | Merging, the merge lock, task briefs, withheld issues, cloud sessions and command timeouts. |
-| [`ci.md`](ci.md) and [CI index](ci/README.md) | Which checks run on a pull request (`Live checks`), runners, host resources, the sweep benchmark and [making the public copy](ci/public-repository.md). |
+| [Contributing index](contributing/README.md) | Merge failures, task briefs, withheld issues, cloud sessions and command timeouts. |
+| [`ci.md`](ci.md) and [CI index](ci/README.md) | Which checks run on a pull request (`Live checks`), runners, host resources, the sweep benchmark and [what runs when](ci/public-repository.md). |
 | [Platform index](platform/README.md) | Manual test guides for Windows 11, Microsoft Store packaging, Smart App Control for developers, and the [check of the desktop app](platform/desktop-v8-acceptance.md) of 2026-12-26 on Windows 11 and Ubuntu 24.04. |
 | [Releases](engineering/releases.md), [critical-patch runbook](engineering/critical-patch-runbook.md) and [website](engineering/website.md) | Building, signing and publishing. Only the project owner tags and releases. |
 | [Legal index](legal/README.md) | [What Iqleb does not promise](legal/README.md#what-iqleb-does-not-promise), for every reader, and how the third-party notices are generated and shipped. The project's own license is [MIT](../LICENSE). |

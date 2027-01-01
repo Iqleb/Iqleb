@@ -12,12 +12,14 @@ commits. Each commit pays the pre-commit gate (about 3.5 minutes), and the
 value of the gate is per change, not per commit.
 
 An implementation session runs narrow tests, commits through the pre-commit
-gate, gets an independent review and fixes it, pushes, opens the PR, then merges
-it through GitHub ([merging](../merging.md#what-a-merge-needs)).
+gate, gets an independent review and fixes it, pushes, opens the PR, then turns
+on auto-merge with `gh pr merge <n> --auto --merge`. The
+[merge queue](../../ci/public-repository.md#what-runs-when) tests and merges it.
 [CONTRIBUTING.md](../../../CONTRIBUTING.md#before-opening-a-pr) explains the
 checks and the pre-commit gate.
 
-The review before the merge is by an agent that did not write the code. A
+The review before the merge is by an agent that did not write the code. A push
+after it, such as the repair of a failed check, needs another review. A
 verifier, when one is used, is always a fresh session, never a message into a
 finished one.
 
@@ -29,13 +31,13 @@ prerequisites without closing them prematurely.
 When the PR needs a [mutation sweep](evidence-and-sweeps.md#mutation-sweeps),
 the body holds the `mutation-sweep-v1` block of its mutants with the verdict
 `not run` (`--dry-run` prints one). The session runs those mutants with
-`--fail-on-survivor` before the merge and replaces the block with the result; a
+`--fail-on-survivor` before it turns on auto-merge and replaces the block with the result; a
 survivor needs a test or a written reason.
 
 Merging follows the canonical
 [current Actions status](../../ci.md#current-actions-status) and
-[solo-maintainer policy](../../ci.md#solo-maintainer-pr-policy): wait for each
-check the status's `Live checks` line lists and for no other, never dispatch a
+[solo-maintainer policy](../../ci.md#solo-maintainer-pr-policy): auto-merge waits
+for each check the status's `Live checks` line lists; wait for no other, never dispatch a
 workflow, and do not merge over a failing listed check.
 
 ### What the full preflight skips and adds
@@ -154,8 +156,9 @@ the current contract.
 
 ### One check of the merged tree, run last
 
-A session does not run a full preflight for a merge: it runs the tests that the
-change can affect on the merged result ([merging](../merging.md#what-a-merge-needs)).
+A session does not run a full preflight for a merge: `CI` runs the tests that the
+change can affect on the pull request, and the
+[merge queue](../../ci/public-repository.md#what-runs-when) runs them on the merged result.
 The order is:
 
 1. The agent implements, with narrow tests only
@@ -164,21 +167,18 @@ The order is:
 3. The agent pushes, opens the PR and runs the
    [mutation sweep](evidence-and-sweeps.md#mutation-sweeps) when the body lists
    `not run` mutants, and for a reader the differential and the corpus replay.
-4. The agent runs the affected tests on the merged result
-   ([commands](../merging.md#test-the-merged-result)) and merges the reviewed
-   commit.
+4. The agent turns on auto-merge.
 
 Every step that can change the branch comes before step 4, so an agent does not
-merge while a review is pending. A full `cargo xtask preflight --merged` of its
+turn on auto-merge while a review is pending. A full `cargo xtask preflight --merged` of its
 own is for a change that can plausibly break tests the narrow filters do not
 reach, and the PR states the reason.
 
 ### Check the merged tree, and what to do while `main` is red
 
 `cargo xtask merge-check [<pr-ref>] [--base <branch>]` checks the tree a merge
-will produce without touching your worktree. It is optional, and the rest of
-this section is for a session that uses it:
-[merging](../merging.md#what-a-merge-needs) says what a merge needs.
+will produce without touching your worktree. It is optional: the merge queue
+tests that tree itself. The rest of this section is for a session that uses it.
 
 `preflight --merged` proves only that the PR head contained `origin/main` as of
 the last fetch. `main` usually moves during the run, so the tree a merge produces
@@ -449,8 +449,8 @@ A failure is attributed by `--bisect`, never assumed.
 
 ##### Merge a tested batch
 
-The orchestrator merges the same heads in the same order with `--no-ff`, then
-runs `cargo xtask merge-check --expect-tree <tree sha>`. It fetches `origin/main`,
+Each PR goes through the merge queue. Once the same heads are merged in the same
+order, run `cargo xtask merge-check --expect-tree <tree sha>`. It fetches `origin/main`,
 prints one line, and exits 0 when `git rev-parse origin/main^{tree}` starts with
 the given tree and 1 when it differs. Any other merge to `main` in between makes the tree differ and the
 batch must be rerun, not trusted.
@@ -561,8 +561,8 @@ new backlog.
 
 ## Finishing a session
 
-An implementation session ends after its [merge](../merging.md#what-a-merge-needs).
-The session then posts `SESSION-DONE: merged #<pr>`, and claims its next issue
+An implementation session ends when auto-merge is on and does not wait for the
+merge. It then posts `SESSION-DONE: auto-merge #<pr>`, and claims its next issue
 (`agent-issue.mjs next`) or stops.
 
 An orchestrator that launches resolver and hunter sessions needs a cheap signal
@@ -572,12 +572,13 @@ comment whose first line is exactly one of these, together with the label
 
 | First line | Posted on | Posted by |
 | --- | --- | --- |
-| `SESSION-DONE: merged #<pr>` | The implementation issue | The session, after it merges |
-| `SESSION-DONE: partial #<pr> (<what remains>)`, `SESSION-DONE: blocked (<reason>)` or `SESSION-DONE: abandoned (<reason>)` | The implementation issue | A session that ends without merging a PR |
+| `SESSION-DONE: auto-merge #<pr>` | The implementation issue | The session, after it turns on auto-merge |
+| `SESSION-DONE: partial #<pr> (<what remains>)`, `SESSION-DONE: blocked (<reason>)` or `SESSION-DONE: abandoned (<reason>)` | The implementation issue | A session that ends without auto-merge on a PR |
 | `SESSION-DONE: hunt complete (<n> issues: #a, #b)` | The last issue the hunter filed | A hunter |
 
-A PR that fails its tests on the merged result gets no `SESSION-DONE: merged`: the
-session fixes it on the same branch, gets a review and tests again.
+This comment does not say that the PR is merged: read its state on GitHub. When a
+PR fails `CI` or leaves the merge queue, a session fixes it on the same branch,
+gets a review and turns on auto-merge again.
 
 The orchestrator polls with one query that returns titles only, for example
 `list_issues` with `labels=agent:done` and `since=<last poll>`, or

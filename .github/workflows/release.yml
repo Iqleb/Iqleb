@@ -99,7 +99,7 @@
 # is readable only by a job that names it, and an environment can
 # additionally require a human approval before the job that holds signing
 # access starts. Create the `release` environment with a required
-# reviewer first (docs/ci/public-repository.md, Before the first release).
+# reviewer first (docs/ci/public-repository.md, The release environment).
 # It also holds the Apple secrets of the `macos` job. Add the seven there,
 # then uncomment the `environment:` line on the `windows` job below. It is
 # left commented until the Azure side is set up, and this workflow has run only as
