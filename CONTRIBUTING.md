@@ -380,7 +380,7 @@ A language is one folder under [`src/locales/`](src/locales/). See
 [Adding a language](docs/design/rtl-and-i18n.md#adding-a-language), or
 [Adding a string](docs/design/rtl-and-i18n.md#adding-a-string) for a single
 string. For a language, also update the
-language list in `README.md` and `website/src/index.html`, and add a user-facing
+language list in `README.md` and add a user-facing
 `docs/changes/issue-<num>.md` fragment.
 
 ## Changelog fragments
@@ -414,7 +414,7 @@ refactor, a test or a CI change needs no fragment.
 | `xtask/` | Repository automation behind `cargo xtask` |
 | `bench/` | Criterion benchmarks for the engine, over a generated corpus; not published |
 | `scripts/` | Checks, test tools and packaging scripts; `scripts/brand/` holds the brand tooling |
-| `website/` | Source of the project website |
+| `website/` | Source of the update page that the app opens |
 | `tools/`, `data/` | Test-data generators and a small sample dataset; larger sets are generated |
 | `docs/` | Documentation; see the [index](docs/README.md) |
 
