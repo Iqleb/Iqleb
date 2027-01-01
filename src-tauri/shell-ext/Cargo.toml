@@ -29,7 +29,7 @@ iqleb-formats = { workspace = true }
 # The #[implement] macro expands to paths in `windows_core`, so it must be a
 # direct dependency alongside `windows`.
 windows-core = "0.62"
-windows = { version = "0.62", features = [
+windows = { version = "0.101", features = [
     "Win32_Foundation",
     "Win32_Storage_FileSystem",
     "Win32_System_Com",
