@@ -2969,7 +2969,7 @@ dependencies = [
  "liblzma",
  "lz4_flex",
  "memchr",
- "num-bigint 0.4.8",
+ "num-bigint 0.5.1",
  "orc-rust",
  "parquet",
  "proptest",
