@@ -1,0 +1,21 @@
+{
+  "reasonEpubBlockQuoteFlattened": "引用ブロック: {count}件の引用ブロックを通常の段落として書き込みました。",
+  "reasonEpubEmbeddedObjectOmitted": "埋め込みオブジェクト: フレームや埋め込みオブジェクトの要素{count}件を除外し、読み込みませんでした。",
+  "reasonEpubFormOmitted": "フォーム: チェックボックスなどのフォームと入力部品{count}件を破棄しました。周囲のテキストは保持しました。",
+  "reasonEpubImageFormatOmitted": "画像形式: PNGとJPEGのみ引き継ぐため、{count}枚の画像を除外しました。",
+  "reasonEpubImageInCellOmitted": "セル内の画像: セルはテキストのみのため、テーブルのセル内の画像{count}枚を除外しました。",
+  "reasonEpubImageMissing": "欠落画像: {count}件の画像参照が、パッケージにないファイルを指しています。",
+  "reasonEpubImageTooLargeOmitted": "画像サイズ: 書籍の画像が保持できる上限を超えるため、{count}枚の画像を除外しました。",
+  "reasonEpubLinkUnsafeOmitted": "リンク先: http、https、mailtoリンクのみ保持するため、{count}件のリンク先を除外しました。",
+  "reasonEpubMathOmitted": "MathML: {count}件のMathML数式を除外しました。",
+  "reasonEpubMediaOmitted": "音声・映像: 音声や映像の要素{count}件を除外しました。",
+  "reasonEpubNestedTableFlattened": "入れ子のテーブル: {count}件の入れ子のテーブルを、外側のセルのテキストに展開しました。",
+  "reasonEpubRemoteImageOmitted": "外部の画像: パッケージに含まれない画像{count}枚を除外し、取得しませんでした。",
+  "reasonEpubRemoteResourceIgnored": "外部リソース: パッケージ外のマニフェスト項目{count}件を無視し、取得しませんでした。",
+  "reasonEpubScriptOmitted": "スクリプト: {count}件のスクリプト要素を除外し、実行しませんでした。",
+  "reasonEpubSpineItemSkipped": "テキスト以外のスパイン項目: XHTML文書でないスパイン項目{count}件をスキップしました。",
+  "reasonEpubStyleOmitted": "スタイル: 文書モデルはCSSを持たないため、{count}件のスタイルシートは適用していません。",
+  "reasonEpubSvgOmitted": "SVG: 文書モデルの画像はPNGとJPEGのみのため、{count}件のSVGグラフィックを除外しました。",
+  "reasonEpubTableSpanFlattened": "結合セル: {count}件の結合セルを個別のセルとして書き込みました。",
+  "reasonEpubTextFormattingPlain": "文字書式: 取り消し線、上付き、下付きのテキスト{count}件を通常のテキストとして保持しました。"
+}

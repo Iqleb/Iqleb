@@ -1,0 +1,31 @@
+name: Locate the Windows SDK tools
+description: >-
+  Finds the newest makeappx.exe and signtool.exe on a Windows runner and
+  exposes them as outputs. Windows-only.
+
+outputs:
+  makeappx:
+    description: Full path to makeappx.exe.
+    value: ${{ steps.locate.outputs.makeappx }}
+  signtool:
+    description: Full path to signtool.exe.
+    value: ${{ steps.locate.outputs.signtool }}
+
+runs:
+  using: composite
+  steps:
+    - name: Locate makeappx.exe and signtool.exe
+      id: locate
+      shell: pwsh
+      run: |
+        $bin = "${env:ProgramFiles(x86)}\Windows Kits\10\bin"
+        $makeappx = Get-ChildItem "$bin\*\x64\makeappx.exe" -ErrorAction SilentlyContinue |
+          Sort-Object FullName -Descending | Select-Object -First 1
+        $signtool = Get-ChildItem "$bin\*\x64\signtool.exe" -ErrorAction SilentlyContinue |
+          Sort-Object FullName -Descending | Select-Object -First 1
+        if (-not $makeappx) { throw "makeappx.exe not found under $bin — is the Windows SDK installed on this runner image?" }
+        if (-not $signtool) { throw "signtool.exe not found under $bin — is the Windows SDK installed on this runner image?" }
+        "makeappx=$($makeappx.FullName)" >> $env:GITHUB_OUTPUT
+        "signtool=$($signtool.FullName)" >> $env:GITHUB_OUTPUT
+        Write-Host "makeappx: $($makeappx.FullName)"
+        Write-Host "signtool: $($signtool.FullName)"

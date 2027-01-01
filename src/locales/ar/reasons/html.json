@@ -1,0 +1,22 @@
+{
+  "reasonHtmlAttributeDropped": "سمات كبيرة الحجم: أُسقطت السمات التي تتجاوز حد القارئ: {count}.",
+  "reasonHtmlBlockQuoteFlattened": "اقتباس كتلي: لا يُمثَّل هيكل الاقتباس الكتلي؛ يُحتفظ بالنص المقتبس بترتيب القراءة.",
+  "reasonHtmlCodeBlockNormalized": "كتلة منسّقة مسبقًا: تُحفظ الكتل المنسّقة مسبقًا كفقرة واحدة من نص بنمط الشيفرة لأن النموذج المعتمد يدعم مقاطع الشيفرة المضمّنة فقط.",
+  "reasonHtmlDefinitionListFlattened": "قائمة تعريفات: لا يُمثَّل هيكل قائمة التعريفات؛ تظهر المصطلحات بخط غامق وتليها الأوصاف بترتيب القراءة.",
+  "reasonHtmlEmbeddedContentRemoved": "محتوى مضمّن: أُزيلت الإطارات والكائنات والمضمّنات والأبلت وعناصر canvas والصوت والفيديو والرسوم المتجهة دون تحميل أي شيء: {count}.",
+  "reasonHtmlEncodingAssumed": "ترميز النص: لا تُعلن الصفحة عن ترميز وليست UTF-8 صالحًا؛ قُرئت بترميز \u2066{encoding}\u2069.",
+  "reasonHtmlEquationLinear": "معادلة: تُقرأ المعادلات كنص خطي، مثل a/b وx^2 و√(x)؛ ولا يُمثَّل تخطيطها: {count}.",
+  "reasonHtmlEventAttributeRemoved": "سمات الأحداث: أُزيلت سمات معالجات الأحداث دون تنفيذها أبدًا: {count}.",
+  "reasonHtmlFormFlattened": "النماذج: أُزيلت النماذج وعناصر التحكم فيها وبقي نصها: {count}.",
+  "reasonHtmlFormattingPlain": "تنسيق النص: لا يُمثَّل الشطب ولا الحرف المنخفض ولا المرتفع؛ يُحتفظ بالنص عاديًا.",
+  "reasonHtmlImageDropped": "الصور: تُقرأ فقط صور PNG وJPEG المضمّنة بصيغة data؛ أُسقطت الصور الأخرى ولم يُجلب أي شيء: {count}.",
+  "reasonHtmlInvalidBytesReplaced": "بايتات غير صالحة: استُبدلت البايتات غير الصالحة بترميز \u2066{encoding}\u2069 بالرمز \u2066U+FFFD\u2069: {count}.",
+  "reasonHtmlLinkNotInert": "هدف رابط غير آمن: يُحتفظ فقط بروابط http وhttps وmailto المطلقة والروابط داخل الصفحة؛ أُسقطت الأهداف الأخرى وبقي نص الرابط: {count}.",
+  "reasonHtmlListDepthClamped": "قائمة: يُكتب تداخل القوائم الذي يتجاوز 9 مستويات في Word عند المستوى 9؛ ويُحتفظ بنص العناصر وترتيبها.",
+  "reasonHtmlNestedTableFlattened": "جداول متداخلة: تُسطَّح الجداول داخل خلايا الجداول إلى نص الخلية: {count}.",
+  "reasonHtmlScriptRemoved": "البرامج النصية: أُزيلت عناصر البرامج النصية دون تنفيذها أبدًا: {count}.",
+  "reasonHtmlStyleRemoved": "أوراق الأنماط: أُزيلت عناصر الأنماط ولا يتم تطبيق CSS: {count}.",
+  "reasonHtmlTableMergedCells": "خلايا جدول مدمجة: تُكتب الخلايا الممتدة عبر صفوف أو أعمدة مع خلايا فارغة في المواضع الممتدة: {count}.",
+  "reasonHtmlTemplateRemoved": "القوالب: أُزيلت عناصر القوالب دون إنشاء نسخ منها: {count}.",
+  "reasonHtmlThematicBreakOmitted": "خط أفقي: تُحذف الخطوط الأفقية."
+}

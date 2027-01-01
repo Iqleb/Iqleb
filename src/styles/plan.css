@@ -1,0 +1,524 @@
+.plan__table {
+  overflow-x: hidden;
+}
+
+.plan__table table {
+  inline-size: 100%;
+  table-layout: fixed;
+  border-collapse: separate;
+  border-spacing: 0;
+  font: var(--type-body);
+}
+
+.plan__table thead th:first-child {
+  inline-size: min(34cqi, 26rem);
+}
+
+.plan__table thead th:nth-child(2),
+.plan__table thead th:nth-child(3) {
+  inline-size: 11ch;
+}
+
+.plan__table th,
+.plan__table td {
+  padding-block: var(--s-3xs);
+  padding-inline: var(--s-2xs);
+  text-align: start;
+  vertical-align: middle;
+  min-inline-size: 0;
+  overflow: hidden;
+}
+
+.plan__table thead th,
+.plan__failed thead th {
+  border-block-end: 1px solid var(--border);
+  font: var(--type-meta);
+  color: var(--text-secondary);
+}
+
+.plan__table th[scope="row"] {
+  font-weight: inherit;
+}
+
+.plan__num {
+  color: var(--v8-mut);
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.plan__table th.plan__num,
+.plan__table td.plan__num {
+  text-align: end;
+}
+
+.plan__name {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3xs);
+  min-inline-size: 0;
+}
+
+.plan__name > span:not(.icon):not(.plan__dot) {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+.plan__name > .icon {
+  inline-size: var(--icon-sm);
+  block-size: var(--icon-sm);
+}
+
+.plan__disclose {
+  flex: none;
+  inline-size: var(--icon-button);
+  block-size: var(--icon-button);
+}
+
+.plan__disclose:empty {
+  block-size: auto;
+}
+
+.plan__disclose:empty::before {
+  content: "\200b";
+  content: "\200b" / "";
+}
+
+.plan__kind > th .icon {
+  flex: none;
+  color: var(--text-secondary);
+}
+
+.plan__kind > th {
+  padding-inline-end: 0;
+}
+
+.plan__kind .plan__name > span:not(.icon):not(.plan__disclose) {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.plan__own {
+  font: var(--type-meta);
+  color: var(--text-secondary);
+}
+
+.plan__table .plan__file > :first-child {
+  padding-inline-start: var(--s-sm);
+}
+
+.plan__path {
+  font: var(--type-mono);
+  overflow-wrap: anywhere;
+  unicode-bidi: plaintext;
+}
+
+.plan__dot {
+  flex: none;
+  inline-size: 6px;
+  block-size: 6px;
+  border-radius: var(--radius-pill);
+  background: var(--text-accent);
+}
+
+.plan__becomes select {
+  inline-size: min(100%, 20rem);
+  min-inline-size: 0;
+}
+
+.plan__choose {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-3xs);
+  min-inline-size: 0;
+}
+
+.plan__choose select {
+  flex: 0 1 20rem;
+}
+
+.plan__choose button {
+  flex: none;
+}
+
+.plan__status {
+  display: block;
+  font: var(--type-meta);
+  color: var(--text-secondary);
+  overflow-wrap: anywhere;
+}
+
+.plan__status[data-tone="danger"] {
+  color: var(--danger-text);
+}
+
+.plan__result {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--s-3xs);
+  min-inline-size: 0;
+}
+
+.plan__acts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-3xs);
+  min-inline-size: 0;
+  margin-inline-start: auto;
+}
+
+.plan__table + .data__caption {
+  padding-inline-start: var(--s-2xs);
+}
+
+.plan__size {
+  font: var(--type-meta);
+  color: var(--text-secondary);
+}
+
+.plan__table tr:has(.plan__result) > * {
+  vertical-align: baseline;
+}
+
+.plan__result > .nline {
+  flex: 1 0 100%;
+}
+
+.plan__result .nline__row {
+  display: block;
+  position: relative;
+  min-block-size: 0;
+  padding-inline-start: 24px;
+  font: var(--type-meta);
+}
+
+.plan__result .nline__row > .icon {
+  position: absolute;
+  inset-block-start: 1px;
+  inset-inline-start: 0;
+  margin: 0;
+}
+
+.plan__result .nline__text {
+  display: inline;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.plan__result .nline__title:not(:last-child)::after {
+  content: "\a0\a0·\a0  ";
+  content: "\a0\a0·\a0  " / "";
+  font-weight: 400;
+  color: var(--v8-faint);
+}
+
+.plan__result .nline__row > button {
+  min-block-size: 24px;
+}
+
+.plan__changed > .ntoken-anchor {
+  max-inline-size: 100%;
+  margin-inline-start: -34px;
+}
+
+.plan__changed .ntoken {
+  gap: 10px;
+  max-inline-size: 100%;
+}
+
+@container stage (inline-size >= 640px) {
+  .plan__changed .npop {
+    inset-inline: var(--s-sm) auto;
+  }
+}
+
+@container stage (inline-size < 640px) {
+  .plan__changed > .ntoken-anchor {
+    margin-inline-start: -6px;
+  }
+
+  .plan__acts {
+    flex: 1 0 100%;
+    margin-inline-start: -13px;
+  }
+
+  .plan__table td:has(.plan__acts) {
+    overflow: visible;
+  }
+
+  .plan__table ~ .bar .planline {
+    display: inline-flex;
+  }
+
+  .plan__table ~ .bar .planline__parts {
+    column-gap: var(--s-xs);
+    block-size: auto;
+  }
+
+  .plan__table ~ .bar .planline__part {
+    align-items: baseline;
+    white-space: normal;
+  }
+
+  .plan__table ~ .bar .planline__part::before {
+    content: none;
+  }
+
+  .plan__table ~ .bar .planline__part:not([data-set], [data-place]) {
+    display: none;
+  }
+}
+
+.plan__skipped > * {
+  color: var(--text-secondary);
+}
+
+.plan__skipped[data-gap] > *,
+.plan__file + .plan__kind > * {
+  padding-block-start: calc(var(--s-3xs) + var(--s-2xs));
+}
+
+.plan__saved {
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.plan__more {
+  font: var(--type-meta);
+  color: var(--text-tertiary);
+}
+
+.plan__check {
+  flex: none;
+  margin: 0;
+  inline-size: var(--icon-md);
+  block-size: var(--icon-md);
+  accent-color: var(--text-accent);
+}
+
+.plan__bulk {
+  flex-wrap: wrap;
+  gap: var(--s-2xs);
+  margin-inline: calc(-1 * var(--s-2xs));
+  padding-block: var(--s-3xs);
+  padding-inline: var(--s-2xs);
+  border-radius: var(--radius-control);
+  background: var(--fill-selected);
+}
+
+.plan__bulk select {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+
+.plan__none {
+  font: var(--type-meta);
+  color: var(--text-secondary);
+}
+
+.plan__bulk > :is(.ghost, .plan__none) {
+  color: var(--v8-cell);
+}
+
+.plan__failed {
+  display: grid;
+  gap: var(--s-3xs);
+  min-inline-size: 0;
+}
+
+.plan__failedhead {
+  margin: 0;
+  font: var(--type-body);
+  font-weight: 600;
+  color: var(--danger-text);
+}
+
+.plan__failed table {
+  inline-size: 100%;
+  table-layout: fixed;
+  border-collapse: separate;
+  border-spacing: 0;
+  font: var(--type-body);
+}
+
+.plan__failed th,
+.plan__failed td {
+  padding-block: var(--s-3xs);
+  padding-inline: var(--s-2xs);
+  text-align: start;
+  vertical-align: top;
+  min-inline-size: 0;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+.plan__failed thead th:nth-child(2) {
+  inline-size: 14ch;
+}
+
+.plan__failed thead th:last-child {
+  inline-size: 22ch;
+}
+
+.plan__failed td:last-child {
+  overflow: visible;
+}
+
+.plan__failed th[scope="row"] {
+  font-weight: inherit;
+}
+
+.plan__name > .plan__mark {
+  align-self: flex-start;
+  block-size: 1lh;
+  color: var(--danger-text);
+}
+
+.plan__problem {
+  display: grid;
+  gap: 2px;
+}
+
+.plan__why {
+  font: var(--type-meta);
+  color: var(--text-secondary);
+}
+
+.plan__failed button.plan__fix {
+  min-block-size: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  font: inherit;
+  color: var(--text-accent);
+  text-align: start;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  white-space: normal;
+  cursor: pointer;
+}
+
+.plan__failed button.plan__fix:hover {
+  color: var(--text);
+}
+
+.bar__mark[data-tone="warning"] {
+  color: var(--warning-text);
+}
+
+.filestage:has(.plan__table) .bar__res {
+  flex-wrap: wrap;
+  block-size: 1lh;
+}
+
+@container stage (inline-size >= 860px) {
+  .filestage:has(.plan__table) .bar__res {
+    flex-basis: 24ch;
+  }
+}
+
+@container stage (inline-size > 520px) {
+  :is(.plan__table, .plan__failed) tr > :first-child,
+  .plan__failedhead,
+  .plan__table + .data__caption {
+    padding-inline-start: 28px;
+  }
+
+  .plan__table .plan__file > :first-child {
+    padding-inline-start: calc(28px + var(--icon-button) + var(--icon-sm) + 2 * var(--s-3xs));
+  }
+
+  .plan__check {
+    margin-inline-start: -24px;
+  }
+
+  .plan__mark {
+    margin-inline: -28px var(--s-2xs);
+  }
+}
+
+@container stage (inline-size <= 720px) {
+  .plan__table tr > :nth-last-child(2) {
+    display: none;
+  }
+
+  .plan__table thead th:nth-child(2) {
+    inline-size: 9ch;
+  }
+}
+
+@container stage (inline-size <= 520px) {
+  .plan__table thead th:first-child {
+    inline-size: auto;
+  }
+
+  .plan__table thead th:last-child {
+    inline-size: 46%;
+  }
+
+  .plan__file button {
+    white-space: normal;
+  }
+
+  .plan__table .plan__kind > * {
+    vertical-align: baseline;
+  }
+
+  .plan__kind > th {
+    overflow: visible;
+  }
+
+  .plan__table thead .plan__name {
+    flex-wrap: wrap;
+  }
+
+  .plan__kind .plan__name {
+    flex-wrap: wrap;
+    inline-size: calc(100% + 7ch);
+  }
+
+  .plan__kind .plan__name > span:not(.icon):not(.plan__disclose) {
+    flex: 1 0 100%;
+  }
+
+  .plan__kind .plan__name > .icon {
+    display: none;
+  }
+
+  .plan__kind .plan__name > span.plan__disclose {
+    block-size: 1em;
+  }
+
+  .plan__failed thead {
+    position: absolute;
+    inline-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .plan__failed tbody tr {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    padding-block-end: var(--s-2xs);
+  }
+
+  .plan__failed tbody tr > :nth-child(n + 3) {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (forced-colors: active) {
+  .plan__dot {
+    background: CanvasText;
+  }
+}
+
+.plan__offer {
+  flex: none;
+  align-self: center;
+}

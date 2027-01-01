@@ -1,0 +1,12 @@
+{
+  "reasonMailAttachmentsListed": "pièces jointes\u202f: Les pièces jointes sont listées par nom, type et taille et jamais extraites\u202f: {count}.",
+  "reasonMailCharsetAssumed": "encodage du texte\u202f: Un en-tête ou une partie de texte n’est pas de l’UTF-8 valide et aucun jeu de caractères déclaré ne lui convient\u202f; la lecture a été faite en {encoding}.",
+  "reasonMailCharsetUnsupported": "encodage du texte\u202f: Le jeu de caractères {encoding} n’est pas lu\u202f; seuls ses caractères ASCII sont conservés.",
+  "reasonMailEncodingUnknown": "encodage de transfert\u202f: Les parties de texte qui indiquent un encodage de transfert inconnu sont affichées telles quelles\u202f: {count}.",
+  "reasonMailEndsEarly": "fin du message\u202f: La ligne qui termine un message en plusieurs parties est absente, donc la fin du message peut manquer aussi\u202f: {count}.",
+  "reasonMailHeaderMalformed": "lignes d’en-tête\u202f: Les lignes d’en-tête qui ne sont pas des champs valides ont été ignorées\u202f: {count}.",
+  "reasonMailInlineImagesCounted": "images intégrées\u202f: Les images intégrées sont comptées\u202f; seules les petites images PNG et JPEG référencées par le corps HTML sont incorporées\u202f: {count}.",
+  "reasonMailInvalidBytesReplaced": "octets non valides\u202f: Les octets qui ne sont pas du {encoding} valide ont été remplacés par U+FFFD\u202f: {count}.",
+  "reasonMailMessageUnreadable": "messages illisibles\u202f: Les messages qui n’ont pas pu être lus sont signalés à leur place\u202f: {count}.",
+  "reasonMailSignatureNotVerified": "signature\u202f: Le contenu signé est affiché et les signatures ne sont pas vérifiées."
+}

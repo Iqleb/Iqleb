@@ -1,0 +1,14 @@
+{
+  "reasonHtmlWriteControlRemoved": "caracteres de controle: Caracteres de controle removidos: {count}. HTML não os comporta.",
+  "reasonHtmlWriteFixedPagesOmitted": "páginas fixas: A geometria de página fixa fica fora da saída HTML refluível.",
+  "reasonHtmlWriteHeadersFootersOmitted": "cabeçalhos e rodapés: A saída HTML não inclui conteúdo de cabeçalho ou rodapé.",
+  "reasonHtmlWriteImageEmpty": "imagem vazia: Imagens sem bytes: {count}. Uma parte de imagem vazia não pode ser exibida; uma nota marca cada omissão.",
+  "reasonHtmlWriteImageMismatched": "imagem danificada: Imagens cujos bytes não são do tipo declarado: {count}. A saída HTML as omite; uma nota marca cada omissão.",
+  "reasonHtmlWriteImageOmitted": "imagem: Imagens omitidas: {count}. A saída HTML incorpora apenas imagens PNG, JPEG, GIF, WebP e BMP dentro dos limites de tamanho por imagem e total; uma nota marca cada omissão.",
+  "reasonHtmlWriteImageTransformOmitted": "transformação de imagem: Imagens com inversão ou rotação: {count}. A saída HTML as mostra sem inversão nem rotação.",
+  "reasonHtmlWriteInlineImageOmitted": "imagem em linha: Imagens em linha gravadas como texto: {count}. O modelo de documento não leva dados de pixel de imagens em linha; a descrição é mantida como texto.",
+  "reasonHtmlWriteLinkInert": "destino de link: Links gravados como texto simples: {count}. Só links http, https e mailto são mantidos; o texto do link permanece.",
+  "reasonHtmlWriteMetadataOmitted": "metadados: O assunto do documento não tem equivalente em HTML e não foi gravado.",
+  "reasonHtmlWriteTextStyleOmitted": "estilo de texto: Trechos com fonte, tamanho ou cor: {count}. A saída HTML usa padrões legíveis próprios; negrito, itálico, sublinhado e código são mantidos.",
+  "reasonHtmlWriteListMarkerChanged": "marcador de lista: Itens de lista com outro marcador: {count}. Listas HTML aceitam algarismos, letras e números romanos; qualquer outro marcador, como 2.1, é gravado como o número do item."
+}

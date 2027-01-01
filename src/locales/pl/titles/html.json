@@ -1,0 +1,22 @@
+{
+  "reasonTitleHtmlAttributeDropped": "Pominięto zbyt duże atrybuty",
+  "reasonTitleHtmlBlockQuoteFlattened": "Cytaty blokowe jako akapity",
+  "reasonTitleHtmlCodeBlockNormalized": "Kod jako jeden akapit",
+  "reasonTitleHtmlDefinitionListFlattened": "Listy definicji jako akapity",
+  "reasonTitleHtmlEmbeddedContentRemoved": "Pominięto zawartość osadzoną",
+  "reasonTitleHtmlEncodingAssumed": "Przyjęte kodowanie tekstu",
+  "reasonTitleHtmlEquationLinear": "Równania stają się zwykłym tekstem",
+  "reasonTitleHtmlEventAttributeRemoved": "Pominięto obsługę zdarzeń",
+  "reasonTitleHtmlFormFlattened": "Formularze jako tekst",
+  "reasonTitleHtmlFormattingPlain": "Pominięto część formatowania tekstu",
+  "reasonTitleHtmlImageDropped": "Pominięto obrazy",
+  "reasonTitleHtmlInvalidBytesReplaced": "Zastąpiono nieczytelne bajty",
+  "reasonTitleHtmlLinkNotInert": "Niebezpieczne linki jako tekst",
+  "reasonTitleHtmlListDepthClamped": "Głębokie listy na poziomie 9",
+  "reasonTitleHtmlNestedTableFlattened": "Tabele zagnieżdżone jako tekst",
+  "reasonTitleHtmlScriptRemoved": "Pominięto skrypty",
+  "reasonTitleHtmlStyleRemoved": "Pominięto arkusze stylów",
+  "reasonTitleHtmlTableMergedCells": "Scalone komórki rozdzielone",
+  "reasonTitleHtmlTemplateRemoved": "Pominięto szablony",
+  "reasonTitleHtmlThematicBreakOmitted": "Pominięto linie podziału"
+}

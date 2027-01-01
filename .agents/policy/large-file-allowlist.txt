@@ -1,0 +1,2 @@
+core/tests/fixtures/iso/windows/imapi-udf-bridge.iso
+xtask/test-map.zst

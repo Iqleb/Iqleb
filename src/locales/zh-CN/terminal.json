@@ -1,0 +1,19 @@
+{
+  "terminal": "终端",
+  "terminalShow": "显示终端",
+  "terminalHide": "隐藏终端",
+  "terminalHideShort": "隐藏",
+  "terminalCopy": "复制",
+  "terminalOpened": "已打开",
+  "terminalStopped": "已停止",
+  "terminalSummary": "other 已转换 {done}/{count} 个文件",
+  "terminalEmpty": "这里只列出本窗口执行的操作。",
+  "copyAsCommand": "复制为命令",
+  "copiedCommand": "已复制命令",
+  "copyCommandFailed": "无法复制命令",
+  "commandLineTitle": "同一转换的命令形式",
+  "commandNeedsCli": "需要 Iqleb 命令行工具，本安装不包含该工具",
+  "commandNeedsCliMac": "Iqleb 命令行工具位于 Iqleb.app 内的 Contents/MacOS/iqleb",
+  "commandHintConversion": "转换",
+  "commandHintPanel": "面板"
+}

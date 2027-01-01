@@ -1,0 +1,223 @@
+[workspace]
+resolver = "2"
+members = [
+    "core-formats",
+    "addons",
+    "addon-runner",
+    "addon-author",
+    "core",
+    "cli",
+    "src-tauri",
+    "src-tauri/shell-ext",
+    "xtask",
+    "bench",
+    "iqleb-image",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+# The MSRV, and a floor for consumers rather than a pin for contributors —
+# rust-toolchain.toml pins `1.100.1`. Derived, not chosen: it is the highest
+# `rust-version` declared anywhere in the resolved dependency graph across the
+# three supported platforms. Today that is tauri 2.12 (`tauri-runtime`,
+# `tauri-runtime-wry`, `tauri-utils` and `tray-icon` declare 1.90), which the
+# `iqleb` crate (src-tauri/Cargo.toml) pulls in on all three platforms.
+# `.github/workflows/ci.yml`'s `msrv` job compiles the
+# workspace on exactly this toolchain so a dependency bump that raises the real
+# minimum fails loudly instead of silently; `xtask`'s `msrv_policy_holds`
+# checks this number against that job and against every member.
+# CONTRIBUTING.md has the bump policy.
+rust-version = "1.90.0"
+license = "MIT"
+repository = "https://github.com/Iqleb/Iqleb"
+
+[workspace.dependencies]
+iqleb-formats = { path = "core-formats", version = "=0.1.0" }
+iqleb-addons = { path = "addons", version = "=0.1.0" }
+iqleb-addon-runner = { path = "addon-runner", version = "=0.1.0" }
+iqleb-core = { path = "core", version = "=0.1.0", features = ["unstable-api"] }
+iqleb-shell-ext = { path = "src-tauri/shell-ext", version = "=0.1.0" }
+iqleb-image = { path = "iqleb-image", version = "=0.1.0" }
+arrow = { version = "59.3.3", default-features = false, features = ["csv", "ipc", "json"] }
+parquet = { version = "59.3.3", features = ["arrow"] }
+# ORC reader fork pinned to an exact commit of its `iqleb-orc09` branch, which
+# is upstream orc-rust v0.9.0 plus the fork's fixes. Published 0.9 lacks the fork's
+# decoding bounds, still rejects a PostScript without metadataLength, fails
+# pre-1970 fractional and sub-microsecond timestamps, reads the timestamps of
+# an ORC C++ writer that mixes whole seconds and fractions with other times,
+# refuses Decimal64 v2 decimals, decimals with no recorded precision, RLE v1 runs
+# that wrap and empty structs, checks no type tree, Decimal64 layout or RLE v2
+# width of a damaged file, ends DST zones in 2099, ignores the null rows of the root
+# struct, and reads a file whose postscript, footer and stripe footers contradict each
+# other as other values.
+# Verified 2026-10-20; recheck 2026-11-20 or before changing this pin.
+orc-rust = { git = "https://github.com/ahed-jneed/orc-rust.git", rev = "0952fc3eadc4d37cddc73fc382d23813f8d8d422", default-features = false }
+bytes = "1"
+# Avro object-container input. Keep the codec surface explicit:
+# null/deflate are built in, while Snappy and Zstandard cover the common
+# data-engineering exports without pulling the native bzip2/xz stacks into
+# every Iqleb binary.
+apache-avro = { version = "0.22", default-features = false, features = ["snappy", "zstandard"] }
+calamine = { version = "0.40", features = ["dates"] }
+rust_xlsxwriter = { version = "0.106", features = ["constant_memory", "chrono"] }
+serde = { version = "1.0.230", features = ["derive"] }
+# `float_roundtrip` makes serde_json's float parser correctly rounded: without
+# it the fast parser can land a full-precision literal on the neighboring
+# double, so `read/json.rs` silently shifted a value by one ULP.
+serde_json = { version = "1.0.157", features = ["preserve_order", "float_roundtrip"] }
+thiserror = "2"
+chrono = "0.4"
+clap = { version = "4.6.8", features = ["derive"] }
+tempfile = "3.27"
+flate2 = "1.1.11"
+brotli = { version = "9.1.3", default-features = false, features = ["std"] }
+# 0.13 is the line arrow, parquet, apache-avro and orc-rust resolve, so the
+# graph builds one zstd and one zstd-safe. Move with them; see
+# docs/engineering/dependency-policy.md.
+zstd = "0.13.5"
+zip = { version = "9.6.1", default-features = false, features = ["deflate"] }
+rusqlite = { version = "0.44", default-features = false, features = ["bundled"] }
+# The image codec leaf. Default features off: the omitted formats
+# (avif, which drags in the C library dav1d, exr, hdr, ico, dds, and qoi, which
+# needs the `qoi` crate and is written in-house instead) and rayon are
+# deliberately not wanted here, and the enabled features are exactly the formats
+# iqleb-image decodes with the crate. See iqleb-image/src/lib.rs for how the
+# decode set and encode set differ.
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "bmp", "tiff", "webp", "gif", "tga", "pnm"] }
+png = { version = "0.18.1", default-features = false }
+# Multi-page TIFF traversal. `image` uses this decoder internally but
+# exposes only the first IFD, so the image leaf depends on the same crate
+# directly to navigate pages before handing their pixels back through `image`.
+tiff = "0.11.3"
+# GIF frame counting. `image` composites every frame onto the full
+# canvas and exposes no cheap count, so the image leaf depends on the same
+# crate directly to walk frame descriptors without decoding pixels.
+gif = { version = "0.14.2", default-features = false }
+# Static SVG to raster, approved in
+# docs/architecture/decisions/image-codec-backends.md. Default features off:
+# no text shaping, no system fonts, no gzip. `raster-images` only
+# decodes pictures that `iqleb-image` has already guarded and re-encoded.
+usvg = { version = "0.51.0", default-features = false }
+resvg = { version = "0.51.0", default-features = false, features = ["raster-images"] }
+# Direct edges of the metered SVG render walk; `resvg` already brings
+# both into the graph and stays only as the parity oracle of the tests.
+tiny-skia = "0.12.0"
+filtra = "0.1.1"
+# Legacy workbook pre-flights need the OS's currently reusable physical RAM,
+# not the machine's installed total. Keep every unrelated subsystem feature
+# disabled: the reader only asks for system-memory information.
+sysinfo = { version = "0.38.4", default-features = false, features = ["system"] }
+# Rust -> TypeScript type generation for the desktop IPC contract,
+# behind each crate's own optional `ts-export` feature — see
+# xtask/src/ipc_contract.rs and src-tauri/src/bin/gen_ipc_contract.rs.
+ts-rs = "12"
+
+# SVG reader fork: upstream v0.51.0 plus three commits. Drop it when a
+# `usvg` release holds the same fixes; see docs/engineering/dependency-policy.md.
+# Verified 2027-01-01; recheck 2027-02-01.
+[patch.crates-io]
+usvg = { git = "https://github.com/ahed-jneed/resvg.git", rev = "e05315931001103ffe13bb70f566d3a5a55a5c5e" }
+
+# Debug info is this workspace's disk budget, not a comfort setting.
+# The integration suites are consolidated into a small set of test binaries,
+# but each still links the shared Arrow/Parquet graph. Keeping full DWARF in
+# every test binary can overrun a web-sandbox disk mid-link with "No space left
+# on device" instead of on a test. Dependencies get none — their frames still
+# print symbol names, and nothing here is stepped through from inside Arrow.
+# Workspace crates keep line tables, which is all `RUST_BACKTRACE=1` needs to
+# print `at core/src/read/json.rs:412`; `debug = 0` would delete exactly that
+# line, with backtrace output unchanged. To take a debugger into a dependency,
+# `cargo --config 'profile.dev.package."*".debug=2' test` restores the full
+# graph for one rebuild.
+#
+# `profile.test` inherits this, including the package override; setting it
+# separately would make `dev` and `test` diverge and stop cargo sharing
+# dependency artifacts between them, doubling the graph instead of shrinking it.
+[profile.dev]
+debug = "line-tables-only"
+
+[profile.dev.package."*"]
+debug = 0
+opt-level = 2
+
+# Not worth optimizing: their code runs never, or barely, in the engine. See
+# docs/contributing/workflow/developer-commands.md#dependency-optimization.
+[profile.dev.package]
+arrow-arith.opt-level = 0
+arrow-ord.opt-level = 0
+arrow-row.opt-level = 0
+arrow-string.opt-level = 0
+async-recursion.opt-level = 0
+async-trait.opt-level = 0
+bon-macros.opt-level = 0
+bytemuck_derive.opt-level = 0
+cargo_metadata.opt-level = 0
+cargo_toml.opt-level = 0
+cc.opt-level = 0
+clap_complete.opt-level = 0
+clap_derive.opt-level = 0
+criterion.opt-level = 0
+darling_core.opt-level = 0
+dbus.opt-level = 0
+derive_more-impl.opt-level = 0
+displaydoc.opt-level = 0
+dom_query.opt-level = 0
+futures-macro.opt-level = 0
+gdk.opt-level = 0
+gio.opt-level = 0
+glib-macros.opt-level = 0
+glib.opt-level = 0
+gtk.opt-level = 0
+idna.opt-level = 0
+muda.opt-level = 0
+ouroboros_macro.opt-level = 0
+phf_macros.opt-level = 0
+prettyplease.opt-level = 0
+proc-macro-crate.opt-level = 0
+proc-macro2.opt-level = 0
+prost-derive.opt-level = 0
+schemars.opt-level = 0
+schemars_derive.opt-level = 0
+serde_derive.opt-level = 0
+serde_derive_internals.opt-level = 0
+serde_with_macros.opt-level = 0
+snafu-derive.opt-level = 0
+soup3.opt-level = 0
+strum_macros.opt-level = 0
+syn.opt-level = 0
+synstructure.opt-level = 0
+tao.opt-level = 0
+tauri-build.opt-level = 0
+tauri-codegen.opt-level = 0
+tauri-macros.opt-level = 0
+tauri-plugin-fs.opt-level = 0
+tauri-plugin-opener.opt-level = 0
+tauri-utils.opt-level = 0
+tauri.opt-level = 0
+thiserror-impl.opt-level = 0
+time.opt-level = 0
+tokio.opt-level = 0
+toml.opt-level = 0
+toml_edit.opt-level = 0
+tracing-attributes.opt-level = 0
+ts-rs-macros.opt-level = 0
+url.opt-level = 0
+urlpattern.opt-level = 0
+webkit2gtk.opt-level = 0
+wry.opt-level = 0
+x11-dl.opt-level = 0
+yoke-derive.opt-level = 0
+zbus.opt-level = 0
+zbus_macros.opt-level = 0
+zerocopy-derive.opt-level = 0
+zerofrom-derive.opt-level = 0
+zeroize_derive.opt-level = 0
+zerovec-derive.opt-level = 0
+zvariant.opt-level = 0
+zvariant_utils.opt-level = 0
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true

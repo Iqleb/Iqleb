@@ -1,0 +1,22 @@
+{
+  "reasonHtmlAttributeDropped": "zbyt duże atrybuty: Usunięte atrybuty większe niż limit czytnika: {count}.",
+  "reasonHtmlBlockQuoteFlattened": "cytat blokowy: Struktura cytatu blokowego nie jest odwzorowana; tekst zachowano w kolejności czytania.",
+  "reasonHtmlCodeBlockNormalized": "blok preformatowany: Bloki preformatowane zachowano jako jeden akapit w stylu kodu, bo model kanoniczny obsługuje tylko kod w tekście.",
+  "reasonHtmlDefinitionListFlattened": "lista definicji: Struktura listy definicji nie jest odwzorowana; terminy są pogrubione, a opisy następują po nich w kolejności czytania.",
+  "reasonHtmlEmbeddedContentRemoved": "zawartość osadzona: Usunięto ramki, obiekty, osadzenia, aplety, elementy canvas, audio, wideo i grafiki wektorowe; niczego nie wczytano: {count}.",
+  "reasonHtmlEncodingAssumed": "kodowanie tekstu: Strona nie deklaruje kodowania i nie jest poprawnym UTF-8; odczytano ją jako {encoding}.",
+  "reasonHtmlEquationLinear": "równanie: Równania są odczytywane jako tekst liniowy, na przykład a/b, x^2 i √(x); ich układ nie jest odwzorowany: {count}.",
+  "reasonHtmlEventAttributeRemoved": "atrybuty zdarzeń: Usunięto atrybuty obsługi zdarzeń, nigdy ich nie wykonano: {count}.",
+  "reasonHtmlFormFlattened": "formularze: Usunięto formularze i kontrolki, ich tekst zachowano: {count}.",
+  "reasonHtmlFormattingPlain": "formatowanie tekstu: Przekreślenie oraz indeks dolny i górny nie są odwzorowane; tekst pozostaje zwykły.",
+  "reasonHtmlImageDropped": "obrazy: Czytane są tylko osadzone obrazy PNG i JPEG typu data; inne usunięto i niczego nie pobrano: {count}.",
+  "reasonHtmlInvalidBytesReplaced": "nieprawidłowe bajty: Bajty niepoprawne w {encoding} zastąpiono znakiem U+FFFD: {count}.",
+  "reasonHtmlLinkNotInert": "niebezpieczny cel linku: Zachowywane są tylko bezwzględne linki http, https i mailto oraz linki w obrębie strony; inne cele usunięto, tekst linku pozostaje: {count}.",
+  "reasonHtmlListDepthClamped": "lista: Zagnieżdżenie list powyżej 9 poziomów Worda zapisywane jest na poziomie 9; tekst i kolejność zachowane.",
+  "reasonHtmlNestedTableFlattened": "tabele zagnieżdżone: Tabele w komórkach spłaszczono do tekstu komórki: {count}.",
+  "reasonHtmlScriptRemoved": "skrypty: Usunięto elementy skryptów, nigdy ich nie wykonano: {count}.",
+  "reasonHtmlStyleRemoved": "arkusze stylów: Usunięto elementy style, CSS nie jest renderowany: {count}.",
+  "reasonHtmlTableMergedCells": "scalone komórki: Komórki obejmujące wiersze lub kolumny zapisano z pustymi komórkami na objętych pozycjach: {count}.",
+  "reasonHtmlTemplateRemoved": "szablony: Elementy template usunięto bez tworzenia ich instancji: {count}.",
+  "reasonHtmlThematicBreakOmitted": "linia pozioma: Linie poziome są pomijane."
+}

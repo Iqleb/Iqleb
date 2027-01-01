@@ -1,0 +1,60 @@
+Closes #<n>
+
+<!--
+Keep the word Closes when the PR satisfies each acceptance checkbox of the issue
+and Left undone stays `none`. Otherwise change the first line to Refs #<n>, and
+replace `none` with the number of the issue filed for each open checkbox.
+The checker reads the whole body, hidden guidance included: start no line with a
+field name the Evidence guidance lists unless that line carries the real value.
+-->
+
+## Left undone
+
+none
+
+## Root cause
+
+<!-- The cause of the defect, or `not applicable` for a change that fixes none. -->
+
+## Change
+
+<!--
+Where else, next: required for a diff with a `.rs` file. Name the other readers,
+commands, surfaces and platforms the same defect could reach, each fixed here
+or filed with its issue number, or write `none, because ...`. Backticked paths
+and names must exist at the PR head.
+-->
+
+## Where else
+
+## Tests (failing before, mutation table)
+
+<!--
+A diff with a `.rs` file needs one of two things here: the fenced
+`mutation-sweep-v1` block pasted from `node scripts/mutation-sweep.mjs`, or a
+line that starts with the words Mutation sweep, a colon, `not applicable - `
+and a reason of 20 characters or more.
+-->
+
+## Tests changed
+
+none
+
+<!-- Replace `none` with each existing test whose expected values changed, and why. Do not leave this section out. -->
+
+## Evidence
+
+<!--
+Paste the whole output of `cargo xtask pr-evidence` here, after the last push.
+It supplies the lines the checker reads: `Base:`, `Head:`, `Tree:`, the fenced
+`=== preflight summary` block with its `HEAD` line, and the final
+`PREFLIGHT ON THE FINAL HEAD:` line.
+A diff under `core/src/` or `iqleb-image/src/` adds, for each of differential,
+mutation sweep and corpus replay, a line `- Run on (<kind>): <sha>` or a line
+`<Kind>: not applicable`; a run on an older head adds
+`- Files since (<kind>): none`, and a corpus replay adds
+`- Digest (corpus replay): <hex>`.
+Not exercised, next: name the platforms, tests and checks that were not run.
+-->
+
+## Not exercised

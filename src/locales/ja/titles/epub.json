@@ -1,0 +1,21 @@
+{
+  "reasonTitleEpubBlockQuoteFlattened": "引用ブロックは段落に",
+  "reasonTitleEpubEmbeddedObjectOmitted": "埋め込みコンテンツを除外",
+  "reasonTitleEpubFormOmitted": "フォームはテキストに",
+  "reasonTitleEpubImageFormatOmitted": "画像を除外",
+  "reasonTitleEpubImageInCellOmitted": "セル内の画像を除外",
+  "reasonTitleEpubImageMissing": "書籍に画像がありません",
+  "reasonTitleEpubImageTooLargeOmitted": "大きい画像を除外",
+  "reasonTitleEpubLinkUnsafeOmitted": "安全でないリンクはテキストに",
+  "reasonTitleEpubMathOmitted": "数式を除外",
+  "reasonTitleEpubMediaOmitted": "音声と映像を除外",
+  "reasonTitleEpubNestedTableFlattened": "入れ子のテーブルはテキストに",
+  "reasonTitleEpubRemoteImageOmitted": "外部の画像を除外",
+  "reasonTitleEpubRemoteResourceIgnored": "外部のファイルを除外",
+  "reasonTitleEpubScriptOmitted": "スクリプトを除外",
+  "reasonTitleEpubSpineItemSkipped": "テキスト以外の部分をスキップ",
+  "reasonTitleEpubStyleOmitted": "スタイルシートを除外",
+  "reasonTitleEpubSvgOmitted": "ベクター画像を除外",
+  "reasonTitleEpubTableSpanFlattened": "結合セルを分割",
+  "reasonTitleEpubTextFormattingPlain": "一部の文字書式を除外"
+}

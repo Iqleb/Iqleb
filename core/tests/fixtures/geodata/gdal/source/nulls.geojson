@@ -1,0 +1,4 @@
+{"type":"FeatureCollection","features":[
+{"type":"Feature","properties":{"name":"Aden","pop":1000000,"area":760.5},"geometry":{"type":"Point","coordinates":[45.0367,12.7797]}},
+{"type":"Feature","properties":{"name":null,"pop":null,"area":null},"geometry":{"type":"Point","coordinates":[44.2075,15.3694]}}
+]}

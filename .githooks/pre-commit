@@ -1,0 +1,79 @@
+#!/usr/bin/env bash
+# Routes staged comments to a diff check and other changes to fast preflight.
+set -u
+
+if [ -n "${GIT_INDEX_FILE:-}" ]; then
+    IQLEB_STAGED_INDEX="$(git rev-parse --path-format=absolute --git-path index)" || exit 1
+    export IQLEB_STAGED_INDEX
+fi
+
+ROOT="$(git rev-parse --show-toplevel)" || exit 1
+cd "$ROOT" || exit 1
+
+command -v node >/dev/null || { echo "node is required by the pre-commit gate"; exit 1; }
+
+ledger_start="$(node -p 'Date.now()')"
+ledger_command="git hook pre-commit"
+record_run() {
+    code=$?
+    node scripts/watch-command.mjs --record --name pre-commit --start "$ledger_start" --exit "$code" -- $ledger_command >/dev/null 2>&1 </dev/null
+    exit "$code"
+}
+trap record_run EXIT
+
+if ! node scripts/ci/staged-guard.mjs; then
+    echo
+    echo "PRE-COMMIT GATE FAILED — commit blocked. Unstage the files above or follow the rule each"
+    echo "names; list a reviewed large fixture in .agents/policy/large-file-allowlist.txt."
+    exit 1
+fi
+
+if ! node scripts/ci/conflict-markers.mjs --staged; then
+    echo
+    echo "PRE-COMMIT GATE FAILED — commit blocked. Resolve the conflict markers above; list a reviewed"
+    echo "document that shows them in .agents/policy/conflict-marker-allowlist.txt."
+    exit 1
+fi
+
+flag="$(git rev-parse --git-path iqleb-withheld 2>/dev/null)"
+if [ -n "$flag" ] && [ -f "$flag" ] && [ -f scripts/ci/withheld-check.mjs ]; then
+    names="$(node scripts/ci/withheld-check.mjs --names --staged 2>&1)"
+    if [ $? -eq 1 ] && printf '%s\n' "$names" | grep -q '^name '; then
+        printf '%s\n' "$names"
+        echo
+        echo "PRE-COMMIT GATE FAILED — commit blocked. Rename the tests and fixtures above in generic terms;"
+        echo "docs/contributing/withheld-issues.md lists what may be public."
+        exit 1
+    fi
+fi
+
+if node scripts/ci/comment-only.mjs --staged; then
+    exit 0
+fi
+
+if [ -f scripts/ci/light-commit.mjs ]; then
+    node scripts/ci/light-commit.mjs
+    light=$?
+    if [ "$light" -eq 3 ]; then
+        echo
+        echo "PRE-COMMIT GATE PASSED"
+        exit 0
+    elif [ "$light" -ne 0 ]; then
+        echo
+        echo "PRE-COMMIT GATE FAILED — commit blocked. Fix the failures above, then re-commit."
+        exit 1
+    fi
+fi
+
+unset GIT_DIR GIT_WORK_TREE GIT_INDEX_FILE GIT_PREFIX GIT_COMMON_DIR
+ledger_command="cargo xtask preflight --profile fast"
+printf '\n==> cargo xtask preflight --profile fast\n'
+if ! node scripts/watch-command.mjs --hold --name pre-commit -- cargo xtask preflight --profile fast </dev/null; then
+    echo
+    echo "PRE-COMMIT GATE FAILED — commit blocked. Fix the failures above, then"
+    echo "re-commit. 'git commit --no-verify' bypasses the gate deliberately."
+    exit 1
+fi
+
+echo
+echo "PRE-COMMIT GATE PASSED"

@@ -1,0 +1,19 @@
+{
+  "terminal": "Terminal",
+  "terminalShow": "Terminal tonen",
+  "terminalHide": "Terminal verbergen",
+  "terminalHideShort": "Verbergen",
+  "terminalCopy": "Kopiëren",
+  "terminalOpened": "geopend",
+  "terminalStopped": "gestopt",
+  "terminalSummary": "one {done} van {count} bestand geconverteerd|other {done} van {count} bestanden geconverteerd",
+  "terminalEmpty": "Alleen wat dit venster doet, staat hier.",
+  "copyAsCommand": "Kopiëren als opdracht",
+  "copiedCommand": "Opdracht gekopieerd",
+  "copyCommandFailed": "Kan de opdracht niet kopiëren",
+  "commandLineTitle": "Dezelfde conversie als opdracht",
+  "commandNeedsCli": "Vereist het opdrachtregelprogramma van Iqleb, dat geen deel uitmaakt van deze installatie",
+  "commandNeedsCliMac": "Het opdrachtregelprogramma van Iqleb zit in Iqleb.app, op Contents/MacOS/iqleb",
+  "commandHintConversion": "Conversie",
+  "commandHintPanel": "Paneel"
+}

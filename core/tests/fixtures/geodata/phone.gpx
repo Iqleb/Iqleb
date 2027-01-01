@@ -1,0 +1,5 @@
+<?xml version="1.0"?>
+<gpx version="1.0" creator="Phone tracker" xmlns="http://www.topografix.com/GPX/1/0">
+ <rte><name>Commute</name><rtept lat="31.9539" lon="35.9106"><name>Home</name></rtept><rtept lat="31.9632" lon="35.9304"/></rte>
+ <trk><name>Walk</name><trkseg><trkpt lat="31.9539" lon="35.9106"><ele>780</ele><time>2026-10-02T08:00:00Z</time><speed>1.2</speed></trkpt></trkseg></trk>
+</gpx>

@@ -1,0 +1,6 @@
+From: a@example.com
+To: b@example.com
+Subject: seed
+Content-Type: text/html
+
+<img src=http://127.0.0.1:9/x.png><script>fetch('http://127.0.0.1:9')</script><a href=javascript:alert(1)>x</a><iframe src=http://127.0.0.1:9></iframe>

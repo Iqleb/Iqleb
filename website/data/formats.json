@@ -1,0 +1,5788 @@
+{
+  "schema": 1,
+  "formats": {
+    "csv": {
+      "label": "CSV",
+      "family": "tabular",
+      "routes": [
+        {
+          "to": "parquet",
+          "maturity": "stable"
+        },
+        {
+          "to": "arrow",
+          "maturity": "stable"
+        },
+        {
+          "to": "tsv",
+          "maturity": "stable"
+        },
+        {
+          "to": "psv",
+          "maturity": "stable"
+        },
+        {
+          "to": "delimited-text",
+          "maturity": "stable"
+        },
+        {
+          "to": "json",
+          "maturity": "stable"
+        },
+        {
+          "to": "jsonl",
+          "maturity": "stable"
+        },
+        {
+          "to": "msgpack",
+          "maturity": "stable"
+        },
+        {
+          "to": "bson",
+          "maturity": "stable"
+        },
+        {
+          "to": "cbor",
+          "maturity": "stable"
+        },
+        {
+          "to": "xlsx",
+          "maturity": "stable"
+        },
+        {
+          "to": "ods",
+          "maturity": "stable"
+        },
+        {
+          "to": "markdown",
+          "maturity": "beta"
+        },
+        {
+          "to": "pdf",
+          "maturity": "beta"
+        }
+      ]
+    },
+    "tsv": {
+      "label": "TSV",
+      "family": "tabular",
+      "routes": [
+        {
+          "to": "parquet",
+          "maturity": "stable"
+        },
+        {
+          "to": "arrow",
+          "maturity": "stable"
+        },
+        {
+          "to": "csv",
+          "maturity": "stable"
+        },
+        {
+          "to": "psv",
+          "maturity": "stable"
+        },
+        {
+          "to": "delimited-text",
+          "maturity": "stable"
+        },
+        {
+          "to": "json",
+          "maturity": "stable"
+        },
+        {
+          "to": "jsonl",
+          "maturity": "stable"
+        },
+        {
+          "to": "msgpack",
+          "maturity": "stable"
+        },
+        {
+          "to": "bson",
+          "maturity": "stable"
+        },
+        {
+          "to": "cbor",
+          "maturity": "stable"
+        },
+        {
+          "to": "xlsx",
+          "maturity": "stable"
+        },
+        {
+          "to": "ods",
+          "maturity": "stable"
+        },
+        {
+          "to": "markdown",
+          "maturity": "beta"
+        },
+        {
+          "to": "pdf",
+          "maturity": "beta"
+        }
+      ]
+    },
+    "psv": {
+      "label": "PSV",
+      "family": "tabular",
+      "routes": [
+        {
+          "to": "parquet",
+          "maturity": "stable"
+        },
+        {
+          "to": "arrow",
+          "maturity": "stable"
+        },
+        {
+          "to": "csv",
+          "maturity": "stable"
+        },
+        {
+          "to": "tsv",
+          "maturity": "stable"
+        },
+        {
+          "to": "delimited-text",
+          "maturity": "stable"
+        },
+        {
+          "to": "json",
+          "maturity": "stable"
+        },
+        {
+          "to": "jsonl",
+          "maturity": "stable"
+        },
+        {
+          "to": "msgpack",
+          "maturity": "stable"
+        },
+        {
+          "to": "bson",
+          "maturity": "stable"
+        },
+        {
+          "to": "cbor",
+          "maturity": "stable"
+        },
+        {
+          "to": "xlsx",
+          "maturity": "stable"
+        },
+        {
+          "to": "ods",
+          "maturity": "stable"
+        },
+        {
+          "to": "markdown",
+          "maturity": "beta"
+        }
+      ]
+    },
+    "txt": {
+      "label": "delimited text",
+      "family": "tabular",
+      "routes": [
+        {
+          "to": "parquet",
+          "maturity": "stable"
+        },
+        {
+          "to": "arrow",
+          "maturity": "stable"
+        },
+        {
+          "to": "csv",
+          "maturity": "stable"
+        },
+        {
+          "to": "tsv",
+          "maturity": "stable"
+        },
+        {
+          "to": "psv",
+          "maturity": "stable"
+        },
+        {
+          "to": "json",
+          "maturity": "stable"
+        },
+        {
+          "to": "jsonl",
+          "maturity": "stable"
+        },
+        {
+          "to": "msgpack",
+          "maturity": "stable"
+        },
+        {
+          "to": "bson",
+          "maturity": "stable"
+        },
+        {
+          "to": "cbor",
+          "maturity": "stable"
+        },
+        {
+          "to": "xlsx",
+          "maturity": "stable"
+        },
+        {
+          "to": "ods",
+          "maturity": "stable"
+        }
+      ]
+    },
+    "plaintext": {
+      "label": "plain text document",
+      "family": "document",
+      "routes": [
+        {
+          "to": "docx",
+          "maturity": "stable"
+        },
+        {
+          "to": "markdown",
+          "maturity": "stable"
+        },
+        {
+          "to": "html",
+          "maturity": "stable"
+        },
+        {
+          "to": "epub",
+          "maturity": "stable"
+        },
+        {
+          "to": "odt",
+          "maturity": "stable"
+        }
+      ]
+    },
+    "json": {
+      "label": "JSON",
+      "family": "tabular",
+      "routes": [
+        {
+          "to": "parquet",
+          "maturity": "stable"
+        },
+        {
+          "to": "arrow",
+          "maturity": "stable"
+        },
+        {
+          "to": "csv",
+          "maturity": "stable"
+        },
+        {
+          "to": "tsv",
+          "maturity": "stable"
+        },
+        {
+          "to": "psv",
+          "maturity": "stable"
+        },
+        {
+          "to": "delimited-text",
+          "maturity": "stable"
+        },
+        {
+          "to": "jsonl",
+          "maturity": "stable"
+        },
+        {
+          "to": "msgpack",
+          "maturity": "stable"
+        },
+        {
+          "to": "bson",
+          "maturity": "stable"
+        },
+        {
+          "to": "cbor",
+          "maturity": "stable"
+        },
+        {
+          "to": "xlsx",
+          "maturity": "stable"
+        },
+        {
+          "to": "ods",
+          "maturity": "stable"
+        },
+        {
+          "to": "markdown",
+          "maturity": "beta"
+        }
+      ]
+    },
+    "jsonl": {
+      "label": "JSONL",
+      "family": "tabular",
+      "routes": [
+        {
+          "to": "parquet",
+          "maturity": "stable"
+        },
+        {
+          "to": "arrow",
+          "maturity": "stable"
+        },
+        {
+          "to": "csv",
+          "maturity": "stable"
+        },
+        {
+          "to": "tsv",
+          "maturity": "stable"
+        },
+        {
+          "to": "psv",
+          "maturity": "stable"
+        },
+        {
+          "to": "delimited-text",
+          "maturity": "stable"
+        },
+        {
+          "to": "json",
+          "maturity": "stable"
+        },
+        {
+          "to": "msgpack",
+          "maturity": "stable"
+        },
+        {
+          "to": "bson",
+          "maturity": "stable"
+        },
+        {
+          "to": "cbor",
+          "maturity": "stable"
+        },
+        {
+          "to": "xlsx",
+          "maturity": "stable"
+        },
+        {
+          "to": "ods",
+          "maturity": "stable"
+        },
+        {
+          "to": "markdown",
+          "maturity": "beta"
+        }
+      ]
+    },
+    "msgpack": {
+      "label": "MessagePack",
+      "family": "tabular",
+      "routes": [
+        {
+          "to": "parquet",
+          "maturity": "stable"
+        },
+        {
+          "to": "arrow",
+          "maturity": "stable"
+        },
+        {
+          "to": "csv",
+          "maturity": "stable"
+        },
+        {
+          "to": "tsv",
+          "maturity": "stable"
+        },
+        {
+          "to": "psv",
+          "maturity": "stable"
+        },
+        {
+          "to": "delimited-text",
+          "maturity": "stable"
+        },
+        {
+          "to": "json",
+          "maturity": "stable"
+        },
+        {
+          "to": "jsonl",
+          "maturity": "stable"
+        },
+        {
+          "to": "bson",
+          "maturity": "stable"
+        },
+        {
+          "to": "cbor",
+          "maturity": "stable"
+        },
+        {
+          "to": "xlsx",
+          "maturity": "stable"
+        },
+        {
+          "to": "ods",
+          "maturity": "stable"
+        },
+        {
+          "to": "markdown",
+          "maturity": "beta"
+        }
+      ]
+    },
+    "bson": {
+      "label": "BSON",
+      "family": "tabular",
+      "routes": [
+        {
+          "to": "parquet",
+          "maturity": "stable"
+        },
+        {
+          "to": "arrow",
+          "maturity": "stable"
+        },
+        {
+          "to": "csv",
+          "maturity": "stable"
+        },
+        {
+          "to": "tsv",
+          "maturity": "stable"
+        },
+        {
+          "to": "psv",
+          "maturity": "stable"
+        },
+        {
+          "to": "delimited-text",
+          "maturity": "stable"
+        },
+        {
+          "to": "json",
+          "maturity": "stable"
+        },
+        {
+          "to": "jsonl",
+          "maturity": "stable"
+        },
+        {
+          "to": "msgpack",
+          "maturity": "stable"
+        },
+        {
+          "to": "cbor",
+          "maturity": "stable"
+        },
+        {
+          "to": "xlsx",
+          "maturity": "stable"
+        },
+        {
+          "to": "ods",
+          "maturity": "stable"
+        },
+        {
+          "to": "markdown",
+          "maturity": "beta"
+        }
+      ]
+    },
+    "cbor": {
+      "label": "CBOR",
+      "family": "tabular",
+      "routes": [
+        {
+          "to": "parquet",
+          "maturity": "stable"
+        },
+        {
+          "to": "arrow",
+          "maturity": "stable"
+        },
+        {
+          "to": "csv",
+          "maturity": "stable"
+        },
+        {
+          "to": "tsv",
+          "maturity": "stable"
+        },
+        {
+          "to": "psv",
+          "maturity": "stable"
+        },
+        {
+          "to": "delimited-text",
+          "maturity": "stable"
+        },
+        {
+          "to": "json",
+          "maturity": "stable"
+        },
+        {
+          "to": "jsonl",
+          "maturity": "stable"
+        },
+        {
+          "to": "msgpack",
+          "maturity": "stable"
+        },
+        {
+          "to": "bson",
+          "maturity": "stable"
+        },
+        {
+          "to": "xlsx",
+          "maturity": "stable"
+        },
+        {
+          "to": "ods",
+          "maturity": "stable"
+        },
+        {
+          "to": "markdown",
+          "maturity": "beta"
+        }
+      ]
+    },
+    "xlsx": {
+      "label": "Excel (xlsx)",
+      "family": "tabular",
+      "routes": [
+        {
+          "to": "parquet",
+          "maturity": "stable"
+        },
+        {
+          "to": "arrow",
+          "maturity": "stable"
+        },
+        {
+          "to": "csv",
+          "maturity": "stable"
+        },
+        {
+          "to": "tsv",
+          "maturity": "stable"
+        },
+        {
+          "to": "psv",
+          "maturity": "stable"
+        },
+        {
+          "to": "delimited-text",
+          "maturity": "stable"
+        },
+        {
+          "to": "json",
+          "maturity": "stable"
+        },
+        {
+          "to": "jsonl",
+          "maturity": "stable"
+        },
+        {
+          "to": "msgpack",
+          "maturity": "stable"
+        },
+        {
+          "to": "bson",
+          "maturity": "stable"
+        },
+        {
+          "to": "cbor",
+          "maturity": "stable"
+        },
+        {
+          "to": "ods",
+          "maturity": "stable"
+        },
+        {
+          "to": "markdown",
+          "maturity": "beta"
+        },
+        {
+          "to": "pdf",
+          "maturity": "beta"
+        }
+      ]
+    },
+    "xls": {
+      "label": "Excel (xls)",
+      "family": "tabular",
+      "routes": [
+        {
+          "to": "parquet",
+          "maturity": "stable"
+        },
+        {
+          "to": "arrow",
+          "maturity": "stable"
+        },
+        {
+          "to": "csv",
+          "maturity": "stable"
+        },
+        {
+          "to": "tsv",
+          "maturity": "stable"
+        },
+        {
+          "to": "psv",
+          "maturity": "stable"
+        },
+        {
+          "to": "delimited-text",
+          "maturity": "stable"
+        },
+        {
+          "to": "json",
+          "maturity": "stable"
+        },
+        {
+          "to": "jsonl",
+          "maturity": "stable"
+        },
+        {
+          "to": "msgpack",
+          "maturity": "stable"
+        },
+        {
+          "to": "bson",
+          "maturity": "stable"
+        },
+        {
+          "to": "cbor",
+          "maturity": "stable"
+        },
+        {
+          "to": "xlsx",
+          "maturity": "stable"
+        },
+        {
+          "to": "ods",
+          "maturity": "stable"
+        },
+        {
+          "to": "markdown",
+          "maturity": "beta"
+        },
+        {
+          "to": "pdf",
+          "maturity": "beta"
+        }
+      ]
+    },
+    "xlsb": {
+      "label": "Excel (xlsb)",
+      "family": "tabular",
+      "routes": [
+        {
+          "to": "parquet",
+          "maturity": "stable"
+        },
+        {
+          "to": "arrow",
+          "maturity": "stable"
+        },
+        {
+          "to": "csv",
+          "maturity": "stable"
+        },
+        {
+          "to": "tsv",
+          "maturity": "stable"
+        },
+        {
+          "to": "psv",
+          "maturity": "stable"
+        },
+        {
+          "to": "delimited-text",
+          "maturity": "stable"
+        },
+        {
+          "to": "json",
+          "maturity": "stable"
+        },
+        {
+          "to": "jsonl",
+          "maturity": "stable"
+        },
+        {
+          "to": "msgpack",
+          "maturity": "stable"
+        },
+        {
+          "to": "bson",
+          "maturity": "stable"
+        },
+        {
+          "to": "cbor",
+          "maturity": "stable"
+        },
+        {
+          "to": "xlsx",
+          "maturity": "stable"
+        },
+        {
+          "to": "ods",
+          "maturity": "stable"
+        },
+        {
+          "to": "markdown",
+          "maturity": "beta"
+        },
+        {
+          "to": "pdf",
+          "maturity": "beta"
+        }
+      ]
+    },
+    "ods": {
+      "label": "OpenDocument Spreadsheet",
+      "family": "tabular",
+      "routes": [
+        {
+          "to": "parquet",
+          "maturity": "stable"
+        },
+        {
+          "to": "arrow",
+          "maturity": "stable"
+        },
+        {
+          "to": "csv",
+          "maturity": "stable"
+        },
+        {
+          "to": "tsv",
+          "maturity": "stable"
+        },
+        {
+          "to": "psv",
+          "maturity": "stable"
+        },
+        {
+          "to": "delimited-text",
+          "maturity": "stable"
+        },
+        {
+          "to": "json",
+          "maturity": "stable"
+        },
+        {
+          "to": "jsonl",
+          "maturity": "stable"
+        },
+        {
+          "to": "msgpack",
+          "maturity": "stable"
+        },
+        {
+          "to": "bson",
+          "maturity": "stable"
+        },
+        {
+          "to": "cbor",
+          "maturity": "stable"
+        },
+        {
+          "to": "xlsx",
+          "maturity": "stable"
+        },
+        {
+          "to": "markdown",
+          "maturity": "beta"
+        },
+        {
+          "to": "pdf",
+          "maturity": "beta"
+        }
+      ]
+    },
+    "pdf": {
+      "label": "PDF document",
+      "family": "document",
+      "routes": [
+        {
+          "to": "parquet",
+          "maturity": "beta"
+        },
+        {
+          "to": "arrow",
+          "maturity": "beta"
+        },
+        {
+          "to": "csv",
+          "maturity": "beta"
+        },
+        {
+          "to": "tsv",
+          "maturity": "beta"
+        },
+        {
+          "to": "psv",
+          "maturity": "beta"
+        },
+        {
+          "to": "json",
+          "maturity": "beta"
+        },
+        {
+          "to": "jsonl",
+          "maturity": "beta"
+        },
+        {
+          "to": "xlsx",
+          "maturity": "beta"
+        },
+        {
+          "to": "ods",
+          "maturity": "beta"
+        },
+        {
+          "to": "docx",
+          "maturity": "stable"
+        },
+        {
+          "to": "markdown",
+          "maturity": "stable"
+        },
+        {
+          "to": "plain-text",
+          "maturity": "stable"
+        },
+        {
+          "to": "html",
+          "maturity": "stable"
+        },
+        {
+          "to": "epub",
+          "maturity": "beta"
+        },
+        {
+          "to": "pptx",
+          "maturity": "beta"
+        }
+      ]
+    },
+    "docx": {
+      "label": "DOCX document",
+      "family": "document",
+      "routes": [
+        {
+          "to": "markdown",
+          "maturity": "stable"
+        },
+        {
+          "to": "plain-text",
+          "maturity": "stable"
+        },
+        {
+          "to": "html",
+          "maturity": "stable"
+        },
+        {
+          "to": "epub",
+          "maturity": "stable"
+        },
+        {
+          "to": "odt",
+          "maturity": "stable"
+        }
+      ]
+    },
+    "markdown": {
+      "label": "Markdown document",
+      "family": "document",
+      "routes": [
+        {
+          "to": "docx",
+          "maturity": "stable"
+        },
+        {
+          "to": "plain-text",
+          "maturity": "stable"
+        },
+        {
+          "to": "html",
+          "maturity": "stable"
+        },
+        {
+          "to": "epub",
+          "maturity": "stable"
+        },
+        {
+          "to": "odt",
+          "maturity": "stable"
+        }
+      ]
+    },
+    "rtf": {
+      "label": "RTF document",
+      "family": "document",
+      "routes": [
+        {
+          "to": "docx",
+          "maturity": "stable"
+        },
+        {
+          "to": "markdown",
+          "maturity": "stable"
+        },
+        {
+          "to": "plain-text",
+          "maturity": "stable"
+        }
+      ]
+    },
+    "rtfd": {
+      "label": "RTFD document bundle",
+      "family": "document",
+      "routes": [
+        {
+          "to": "docx",
+          "maturity": "beta"
+        },
+        {
+          "to": "markdown",
+          "maturity": "beta"
+        },
+        {
+          "to": "plain-text",
+          "maturity": "beta"
+        }
+      ]
+    },
+    "textclipping": {
+      "label": "macOS text clipping",
+      "family": "document",
+      "routes": [
+        {
+          "to": "docx",
+          "maturity": "beta"
+        },
+        {
+          "to": "markdown",
+          "maturity": "beta"
+        },
+        {
+          "to": "plain-text",
+          "maturity": "beta"
+        }
+      ]
+    },
+    "html": {
+      "label": "HTML document",
+      "family": "document",
+      "routes": [
+        {
+          "to": "docx",
+          "maturity": "stable"
+        },
+        {
+          "to": "markdown",
+          "maturity": "stable"
+        },
+        {
+          "to": "plain-text",
+          "maturity": "stable"
+        }
+      ]
+    },
+    "asciidoc": {
+      "label": "AsciiDoc document",
+      "family": "document",
+      "routes": [
+        {
+          "to": "docx",
+          "maturity": "beta"
+        },
+        {
+          "to": "markdown",
+          "maturity": "beta"
+        },
+        {
+          "to": "plain-text",
+          "maturity": "beta"
+        },
+        {
+          "to": "html",
+          "maturity": "beta"
+        }
+      ]
+    },
+    "rst": {
+      "label": "reStructuredText document",
+      "family": "document",
+      "routes": [
+        {
+          "to": "docx",
+          "maturity": "beta"
+        },
+        {
+          "to": "markdown",
+          "maturity": "beta"
+        },
+        {
+          "to": "plain-text",
+          "maturity": "beta"
+        },
+        {
+          "to": "html",
+          "maturity": "beta"
+        }
+      ]
+    },
+    "epub": {
+      "label": "EPUB book",
+      "family": "document",
+      "routes": [
+        {
+          "to": "docx",
+          "maturity": "stable"
+        },
+        {
+          "to": "markdown",
+          "maturity": "stable"
+        },
+        {
+          "to": "plain-text",
+          "maturity": "stable"
+        },
+        {
+          "to": "html",
+          "maturity": "stable"
+        }
+      ]
+    },
+    "odt": {
+      "label": "ODT document",
+      "family": "document",
+      "routes": [
+        {
+          "to": "docx",
+          "maturity": "stable"
+        },
+        {
+          "to": "markdown",
+          "maturity": "stable"
+        },
+        {
+          "to": "plain-text",
+          "maturity": "stable"
+        }
+      ]
+    },
+    "fb2": {
+      "label": "FictionBook book",
+      "family": "document",
+      "routes": [
+        {
+          "to": "docx",
+          "maturity": "stable"
+        },
+        {
+          "to": "markdown",
+          "maturity": "stable"
+        },
+        {
+          "to": "plain-text",
+          "maturity": "stable"
+        }
+      ]
+    },
+    "ipynb": {
+      "label": "Jupyter notebook",
+      "family": "document",
+      "routes": [
+        {
+          "to": "markdown",
+          "maturity": "stable"
+        },
+        {
+          "to": "plain-text",
+          "maturity": "stable"
+        },
+        {
+          "to": "html",
+          "maturity": "stable"
+        }
+      ]
+    },
+    "eml": {
+      "label": "EML mail message",
+      "family": "document",
+      "routes": [
+        {
+          "to": "markdown",
+          "maturity": "beta"
+        },
+        {
+          "to": "plain-text",
+          "maturity": "beta"
+        },
+        {
+          "to": "html",
+          "maturity": "beta"
+        }
+      ]
+    },
+    "mbox": {
+      "label": "MBOX mailbox",
+      "family": "document",
+      "routes": [
+        {
+          "to": "markdown",
+          "maturity": "beta"
+        },
+        {
+          "to": "plain-text",
+          "maturity": "beta"
+        },
+        {
+          "to": "html",
+          "maturity": "beta"
+        }
+      ]
+    },
+    "parquet": {
+      "label": "Parquet",
+      "family": "tabular",
+      "routes": [
+        {
+          "to": "parquet",
+          "maturity": "stable"
+        },
+        {
+          "to": "arrow",
+          "maturity": "stable"
+        },
+        {
+          "to": "csv",
+          "maturity": "stable"
+        },
+        {
+          "to": "tsv",
+          "maturity": "stable"
+        },
+        {
+          "to": "psv",
+          "maturity": "stable"
+        },
+        {
+          "to": "delimited-text",
+          "maturity": "stable"
+        },
+        {
+          "to": "json",
+          "maturity": "stable"
+        },
+        {
+          "to": "jsonl",
+          "maturity": "stable"
+        },
+        {
+          "to": "msgpack",
+          "maturity": "stable"
+        },
+        {
+          "to": "bson",
+          "maturity": "stable"
+        },
+        {
+          "to": "cbor",
+          "maturity": "stable"
+        },
+        {
+          "to": "xlsx",
+          "maturity": "stable"
+        },
+        {
+          "to": "ods",
+          "maturity": "stable"
+        },
+        {
+          "to": "markdown",
+          "maturity": "beta"
+        }
+      ]
+    },
+    "avro": {
+      "label": "Avro",
+      "family": "tabular",
+      "routes": [
+        {
+          "to": "parquet",
+          "maturity": "stable"
+        },
+        {
+          "to": "arrow",
+          "maturity": "stable"
+        },
+        {
+          "to": "csv",
+          "maturity": "stable"
+        },
+        {
+          "to": "tsv",
+          "maturity": "stable"
+        },
+        {
+          "to": "psv",
+          "maturity": "stable"
+        },
+        {
+          "to": "delimited-text",
+          "maturity": "stable"
+        },
+        {
+          "to": "json",
+          "maturity": "stable"
+        },
+        {
+          "to": "jsonl",
+          "maturity": "stable"
+        },
+        {
+          "to": "msgpack",
+          "maturity": "stable"
+        },
+        {
+          "to": "bson",
+          "maturity": "stable"
+        },
+        {
+          "to": "cbor",
+          "maturity": "stable"
+        },
+        {
+          "to": "xlsx",
+          "maturity": "stable"
+        },
+        {
+          "to": "ods",
+          "maturity": "stable"
+        },
+        {
+          "to": "markdown",
+          "maturity": "beta"
+        }
+      ]
+    },
+    "orc": {
+      "label": "ORC",
+      "family": "tabular",
+      "routes": [
+        {
+          "to": "parquet",
+          "maturity": "stable"
+        },
+        {
+          "to": "arrow",
+          "maturity": "stable"
+        },
+        {
+          "to": "csv",
+          "maturity": "stable"
+        },
+        {
+          "to": "tsv",
+          "maturity": "stable"
+        },
+        {
+          "to": "psv",
+          "maturity": "stable"
+        },
+        {
+          "to": "delimited-text",
+          "maturity": "stable"
+        },
+        {
+          "to": "json",
+          "maturity": "stable"
+        },
+        {
+          "to": "jsonl",
+          "maturity": "stable"
+        },
+        {
+          "to": "msgpack",
+          "maturity": "stable"
+        },
+        {
+          "to": "bson",
+          "maturity": "stable"
+        },
+        {
+          "to": "cbor",
+          "maturity": "stable"
+        },
+        {
+          "to": "xlsx",
+          "maturity": "stable"
+        },
+        {
+          "to": "ods",
+          "maturity": "stable"
+        },
+        {
+          "to": "markdown",
+          "maturity": "beta"
+        }
+      ]
+    },
+    "arrow": {
+      "label": "Arrow IPC (Feather)",
+      "family": "tabular",
+      "routes": [
+        {
+          "to": "parquet",
+          "maturity": "stable"
+        },
+        {
+          "to": "csv",
+          "maturity": "stable"
+        },
+        {
+          "to": "tsv",
+          "maturity": "stable"
+        },
+        {
+          "to": "psv",
+          "maturity": "stable"
+        },
+        {
+          "to": "delimited-text",
+          "maturity": "stable"
+        },
+        {
+          "to": "json",
+          "maturity": "stable"
+        },
+        {
+          "to": "jsonl",
+          "maturity": "stable"
+        },
+        {
+          "to": "msgpack",
+          "maturity": "stable"
+        },
+        {
+          "to": "bson",
+          "maturity": "stable"
+        },
+        {
+          "to": "cbor",
+          "maturity": "stable"
+        },
+        {
+          "to": "xlsx",
+          "maturity": "stable"
+        },
+        {
+          "to": "ods",
+          "maturity": "stable"
+        },
+        {
+          "to": "markdown",
+          "maturity": "beta"
+        }
+      ]
+    },
+    "sqlite": {
+      "label": "SQLite",
+      "family": "tabular",
+      "routes": [
+        {
+          "to": "parquet",
+          "maturity": "stable"
+        },
+        {
+          "to": "arrow",
+          "maturity": "stable"
+        },
+        {
+          "to": "csv",
+          "maturity": "stable"
+        },
+        {
+          "to": "tsv",
+          "maturity": "stable"
+        },
+        {
+          "to": "psv",
+          "maturity": "stable"
+        },
+        {
+          "to": "delimited-text",
+          "maturity": "stable"
+        },
+        {
+          "to": "json",
+          "maturity": "stable"
+        },
+        {
+          "to": "jsonl",
+          "maturity": "stable"
+        },
+        {
+          "to": "msgpack",
+          "maturity": "stable"
+        },
+        {
+          "to": "bson",
+          "maturity": "stable"
+        },
+        {
+          "to": "cbor",
+          "maturity": "stable"
+        },
+        {
+          "to": "xlsx",
+          "maturity": "stable"
+        },
+        {
+          "to": "ods",
+          "maturity": "stable"
+        },
+        {
+          "to": "markdown",
+          "maturity": "beta"
+        }
+      ]
+    },
+    "vcard": {
+      "label": "vCard",
+      "family": "tabular",
+      "routes": [
+        {
+          "to": "parquet",
+          "maturity": "stable"
+        },
+        {
+          "to": "arrow",
+          "maturity": "stable"
+        },
+        {
+          "to": "csv",
+          "maturity": "stable"
+        },
+        {
+          "to": "tsv",
+          "maturity": "stable"
+        },
+        {
+          "to": "psv",
+          "maturity": "stable"
+        },
+        {
+          "to": "delimited-text",
+          "maturity": "stable"
+        },
+        {
+          "to": "json",
+          "maturity": "stable"
+        },
+        {
+          "to": "jsonl",
+          "maturity": "stable"
+        },
+        {
+          "to": "msgpack",
+          "maturity": "stable"
+        },
+        {
+          "to": "bson",
+          "maturity": "stable"
+        },
+        {
+          "to": "cbor",
+          "maturity": "stable"
+        },
+        {
+          "to": "xlsx",
+          "maturity": "stable"
+        },
+        {
+          "to": "ods",
+          "maturity": "stable"
+        },
+        {
+          "to": "markdown",
+          "maturity": "beta"
+        }
+      ]
+    },
+    "icalendar": {
+      "label": "iCalendar",
+      "family": "tabular",
+      "routes": [
+        {
+          "to": "parquet",
+          "maturity": "stable"
+        },
+        {
+          "to": "arrow",
+          "maturity": "stable"
+        },
+        {
+          "to": "csv",
+          "maturity": "stable"
+        },
+        {
+          "to": "tsv",
+          "maturity": "stable"
+        },
+        {
+          "to": "psv",
+          "maturity": "stable"
+        },
+        {
+          "to": "delimited-text",
+          "maturity": "stable"
+        },
+        {
+          "to": "json",
+          "maturity": "stable"
+        },
+        {
+          "to": "jsonl",
+          "maturity": "stable"
+        },
+        {
+          "to": "msgpack",
+          "maturity": "stable"
+        },
+        {
+          "to": "bson",
+          "maturity": "stable"
+        },
+        {
+          "to": "cbor",
+          "maturity": "stable"
+        },
+        {
+          "to": "xlsx",
+          "maturity": "stable"
+        },
+        {
+          "to": "ods",
+          "maturity": "stable"
+        },
+        {
+          "to": "markdown",
+          "maturity": "beta"
+        }
+      ]
+    },
+    "dbf": {
+      "label": "dBase (DBF)",
+      "family": "tabular",
+      "routes": [
+        {
+          "to": "parquet",
+          "maturity": "stable"
+        },
+        {
+          "to": "arrow",
+          "maturity": "stable"
+        },
+        {
+          "to": "csv",
+          "maturity": "stable"
+        },
+        {
+          "to": "tsv",
+          "maturity": "stable"
+        },
+        {
+          "to": "psv",
+          "maturity": "stable"
+        },
+        {
+          "to": "delimited-text",
+          "maturity": "stable"
+        },
+        {
+          "to": "json",
+          "maturity": "stable"
+        },
+        {
+          "to": "jsonl",
+          "maturity": "stable"
+        },
+        {
+          "to": "msgpack",
+          "maturity": "stable"
+        },
+        {
+          "to": "bson",
+          "maturity": "stable"
+        },
+        {
+          "to": "cbor",
+          "maturity": "stable"
+        },
+        {
+          "to": "xlsx",
+          "maturity": "stable"
+        },
+        {
+          "to": "ods",
+          "maturity": "stable"
+        },
+        {
+          "to": "markdown",
+          "maturity": "beta"
+        }
+      ]
+    },
+    "fwf": {
+      "label": "fixed-width text",
+      "family": "tabular",
+      "routes": [
+        {
+          "to": "parquet",
+          "maturity": "stable"
+        },
+        {
+          "to": "arrow",
+          "maturity": "stable"
+        },
+        {
+          "to": "csv",
+          "maturity": "stable"
+        },
+        {
+          "to": "tsv",
+          "maturity": "stable"
+        },
+        {
+          "to": "psv",
+          "maturity": "stable"
+        },
+        {
+          "to": "delimited-text",
+          "maturity": "stable"
+        },
+        {
+          "to": "json",
+          "maturity": "stable"
+        },
+        {
+          "to": "jsonl",
+          "maturity": "stable"
+        },
+        {
+          "to": "msgpack",
+          "maturity": "stable"
+        },
+        {
+          "to": "bson",
+          "maturity": "stable"
+        },
+        {
+          "to": "cbor",
+          "maturity": "stable"
+        },
+        {
+          "to": "xlsx",
+          "maturity": "stable"
+        },
+        {
+          "to": "ods",
+          "maturity": "stable"
+        },
+        {
+          "to": "markdown",
+          "maturity": "beta"
+        }
+      ]
+    },
+    "stata": {
+      "label": "Stata",
+      "family": "tabular",
+      "routes": [
+        {
+          "to": "parquet",
+          "maturity": "stable"
+        },
+        {
+          "to": "arrow",
+          "maturity": "stable"
+        },
+        {
+          "to": "csv",
+          "maturity": "stable"
+        },
+        {
+          "to": "tsv",
+          "maturity": "stable"
+        },
+        {
+          "to": "psv",
+          "maturity": "stable"
+        },
+        {
+          "to": "delimited-text",
+          "maturity": "stable"
+        },
+        {
+          "to": "json",
+          "maturity": "stable"
+        },
+        {
+          "to": "jsonl",
+          "maturity": "stable"
+        },
+        {
+          "to": "msgpack",
+          "maturity": "stable"
+        },
+        {
+          "to": "bson",
+          "maturity": "stable"
+        },
+        {
+          "to": "cbor",
+          "maturity": "stable"
+        },
+        {
+          "to": "xlsx",
+          "maturity": "stable"
+        },
+        {
+          "to": "ods",
+          "maturity": "stable"
+        },
+        {
+          "to": "markdown",
+          "maturity": "beta"
+        }
+      ]
+    },
+    "xpt": {
+      "label": "SAS transport",
+      "family": "tabular",
+      "routes": [
+        {
+          "to": "parquet",
+          "maturity": "beta"
+        },
+        {
+          "to": "arrow",
+          "maturity": "beta"
+        },
+        {
+          "to": "csv",
+          "maturity": "beta"
+        },
+        {
+          "to": "tsv",
+          "maturity": "beta"
+        },
+        {
+          "to": "psv",
+          "maturity": "beta"
+        },
+        {
+          "to": "delimited-text",
+          "maturity": "beta"
+        },
+        {
+          "to": "json",
+          "maturity": "beta"
+        },
+        {
+          "to": "jsonl",
+          "maturity": "beta"
+        },
+        {
+          "to": "msgpack",
+          "maturity": "beta"
+        },
+        {
+          "to": "bson",
+          "maturity": "beta"
+        },
+        {
+          "to": "cbor",
+          "maturity": "beta"
+        },
+        {
+          "to": "xlsx",
+          "maturity": "beta"
+        },
+        {
+          "to": "ods",
+          "maturity": "beta"
+        },
+        {
+          "to": "markdown",
+          "maturity": "beta"
+        }
+      ]
+    },
+    "xml": {
+      "label": "XML records",
+      "family": "tabular",
+      "routes": [
+        {
+          "to": "parquet",
+          "maturity": "stable"
+        },
+        {
+          "to": "arrow",
+          "maturity": "stable"
+        },
+        {
+          "to": "csv",
+          "maturity": "stable"
+        },
+        {
+          "to": "tsv",
+          "maturity": "stable"
+        },
+        {
+          "to": "psv",
+          "maturity": "stable"
+        },
+        {
+          "to": "delimited-text",
+          "maturity": "stable"
+        },
+        {
+          "to": "json",
+          "maturity": "stable"
+        },
+        {
+          "to": "jsonl",
+          "maturity": "stable"
+        },
+        {
+          "to": "msgpack",
+          "maturity": "stable"
+        },
+        {
+          "to": "bson",
+          "maturity": "stable"
+        },
+        {
+          "to": "cbor",
+          "maturity": "stable"
+        },
+        {
+          "to": "xlsx",
+          "maturity": "stable"
+        },
+        {
+          "to": "ods",
+          "maturity": "stable"
+        },
+        {
+          "to": "markdown",
+          "maturity": "beta"
+        }
+      ]
+    },
+    "htmltables": {
+      "label": "HTML tables",
+      "family": "tabular",
+      "routes": [
+        {
+          "to": "parquet",
+          "maturity": "stable"
+        },
+        {
+          "to": "arrow",
+          "maturity": "stable"
+        },
+        {
+          "to": "csv",
+          "maturity": "stable"
+        },
+        {
+          "to": "tsv",
+          "maturity": "stable"
+        },
+        {
+          "to": "psv",
+          "maturity": "stable"
+        },
+        {
+          "to": "delimited-text",
+          "maturity": "stable"
+        },
+        {
+          "to": "json",
+          "maturity": "stable"
+        },
+        {
+          "to": "jsonl",
+          "maturity": "stable"
+        },
+        {
+          "to": "msgpack",
+          "maturity": "stable"
+        },
+        {
+          "to": "bson",
+          "maturity": "stable"
+        },
+        {
+          "to": "cbor",
+          "maturity": "stable"
+        },
+        {
+          "to": "xlsx",
+          "maturity": "stable"
+        },
+        {
+          "to": "ods",
+          "maturity": "stable"
+        },
+        {
+          "to": "markdown",
+          "maturity": "beta"
+        }
+      ]
+    },
+    "geojson": {
+      "label": "GeoJSON",
+      "family": "tabular",
+      "routes": [
+        {
+          "to": "parquet",
+          "maturity": "beta"
+        },
+        {
+          "to": "arrow",
+          "maturity": "beta"
+        },
+        {
+          "to": "csv",
+          "maturity": "beta"
+        },
+        {
+          "to": "tsv",
+          "maturity": "beta"
+        },
+        {
+          "to": "psv",
+          "maturity": "beta"
+        },
+        {
+          "to": "delimited-text",
+          "maturity": "beta"
+        },
+        {
+          "to": "json",
+          "maturity": "beta"
+        },
+        {
+          "to": "jsonl",
+          "maturity": "beta"
+        },
+        {
+          "to": "msgpack",
+          "maturity": "beta"
+        },
+        {
+          "to": "bson",
+          "maturity": "beta"
+        },
+        {
+          "to": "cbor",
+          "maturity": "beta"
+        },
+        {
+          "to": "xlsx",
+          "maturity": "beta"
+        },
+        {
+          "to": "ods",
+          "maturity": "beta"
+        },
+        {
+          "to": "geojson",
+          "maturity": "beta"
+        },
+        {
+          "to": "gpx",
+          "maturity": "beta"
+        },
+        {
+          "to": "kml",
+          "maturity": "beta"
+        },
+        {
+          "to": "kmz",
+          "maturity": "beta"
+        },
+        {
+          "to": "markdown",
+          "maturity": "beta"
+        }
+      ]
+    },
+    "gpx": {
+      "label": "GPX",
+      "family": "tabular",
+      "routes": [
+        {
+          "to": "parquet",
+          "maturity": "beta"
+        },
+        {
+          "to": "arrow",
+          "maturity": "beta"
+        },
+        {
+          "to": "csv",
+          "maturity": "beta"
+        },
+        {
+          "to": "tsv",
+          "maturity": "beta"
+        },
+        {
+          "to": "psv",
+          "maturity": "beta"
+        },
+        {
+          "to": "delimited-text",
+          "maturity": "beta"
+        },
+        {
+          "to": "json",
+          "maturity": "beta"
+        },
+        {
+          "to": "jsonl",
+          "maturity": "beta"
+        },
+        {
+          "to": "msgpack",
+          "maturity": "beta"
+        },
+        {
+          "to": "bson",
+          "maturity": "beta"
+        },
+        {
+          "to": "cbor",
+          "maturity": "beta"
+        },
+        {
+          "to": "xlsx",
+          "maturity": "beta"
+        },
+        {
+          "to": "ods",
+          "maturity": "beta"
+        },
+        {
+          "to": "geojson",
+          "maturity": "beta"
+        },
+        {
+          "to": "gpx",
+          "maturity": "beta"
+        },
+        {
+          "to": "kml",
+          "maturity": "beta"
+        },
+        {
+          "to": "kmz",
+          "maturity": "beta"
+        },
+        {
+          "to": "markdown",
+          "maturity": "beta"
+        }
+      ]
+    },
+    "kml": {
+      "label": "KML",
+      "family": "tabular",
+      "routes": [
+        {
+          "to": "parquet",
+          "maturity": "beta"
+        },
+        {
+          "to": "arrow",
+          "maturity": "beta"
+        },
+        {
+          "to": "csv",
+          "maturity": "beta"
+        },
+        {
+          "to": "tsv",
+          "maturity": "beta"
+        },
+        {
+          "to": "psv",
+          "maturity": "beta"
+        },
+        {
+          "to": "delimited-text",
+          "maturity": "beta"
+        },
+        {
+          "to": "json",
+          "maturity": "beta"
+        },
+        {
+          "to": "jsonl",
+          "maturity": "beta"
+        },
+        {
+          "to": "msgpack",
+          "maturity": "beta"
+        },
+        {
+          "to": "bson",
+          "maturity": "beta"
+        },
+        {
+          "to": "cbor",
+          "maturity": "beta"
+        },
+        {
+          "to": "xlsx",
+          "maturity": "beta"
+        },
+        {
+          "to": "ods",
+          "maturity": "beta"
+        },
+        {
+          "to": "geojson",
+          "maturity": "beta"
+        },
+        {
+          "to": "gpx",
+          "maturity": "beta"
+        },
+        {
+          "to": "kml",
+          "maturity": "beta"
+        },
+        {
+          "to": "kmz",
+          "maturity": "beta"
+        },
+        {
+          "to": "markdown",
+          "maturity": "beta"
+        }
+      ]
+    },
+    "kmz": {
+      "label": "KMZ",
+      "family": "tabular",
+      "routes": [
+        {
+          "to": "parquet",
+          "maturity": "beta"
+        },
+        {
+          "to": "arrow",
+          "maturity": "beta"
+        },
+        {
+          "to": "csv",
+          "maturity": "beta"
+        },
+        {
+          "to": "tsv",
+          "maturity": "beta"
+        },
+        {
+          "to": "psv",
+          "maturity": "beta"
+        },
+        {
+          "to": "delimited-text",
+          "maturity": "beta"
+        },
+        {
+          "to": "json",
+          "maturity": "beta"
+        },
+        {
+          "to": "jsonl",
+          "maturity": "beta"
+        },
+        {
+          "to": "msgpack",
+          "maturity": "beta"
+        },
+        {
+          "to": "bson",
+          "maturity": "beta"
+        },
+        {
+          "to": "cbor",
+          "maturity": "beta"
+        },
+        {
+          "to": "xlsx",
+          "maturity": "beta"
+        },
+        {
+          "to": "ods",
+          "maturity": "beta"
+        },
+        {
+          "to": "geojson",
+          "maturity": "beta"
+        },
+        {
+          "to": "gpx",
+          "maturity": "beta"
+        },
+        {
+          "to": "kml",
+          "maturity": "beta"
+        },
+        {
+          "to": "kmz",
+          "maturity": "beta"
+        },
+        {
+          "to": "markdown",
+          "maturity": "beta"
+        }
+      ]
+    },
+    "shapefile": {
+      "label": "Esri Shapefile",
+      "family": "tabular",
+      "routes": [
+        {
+          "to": "parquet",
+          "maturity": "beta"
+        },
+        {
+          "to": "arrow",
+          "maturity": "beta"
+        },
+        {
+          "to": "csv",
+          "maturity": "beta"
+        },
+        {
+          "to": "tsv",
+          "maturity": "beta"
+        },
+        {
+          "to": "psv",
+          "maturity": "beta"
+        },
+        {
+          "to": "delimited-text",
+          "maturity": "beta"
+        },
+        {
+          "to": "json",
+          "maturity": "beta"
+        },
+        {
+          "to": "jsonl",
+          "maturity": "beta"
+        },
+        {
+          "to": "msgpack",
+          "maturity": "beta"
+        },
+        {
+          "to": "bson",
+          "maturity": "beta"
+        },
+        {
+          "to": "cbor",
+          "maturity": "beta"
+        },
+        {
+          "to": "xlsx",
+          "maturity": "beta"
+        },
+        {
+          "to": "ods",
+          "maturity": "beta"
+        },
+        {
+          "to": "geojson",
+          "maturity": "beta"
+        },
+        {
+          "to": "gpx",
+          "maturity": "beta"
+        },
+        {
+          "to": "kml",
+          "maturity": "beta"
+        },
+        {
+          "to": "kmz",
+          "maturity": "beta"
+        },
+        {
+          "to": "markdown",
+          "maturity": "beta"
+        }
+      ]
+    },
+    "geopackage": {
+      "label": "GeoPackage",
+      "family": "tabular",
+      "routes": [
+        {
+          "to": "parquet",
+          "maturity": "beta"
+        },
+        {
+          "to": "arrow",
+          "maturity": "beta"
+        },
+        {
+          "to": "csv",
+          "maturity": "beta"
+        },
+        {
+          "to": "tsv",
+          "maturity": "beta"
+        },
+        {
+          "to": "psv",
+          "maturity": "beta"
+        },
+        {
+          "to": "delimited-text",
+          "maturity": "beta"
+        },
+        {
+          "to": "json",
+          "maturity": "beta"
+        },
+        {
+          "to": "jsonl",
+          "maturity": "beta"
+        },
+        {
+          "to": "msgpack",
+          "maturity": "beta"
+        },
+        {
+          "to": "bson",
+          "maturity": "beta"
+        },
+        {
+          "to": "cbor",
+          "maturity": "beta"
+        },
+        {
+          "to": "xlsx",
+          "maturity": "beta"
+        },
+        {
+          "to": "ods",
+          "maturity": "beta"
+        },
+        {
+          "to": "geojson",
+          "maturity": "beta"
+        },
+        {
+          "to": "gpx",
+          "maturity": "beta"
+        },
+        {
+          "to": "kml",
+          "maturity": "beta"
+        },
+        {
+          "to": "kmz",
+          "maturity": "beta"
+        },
+        {
+          "to": "markdown",
+          "maturity": "beta"
+        }
+      ]
+    },
+    "png": {
+      "label": "PNG",
+      "family": "image",
+      "routes": [
+        {
+          "to": "png",
+          "maturity": "stable"
+        },
+        {
+          "to": "jpg",
+          "maturity": "stable"
+        },
+        {
+          "to": "bmp",
+          "maturity": "stable"
+        },
+        {
+          "to": "tiff",
+          "maturity": "stable"
+        },
+        {
+          "to": "webp",
+          "maturity": "stable"
+        },
+        {
+          "to": "gif",
+          "maturity": "stable"
+        },
+        {
+          "to": "tga",
+          "maturity": "stable"
+        },
+        {
+          "to": "pnm",
+          "maturity": "stable"
+        },
+        {
+          "to": "qoi",
+          "maturity": "stable"
+        },
+        {
+          "to": "ico",
+          "maturity": "stable"
+        },
+        {
+          "to": "icns",
+          "maturity": "stable"
+        },
+        {
+          "to": "pdf",
+          "maturity": "stable"
+        }
+      ]
+    },
+    "jpeg": {
+      "label": "JPEG",
+      "family": "image",
+      "routes": [
+        {
+          "to": "png",
+          "maturity": "stable"
+        },
+        {
+          "to": "jpg",
+          "maturity": "stable"
+        },
+        {
+          "to": "bmp",
+          "maturity": "stable"
+        },
+        {
+          "to": "tiff",
+          "maturity": "stable"
+        },
+        {
+          "to": "webp",
+          "maturity": "stable"
+        },
+        {
+          "to": "gif",
+          "maturity": "stable"
+        },
+        {
+          "to": "tga",
+          "maturity": "stable"
+        },
+        {
+          "to": "pnm",
+          "maturity": "stable"
+        },
+        {
+          "to": "qoi",
+          "maturity": "stable"
+        },
+        {
+          "to": "ico",
+          "maturity": "stable"
+        },
+        {
+          "to": "icns",
+          "maturity": "stable"
+        },
+        {
+          "to": "pdf",
+          "maturity": "stable"
+        }
+      ]
+    },
+    "bmp": {
+      "label": "BMP",
+      "family": "image",
+      "routes": [
+        {
+          "to": "png",
+          "maturity": "stable"
+        },
+        {
+          "to": "jpg",
+          "maturity": "stable"
+        },
+        {
+          "to": "bmp",
+          "maturity": "stable"
+        },
+        {
+          "to": "tiff",
+          "maturity": "stable"
+        },
+        {
+          "to": "webp",
+          "maturity": "stable"
+        },
+        {
+          "to": "gif",
+          "maturity": "stable"
+        },
+        {
+          "to": "tga",
+          "maturity": "stable"
+        },
+        {
+          "to": "pnm",
+          "maturity": "stable"
+        },
+        {
+          "to": "qoi",
+          "maturity": "stable"
+        },
+        {
+          "to": "ico",
+          "maturity": "stable"
+        },
+        {
+          "to": "icns",
+          "maturity": "stable"
+        },
+        {
+          "to": "pdf",
+          "maturity": "stable"
+        }
+      ]
+    },
+    "tiff": {
+      "label": "TIFF",
+      "family": "image",
+      "routes": [
+        {
+          "to": "png",
+          "maturity": "stable"
+        },
+        {
+          "to": "jpg",
+          "maturity": "stable"
+        },
+        {
+          "to": "bmp",
+          "maturity": "stable"
+        },
+        {
+          "to": "tiff",
+          "maturity": "stable"
+        },
+        {
+          "to": "webp",
+          "maturity": "stable"
+        },
+        {
+          "to": "gif",
+          "maturity": "stable"
+        },
+        {
+          "to": "tga",
+          "maturity": "stable"
+        },
+        {
+          "to": "pnm",
+          "maturity": "stable"
+        },
+        {
+          "to": "qoi",
+          "maturity": "stable"
+        },
+        {
+          "to": "ico",
+          "maturity": "stable"
+        },
+        {
+          "to": "icns",
+          "maturity": "stable"
+        },
+        {
+          "to": "pdf",
+          "maturity": "stable"
+        }
+      ]
+    },
+    "webp": {
+      "label": "WebP",
+      "family": "image",
+      "routes": [
+        {
+          "to": "png",
+          "maturity": "stable"
+        },
+        {
+          "to": "jpg",
+          "maturity": "stable"
+        },
+        {
+          "to": "bmp",
+          "maturity": "stable"
+        },
+        {
+          "to": "tiff",
+          "maturity": "stable"
+        },
+        {
+          "to": "webp",
+          "maturity": "stable"
+        },
+        {
+          "to": "gif",
+          "maturity": "stable"
+        },
+        {
+          "to": "tga",
+          "maturity": "stable"
+        },
+        {
+          "to": "pnm",
+          "maturity": "stable"
+        },
+        {
+          "to": "qoi",
+          "maturity": "stable"
+        },
+        {
+          "to": "ico",
+          "maturity": "stable"
+        },
+        {
+          "to": "icns",
+          "maturity": "stable"
+        },
+        {
+          "to": "pdf",
+          "maturity": "stable"
+        }
+      ]
+    },
+    "gif": {
+      "label": "GIF",
+      "family": "image",
+      "routes": [
+        {
+          "to": "png",
+          "maturity": "stable"
+        },
+        {
+          "to": "jpg",
+          "maturity": "stable"
+        },
+        {
+          "to": "bmp",
+          "maturity": "stable"
+        },
+        {
+          "to": "tiff",
+          "maturity": "stable"
+        },
+        {
+          "to": "webp",
+          "maturity": "stable"
+        },
+        {
+          "to": "gif",
+          "maturity": "stable"
+        },
+        {
+          "to": "tga",
+          "maturity": "stable"
+        },
+        {
+          "to": "pnm",
+          "maturity": "stable"
+        },
+        {
+          "to": "qoi",
+          "maturity": "stable"
+        },
+        {
+          "to": "ico",
+          "maturity": "stable"
+        },
+        {
+          "to": "icns",
+          "maturity": "stable"
+        },
+        {
+          "to": "pdf",
+          "maturity": "stable"
+        }
+      ]
+    },
+    "tga": {
+      "label": "TGA",
+      "family": "image",
+      "routes": [
+        {
+          "to": "png",
+          "maturity": "stable"
+        },
+        {
+          "to": "jpg",
+          "maturity": "stable"
+        },
+        {
+          "to": "bmp",
+          "maturity": "stable"
+        },
+        {
+          "to": "tiff",
+          "maturity": "stable"
+        },
+        {
+          "to": "webp",
+          "maturity": "stable"
+        },
+        {
+          "to": "gif",
+          "maturity": "stable"
+        },
+        {
+          "to": "tga",
+          "maturity": "stable"
+        },
+        {
+          "to": "pnm",
+          "maturity": "stable"
+        },
+        {
+          "to": "qoi",
+          "maturity": "stable"
+        },
+        {
+          "to": "ico",
+          "maturity": "stable"
+        },
+        {
+          "to": "icns",
+          "maturity": "stable"
+        },
+        {
+          "to": "pdf",
+          "maturity": "stable"
+        }
+      ]
+    },
+    "pnm": {
+      "label": "PNM",
+      "family": "image",
+      "routes": [
+        {
+          "to": "png",
+          "maturity": "stable"
+        },
+        {
+          "to": "jpg",
+          "maturity": "stable"
+        },
+        {
+          "to": "bmp",
+          "maturity": "stable"
+        },
+        {
+          "to": "tiff",
+          "maturity": "stable"
+        },
+        {
+          "to": "webp",
+          "maturity": "stable"
+        },
+        {
+          "to": "gif",
+          "maturity": "stable"
+        },
+        {
+          "to": "tga",
+          "maturity": "stable"
+        },
+        {
+          "to": "pnm",
+          "maturity": "stable"
+        },
+        {
+          "to": "qoi",
+          "maturity": "stable"
+        },
+        {
+          "to": "ico",
+          "maturity": "stable"
+        },
+        {
+          "to": "icns",
+          "maturity": "stable"
+        },
+        {
+          "to": "pdf",
+          "maturity": "stable"
+        }
+      ]
+    },
+    "qoi": {
+      "label": "QOI",
+      "family": "image",
+      "routes": [
+        {
+          "to": "png",
+          "maturity": "stable"
+        },
+        {
+          "to": "jpg",
+          "maturity": "stable"
+        },
+        {
+          "to": "bmp",
+          "maturity": "stable"
+        },
+        {
+          "to": "tiff",
+          "maturity": "stable"
+        },
+        {
+          "to": "webp",
+          "maturity": "stable"
+        },
+        {
+          "to": "gif",
+          "maturity": "stable"
+        },
+        {
+          "to": "tga",
+          "maturity": "stable"
+        },
+        {
+          "to": "pnm",
+          "maturity": "stable"
+        },
+        {
+          "to": "qoi",
+          "maturity": "stable"
+        },
+        {
+          "to": "ico",
+          "maturity": "stable"
+        },
+        {
+          "to": "icns",
+          "maturity": "stable"
+        },
+        {
+          "to": "pdf",
+          "maturity": "stable"
+        }
+      ]
+    },
+    "ico": {
+      "label": "ICO",
+      "family": "image",
+      "routes": [
+        {
+          "to": "png",
+          "maturity": "stable"
+        },
+        {
+          "to": "jpg",
+          "maturity": "stable"
+        },
+        {
+          "to": "bmp",
+          "maturity": "stable"
+        },
+        {
+          "to": "tiff",
+          "maturity": "stable"
+        },
+        {
+          "to": "webp",
+          "maturity": "stable"
+        },
+        {
+          "to": "gif",
+          "maturity": "stable"
+        },
+        {
+          "to": "tga",
+          "maturity": "stable"
+        },
+        {
+          "to": "pnm",
+          "maturity": "stable"
+        },
+        {
+          "to": "qoi",
+          "maturity": "stable"
+        },
+        {
+          "to": "ico",
+          "maturity": "stable"
+        },
+        {
+          "to": "icns",
+          "maturity": "stable"
+        },
+        {
+          "to": "pdf",
+          "maturity": "stable"
+        }
+      ]
+    },
+    "icns": {
+      "label": "ICNS",
+      "family": "image",
+      "routes": [
+        {
+          "to": "png",
+          "maturity": "stable"
+        },
+        {
+          "to": "jpg",
+          "maturity": "stable"
+        },
+        {
+          "to": "bmp",
+          "maturity": "stable"
+        },
+        {
+          "to": "tiff",
+          "maturity": "stable"
+        },
+        {
+          "to": "webp",
+          "maturity": "stable"
+        },
+        {
+          "to": "gif",
+          "maturity": "stable"
+        },
+        {
+          "to": "tga",
+          "maturity": "stable"
+        },
+        {
+          "to": "pnm",
+          "maturity": "stable"
+        },
+        {
+          "to": "qoi",
+          "maturity": "stable"
+        },
+        {
+          "to": "ico",
+          "maturity": "stable"
+        },
+        {
+          "to": "icns",
+          "maturity": "stable"
+        },
+        {
+          "to": "pdf",
+          "maturity": "stable"
+        }
+      ]
+    },
+    "wav": {
+      "label": "WAV",
+      "family": "audio",
+      "routes": [
+        {
+          "to": "wav",
+          "maturity": "stable"
+        },
+        {
+          "to": "aiff",
+          "maturity": "stable"
+        },
+        {
+          "to": "flac",
+          "maturity": "beta"
+        },
+        {
+          "to": "m4a",
+          "maturity": "beta"
+        },
+        {
+          "to": "caf",
+          "maturity": "beta"
+        },
+        {
+          "to": "au",
+          "maturity": "beta"
+        }
+      ]
+    },
+    "aiff": {
+      "label": "AIFF",
+      "family": "audio",
+      "routes": [
+        {
+          "to": "wav",
+          "maturity": "stable"
+        },
+        {
+          "to": "aiff",
+          "maturity": "stable"
+        },
+        {
+          "to": "flac",
+          "maturity": "beta"
+        },
+        {
+          "to": "m4a",
+          "maturity": "beta"
+        },
+        {
+          "to": "caf",
+          "maturity": "beta"
+        },
+        {
+          "to": "au",
+          "maturity": "beta"
+        }
+      ]
+    },
+    "flac": {
+      "label": "FLAC",
+      "family": "audio",
+      "routes": [
+        {
+          "to": "wav",
+          "maturity": "beta"
+        },
+        {
+          "to": "aiff",
+          "maturity": "beta"
+        },
+        {
+          "to": "flac",
+          "maturity": "beta"
+        },
+        {
+          "to": "m4a",
+          "maturity": "beta"
+        },
+        {
+          "to": "caf",
+          "maturity": "beta"
+        },
+        {
+          "to": "au",
+          "maturity": "beta"
+        }
+      ]
+    },
+    "mp3": {
+      "label": "MP3",
+      "family": "audio",
+      "routes": [
+        {
+          "to": "wav",
+          "maturity": "beta"
+        },
+        {
+          "to": "aiff",
+          "maturity": "beta"
+        },
+        {
+          "to": "flac",
+          "maturity": "beta"
+        },
+        {
+          "to": "m4a",
+          "maturity": "beta"
+        },
+        {
+          "to": "caf",
+          "maturity": "beta"
+        },
+        {
+          "to": "au",
+          "maturity": "beta"
+        }
+      ]
+    },
+    "oggvorbis": {
+      "label": "Ogg Vorbis",
+      "family": "audio",
+      "routes": [
+        {
+          "to": "wav",
+          "maturity": "beta"
+        },
+        {
+          "to": "aiff",
+          "maturity": "beta"
+        },
+        {
+          "to": "flac",
+          "maturity": "beta"
+        },
+        {
+          "to": "m4a",
+          "maturity": "beta"
+        },
+        {
+          "to": "caf",
+          "maturity": "beta"
+        },
+        {
+          "to": "au",
+          "maturity": "beta"
+        }
+      ]
+    },
+    "m4a": {
+      "label": "M4A",
+      "family": "audio",
+      "routes": [
+        {
+          "to": "wav",
+          "maturity": "beta"
+        },
+        {
+          "to": "aiff",
+          "maturity": "beta"
+        },
+        {
+          "to": "flac",
+          "maturity": "beta"
+        },
+        {
+          "to": "m4a",
+          "maturity": "beta"
+        },
+        {
+          "to": "caf",
+          "maturity": "beta"
+        },
+        {
+          "to": "au",
+          "maturity": "beta"
+        }
+      ]
+    },
+    "caf": {
+      "label": "CAF",
+      "family": "audio",
+      "routes": [
+        {
+          "to": "wav",
+          "maturity": "beta"
+        },
+        {
+          "to": "aiff",
+          "maturity": "beta"
+        },
+        {
+          "to": "flac",
+          "maturity": "beta"
+        },
+        {
+          "to": "m4a",
+          "maturity": "beta"
+        },
+        {
+          "to": "caf",
+          "maturity": "beta"
+        },
+        {
+          "to": "au",
+          "maturity": "beta"
+        }
+      ]
+    },
+    "au": {
+      "label": "AU",
+      "family": "audio",
+      "routes": [
+        {
+          "to": "wav",
+          "maturity": "beta"
+        },
+        {
+          "to": "aiff",
+          "maturity": "beta"
+        },
+        {
+          "to": "flac",
+          "maturity": "beta"
+        },
+        {
+          "to": "m4a",
+          "maturity": "beta"
+        },
+        {
+          "to": "caf",
+          "maturity": "beta"
+        },
+        {
+          "to": "au",
+          "maturity": "beta"
+        }
+      ]
+    },
+    "svg": {
+      "label": "SVG",
+      "family": "image",
+      "routes": [
+        {
+          "to": "png",
+          "maturity": "beta"
+        },
+        {
+          "to": "pdf",
+          "maturity": "beta"
+        }
+      ]
+    },
+    "psd": {
+      "label": "PSD",
+      "family": "image",
+      "routes": [
+        {
+          "to": "png",
+          "maturity": "beta"
+        },
+        {
+          "to": "jpg",
+          "maturity": "beta"
+        },
+        {
+          "to": "bmp",
+          "maturity": "beta"
+        },
+        {
+          "to": "tiff",
+          "maturity": "beta"
+        },
+        {
+          "to": "webp",
+          "maturity": "beta"
+        },
+        {
+          "to": "gif",
+          "maturity": "beta"
+        },
+        {
+          "to": "tga",
+          "maturity": "beta"
+        },
+        {
+          "to": "pnm",
+          "maturity": "beta"
+        },
+        {
+          "to": "qoi",
+          "maturity": "beta"
+        },
+        {
+          "to": "ico",
+          "maturity": "beta"
+        },
+        {
+          "to": "icns",
+          "maturity": "beta"
+        },
+        {
+          "to": "pdf",
+          "maturity": "beta"
+        }
+      ]
+    },
+    "raw": {
+      "label": "camera RAW",
+      "family": "image",
+      "routes": [
+        {
+          "to": "png",
+          "maturity": "beta"
+        },
+        {
+          "to": "jpg",
+          "maturity": "beta"
+        },
+        {
+          "to": "bmp",
+          "maturity": "beta"
+        },
+        {
+          "to": "tiff",
+          "maturity": "beta"
+        },
+        {
+          "to": "webp",
+          "maturity": "beta"
+        },
+        {
+          "to": "gif",
+          "maturity": "beta"
+        },
+        {
+          "to": "tga",
+          "maturity": "beta"
+        },
+        {
+          "to": "pnm",
+          "maturity": "beta"
+        },
+        {
+          "to": "qoi",
+          "maturity": "beta"
+        },
+        {
+          "to": "ico",
+          "maturity": "beta"
+        },
+        {
+          "to": "icns",
+          "maturity": "beta"
+        },
+        {
+          "to": "pdf",
+          "maturity": "beta"
+        }
+      ]
+    },
+    "mp4": {
+      "label": "MP4",
+      "family": "video",
+      "routes": [
+        {
+          "to": "wav",
+          "maturity": "beta"
+        },
+        {
+          "to": "aiff",
+          "maturity": "beta"
+        },
+        {
+          "to": "flac",
+          "maturity": "beta"
+        },
+        {
+          "to": "m4a",
+          "maturity": "beta"
+        },
+        {
+          "to": "caf",
+          "maturity": "beta"
+        },
+        {
+          "to": "au",
+          "maturity": "beta"
+        },
+        {
+          "to": "mov",
+          "maturity": "beta"
+        },
+        {
+          "to": "mkv",
+          "maturity": "beta"
+        },
+        {
+          "to": "webm",
+          "maturity": "beta"
+        },
+        {
+          "to": "3gp",
+          "maturity": "beta"
+        },
+        {
+          "to": "3g2",
+          "maturity": "beta"
+        },
+        {
+          "to": "m4v",
+          "maturity": "beta"
+        }
+      ]
+    },
+    "mov": {
+      "label": "MOV",
+      "family": "video",
+      "routes": [
+        {
+          "to": "wav",
+          "maturity": "beta"
+        },
+        {
+          "to": "aiff",
+          "maturity": "beta"
+        },
+        {
+          "to": "flac",
+          "maturity": "beta"
+        },
+        {
+          "to": "m4a",
+          "maturity": "beta"
+        },
+        {
+          "to": "caf",
+          "maturity": "beta"
+        },
+        {
+          "to": "au",
+          "maturity": "beta"
+        },
+        {
+          "to": "mp4",
+          "maturity": "beta"
+        },
+        {
+          "to": "mkv",
+          "maturity": "beta"
+        },
+        {
+          "to": "webm",
+          "maturity": "beta"
+        },
+        {
+          "to": "3gp",
+          "maturity": "beta"
+        },
+        {
+          "to": "3g2",
+          "maturity": "beta"
+        },
+        {
+          "to": "m4v",
+          "maturity": "beta"
+        }
+      ]
+    },
+    "mkv": {
+      "label": "MKV",
+      "family": "video",
+      "routes": [
+        {
+          "to": "wav",
+          "maturity": "beta"
+        },
+        {
+          "to": "aiff",
+          "maturity": "beta"
+        },
+        {
+          "to": "flac",
+          "maturity": "beta"
+        },
+        {
+          "to": "m4a",
+          "maturity": "beta"
+        },
+        {
+          "to": "caf",
+          "maturity": "beta"
+        },
+        {
+          "to": "au",
+          "maturity": "beta"
+        },
+        {
+          "to": "mp4",
+          "maturity": "beta"
+        },
+        {
+          "to": "mov",
+          "maturity": "beta"
+        },
+        {
+          "to": "webm",
+          "maturity": "beta"
+        },
+        {
+          "to": "3gp",
+          "maturity": "beta"
+        },
+        {
+          "to": "3g2",
+          "maturity": "beta"
+        },
+        {
+          "to": "m4v",
+          "maturity": "beta"
+        }
+      ]
+    },
+    "webm": {
+      "label": "WebM",
+      "family": "video",
+      "routes": [
+        {
+          "to": "wav",
+          "maturity": "beta"
+        },
+        {
+          "to": "aiff",
+          "maturity": "beta"
+        },
+        {
+          "to": "flac",
+          "maturity": "beta"
+        },
+        {
+          "to": "m4a",
+          "maturity": "beta"
+        },
+        {
+          "to": "caf",
+          "maturity": "beta"
+        },
+        {
+          "to": "au",
+          "maturity": "beta"
+        },
+        {
+          "to": "mp4",
+          "maturity": "beta"
+        },
+        {
+          "to": "mov",
+          "maturity": "beta"
+        },
+        {
+          "to": "mkv",
+          "maturity": "beta"
+        },
+        {
+          "to": "3gp",
+          "maturity": "beta"
+        },
+        {
+          "to": "3g2",
+          "maturity": "beta"
+        },
+        {
+          "to": "m4v",
+          "maturity": "beta"
+        }
+      ]
+    },
+    "threegp": {
+      "label": "3GP",
+      "family": "video",
+      "routes": [
+        {
+          "to": "wav",
+          "maturity": "beta"
+        },
+        {
+          "to": "aiff",
+          "maturity": "beta"
+        },
+        {
+          "to": "flac",
+          "maturity": "beta"
+        },
+        {
+          "to": "m4a",
+          "maturity": "beta"
+        },
+        {
+          "to": "caf",
+          "maturity": "beta"
+        },
+        {
+          "to": "au",
+          "maturity": "beta"
+        },
+        {
+          "to": "mp4",
+          "maturity": "beta"
+        },
+        {
+          "to": "mov",
+          "maturity": "beta"
+        },
+        {
+          "to": "mkv",
+          "maturity": "beta"
+        },
+        {
+          "to": "webm",
+          "maturity": "beta"
+        },
+        {
+          "to": "3g2",
+          "maturity": "beta"
+        },
+        {
+          "to": "m4v",
+          "maturity": "beta"
+        }
+      ]
+    },
+    "threeg2": {
+      "label": "3G2",
+      "family": "video",
+      "routes": [
+        {
+          "to": "wav",
+          "maturity": "beta"
+        },
+        {
+          "to": "aiff",
+          "maturity": "beta"
+        },
+        {
+          "to": "flac",
+          "maturity": "beta"
+        },
+        {
+          "to": "m4a",
+          "maturity": "beta"
+        },
+        {
+          "to": "caf",
+          "maturity": "beta"
+        },
+        {
+          "to": "au",
+          "maturity": "beta"
+        },
+        {
+          "to": "mp4",
+          "maturity": "beta"
+        },
+        {
+          "to": "mov",
+          "maturity": "beta"
+        },
+        {
+          "to": "mkv",
+          "maturity": "beta"
+        },
+        {
+          "to": "webm",
+          "maturity": "beta"
+        },
+        {
+          "to": "3gp",
+          "maturity": "beta"
+        },
+        {
+          "to": "m4v",
+          "maturity": "beta"
+        }
+      ]
+    },
+    "m4v": {
+      "label": "M4V",
+      "family": "video",
+      "routes": [
+        {
+          "to": "wav",
+          "maturity": "beta"
+        },
+        {
+          "to": "aiff",
+          "maturity": "beta"
+        },
+        {
+          "to": "flac",
+          "maturity": "beta"
+        },
+        {
+          "to": "m4a",
+          "maturity": "beta"
+        },
+        {
+          "to": "caf",
+          "maturity": "beta"
+        },
+        {
+          "to": "au",
+          "maturity": "beta"
+        },
+        {
+          "to": "mp4",
+          "maturity": "beta"
+        },
+        {
+          "to": "mov",
+          "maturity": "beta"
+        },
+        {
+          "to": "mkv",
+          "maturity": "beta"
+        },
+        {
+          "to": "webm",
+          "maturity": "beta"
+        },
+        {
+          "to": "3gp",
+          "maturity": "beta"
+        },
+        {
+          "to": "3g2",
+          "maturity": "beta"
+        }
+      ]
+    },
+    "mpegts": {
+      "label": "MPEG-TS",
+      "family": "video",
+      "routes": [
+        {
+          "to": "wav",
+          "maturity": "beta"
+        },
+        {
+          "to": "aiff",
+          "maturity": "beta"
+        },
+        {
+          "to": "flac",
+          "maturity": "beta"
+        },
+        {
+          "to": "m4a",
+          "maturity": "beta"
+        },
+        {
+          "to": "caf",
+          "maturity": "beta"
+        },
+        {
+          "to": "au",
+          "maturity": "beta"
+        },
+        {
+          "to": "mp4",
+          "maturity": "beta"
+        },
+        {
+          "to": "mov",
+          "maturity": "beta"
+        },
+        {
+          "to": "mkv",
+          "maturity": "beta"
+        },
+        {
+          "to": "3gp",
+          "maturity": "beta"
+        },
+        {
+          "to": "3g2",
+          "maturity": "beta"
+        },
+        {
+          "to": "m4v",
+          "maturity": "beta"
+        }
+      ]
+    },
+    "mpegps": {
+      "label": "MPEG-PS",
+      "family": "video",
+      "routes": [
+        {
+          "to": "wav",
+          "maturity": "beta"
+        },
+        {
+          "to": "aiff",
+          "maturity": "beta"
+        },
+        {
+          "to": "flac",
+          "maturity": "beta"
+        },
+        {
+          "to": "m4a",
+          "maturity": "beta"
+        },
+        {
+          "to": "caf",
+          "maturity": "beta"
+        },
+        {
+          "to": "au",
+          "maturity": "beta"
+        },
+        {
+          "to": "mp4",
+          "maturity": "beta"
+        },
+        {
+          "to": "mov",
+          "maturity": "beta"
+        },
+        {
+          "to": "mkv",
+          "maturity": "beta"
+        },
+        {
+          "to": "3gp",
+          "maturity": "beta"
+        },
+        {
+          "to": "3g2",
+          "maturity": "beta"
+        },
+        {
+          "to": "m4v",
+          "maturity": "beta"
+        }
+      ]
+    },
+    "srt": {
+      "label": "SRT",
+      "family": "subtitle",
+      "routes": [
+        {
+          "to": "plain-text",
+          "maturity": "stable"
+        },
+        {
+          "to": "vtt",
+          "maturity": "stable"
+        },
+        {
+          "to": "ass",
+          "maturity": "stable"
+        },
+        {
+          "to": "ssa",
+          "maturity": "stable"
+        },
+        {
+          "to": "lrc",
+          "maturity": "stable"
+        },
+        {
+          "to": "ttml",
+          "maturity": "stable"
+        },
+        {
+          "to": "sbv",
+          "maturity": "stable"
+        },
+        {
+          "to": "microdvd",
+          "maturity": "stable"
+        }
+      ]
+    },
+    "vtt": {
+      "label": "WebVTT",
+      "family": "subtitle",
+      "routes": [
+        {
+          "to": "plain-text",
+          "maturity": "stable"
+        },
+        {
+          "to": "srt",
+          "maturity": "stable"
+        },
+        {
+          "to": "ass",
+          "maturity": "stable"
+        },
+        {
+          "to": "ssa",
+          "maturity": "stable"
+        },
+        {
+          "to": "lrc",
+          "maturity": "stable"
+        },
+        {
+          "to": "ttml",
+          "maturity": "stable"
+        },
+        {
+          "to": "sbv",
+          "maturity": "stable"
+        },
+        {
+          "to": "microdvd",
+          "maturity": "stable"
+        }
+      ]
+    },
+    "ass": {
+      "label": "ASS",
+      "family": "subtitle",
+      "routes": [
+        {
+          "to": "plain-text",
+          "maturity": "stable"
+        },
+        {
+          "to": "srt",
+          "maturity": "stable"
+        },
+        {
+          "to": "vtt",
+          "maturity": "stable"
+        },
+        {
+          "to": "ass",
+          "maturity": "stable"
+        },
+        {
+          "to": "ssa",
+          "maturity": "stable"
+        },
+        {
+          "to": "ttml",
+          "maturity": "stable"
+        },
+        {
+          "to": "sbv",
+          "maturity": "stable"
+        },
+        {
+          "to": "microdvd",
+          "maturity": "stable"
+        }
+      ]
+    },
+    "ssa": {
+      "label": "SSA",
+      "family": "subtitle",
+      "routes": [
+        {
+          "to": "plain-text",
+          "maturity": "stable"
+        },
+        {
+          "to": "srt",
+          "maturity": "stable"
+        },
+        {
+          "to": "vtt",
+          "maturity": "stable"
+        },
+        {
+          "to": "ass",
+          "maturity": "stable"
+        },
+        {
+          "to": "ssa",
+          "maturity": "stable"
+        },
+        {
+          "to": "ttml",
+          "maturity": "stable"
+        },
+        {
+          "to": "sbv",
+          "maturity": "stable"
+        },
+        {
+          "to": "microdvd",
+          "maturity": "stable"
+        }
+      ]
+    },
+    "lrc": {
+      "label": "LRC",
+      "family": "subtitle",
+      "routes": [
+        {
+          "to": "plain-text",
+          "maturity": "stable"
+        },
+        {
+          "to": "srt",
+          "maturity": "stable"
+        },
+        {
+          "to": "vtt",
+          "maturity": "stable"
+        }
+      ]
+    },
+    "ttml": {
+      "label": "TTML",
+      "family": "subtitle",
+      "routes": [
+        {
+          "to": "plain-text",
+          "maturity": "stable"
+        },
+        {
+          "to": "srt",
+          "maturity": "stable"
+        },
+        {
+          "to": "vtt",
+          "maturity": "stable"
+        },
+        {
+          "to": "ass",
+          "maturity": "stable"
+        },
+        {
+          "to": "ssa",
+          "maturity": "stable"
+        },
+        {
+          "to": "sbv",
+          "maturity": "stable"
+        },
+        {
+          "to": "microdvd",
+          "maturity": "stable"
+        }
+      ]
+    },
+    "sbv": {
+      "label": "SBV",
+      "family": "subtitle",
+      "routes": [
+        {
+          "to": "plain-text",
+          "maturity": "stable"
+        },
+        {
+          "to": "srt",
+          "maturity": "stable"
+        },
+        {
+          "to": "vtt",
+          "maturity": "stable"
+        },
+        {
+          "to": "ass",
+          "maturity": "stable"
+        },
+        {
+          "to": "ssa",
+          "maturity": "stable"
+        },
+        {
+          "to": "ttml",
+          "maturity": "stable"
+        },
+        {
+          "to": "microdvd",
+          "maturity": "stable"
+        }
+      ]
+    },
+    "microdvd": {
+      "label": "MicroDVD",
+      "family": "subtitle",
+      "routes": [
+        {
+          "to": "plain-text",
+          "maturity": "stable"
+        },
+        {
+          "to": "srt",
+          "maturity": "stable"
+        },
+        {
+          "to": "vtt",
+          "maturity": "stable"
+        },
+        {
+          "to": "ass",
+          "maturity": "stable"
+        },
+        {
+          "to": "ssa",
+          "maturity": "stable"
+        },
+        {
+          "to": "ttml",
+          "maturity": "stable"
+        },
+        {
+          "to": "sbv",
+          "maturity": "stable"
+        }
+      ]
+    },
+    "zip": {
+      "label": "ZIP archive",
+      "family": "archive",
+      "routes": [
+        {
+          "to": "zip",
+          "maturity": "stable"
+        },
+        {
+          "to": "tar",
+          "maturity": "stable"
+        },
+        {
+          "to": "tar.gz",
+          "maturity": "stable"
+        },
+        {
+          "to": "tar.zst",
+          "maturity": "stable"
+        },
+        {
+          "to": "tar.xz",
+          "maturity": "stable"
+        },
+        {
+          "to": "tar.bz2",
+          "maturity": "stable"
+        },
+        {
+          "to": "gz",
+          "maturity": "stable"
+        },
+        {
+          "to": "zst",
+          "maturity": "stable"
+        },
+        {
+          "to": "xz",
+          "maturity": "stable"
+        },
+        {
+          "to": "bz2",
+          "maturity": "stable"
+        },
+        {
+          "to": "lz4",
+          "maturity": "stable"
+        },
+        {
+          "to": "7z",
+          "maturity": "stable"
+        }
+      ]
+    },
+    "tar": {
+      "label": "TAR archive",
+      "family": "archive",
+      "routes": [
+        {
+          "to": "zip",
+          "maturity": "stable"
+        },
+        {
+          "to": "tar.gz",
+          "maturity": "stable"
+        },
+        {
+          "to": "tar.zst",
+          "maturity": "stable"
+        },
+        {
+          "to": "tar.xz",
+          "maturity": "stable"
+        },
+        {
+          "to": "tar.bz2",
+          "maturity": "stable"
+        },
+        {
+          "to": "gz",
+          "maturity": "stable"
+        },
+        {
+          "to": "zst",
+          "maturity": "stable"
+        },
+        {
+          "to": "xz",
+          "maturity": "stable"
+        },
+        {
+          "to": "bz2",
+          "maturity": "stable"
+        },
+        {
+          "to": "lz4",
+          "maturity": "stable"
+        },
+        {
+          "to": "7z",
+          "maturity": "stable"
+        }
+      ]
+    },
+    "targz": {
+      "label": "TAR.GZ archive",
+      "family": "archive",
+      "routes": [
+        {
+          "to": "zip",
+          "maturity": "stable"
+        },
+        {
+          "to": "tar",
+          "maturity": "stable"
+        },
+        {
+          "to": "tar.gz",
+          "maturity": "stable"
+        },
+        {
+          "to": "tar.zst",
+          "maturity": "stable"
+        },
+        {
+          "to": "tar.xz",
+          "maturity": "stable"
+        },
+        {
+          "to": "tar.bz2",
+          "maturity": "stable"
+        },
+        {
+          "to": "7z",
+          "maturity": "stable"
+        }
+      ]
+    },
+    "tarzst": {
+      "label": "TAR.ZST archive",
+      "family": "archive",
+      "routes": [
+        {
+          "to": "zip",
+          "maturity": "stable"
+        },
+        {
+          "to": "tar",
+          "maturity": "stable"
+        },
+        {
+          "to": "tar.gz",
+          "maturity": "stable"
+        },
+        {
+          "to": "tar.zst",
+          "maturity": "stable"
+        },
+        {
+          "to": "tar.xz",
+          "maturity": "stable"
+        },
+        {
+          "to": "tar.bz2",
+          "maturity": "stable"
+        },
+        {
+          "to": "7z",
+          "maturity": "stable"
+        }
+      ]
+    },
+    "tarxz": {
+      "label": "TAR.XZ archive",
+      "family": "archive",
+      "routes": [
+        {
+          "to": "zip",
+          "maturity": "stable"
+        },
+        {
+          "to": "tar",
+          "maturity": "stable"
+        },
+        {
+          "to": "tar.gz",
+          "maturity": "stable"
+        },
+        {
+          "to": "tar.zst",
+          "maturity": "stable"
+        },
+        {
+          "to": "tar.xz",
+          "maturity": "stable"
+        },
+        {
+          "to": "tar.bz2",
+          "maturity": "stable"
+        },
+        {
+          "to": "7z",
+          "maturity": "stable"
+        }
+      ]
+    },
+    "tarbz2": {
+      "label": "TAR.BZ2 archive",
+      "family": "archive",
+      "routes": [
+        {
+          "to": "zip",
+          "maturity": "stable"
+        },
+        {
+          "to": "tar",
+          "maturity": "stable"
+        },
+        {
+          "to": "tar.gz",
+          "maturity": "stable"
+        },
+        {
+          "to": "tar.zst",
+          "maturity": "stable"
+        },
+        {
+          "to": "tar.xz",
+          "maturity": "stable"
+        },
+        {
+          "to": "tar.bz2",
+          "maturity": "stable"
+        },
+        {
+          "to": "7z",
+          "maturity": "stable"
+        }
+      ]
+    },
+    "gzip": {
+      "label": "GZIP file",
+      "family": "archive",
+      "routes": [
+        {
+          "to": "zip",
+          "maturity": "stable"
+        },
+        {
+          "to": "tar",
+          "maturity": "stable"
+        },
+        {
+          "to": "7z",
+          "maturity": "stable"
+        }
+      ]
+    },
+    "zstd": {
+      "label": "Zstandard file",
+      "family": "archive",
+      "routes": [
+        {
+          "to": "zip",
+          "maturity": "stable"
+        },
+        {
+          "to": "tar",
+          "maturity": "stable"
+        },
+        {
+          "to": "7z",
+          "maturity": "stable"
+        }
+      ]
+    },
+    "xz": {
+      "label": "XZ file",
+      "family": "archive",
+      "routes": [
+        {
+          "to": "zip",
+          "maturity": "stable"
+        },
+        {
+          "to": "tar",
+          "maturity": "stable"
+        },
+        {
+          "to": "7z",
+          "maturity": "stable"
+        }
+      ]
+    },
+    "bzip2": {
+      "label": "BZIP2 file",
+      "family": "archive",
+      "routes": [
+        {
+          "to": "zip",
+          "maturity": "stable"
+        },
+        {
+          "to": "tar",
+          "maturity": "stable"
+        },
+        {
+          "to": "7z",
+          "maturity": "stable"
+        }
+      ]
+    },
+    "lz4": {
+      "label": "LZ4 file",
+      "family": "archive",
+      "routes": [
+        {
+          "to": "zip",
+          "maturity": "stable"
+        },
+        {
+          "to": "tar",
+          "maturity": "stable"
+        },
+        {
+          "to": "7z",
+          "maturity": "stable"
+        }
+      ]
+    },
+    "cab": {
+      "label": "Windows cabinet",
+      "family": "archive",
+      "routes": [
+        {
+          "to": "zip",
+          "maturity": "beta"
+        },
+        {
+          "to": "tar",
+          "maturity": "beta"
+        },
+        {
+          "to": "tar.gz",
+          "maturity": "beta"
+        },
+        {
+          "to": "7z",
+          "maturity": "beta"
+        }
+      ]
+    },
+    "iso": {
+      "label": "ISO 9660 disc image",
+      "family": "archive",
+      "routes": [
+        {
+          "to": "zip",
+          "maturity": "beta"
+        },
+        {
+          "to": "tar",
+          "maturity": "beta"
+        },
+        {
+          "to": "tar.gz",
+          "maturity": "beta"
+        },
+        {
+          "to": "7z",
+          "maturity": "beta"
+        }
+      ]
+    },
+    "sevenz": {
+      "label": "7Z archive",
+      "family": "archive",
+      "routes": [
+        {
+          "to": "zip",
+          "maturity": "stable"
+        },
+        {
+          "to": "tar",
+          "maturity": "stable"
+        },
+        {
+          "to": "tar.gz",
+          "maturity": "stable"
+        },
+        {
+          "to": "tar.zst",
+          "maturity": "stable"
+        },
+        {
+          "to": "tar.xz",
+          "maturity": "stable"
+        },
+        {
+          "to": "tar.bz2",
+          "maturity": "stable"
+        },
+        {
+          "to": "gz",
+          "maturity": "stable"
+        },
+        {
+          "to": "zst",
+          "maturity": "stable"
+        },
+        {
+          "to": "xz",
+          "maturity": "stable"
+        },
+        {
+          "to": "bz2",
+          "maturity": "stable"
+        },
+        {
+          "to": "lz4",
+          "maturity": "stable"
+        },
+        {
+          "to": "7z",
+          "maturity": "stable"
+        }
+      ]
+    },
+    "cbz": {
+      "label": "CBZ comic archive",
+      "family": "archive",
+      "routes": [
+        {
+          "to": "pdf",
+          "maturity": "stable"
+        }
+      ]
+    },
+    "cb7": {
+      "label": "CB7 comic archive",
+      "family": "archive",
+      "routes": [
+        {
+          "to": "pdf",
+          "maturity": "stable"
+        }
+      ]
+    },
+    "ttf": {
+      "label": "TrueType font",
+      "family": "font",
+      "routes": [
+        {
+          "to": "woff",
+          "maturity": "beta"
+        },
+        {
+          "to": "woff2",
+          "maturity": "beta"
+        }
+      ]
+    },
+    "otf": {
+      "label": "OpenType font",
+      "family": "font",
+      "routes": [
+        {
+          "to": "woff",
+          "maturity": "beta"
+        },
+        {
+          "to": "woff2",
+          "maturity": "beta"
+        }
+      ]
+    },
+    "woff": {
+      "label": "WOFF font",
+      "family": "font",
+      "routes": [
+        {
+          "to": "ttf",
+          "maturity": "beta"
+        },
+        {
+          "to": "otf",
+          "maturity": "beta"
+        },
+        {
+          "to": "woff2",
+          "maturity": "beta"
+        }
+      ]
+    },
+    "woff2": {
+      "label": "WOFF2 font",
+      "family": "font",
+      "routes": [
+        {
+          "to": "ttf",
+          "maturity": "beta"
+        },
+        {
+          "to": "otf",
+          "maturity": "beta"
+        },
+        {
+          "to": "woff",
+          "maturity": "beta"
+        }
+      ]
+    },
+    "eot": {
+      "label": "Embedded OpenType font",
+      "family": "font",
+      "routes": [
+        {
+          "to": "ttf",
+          "maturity": "beta"
+        },
+        {
+          "to": "otf",
+          "maturity": "beta"
+        },
+        {
+          "to": "woff",
+          "maturity": "beta"
+        },
+        {
+          "to": "woff2",
+          "maturity": "beta"
+        }
+      ]
+    },
+    "ttc": {
+      "label": "TrueType collection",
+      "family": "font",
+      "routes": [
+        {
+          "to": "ttf",
+          "maturity": "beta"
+        },
+        {
+          "to": "otf",
+          "maturity": "beta"
+        },
+        {
+          "to": "woff",
+          "maturity": "beta"
+        },
+        {
+          "to": "woff2",
+          "maturity": "beta"
+        }
+      ]
+    },
+    "otc": {
+      "label": "OpenType collection",
+      "family": "font",
+      "routes": [
+        {
+          "to": "ttf",
+          "maturity": "beta"
+        },
+        {
+          "to": "otf",
+          "maturity": "beta"
+        },
+        {
+          "to": "woff",
+          "maturity": "beta"
+        },
+        {
+          "to": "woff2",
+          "maturity": "beta"
+        }
+      ]
+    },
+    "stl": {
+      "label": "STL model",
+      "family": "model",
+      "routes": [
+        {
+          "to": "obj",
+          "maturity": "beta"
+        },
+        {
+          "to": "ply",
+          "maturity": "beta"
+        }
+      ]
+    },
+    "obj": {
+      "label": "OBJ model",
+      "family": "model",
+      "routes": [
+        {
+          "to": "stl",
+          "maturity": "beta"
+        },
+        {
+          "to": "ply",
+          "maturity": "beta"
+        }
+      ]
+    },
+    "ply": {
+      "label": "PLY model",
+      "family": "model",
+      "routes": [
+        {
+          "to": "stl",
+          "maturity": "beta"
+        },
+        {
+          "to": "obj",
+          "maturity": "beta"
+        }
+      ]
+    },
+    "pptx": {
+      "label": "PowerPoint presentation",
+      "family": "presentation",
+      "routes": [
+        {
+          "to": "png",
+          "maturity": "beta"
+        },
+        {
+          "to": "jpg",
+          "maturity": "beta"
+        },
+        {
+          "to": "pdf",
+          "maturity": "beta"
+        }
+      ]
+    },
+    "odp": {
+      "label": "OpenDocument presentation",
+      "family": "presentation",
+      "routes": [
+        {
+          "to": "png",
+          "maturity": "beta"
+        },
+        {
+          "to": "jpg",
+          "maturity": "beta"
+        },
+        {
+          "to": "pdf",
+          "maturity": "beta"
+        },
+        {
+          "to": "pptx",
+          "maturity": "beta"
+        }
+      ]
+    }
+  },
+  "outputs": {
+    "parquet": "to Parquet",
+    "arrow": "to Arrow IPC",
+    "csv": "to CSV",
+    "tsv": "to TSV",
+    "psv": "to PSV",
+    "delimited-text": "to delimited text",
+    "json": "to JSON",
+    "jsonl": "to JSONL",
+    "msgpack": "to MessagePack",
+    "bson": "to BSON",
+    "cbor": "to CBOR",
+    "xlsx": "to Excel",
+    "ods": "to OpenDocument (ODS)",
+    "geojson": "to GeoJSON",
+    "gpx": "to GPX",
+    "kml": "to KML",
+    "kmz": "to KMZ",
+    "docx": "to Word (DOCX)",
+    "markdown": "to Markdown",
+    "plain-text": "to plain text",
+    "png": "to PNG",
+    "jpg": "to JPEG",
+    "bmp": "to BMP",
+    "tiff": "to TIFF",
+    "webp": "to WebP",
+    "gif": "to GIF",
+    "tga": "to TGA",
+    "pnm": "to PNM",
+    "qoi": "to QOI",
+    "ico": "to ICO",
+    "icns": "to ICNS",
+    "pdf": "to PDF",
+    "html": "to HTML",
+    "epub": "to EPUB",
+    "odt": "to ODT",
+    "wav": "to WAV",
+    "aiff": "to AIFF",
+    "flac": "to FLAC",
+    "m4a": "to M4A",
+    "caf": "to CAF",
+    "au": "to AU",
+    "mp4": "to MP4",
+    "mov": "to MOV",
+    "mkv": "to MKV",
+    "webm": "to WebM",
+    "3gp": "to 3GP",
+    "3g2": "to 3G2",
+    "m4v": "to M4V",
+    "srt": "to SRT",
+    "vtt": "to WebVTT",
+    "ass": "to ASS",
+    "ssa": "to SSA",
+    "lrc": "to LRC",
+    "ttml": "to TTML",
+    "sbv": "to SBV",
+    "microdvd": "to MicroDVD",
+    "zip": "to ZIP",
+    "tar": "to TAR",
+    "tar.gz": "to TAR.GZ",
+    "tar.zst": "to TAR.ZST",
+    "tar.xz": "to TAR.XZ",
+    "tar.bz2": "to TAR.BZ2",
+    "gz": "to GZIP",
+    "zst": "to Zstandard",
+    "xz": "to XZ",
+    "bz2": "to BZIP2",
+    "lz4": "to LZ4",
+    "7z": "to 7Z",
+    "ttf": "to TrueType",
+    "otf": "to OpenType",
+    "woff": "to WOFF",
+    "woff2": "to WOFF2",
+    "stl": "to STL",
+    "obj": "to OBJ",
+    "ply": "to PLY",
+    "pptx": "to PowerPoint (PPTX)",
+    "mp3": "to MP3",
+    "aac": "to AAC"
+  },
+  "extensions": {
+    "csv": {
+      "format": "csv",
+      "since": "0.1.0"
+    },
+    "tsv": {
+      "format": "tsv",
+      "since": "0.1.0"
+    },
+    "psv": {
+      "format": "psv",
+      "since": "0.1.0"
+    },
+    "txt": {
+      "format": "txt",
+      "since": "0.1.0"
+    },
+    "json": {
+      "format": "json",
+      "since": "0.1.0"
+    },
+    "jsonl": {
+      "format": "jsonl",
+      "since": "0.1.0"
+    },
+    "ndjson": {
+      "format": "jsonl",
+      "since": "0.1.0"
+    },
+    "msgpack": {
+      "format": "msgpack",
+      "since": "0.1.0"
+    },
+    "mpk": {
+      "format": "msgpack",
+      "since": "0.1.0"
+    },
+    "bson": {
+      "format": "bson",
+      "since": "0.1.0"
+    },
+    "cbor": {
+      "format": "cbor",
+      "since": "0.1.0"
+    },
+    "xlsx": {
+      "format": "xlsx",
+      "since": "0.1.0"
+    },
+    "xlsm": {
+      "format": "xlsx",
+      "since": "0.1.0"
+    },
+    "xltx": {
+      "format": "xlsx",
+      "since": "0.1.0"
+    },
+    "xltm": {
+      "format": "xlsx",
+      "since": "0.1.0"
+    },
+    "xlam": {
+      "format": "xlsx",
+      "since": "0.1.0"
+    },
+    "xls": {
+      "format": "xls",
+      "since": "0.1.0"
+    },
+    "xlsb": {
+      "format": "xlsb",
+      "since": "0.1.0"
+    },
+    "ods": {
+      "format": "ods",
+      "since": "0.1.0"
+    },
+    "pdf": {
+      "format": "pdf",
+      "since": "0.1.0"
+    },
+    "docx": {
+      "format": "docx",
+      "since": "0.1.0"
+    },
+    "md": {
+      "format": "markdown",
+      "since": "0.1.0"
+    },
+    "markdown": {
+      "format": "markdown",
+      "since": "0.1.0"
+    },
+    "rtf": {
+      "format": "rtf",
+      "since": "0.1.0"
+    },
+    "rtfd": {
+      "format": "rtfd",
+      "since": "0.1.0"
+    },
+    "textclipping": {
+      "format": "textclipping",
+      "since": "0.1.0"
+    },
+    "html": {
+      "format": "html",
+      "since": "0.1.0"
+    },
+    "htm": {
+      "format": "html",
+      "since": "0.1.0"
+    },
+    "adoc": {
+      "format": "asciidoc",
+      "since": "0.1.0"
+    },
+    "asciidoc": {
+      "format": "asciidoc",
+      "since": "0.1.0"
+    },
+    "rst": {
+      "format": "rst",
+      "since": "0.1.0"
+    },
+    "epub": {
+      "format": "epub",
+      "since": "0.1.0"
+    },
+    "odt": {
+      "format": "odt",
+      "since": "0.1.0"
+    },
+    "fb2": {
+      "format": "fb2",
+      "since": "0.1.0"
+    },
+    "ipynb": {
+      "format": "ipynb",
+      "since": "0.1.0"
+    },
+    "eml": {
+      "format": "eml",
+      "since": "0.1.0"
+    },
+    "mbox": {
+      "format": "mbox",
+      "since": "0.1.0"
+    },
+    "parquet": {
+      "format": "parquet",
+      "since": "0.1.0"
+    },
+    "avro": {
+      "format": "avro",
+      "since": "0.1.0"
+    },
+    "orc": {
+      "format": "orc",
+      "since": "0.1.0"
+    },
+    "arrow": {
+      "format": "arrow",
+      "since": "0.1.0"
+    },
+    "feather": {
+      "format": "arrow",
+      "since": "0.1.0"
+    },
+    "db": {
+      "format": "sqlite",
+      "since": "0.1.0"
+    },
+    "sqlite": {
+      "format": "sqlite",
+      "since": "0.1.0"
+    },
+    "sqlite3": {
+      "format": "sqlite",
+      "since": "0.1.0"
+    },
+    "vcf": {
+      "format": "vcard",
+      "since": "0.1.0"
+    },
+    "vcard": {
+      "format": "vcard",
+      "since": "0.1.0"
+    },
+    "ics": {
+      "format": "icalendar",
+      "since": "0.1.0"
+    },
+    "ical": {
+      "format": "icalendar",
+      "since": "0.1.0"
+    },
+    "icalendar": {
+      "format": "icalendar",
+      "since": "0.1.0"
+    },
+    "dbf": {
+      "format": "dbf",
+      "since": "0.1.0"
+    },
+    "fwf": {
+      "format": "fwf",
+      "option": "--fixed-widths <LAYOUT>",
+      "since": "0.1.0"
+    },
+    "dta": {
+      "format": "stata",
+      "since": "0.1.0"
+    },
+    "xpt": {
+      "format": "xpt",
+      "since": "0.1.0"
+    },
+    "xml": {
+      "format": "xml",
+      "since": "0.1.0"
+    },
+    "geojson": {
+      "format": "geojson",
+      "since": "0.1.0"
+    },
+    "gpx": {
+      "format": "gpx",
+      "since": "0.1.0"
+    },
+    "kml": {
+      "format": "kml",
+      "since": "0.1.0"
+    },
+    "kmz": {
+      "format": "kmz",
+      "since": "0.1.0"
+    },
+    "shp": {
+      "format": "shapefile",
+      "since": "0.1.0"
+    },
+    "gpkg": {
+      "format": "geopackage",
+      "since": "0.1.0"
+    },
+    "png": {
+      "format": "png",
+      "since": "0.1.0"
+    },
+    "jpg": {
+      "format": "jpeg",
+      "since": "0.1.0"
+    },
+    "jpeg": {
+      "format": "jpeg",
+      "since": "0.1.0"
+    },
+    "jfif": {
+      "format": "jpeg",
+      "since": "0.1.0"
+    },
+    "bmp": {
+      "format": "bmp",
+      "since": "0.1.0"
+    },
+    "tif": {
+      "format": "tiff",
+      "since": "0.1.0"
+    },
+    "tiff": {
+      "format": "tiff",
+      "since": "0.1.0"
+    },
+    "webp": {
+      "format": "webp",
+      "since": "0.1.0"
+    },
+    "gif": {
+      "format": "gif",
+      "since": "0.1.0"
+    },
+    "tga": {
+      "format": "tga",
+      "since": "0.1.0"
+    },
+    "pbm": {
+      "format": "pnm",
+      "since": "0.1.0"
+    },
+    "pgm": {
+      "format": "pnm",
+      "since": "0.1.0"
+    },
+    "ppm": {
+      "format": "pnm",
+      "since": "0.1.0"
+    },
+    "pnm": {
+      "format": "pnm",
+      "since": "0.1.0"
+    },
+    "pam": {
+      "format": "pnm",
+      "since": "0.1.0"
+    },
+    "qoi": {
+      "format": "qoi",
+      "since": "0.1.0"
+    },
+    "ico": {
+      "format": "ico",
+      "since": "0.1.0"
+    },
+    "icns": {
+      "format": "icns",
+      "since": "0.1.0"
+    },
+    "wav": {
+      "format": "wav",
+      "since": "0.1.0"
+    },
+    "wave": {
+      "format": "wav",
+      "since": "0.1.0"
+    },
+    "aiff": {
+      "format": "aiff",
+      "since": "0.1.0"
+    },
+    "aif": {
+      "format": "aiff",
+      "since": "0.1.0"
+    },
+    "aifc": {
+      "format": "aiff",
+      "since": "0.1.0"
+    },
+    "flac": {
+      "format": "flac",
+      "since": "0.1.0"
+    },
+    "mp3": {
+      "format": "mp3",
+      "since": "0.1.0"
+    },
+    "ogg": {
+      "format": "oggvorbis",
+      "since": "0.1.0"
+    },
+    "oga": {
+      "format": "oggvorbis",
+      "since": "0.1.0"
+    },
+    "m4a": {
+      "format": "m4a",
+      "since": "0.1.0"
+    },
+    "caf": {
+      "format": "caf",
+      "since": "0.1.0"
+    },
+    "au": {
+      "format": "au",
+      "since": "0.1.0"
+    },
+    "snd": {
+      "format": "au",
+      "since": "0.1.0"
+    },
+    "svg": {
+      "format": "svg",
+      "since": "0.1.0"
+    },
+    "psd": {
+      "format": "psd",
+      "since": "0.1.0"
+    },
+    "psb": {
+      "format": "psd",
+      "since": "0.1.0"
+    },
+    "dng": {
+      "format": "raw",
+      "since": "0.1.0"
+    },
+    "cr2": {
+      "format": "raw",
+      "since": "0.1.0"
+    },
+    "cr3": {
+      "format": "raw",
+      "since": "0.1.0"
+    },
+    "nef": {
+      "format": "raw",
+      "since": "0.1.0"
+    },
+    "nrw": {
+      "format": "raw",
+      "since": "0.1.0"
+    },
+    "pef": {
+      "format": "raw",
+      "since": "0.1.0"
+    },
+    "srw": {
+      "format": "raw",
+      "since": "0.1.0"
+    },
+    "mp4": {
+      "format": "mp4",
+      "since": "0.1.0"
+    },
+    "mov": {
+      "format": "mov",
+      "since": "0.1.0"
+    },
+    "mkv": {
+      "format": "mkv",
+      "since": "0.1.0"
+    },
+    "webm": {
+      "format": "webm",
+      "since": "0.1.0"
+    },
+    "3gp": {
+      "format": "threegp",
+      "since": "0.1.0"
+    },
+    "3g2": {
+      "format": "threeg2",
+      "since": "0.1.0"
+    },
+    "m4v": {
+      "format": "m4v",
+      "since": "0.1.0"
+    },
+    "ts": {
+      "format": "mpegts",
+      "since": "0.1.0"
+    },
+    "mts": {
+      "format": "mpegts",
+      "since": "0.1.0"
+    },
+    "m2ts": {
+      "format": "mpegts",
+      "since": "0.1.0"
+    },
+    "mpg": {
+      "format": "mpegps",
+      "since": "0.1.0"
+    },
+    "mpeg": {
+      "format": "mpegps",
+      "since": "0.1.0"
+    },
+    "vob": {
+      "format": "mpegps",
+      "since": "0.1.0"
+    },
+    "srt": {
+      "format": "srt",
+      "since": "0.1.0"
+    },
+    "vtt": {
+      "format": "vtt",
+      "since": "0.1.0"
+    },
+    "ass": {
+      "format": "ass",
+      "since": "0.1.0"
+    },
+    "ssa": {
+      "format": "ssa",
+      "since": "0.1.0"
+    },
+    "lrc": {
+      "format": "lrc",
+      "since": "0.1.0"
+    },
+    "ttml": {
+      "format": "ttml",
+      "since": "0.1.0"
+    },
+    "dfxp": {
+      "format": "ttml",
+      "since": "0.1.0"
+    },
+    "sbv": {
+      "format": "sbv",
+      "since": "0.1.0"
+    },
+    "sub": {
+      "format": "microdvd",
+      "since": "0.1.0"
+    },
+    "zip": {
+      "format": "zip",
+      "since": "0.1.0"
+    },
+    "tar": {
+      "format": "tar",
+      "since": "0.1.0"
+    },
+    "tgz": {
+      "format": "targz",
+      "since": "0.1.0"
+    },
+    "tzst": {
+      "format": "tarzst",
+      "since": "0.1.0"
+    },
+    "txz": {
+      "format": "tarxz",
+      "since": "0.1.0"
+    },
+    "tbz2": {
+      "format": "tarbz2",
+      "since": "0.1.0"
+    },
+    "lz4": {
+      "format": "lz4",
+      "since": "0.1.0"
+    },
+    "cab": {
+      "format": "cab",
+      "since": "0.1.0"
+    },
+    "iso": {
+      "format": "iso",
+      "since": "0.1.0"
+    },
+    "7z": {
+      "format": "sevenz",
+      "since": "0.1.0"
+    },
+    "cbz": {
+      "format": "cbz",
+      "since": "0.1.0"
+    },
+    "cb7": {
+      "format": "cb7",
+      "since": "0.1.0"
+    },
+    "ttf": {
+      "format": "ttf",
+      "since": "0.1.0"
+    },
+    "otf": {
+      "format": "otf",
+      "since": "0.1.0"
+    },
+    "woff": {
+      "format": "woff",
+      "since": "0.1.0"
+    },
+    "woff2": {
+      "format": "woff2",
+      "since": "0.1.0"
+    },
+    "eot": {
+      "format": "eot",
+      "since": "0.1.0"
+    },
+    "ttc": {
+      "format": "ttc",
+      "since": "0.1.0"
+    },
+    "otc": {
+      "format": "otc",
+      "since": "0.1.0"
+    },
+    "stl": {
+      "format": "stl",
+      "since": "0.1.0"
+    },
+    "obj": {
+      "format": "obj",
+      "since": "0.1.0"
+    },
+    "ply": {
+      "format": "ply",
+      "since": "0.1.0"
+    },
+    "pptx": {
+      "format": "pptx",
+      "since": "0.1.0"
+    },
+    "ppsx": {
+      "format": "pptx",
+      "since": "0.1.0"
+    },
+    "potx": {
+      "format": "pptx",
+      "since": "0.1.0"
+    },
+    "pptm": {
+      "format": "pptx",
+      "since": "0.1.0"
+    },
+    "ppsm": {
+      "format": "pptx",
+      "since": "0.1.0"
+    },
+    "potm": {
+      "format": "pptx",
+      "since": "0.1.0"
+    },
+    "odp": {
+      "format": "odp",
+      "since": "0.1.0"
+    },
+    "fodp": {
+      "format": "odp",
+      "since": "0.1.0"
+    },
+    "fb2.zip": {
+      "format": "fb2",
+      "since": "0.1.0"
+    },
+    "dat": {
+      "format": "fwf",
+      "option": "--fixed-widths <LAYOUT>",
+      "since": "0.1.0"
+    },
+    "tar.gz": {
+      "format": "targz",
+      "since": "0.1.0"
+    },
+    "tar.zst": {
+      "format": "tarzst",
+      "since": "0.1.0"
+    },
+    "tar.xz": {
+      "format": "tarxz",
+      "since": "0.1.0"
+    },
+    "tar.bz2": {
+      "format": "tarbz2",
+      "since": "0.1.0"
+    }
+  },
+  "optionInputs": {
+    "html-tables": {
+      "format": "htmltables",
+      "appliesTo": [
+        "html",
+        "htm"
+      ],
+      "option": "--from html-tables",
+      "since": "0.1.0"
+    }
+  },
+  "wrappers": {
+    "reads": [
+      "csv",
+      "tsv",
+      "psv",
+      "txt",
+      "json",
+      "jsonl",
+      "ndjson"
+    ],
+    "extensions": {
+      "gz": {
+        "standalone": true,
+        "since": "0.1.0"
+      },
+      "zst": {
+        "standalone": true,
+        "since": "0.1.0"
+      },
+      "zstd": {
+        "standalone": true,
+        "since": "0.1.0"
+      },
+      "bz2": {
+        "standalone": true,
+        "since": "0.1.0"
+      },
+      "xz": {
+        "standalone": true,
+        "since": "0.1.0"
+      },
+      "lzma": {
+        "standalone": false,
+        "since": "0.1.0"
+      }
+    }
+  },
+  "addons": {
+    "heic": {
+      "name": "HEIC",
+      "to": [
+        "png",
+        "jpg",
+        "bmp",
+        "tiff",
+        "webp"
+      ],
+      "platforms": [
+        "linux-x64"
+      ],
+      "since": "0.1.0"
+    },
+    "heif": {
+      "name": "HEIC",
+      "to": [
+        "png",
+        "jpg",
+        "bmp",
+        "tiff",
+        "webp"
+      ],
+      "platforms": [
+        "linux-x64"
+      ],
+      "since": "0.1.0"
+    },
+    "aac": {
+      "name": "AAC",
+      "to": [
+        "wav",
+        "aiff",
+        "flac",
+        "mp3"
+      ],
+      "platforms": [
+        "linux-x64"
+      ],
+      "since": "0.1.0"
+    }
+  },
+  "unsupported": {
+    "heic": {
+      "name": "HEIC",
+      "reason": "patent"
+    },
+    "heif": {
+      "name": "HEIC",
+      "reason": "patent"
+    },
+    "avif": {
+      "name": "AVIF",
+      "reason": "patent"
+    },
+    "jxl": {
+      "name": "JPEG XL",
+      "reason": "patent"
+    },
+    "jp2": {
+      "name": "JPEG 2000",
+      "reason": "patent"
+    },
+    "j2k": {
+      "name": "JPEG 2000",
+      "reason": "patent"
+    },
+    "jpf": {
+      "name": "JPEG 2000",
+      "reason": "patent"
+    },
+    "jpx": {
+      "name": "JPEG 2000",
+      "reason": "patent"
+    },
+    "arw": {
+      "name": "Camera RAW",
+      "reason": "would-edit-content"
+    },
+    "rw2": {
+      "name": "Camera RAW",
+      "reason": "would-edit-content"
+    },
+    "raf": {
+      "name": "Camera RAW",
+      "reason": "would-edit-content"
+    },
+    "orf": {
+      "name": "Camera RAW",
+      "reason": "would-edit-content"
+    },
+    "aac": {
+      "name": "AAC",
+      "reason": "patent"
+    },
+    "opus": {
+      "name": "Opus",
+      "reason": "patent"
+    },
+    "amr": {
+      "name": "AMR",
+      "reason": "no-qualifying-engine"
+    },
+    "wma": {
+      "name": "WMA",
+      "reason": "no-qualifying-engine"
+    },
+    "wmv": {
+      "name": "WMV",
+      "reason": "no-qualifying-engine"
+    },
+    "asf": {
+      "name": "ASF",
+      "reason": "no-qualifying-engine"
+    },
+    "avi": {
+      "name": "AVI",
+      "reason": "no-qualifying-engine"
+    },
+    "flv": {
+      "name": "FLV",
+      "reason": "no-qualifying-engine"
+    },
+    "ogv": {
+      "name": "OGV",
+      "reason": "no-qualifying-engine"
+    },
+    "wv": {
+      "name": "WavPack",
+      "reason": "no-qualifying-engine"
+    },
+    "ape": {
+      "name": "Monkey's Audio",
+      "reason": "no-qualifying-engine"
+    },
+    "pages": {
+      "name": "Pages",
+      "reason": "no-specification"
+    },
+    "numbers": {
+      "name": "Numbers",
+      "reason": "no-specification"
+    },
+    "key": {
+      "name": "Keynote",
+      "reason": "no-specification"
+    },
+    "ppt": {
+      "name": "PPT",
+      "reason": "no-qualifying-engine"
+    },
+    "doc": {
+      "name": "DOC",
+      "reason": "no-qualifying-engine"
+    },
+    "msg": {
+      "name": "Outlook MSG",
+      "reason": "no-qualifying-engine"
+    },
+    "rar": {
+      "name": "RAR",
+      "reason": "no-qualifying-engine"
+    },
+    "djvu": {
+      "name": "DjVu",
+      "reason": "patent"
+    },
+    "djv": {
+      "name": "DjVu",
+      "reason": "patent"
+    },
+    "xps": {
+      "name": "XPS",
+      "reason": "patent"
+    },
+    "oxps": {
+      "name": "XPS",
+      "reason": "patent"
+    },
+    "mdb": {
+      "name": "Access",
+      "reason": "no-specification"
+    },
+    "accdb": {
+      "name": "Access",
+      "reason": "no-specification"
+    },
+    "sav": {
+      "name": "SPSS",
+      "reason": "no-qualifying-engine"
+    },
+    "zsav": {
+      "name": "SPSS",
+      "reason": "no-qualifying-engine"
+    },
+    "mobi": {
+      "name": "Kindle",
+      "reason": "no-specification"
+    },
+    "azw3": {
+      "name": "Kindle",
+      "reason": "no-specification"
+    },
+    "prc": {
+      "name": "Kindle",
+      "reason": "no-specification"
+    },
+    "sas7bdat": {
+      "name": "SAS",
+      "reason": "no-specification"
+    }
+  }
+}

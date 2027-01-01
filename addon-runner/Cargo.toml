@@ -1,0 +1,28 @@
+[package]
+name = "iqleb-addon-runner"
+description = "Starts an Iqleb add-on in its own sandboxed process and speaks its protocol"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+autotests = false
+
+[dependencies]
+iqleb-addons = { workspace = true }
+serde = { workspace = true }
+iqleb-formats = { workspace = true }
+serde_json = { workspace = true }
+tempfile = { workspace = true }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+libc = "0.2.191"
+
+[[bin]]
+name = "iqleb-fake-addon"
+path = "tests/fake/main.rs"
+test = false
+
+[[test]]
+name = "integration"
+path = "tests/integration.rs"

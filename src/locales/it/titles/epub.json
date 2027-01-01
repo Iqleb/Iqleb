@@ -1,0 +1,21 @@
+{
+  "reasonTitleEpubBlockQuoteFlattened": "Le citazioni diventano paragrafi",
+  "reasonTitleEpubEmbeddedObjectOmitted": "Contenuto incorporato escluso",
+  "reasonTitleEpubFormOmitted": "I moduli diventano testo",
+  "reasonTitleEpubImageFormatOmitted": "Immagini escluse",
+  "reasonTitleEpubImageInCellOmitted": "Immagini nelle celle escluse",
+  "reasonTitleEpubImageMissing": "Immagini mancanti nel libro",
+  "reasonTitleEpubImageTooLargeOmitted": "Immagini grandi escluse",
+  "reasonTitleEpubLinkUnsafeOmitted": "Link non sicuri lasciati come testo",
+  "reasonTitleEpubMathOmitted": "Formule escluse",
+  "reasonTitleEpubMediaOmitted": "Audio e video esclusi",
+  "reasonTitleEpubNestedTableFlattened": "Le tabelle nidificate diventano testo",
+  "reasonTitleEpubRemoteImageOmitted": "Immagini remote escluse",
+  "reasonTitleEpubRemoteResourceIgnored": "File remoti esclusi",
+  "reasonTitleEpubScriptOmitted": "Script esclusi",
+  "reasonTitleEpubSpineItemSkipped": "Parti non testuali saltate",
+  "reasonTitleEpubStyleOmitted": "Fogli di stile esclusi",
+  "reasonTitleEpubSvgOmitted": "Immagini vettoriali escluse",
+  "reasonTitleEpubTableSpanFlattened": "Celle unite divise",
+  "reasonTitleEpubTextFormattingPlain": "Parte della formattazione esclusa"
+}

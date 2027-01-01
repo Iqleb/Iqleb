@@ -1,0 +1,87 @@
+{
+  "container": "mkv",
+  "durationSeconds": 95.04,
+  "bitrateBps": null,
+  "streams": [
+    {
+      "index": 0,
+      "kind": "video",
+      "codec": "VP9",
+      "selected": true,
+      "bitrateBps": 4000000,
+      "width": 1080,
+      "height": 1920,
+      "frameRate": {
+        "variable": true,
+        "fps": 29.97
+      },
+      "rotationDegrees": 90,
+      "colorRange": "limited",
+      "hdr": {
+        "pq": false,
+        "hlg": false,
+        "masteringDisplay": false,
+        "contentLightLevel": false,
+        "dolbyVision": false
+      },
+      "sampleRate": null,
+      "channels": null,
+      "editListSegments": 0
+    },
+    {
+      "index": 1,
+      "kind": "audio",
+      "codec": "Opus",
+      "selected": true,
+      "bitrateBps": 128000,
+      "width": null,
+      "height": null,
+      "frameRate": null,
+      "rotationDegrees": null,
+      "colorRange": null,
+      "hdr": null,
+      "sampleRate": 48000,
+      "channels": 2,
+      "editListSegments": 0
+    },
+    {
+      "index": 2,
+      "kind": "audio",
+      "codec": "Vorbis",
+      "selected": false,
+      "bitrateBps": 128000,
+      "width": null,
+      "height": null,
+      "frameRate": null,
+      "rotationDegrees": null,
+      "colorRange": null,
+      "hdr": null,
+      "sampleRate": 48000,
+      "channels": 2,
+      "editListSegments": 0
+    },
+    {
+      "index": 3,
+      "kind": "subtitle",
+      "codec": "other",
+      "selected": false,
+      "bitrateBps": null,
+      "width": null,
+      "height": null,
+      "frameRate": null,
+      "rotationDegrees": null,
+      "colorRange": null,
+      "hdr": null,
+      "sampleRate": null,
+      "channels": null,
+      "editListSegments": 0
+    }
+  ],
+  "chapterCount": 2,
+  "metadataCount": 1,
+  "remuxTargets": [
+    "mp4",
+    "webm",
+    "m4v"
+  ]
+}

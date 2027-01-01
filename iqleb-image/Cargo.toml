@@ -1,0 +1,96 @@
+[package]
+name = "iqleb-image"
+description = "The Iqleb image codec leaf: decode + encode PNG, JPEG, BMP, TIFF, WebP, GIF, TGA, PNM, QOI, ICO and ICNS, read the composite of Photoshop files, and render static SVG"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+readme = "README.md"
+keywords = ["image", "codec", "png", "jpeg", "iqleb"]
+categories = ["multimedia::images", "multimedia::encoding"]
+include = ["/src/**", "/README.md", "/LICENSE"]
+autotests = false
+
+[dependencies]
+image = { workspace = true }
+png = { workspace = true }
+tiff = { workspace = true }
+gif = { workspace = true }
+flate2 = { workspace = true }
+usvg = { workspace = true }
+tiny-skia = { workspace = true }
+filtra = { workspace = true }
+thiserror = { workspace = true }
+
+[dev-dependencies]
+# Round-trip tests write and re-read real files (encode.rs, decode.rs).
+tempfile = { workspace = true }
+resvg = { workspace = true }
+
+[lints.clippy]
+duplicate_mod = "allow"
+
+[[test]]
+name = "integration"
+path = "tests/integration.rs"
+
+[[test]]
+name = "apng_fan_out_ceiling"
+path = "tests/apng_fan_out_ceiling.rs"
+
+[[test]]
+name = "charge_callback"
+path = "tests/charge_callback.rs"
+
+[[test]]
+name = "charge_frame_chunks"
+path = "tests/charge_frame_chunks.rs"
+
+[[test]]
+name = "charge_jpeg_colour_repair"
+path = "tests/charge_jpeg_colour_repair.rs"
+
+[[test]]
+name = "decoder_limit_at_charge"
+path = "tests/decoder_limit_at_charge.rs"
+
+[[test]]
+name = "decoder_limit_edges"
+path = "tests/decoder_limit_edges.rs"
+
+[[test]]
+name = "decoder_refusal_sentence"
+path = "tests/decoder_refusal_sentence.rs"
+
+[[test]]
+name = "gif_encode_limit_ignores_budget"
+path = "tests/gif_encode_limit_ignores_budget.rs"
+
+[[test]]
+name = "gif_encode_memory"
+path = "tests/gif_encode_memory.rs"
+
+[[test]]
+name = "gif_sparse_frame_memory"
+path = "tests/gif_sparse_frame_memory.rs"
+
+[[test]]
+name = "iccp_bomb"
+path = "tests/iccp_bomb.rs"
+
+[[test]]
+name = "image_budget_follows"
+path = "tests/image_budget_follows.rs"
+
+[[test]]
+name = "png_encode_charge"
+path = "tests/png_encode_charge.rs"
+
+[[test]]
+name = "webp_encode_charge"
+path = "tests/webp_encode_charge.rs"
+
+[[test]]
+name = "webp_memory"
+path = "tests/webp_memory.rs"

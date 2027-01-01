@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Iqleb — convert data files on your own computer</title>
+<meta name="description" content="Iqleb turns data files Excel can't open, such as Parquet, into Excel files, on your own computer, without uploading them.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="filter.mjs"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+<a class="brand" href="./"><img src="icon.svg" alt="" width="32" height="32"> Iqleb</a>
+<nav aria-label="Main">
+<a href="#walkthrough">How it works</a>
+<a href="#formats">Formats</a>
+<a href="#security">Security</a>
+<a href="#install">Install</a>
+<a href="update.html">Updates</a>
+</nav>
+</header>
+<main id="main">
+<section class="hero">
+<h1>Convert data files without uploading them</h1>
+<p class="lead">Iqleb turns data files Excel can't open, such as Parquet, into Excel files, on your own computer. It also converts images, documents and other files. Some conversions are beta.</p>
+<p>An Excel sheet holds 1,048,575 rows below its header. Iqleb refuses a longer table with a message instead of cutting it short. You can split it over several sheets or save it as CSV. Microsoft's page on its <a href="https://learn.microsoft.com/en-us/power-query/connectors/parquet">Parquet connector</a> does not list Excel among the products that have it (read on 2026-12-31).</p>
+<ul class="facts">
+<li><strong>Offline.</strong> No upload, account, server or telemetry: Iqleb's own code contains no networking.</li>
+<li><strong>Native.</strong> The readers and writers are compiled in: no Python, Java, Office or LibreOffice, and no engine to download. The desktop app uses the web view of your system.</li>
+<li><strong>Desktop app and command line.</strong> Both use the same Rust engine.</li>
+<li><strong>No editing tools.</strong> Iqleb converts files. <a href="#scope">What it is not</a>.</li>
+</ul>
+</section>
+
+<section id="walkthrough">
+<h2>How it works</h2>
+<h3>Command line</h3>
+<p>Look at a file, then convert it:</p>
+<pre tabindex="0"><code>$ iqleb inspect orders.parquet
+format:  Parquet
+rows:    4
+columns: 5
+...
+
+$ iqleb convert orders.parquet --to xlsx
+orders.parquet → orders.xlsx (4 rows)</code></pre>
+<p>Convert a batch in parallel, or every sheet of a workbook:</p>
+<pre tabindex="0"><code>iqleb convert '*.csv' --to parquet -j 4
+iqleb convert workbook.xlsx --sheet all
+iqleb convert app.db --table all</code></pre>
+<p><a href="https://github.com/Iqleb/Iqleb/blob/main/docs/reference/cli.md">Command-line reference</a></p>
+<h3>Desktop app</h3>
+<ol>
+<li>Drop files or folders on the window.</li>
+<li>Check what each file holds: its schema or structure.</li>
+<li>Choose the output format and its options, then convert one file or a batch.</li>
+<li>Cancel a running conversion if you need to. Cancelling a single file normally removes its temporary files. If you close the app while it converts, temporary files can stay in the folder. The app removes most of them the next time it converts there.</li>
+</ol>
+<p>The app is available in English, Arabic (right to left), Spanish, French, German, Italian, Dutch, Polish, Brazilian Portuguese, Japanese, Korean and Simplified Chinese.</p>
+</section>
+
+<section id="security">
+<h2>Offline and security</h2>
+<p>Iqleb's own code contains no networking. These checks support that claim; <a href="https://github.com/Iqleb/Iqleb/blob/main/SECURITY.md">SECURITY.md</a> says what each does not cover:</p>
+<ul>
+<li><a href="https://github.com/Iqleb/Iqleb/blob/main/deny.toml">A list of network crates is banned</a> on the desktop targets, with named exceptions for the desktop app.</li>
+<li><a href="https://github.com/Iqleb/Iqleb/blob/main/docs/ci/local-preflight.md#the-network-crates-check">A dependency check</a> fails if a crate from that list is in the normal dependencies of the command line, the core library or the shell extension.</li>
+<li><a href="https://github.com/Iqleb/Iqleb/blob/main/docs/security/offline-socket-guard.md">A Linux test</a> traces one command-line conversion for each format family and fails if it opens a socket.</li>
+<li><a href="https://github.com/Iqleb/Iqleb/blob/main/docs/engineering/windows-imports.md">A Windows import-table check</a> stops the release build if the command line, the shell extension or the desktop app imports a listed networking library.</li>
+</ul>
+<p>The app window uses the system web view (WebView2, WKWebView or WebKitGTK), which Iqleb does not control. A file on a network share is read and written over the network by the operating system. The desktop app can open your web browser at the <a href="update.html">update page</a>, but only after you confirm it.</p>
+<p>Iqleb is built for files you didn't make: its readers have limits on memory and decompression, and it is tested with malformed files and with fuzzing that is run by hand. It reads files with your user rights, without a sandbox. Read <a href="https://github.com/Iqleb/Iqleb/blob/main/SECURITY.md">SECURITY.md</a> (including how to report a vulnerability privately) and the <a href="https://github.com/Iqleb/Iqleb/blob/main/docs/security/README.md">security model and known limitations</a>.</p>
+</section>
+
+<section id="verify">
+<h2>Verify a download</h2>
+{{verification}}
+<h3>Checksums</h3>
+<p>Put the files and <code>SHA256SUMS</code> in one folder. On Linux:</p>
+<pre tabindex="0"><code>sha256sum -c SHA256SUMS --ignore-missing</code></pre>
+<p>On macOS:</p>
+<pre tabindex="0"><code>shasum -a 256 -c SHA256SUMS --ignore-missing</code></pre>
+<p>In Windows PowerShell, compare the result with the line in <code>SHA256SUMS</code>. Capital and small letters do not matter:</p>
+<pre tabindex="0"><code>(Get-FileHash &lt;file&gt; -Algorithm SHA256).Hash</code></pre>
+<h3>Build provenance</h3>
+<p>Every release file will carry a signed attestation that names the workflow, commit and repository that built it. Check it with the <a href="https://cli.github.com">GitHub CLI</a>:</p>
+<pre tabindex="0"><code>gh attestation verify &lt;file&gt; --repo Iqleb/Iqleb</code></pre>
+<h3>Windows signature (Authenticode)</h3>
+<pre tabindex="0"><code>Get-AuthenticodeSignature &lt;file&gt; | Format-List Status, SignerCertificate</code></pre>
+<p><code>Status</code> must be <code>Valid</code>, except for version 0.1.0: its Windows files are not signed and report <code>NotSigned</code>. Use this on the <code>.exe</code> files; unpack the <code>.zip</code> first and check the files in it. It does not apply to the Linux or macOS files.</p>
+<h3>macOS signature</h3>
+<pre tabindex="0"><code>spctl -a -t open --context context:primary-signature -vvv &lt;file&gt;.dmg</code></pre>
+<p>It should answer <code>accepted</code> and <code>source=Notarized Developer ID</code>.</p>
+<h3>Software bill of materials (SBOM)</h3>
+<p>Releases will include CycloneDX files (<code>*.cdx.json</code>) that list the Rust and JavaScript packages of each component. The packages inside the Rust standard library are not listed.</p>
+<p><a href="https://github.com/Iqleb/Iqleb/blob/main/docs/engineering/releases.md">How releases are built and verified</a></p>
+</section>
+
+<section id="formats">
+<h2>Formats</h2>
+<p>Iqleb reads {{format-count}} formats through {{extension-count}} file extensions and writes {{output-count}} output formats. Without an add-on, each format converts only to the outputs in its row. Iqleb does not edit your data, but the new file can store it differently or hold less; a JPEG has no transparency, for example. Iqleb reports some of these losses as notes.</p>
+<p>A <span class="mark beta">beta</span> mark applies to the route it sits on; a <span class="mark">read-only</span> format is read, but Iqleb itself does not write it. Where a row has several extensions, Iqleb may write only one of them: it writes <code>.xlsx</code>, but not <code>.xlsm</code>, <code>.xltx</code>, <code>.xltm</code> or <code>.xlam</code>. The catalog also lists <code>.pptm</code>, <code>.ppsm</code> and <code>.potm</code>, the types that can hold macros: Iqleb recognises them but refuses them.</p>
+{{wrappers}}
+<div id="catalog-controls" class="controls" hidden>
+<span class="field"><label for="catalog-search">Filter by name or extension</label>
+<input id="catalog-search" type="search" autocomplete="off" spellcheck="false"></span>
+<span class="field"><label for="catalog-family">Family</label>
+<select id="catalog-family"><option value="">All families</option>{{families}}</select></span>
+<p id="catalog-count" role="status"></p>
+</div>
+<ul id="catalog" class="catalog">
+{{catalog}}
+</ul>
+<p><a href="https://github.com/Iqleb/Iqleb/blob/main/docs/reference/formats/unsupported-and-beta.md">Unsupported and beta formats, with reasons</a></p>
+</section>
+
+<section id="addons">
+<h2>Add-ons</h2>
+<p>An add-on is a separate program that you install and turn on yourself. Iqleb contains none, offers none for download and recommends none. It runs every add-on with network access blocked by the operating system, and refuses to run one where it cannot. Today add-ons run only from the command line, on Linux x86-64 with kernel 6.2 or later and Landlock turned on.</p>
+{{addons}}
+<p>An add-on could also turn WAV, AIFF, FLAC, M4A and Ogg audio into MP3 or AAC, and MP3 into AAC.</p>
+<p><a href="https://github.com/Iqleb/Iqleb/blob/main/docs/reference/add-ons/README.md">Add-on reference</a></p>
+</section>
+
+<section id="install">
+<h2>Install</h2>
+{{install}}
+<h3>Build the command line from source</h3>
+<p>You need Git, <a href="https://rustup.rs">Rust</a>, a C compiler and an internet connection, because rustup downloads the pinned Rust version and Cargo the dependencies.</p>
+<pre tabindex="0"><code>git clone https://github.com/Iqleb/Iqleb
+cd Iqleb
+cargo install --path cli --locked</code></pre>
+<p>Building the desktop app needs more tools; see <a href="https://github.com/Iqleb/Iqleb/blob/main/CONTRIBUTING.md#prerequisites">the prerequisites</a>.</p>
+<p>Iqleb is not available through winget, Homebrew, Scoop, the Microsoft Store, an OCI image or crates.io.</p>
+</section>
+
+<section id="benchmarks">
+<h2>Benchmarks</h2>
+<p>No comparison with other tools is published yet. The <a href="https://github.com/Iqleb/Iqleb/blob/main/docs/engineering/benchmark-methodology.md">benchmark methodology</a> says how one will be measured.</p>
+</section>
+
+<section id="scope">
+<h2>What Iqleb is and is not</h2>
+<p>Iqleb converts local data files and lets you inspect them first. It does not:</p>
+<ul>
+<li>Edit, filter or sort values, or crop, resize or filter images or video. An SVG can be drawn at another size, and audio options can change the sample rate and the number of channels.</li>
+<li>Act as a spreadsheet, image or document editor.</li>
+<li>Run SQL or custom query scripts.</li>
+<li>Contain networking code of its own, so it calls no cloud storage or external OCR services.</li>
+<li>Write partitioned Hive datasets.</li>
+<li>Send telemetry or usage analytics, or update itself.</li>
+</ul>
+</section>
+</main>
+<footer>
+<p><a href="https://github.com/Iqleb/Iqleb">Source code</a> · <a href="https://github.com/Iqleb/Iqleb/blob/main/LICENSE">MIT licence</a> · Fonts under the SIL Open Font License: <a href="fonts/Inter-OFL.txt">Inter</a>, <a href="fonts/RobotoMono-OFL.txt">Roboto Mono</a></p>
+<p>This site loads only its own files, and its code sets no cookies. It is hosted on GitHub Pages, so GitHub receives your request.</p>
+</footer>
+</body>
+</html>

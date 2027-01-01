@@ -1,0 +1,17 @@
+{
+  "reasonTitleMarkupBlockFlattened": "Structuur wordt alinea's",
+  "reasonTitleMarkupCodeBlockNormalized": "Code wordt één alinea",
+  "reasonTitleMarkupConditionalDropped": "Voorwaardelijke regels weggelaten",
+  "reasonTitleMarkupDefinitionDropped": "Definities weggelaten",
+  "reasonTitleMarkupHeadingLevelClamped": "Diepe koppen op niveau 6 geschreven",
+  "reasonTitleMarkupImageReferenced": "Afbeeldingen weggelaten",
+  "reasonTitleMarkupIncludeDropped": "Ingevoegde bestanden weggelaten",
+  "reasonTitleMarkupLinkUnsafe": "Onveilige links als tekst behouden",
+  "reasonTitleMarkupMacroDropped": "Macro's weggelaten",
+  "reasonTitleMarkupRawDropped": "Ruwe uitvoer weggelaten",
+  "reasonTitleMarkupReferenceLiteral": "Verwijzingen zoals geschreven behouden",
+  "reasonTitleMarkupScriptFormattingPlain": "Superscript en subscript worden platte tekst",
+  "reasonTitleMarkupSourceKept": "Brontekst zoals geschreven behouden",
+  "reasonTitleMarkupTableSimplified": "Tabellen vereenvoudigd",
+  "reasonTitleMarkupThematicBreakOmitted": "Scheidingslijnen weggelaten"
+}

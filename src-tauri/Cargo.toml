@@ -1,0 +1,97 @@
+[package]
+name = "iqleb"
+description = "Iqleb — flip a data file from one format to another, on your machine"
+default-run = "iqleb-app"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+
+# The CLI already owns the `iqleb` binary name; the app binary gets its own
+# name so `cargo build --workspace` doesn't collide in target/.
+[[bin]]
+name = "iqleb-app"
+path = "src/main.rs"
+
+# Renders src/ipc.generated.ts (15.1); see src/bin/gen_ipc_contract.rs and
+# src/ipc_contract.rs for why this isn't an in-process xtask command.
+[[bin]]
+name = "gen-ipc-contract"
+path = "src/bin/gen_ipc_contract.rs"
+required-features = ["ts-export"]
+
+[lib]
+name = "iqleb_app_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2.7.6", features = [] }
+
+[dependencies]
+iqleb-core = { workspace = true }
+iqleb-formats = { workspace = true }
+# Links the shell extension's `identity` module — the names and CLI tokens
+# shared with the DLL and the sparse package (CLSID, package name, menu
+# title, the convert-silent argv contract) — so no surface can drift from
+# the DLL that serves them. Unconditional (not cfg(windows)) because the
+# cross-platform `shell_common` parsers consume the argv tokens too;
+# everything in that crate except `identity` is #[cfg(windows)]-gated.
+iqleb-shell-ext = { workspace = true }
+tauri = { version = "2.12.6", features = [] }
+tauri-plugin-dialog = "2.8.4"
+tauri-plugin-opener = "2.7.3"
+url = "2.5.9"
+cookie = "0.18.4"
+pin-project-lite = "0.2.19"
+tao = { version = "0.37.2", default-features = false }
+serde = { workspace = true }
+serde_json = { workspace = true }
+tempfile = { workspace = true }
+ts-rs = { workspace = true, optional = true }
+
+[features]
+# Compiles `bin/gen_ipc_contract`, which derives `ts_rs::TS` on this crate's
+# DTOs and renders src/ipc.generated.ts (15.1). Off by default; forwards to
+# iqleb-core/iqleb-formats since the DTOs embed their types. Never enabled by
+# a release build — see `cargo tree -e features` in CONTRIBUTING.md.
+ts-export = ["dep:ts-rs", "iqleb-core/ts-export", "iqleb-formats/ts-export"]
+custom-protocol = ["tauri/custom-protocol"]
+
+[target.'cfg(windows)'.dependencies]
+winreg = "0.56"
+notify-rust = { version = "4.19.0", default-features = false }
+windows-sys = { version = "0.61", features = [
+    "Win32_Foundation",
+    "Win32_Storage_FileSystem",
+    "Win32_System_Console",
+    "Win32_Security",
+    "Win32_UI_WindowsAndMessaging",
+    # RegOverridePredefKey, used only by tests to sandbox HKCU (winreg has
+    # no binding for it).
+    "Win32_System_Registry",
+] }
+# WinRT + Win32 for the Win11 sparse-package registration, OS-build detection,
+# and package-identity (AUMID) toast branding — see packaged_menu.rs.
+windows = { version = "0.62", features = [
+    "Foundation",
+    "ApplicationModel",
+    "Management_Deployment",
+    "Wdk_System_SystemServices",
+    "Win32_Foundation",
+    "Win32_System_SystemInformation",
+    "Win32_Storage_Packaging_Appx",
+    # SHOpenWithDialog, the "Open with" dialog of commands/open/choose_app.rs.
+    "Win32_UI_Shell",
+    # ShellExecuteExW and its COM apartment, shell/shell_open.rs.
+    "Win32_System_Com",
+    "Win32_System_Registry",
+    "Win32_UI_WindowsAndMessaging",
+] }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+field-offset = "0.3.8"
+
+[dev-dependencies]
+rust_xlsxwriter = { workspace = true }

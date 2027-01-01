@@ -1,0 +1,21 @@
+{
+  "reasonTitleEpubBlockQuoteFlattened": "Block quotes become paragraphs",
+  "reasonTitleEpubEmbeddedObjectOmitted": "Embedded content left out",
+  "reasonTitleEpubFormOmitted": "Forms become text",
+  "reasonTitleEpubImageFormatOmitted": "Pictures left out",
+  "reasonTitleEpubImageInCellOmitted": "Pictures in cells left out",
+  "reasonTitleEpubImageMissing": "Pictures missing from the book",
+  "reasonTitleEpubImageTooLargeOmitted": "Large pictures left out",
+  "reasonTitleEpubLinkUnsafeOmitted": "Unsafe links kept as text",
+  "reasonTitleEpubMathOmitted": "Formulas left out",
+  "reasonTitleEpubMediaOmitted": "Audio and video left out",
+  "reasonTitleEpubNestedTableFlattened": "Nested tables become text",
+  "reasonTitleEpubRemoteImageOmitted": "Remote pictures left out",
+  "reasonTitleEpubRemoteResourceIgnored": "Remote files left out",
+  "reasonTitleEpubScriptOmitted": "Scripts left out",
+  "reasonTitleEpubSpineItemSkipped": "Non-text parts skipped",
+  "reasonTitleEpubStyleOmitted": "Style sheets left out",
+  "reasonTitleEpubSvgOmitted": "Vector pictures left out",
+  "reasonTitleEpubTableSpanFlattened": "Merged cells split",
+  "reasonTitleEpubTextFormattingPlain": "Some text formatting left out"
+}

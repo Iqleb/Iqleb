@@ -1,0 +1,7 @@
+= Title
+Ada Lovelace <ada@example.com>
+:toc:
+
+== Section
+
+text

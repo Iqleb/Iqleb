@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="100">
+  <defs>
+    <clipPath id="c"><circle cx="40" cy="50" r="32"/></clipPath>
+    <linearGradient id="g" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient>
+    <mask id="m"><rect x="90" y="10" width="60" height="80" fill="url(#g)"/></mask>
+  </defs>
+  <rect x="5" y="10" width="70" height="80" fill="#d6336c" clip-path="url(#c)"/>
+  <rect x="90" y="10" width="60" height="80" fill="#364fc7" mask="url(#m)"/>
+</svg>

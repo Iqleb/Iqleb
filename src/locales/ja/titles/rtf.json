@@ -1,0 +1,13 @@
+{
+  "reasonTitleRtfHeadersFootersOmitted": "ヘッダーとフッターを除外",
+  "reasonTitleRtfObjectOmitted": "埋め込みオブジェクトを除外",
+  "reasonTitleRtfFieldFlattened": "フィールドはテキストとして保持",
+  "reasonTitleRtfPictureOmitted": "画像を除外",
+  "reasonTitleRtfFootnoteOmitted": "脚注を除外",
+  "reasonTitleRtfTextFormattingOmitted": "フォントと色を除外",
+  "reasonTitleRtfHiddenTextOmitted": "隠し文字を除外",
+  "reasonTitleRtfDeletedTextOmitted": "削除されたテキストを除外",
+  "reasonTitleRtfLinkUnsafeOmitted": "安全でないリンクはテキストに",
+  "reasonTitleRtfSymbolUnmapped": "記号を除外",
+  "reasonTitleRtfAttachmentOmitted": "添付ファイルを除外"
+}

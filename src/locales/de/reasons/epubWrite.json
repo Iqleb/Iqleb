@@ -1,0 +1,13 @@
+{
+  "reasonEpubWriteControlRemoved": "Steuerzeichen: Entfernte Steuerzeichen: {count}. EPUB kann sie nicht speichern.",
+  "reasonEpubWriteFixedPagesOmitted": "Feste Seiten: Die feste Seitengeometrie ist nicht Teil der umbrechbaren EPUB-Ausgabe.",
+  "reasonEpubWriteHeadersFootersOmitted": "Kopf- und Fußzeilen: Die EPUB-Ausgabe enthält keine Kopf- oder Fußzeilen.",
+  "reasonEpubWriteImageEmpty": "leeres Bild: Bilder ohne Bytes: {count}. Ein leerer Bildteil kann nicht angezeigt werden; jede Auslassung wird vermerkt.",
+  "reasonEpubWriteImageMismatched": "beschädigtes Bild: Bilder, deren Bytes nicht dem angegebenen Typ entsprechen: {count}. Die EPUB-Ausgabe lässt sie weg; jede Auslassung wird vermerkt.",
+  "reasonEpubWriteImageOmitted": "Bild: Ausgelassene Bilder: {count}. Die EPUB-Ausgabe bettet nur PNG-, JPEG-, GIF- und WebP-Bilder innerhalb der Größengrenzen je Bild und insgesamt ein; jede Auslassung wird vermerkt.",
+  "reasonEpubWriteImageTransformOmitted": "Bildtransformation: Gespiegelte oder gedrehte Bilder: {count}. Die EPUB-Ausgabe zeigt sie ungespiegelt und ungedreht.",
+  "reasonEpubWriteInlineImageOmitted": "Inline-Bild: Als Text geschriebene Inline-Bilder: {count}. Das Dokumentmodell enthält für Inline-Bilder keine Pixeldaten; ihre Beschreibung bleibt als Text.",
+  "reasonEpubWriteLinkInert": "Linkziel: Als reiner Text geschriebene Links: {count}. Nur http-, https- und mailto-Links bleiben; der Linktext bleibt.",
+  "reasonEpubWriteTextStyleOmitted": "Textstil: Textläufe mit Schriftart, Größe oder Farbe: {count}. Die EPUB-Ausgabe nutzt eigene lesbare Standards; Fett, Kursiv, Unterstrichen und Code bleiben.",
+  "reasonEpubWriteListMarkerChanged": "Listenzeichen: Listenpunkte mit anderem Zeichen: {count}. EPUB-Listen kennen Ziffern, Buchstaben und römische Zahlen; jedes andere Zeichen, etwa 2.1, wird als Nummer des Punkts geschrieben."
+}

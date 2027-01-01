@@ -1,0 +1,5 @@
+# AUTO-GENERATED — do not edit by hand. Run `cargo xtask gen-agent-skills`.
+interface:
+  display_name: "Checkpoint Progress"
+  short_description: "Commit resumable progress without broken state"
+  default_prompt: "Use $checkpoint to save meaningful progress for a future session."

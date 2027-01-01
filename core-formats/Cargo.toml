@@ -1,0 +1,31 @@
+[package]
+name = "iqleb-formats"
+description = "The Iqleb format matrix: input/output formats and the allowed conversion pairs, shared by every surface"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+readme = "README.md"
+keywords = ["conversion", "file-format", "iqleb"]
+categories = ["encoding"]
+include = ["/src/**", "/README.md", "/LICENSE"]
+autotests = false
+
+# This crate is loaded (via iqleb_shell_ext.dll) into every explorer.exe
+# process on Windows 11, so it must stay dependency-free by default: no
+# serde, no arrow, nothing. iqleb-core turns the `serde` feature on for the
+# GUI's JSON payloads; the shell extension leaves it off. `ts-export` is the
+# same story: only the dev-time IPC-contract generator (src-tauri/src/bin/
+# gen_ipc_contract.rs) turns it on.
+[dependencies]
+serde = { workspace = true, optional = true }
+ts-rs = { workspace = true, optional = true }
+
+[features]
+serde = ["dep:serde"]
+ts-export = ["dep:ts-rs"]
+
+[[test]]
+name = "integration"
+path = "tests/integration.rs"

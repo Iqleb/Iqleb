@@ -1,0 +1,16 @@
+From: a@example.com
+To: b@example.com
+Subject: seed
+Content-Type: multipart/encrypted; protocol="application/pgp-encrypted"; boundary=e
+
+--e
+Content-Type: application/pgp-encrypted
+
+Version: 1
+--e
+Content-Type: application/octet-stream
+
+-----BEGIN PGP MESSAGE-----
+abc
+-----END PGP MESSAGE-----
+--e--

@@ -1,0 +1,22 @@
+{
+  "reasonHtmlAttributeDropped": "과대 속성: 판독기 한도보다 큰 속성을 제거했습니다: {count}개.",
+  "reasonHtmlBlockQuoteFlattened": "인용문: 인용문 구조는 표현하지 않으며, 인용한 텍스트는 읽는 순서대로 유지합니다.",
+  "reasonHtmlCodeBlockNormalized": "서식 지정 블록: 표준 모델은 코드 구간만 지원하므로 서식 지정 블록은 코드 스타일 텍스트 단락 하나로 유지합니다.",
+  "reasonHtmlDefinitionListFlattened": "정의 목록: 정의 목록 구조는 표현하지 않으며, 용어는 굵게, 설명은 읽는 순서대로 뒤에 둡니다.",
+  "reasonHtmlEmbeddedContentRemoved": "포함 콘텐츠: 프레임, 개체, embed, 애플릿, 캔버스, 오디오, 비디오, 벡터 그래픽을 제거했으며 아무것도 불러오지 않았습니다: {count}개.",
+  "reasonHtmlEncodingAssumed": "텍스트 인코딩: 페이지에 인코딩 선언이 없고 유효한 UTF-8도 아니어서 {encoding}(으)로 읽었습니다.",
+  "reasonHtmlEquationLinear": "수식: 수식은 a/b, x^2, √(x) 같은 한 줄 텍스트로 읽으며 레이아웃은 나타내지 않습니다: {count}개.",
+  "reasonHtmlEventAttributeRemoved": "이벤트 속성: 이벤트 처리기 속성을 제거했으며 실행하지 않았습니다: {count}개.",
+  "reasonHtmlFormFlattened": "양식: 양식과 양식 컨트롤을 제거하고 텍스트는 유지했습니다: {count}개.",
+  "reasonHtmlFormattingPlain": "텍스트 서식: 취소선, 아래 첨자, 위 첨자는 표현하지 않으며 텍스트는 일반 서식으로 유지합니다.",
+  "reasonHtmlImageDropped": "이미지: 포함된 PNG 및 JPEG 데이터 이미지만 읽으며, 그 밖의 이미지는 제거하고 아무것도 가져오지 않았습니다: {count}개.",
+  "reasonHtmlInvalidBytesReplaced": "잘못된 바이트: 유효한 {encoding}이(가) 아닌 바이트를 U+FFFD로 대체했습니다: {count}개.",
+  "reasonHtmlLinkNotInert": "안전하지 않은 하이퍼링크 대상: 절대 http, https, mailto 링크와 페이지 내 링크만 유지하며, 그 밖의 대상은 제거하고 링크 텍스트는 남깁니다: {count}개.",
+  "reasonHtmlListDepthClamped": "목록: Word의 9수준을 넘는 목록 중첩은 9수준으로 저장하며, 항목 텍스트와 순서는 유지합니다.",
+  "reasonHtmlNestedTableFlattened": "중첩 표: 표 셀 안의 표는 셀 텍스트로 평면화합니다: {count}개.",
+  "reasonHtmlScriptRemoved": "스크립트: script 요소를 제거했으며 실행하지 않았습니다: {count}개.",
+  "reasonHtmlStyleRemoved": "스타일 시트: style 요소를 제거했으며 CSS는 렌더링하지 않습니다: {count}개.",
+  "reasonHtmlTableMergedCells": "병합된 표 셀: 여러 행이나 열에 걸친 셀은 병합된 자리를 빈 셀로 저장합니다: {count}개.",
+  "reasonHtmlTemplateRemoved": "템플릿: template 요소를 인스턴스화하지 않고 제거했습니다: {count}개.",
+  "reasonHtmlThematicBreakOmitted": "가로줄: 가로줄은 제외합니다."
+}

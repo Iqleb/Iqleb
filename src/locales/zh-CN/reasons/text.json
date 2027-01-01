@@ -1,0 +1,13 @@
+{
+  "reasonTextControlRemoved": "other 控制字符 {codePoint}：{count} 处 {codePoint} 已移除，因为 XML 1.0 无法承载它。",
+  "reasonTextControlRemovedAtLine": "other 控制字符 {codePoint}：{count} 处 {codePoint} 已移除，因为 XML 1.0 无法承载它；首处位于第 {line} 行第 {column} 列。",
+  "reasonTextControlRemovedOnPage": "other 控制字符 {codePoint}：本页文本中的 {count} 处 {codePoint} 已移除，因为 XML 1.0 无法承载它。",
+  "reasonTextControlRemovedOnPages": "other 控制字符 {codePoint}：{pages} 页文本中的 {count} 处 {codePoint} 已移除（首处位于第 {page} 页），因为 XML 1.0 无法承载它。",
+  "reasonTextCarriageReturnReplaced": "other 控制字符 {codePoint}：{count} 处 {codePoint} 已替换为换行符。",
+  "reasonTextCarriageReturnReplacedAtLine": "other 控制字符 {codePoint}：{count} 处 {codePoint} 已替换为换行符；首处位于第 {line} 行第 {column} 列。",
+  "reasonTextCarriageReturnReplacedOnPage": "other 控制字符 {codePoint}：本页文本中的 {count} 处 {codePoint} 已替换为换行符。",
+  "reasonTextCarriageReturnReplacedOnPages": "other 控制字符 {codePoint}：{pages} 页文本中的 {count} 处 {codePoint} 已替换为换行符；首处位于第 {page} 页。",
+  "reasonTextHeadersFootersOmitted": "页眉和页脚：纯文本输出不包含页眉或页脚内容。",
+  "reasonTextDocumentFormattingFlattened": "文档格式：纯文本输出保留逻辑文本，但展平标题、段落版式、代码样式、表格、链接和方向元数据。",
+  "reasonContentLeftOut": "{name}：已省略 Iqleb 不读取的内容：{count}。"
+}

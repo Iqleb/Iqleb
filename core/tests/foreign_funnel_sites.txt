@@ -1,0 +1,114 @@
+1 | src/addon/convert.rs | convert_with_addon | only std::io::Error from the operating system (opening, reading or writing the copy of the checked output)
+1 | src/archive/pipeline.rs | write_failure | write_failure: a std::io::Error; the sentences the archive writers build are marked with ours_io, found by ours_text and tagged output-refused; the rest is operating-system text or a compression library's io::Error
+1 | src/audio/pipeline.rs | stage_failure | only std::io::Error from the operating system (opening, writing or flushing the output)
+4 | src/comic.rs | unpack | only std::io::Error from the operating system (opening, writing or flushing the output)
+1 | src/convert/admission.rs | next | only arrow::error::ArrowError from take_record_batch
+1 | src/convert/document_errors.rs | map_docx_read_error | only a message that is the operating system's descriptor-limit text, guarded by ends_with_out_of_descriptors
+1 | src/convert/document_errors.rs | map_epub_read_error | only a message that is the operating system's descriptor-limit text, guarded by ends_with_out_of_descriptors
+1 | src/convert/documents.rs | run_document_to_epub | only std::io::Error from the operating system (opening, writing or flushing the output)
+1 | src/convert/documents.rs | run_document_to_html | only std::io::Error from the operating system (opening, writing or flushing the output)
+1 | src/convert/documents.rs | run_document_to_markdown | only std::io::Error from the operating system (opening, writing or flushing the output)
+1 | src/convert/documents.rs | run_document_to_odt | only std::io::Error from the operating system (opening, writing or flushing the output)
+1 | src/convert/documents.rs | run_document_to_plain_text | only std::io::Error from the operating system (opening, writing or flushing the output)
+1 | src/convert/documents.rs | run_pdf_to_plain_text | only std::io::Error from the operating system (opening, writing or flushing the output)
+2 | src/convert/font.rs | convert_font_file | only std::io::Error from the operating system (opening, writing or flushing the output)
+2 | src/convert/image.rs | write_image | only std::io::Error from the operating system (opening, writing or flushing the output)
+3 | src/convert/model.rs | stage | only std::io::Error from the operating system (opening, writing or flushing the output)
+1 | src/convert/output_path.rs | output_len | only std::io::Error from the operating system (opening, writing or flushing the output); the name or directory refusals have their own Ours tags
+1 | src/convert/pdf_epub.rs | run_pdf_to_epub | only std::io::Error from the operating system (opening, writing or flushing the output)
+1 | src/convert/pdf_html.rs | run_pdf_to_html | only std::io::Error from the operating system (opening, writing or flushing the output)
+1 | src/convert/pdf_markdown.rs | run_pdf_to_markdown | only std::io::Error from the operating system (opening, writing or flushing the output)
+1 | src/convert/pdf_tables.rs | run_pdf_to_table | only std::io::Error from the operating system (opening, writing or flushing the output)
+1 | src/convert/pdf_tables.rs | write_workbook | only std::io::Error from the operating system (opening, writing or flushing the output)
+2 | src/convert/presentation.rs | convert_presentation_to_pdf | render_error: the String of RenderError::Output, built from a std::io::Error from the operating system (RenderError::OutputOwn, Iqleb's own words, is tagged output-refused); the other calls pass std::io::Error
+1 | src/convert/presentation.rs | render_error | render_error: the String of RenderError::Output, built from a std::io::Error from the operating system (RenderError::OutputOwn, Iqleb's own words, is tagged output-refused); the other calls pass std::io::Error
+1 | src/convert/split_plan.rs | count | only arrow::error::ArrowError from ArrayFormatter::try_new in Split::group_of
+1 | src/convert/stream.rs | stream_document | only std::io::Error from the operating system (opening, writing or flushing the output)
+1 | src/convert/stream.rs | stream_once | only std::io::Error from the operating system (opening, writing or flushing the output)
+1 | src/convert/subtitle.rs | convert_caption_file | only std::io::Error from the operating system (opening, writing or flushing the output)
+1 | src/convert/table_markdown.rs | convert_table_to_markdown | only std::io::Error from the operating system (opening, writing or flushing the output)
+2 | src/convert/table_markdown.rs | render | only std::io::Error from the operating system (opening, writing or flushing the output)
+1 | src/convert/table_markdown.rs | stage | only std::io::Error from the operating system (opening, writing or flushing the output)
+1 | src/convert/table_pdf.rs | convert_table_to_pdf | only std::io::Error from the operating system (opening, writing or flushing the output)
+1 | src/convert/temp_output.rs | publish_failure | only std::io::Error from the operating system (opening, writing or flushing the output)
+2 | src/error/constructors.rs | write_error | write_error's fallthrough after in_house_text and system_failure: an error value that is neither an in-house sentence (tagged output-refused) nor an operating-system text; callers hand it std::io::Error, zip, XlsxError or serde_json errors
+1 | src/error/ours_failure.rs | read_ours | read_ours and write_ours_message: only a message that is the operating system's descriptor-limit text, which keeps its input-open-file-limit path; every other message is tagged by the caller's Ours constructor
+1 | src/error/ours_failure.rs | write_ours_message | read_ours and write_ours_message: only a message that is the operating system's descriptor-limit text, which keeps its input-open-file-limit path; every other message is tagged by the caller's Ours constructor
+1 | src/fuzz.rs | archive_sevenz | cargo-fuzz shim compiled only under the `fuzzing` feature; the fuzzer reads only Ok or Err; the typed archive, font or video error is not shown to a user
+1 | src/fuzz/conversions.rs | font_collection_members | cargo-fuzz shim compiled only under the `fuzzing` feature; the fuzzer reads only Ok or Err; the typed archive, font or video error is not shown to a user
+1 | src/fuzz/conversions.rs | ps_remux | cargo-fuzz shim compiled only under the `fuzzing` feature; the fuzzer reads only Ok or Err; the typed archive, font or video error is not shown to a user
+1 | src/fuzz/conversions.rs | remux_bytes | cargo-fuzz shim compiled only under the `fuzzing` feature; the fuzzer reads only Ok or Err; the typed archive, font or video error is not shown to a user
+1 | src/fuzz/conversions.rs | ts_remux | cargo-fuzz shim compiled only under the `fuzzing` feature; the fuzzer reads only Ok or Err; the typed archive, font or video error is not shown to a user
+1 | src/image.rs | map_error | map_error's system text: the operating system's own failure text found by iqleb_image::os_failure_text
+2 | src/image_icon.rs | write_icon | only std::io::Error from the operating system (opening, writing or flushing the output)
+1 | src/image_pdf.rs | map_io | std::io::Error from the operating system, including the one a failed output sink recorded (SinkFailed)
+2 | src/image_pdf.rs | write_pdf_with | std::io::Error from the operating system, including the one a failed output sink recorded (SinkFailed)
+1 | src/nested/flatten.rs | compacted | only arrow::error::ArrowError from take_record_batch
+1 | src/read/arrow_ipc/errors.rs | library_refusal | only an arrow::error::ArrowError::IoError whose source is an operating-system error
+2 | src/read/avro/batches.rs | next | only arrow::error::ArrowError from the Arrow JSON decoder (build_decoder and flush)
+2 | src/read/avro/errors.rs | read_error | only apache_avro::Error; an io::Error with Iqleb's text inside it is tagged avro-refused by in_house_io_text first
+1 | src/read/csv/reader.rs | decode_range | only arrow::error::ArrowError from the CSV reader builder
+1 | src/read/csv/strict_text.rs | strict_text | only arrow::error::ArrowError from RecordBatch::try_new
+1 | src/read/dbf.rs | next | only arrow::error::ArrowError from RecordBatch::try_new
+1 | src/read/dimensions/fault.rs | into_read_error | PartFault::Damaged and PartFault::Refused: the zip library's and the operating system's text (Rejected and Over are Iqleb's own words and are tagged read-refused and workbook-over-limit)
+2 | src/read/dimensions/ods.rs | ods_content_present | std::io::Error from opening the file and zip::result::ZipError
+2 | src/read/dimensions/ods.rs | streamed | std::io::Error from opening the file and zip::result::ZipError
+1 | src/read/encoding/read_errors.rs | csv_read_error | csv_read_error: the message of an arrow csv error not matched by any earlier arm
+3 | src/read/excel.rs | calamine_failure | only calamine::Error (the operating-system case is checked by is_operating_system_error first)
+1 | src/read/excel.rs | sheet_range | only calamine::Error (the operating-system case is checked by is_operating_system_error first)
+5 | src/read/excel/utf8_parts.rs | copy_parts | zip::result::ZipError and std::io::Error that is not a SafetyError (a SafetyError is tagged workbook-damaged or, for SafetyCode::Io, foreign)
+1 | src/read/excel/utf8_parts.rs | probe | zip::result::ZipError and std::io::Error that is not a SafetyError (a SafetyError is tagged workbook-damaged or, for SafetyCode::Io, foreign)
+1 | src/read/excel/utf8_parts.rs | refusal | zip::result::ZipError and std::io::Error that is not a SafetyError (a SafetyError is tagged workbook-damaged or, for SafetyCode::Io, foreign)
+1 | src/read/excel/xls/source.rs | scan | only std::io::Error from the operating system (opening the workbook, reading its length or reading it)
+1 | src/read/excel/xlsx_stream.rs | walk_part | only zip::result::ZipError other than FileNotFound
+1 | src/read/excel/xlsx_stream/parts.rs | read_shared_strings | only zip::result::ZipError other than FileNotFound
+1 | src/read/excel/xlsx_stream/parts.rs | read_styles | only zip::result::ZipError other than FileNotFound
+1 | src/read/geodata/geopackage.rs | convert | only arrow::error::ArrowError from RecordBatch::try_new
+1 | src/read/geodata/mod.rs | open | only arrow::error::ArrowError from the geodata table's batches
+1 | src/read/geodata/shapefile.rs | build | only arrow::error::ArrowError from RecordBatch::try_new
+1 | src/read/html_tables.rs | next | only arrow::error::ArrowError from RecordBatch::try_new
+1 | src/read/json/array_blocks.rs | next | only arrow::error::ArrowError from concat_batches
+1 | src/read/jsonl/arrow_stream.rs | read_error | only an arrow::error::ArrowError message from the Arrow JSON reader that names no column
+1 | src/read/orc/errors.rs | orc_error | only orc_rust::error::OrcError that is not a damage kind
+2 | src/read/parquet.rs | open_with | only parquet::errors::ParquetError and arrow::error::ArrowError from the Parquet reader
+1 | src/read/parquet/errors.rs | page_error | only parquet::errors::ParquetError not classified by an earlier arm
+1 | src/read/parquet/stats.rs | scan_file | only parquet::errors::ParquetError from the statistics scan
+1 | src/read/people/stream.rs | next | only arrow::error::ArrowError from the table builder
+1 | src/read/sqlite/connection.rs | connect | only std::io::Error from canonicalising the path (Windows builds)
+1 | src/read/sqlite/errors.rs | read_error | only rusqlite::Error not classified as descriptor, environment or damage
+1 | src/read/stata/batches.rs | batch | only arrow::error::ArrowError from RecordBatch::try_new
+2 | src/read/xml_records/events.rs | next | only quick_xml errors (reader events, declared encoding, character references, attributes)
+1 | src/read/xml_records/events.rs | resolve | only quick_xml errors (reader events, declared encoding, character references, attributes)
+2 | src/read/xml_records/events.rs | start | only quick_xml errors (reader events, declared encoding, character references, attributes)
+1 | src/read/xml_records/mod.rs | batch | only arrow::error::ArrowError from the table builder
+1 | src/read/xpt/batches.rs | batch | only arrow::error::ArrowError from RecordBatch::try_new
+1 | src/shared_archive.rs | open_archive | only the zip library's error from opening the archive, after a plain File::open succeeded
+1 | src/shared_archive.rs | reporting_failed_reads | only std::io::Error from the operating system (reconstructed from the raw OS error code recorded on a failed SharedFile read)
+2 | src/table_pdf.rs | write | only std::io::Error from the operating system (opening, writing or flushing the output)
+3 | src/table_pdf/values.rs | read | only std::io::Error from the operating system (opening, writing or flushing the output)
+1 | src/video/pipeline.rs | stage_failure | only std::io::Error from the operating system (opening, writing or flushing the output)
+1 | src/write/binary_json.rs | write | only std::io::Error from the operating system (opening, writing or flushing the output)
+3 | src/write/csv/batch.rs | write_failure | only arrow::error::ArrowError (its CsvError text, the io source of an IoError, or another variant) and std::io::Error from the operating system
+1 | src/write/csv/batch.rs | write_to | only arrow::error::ArrowError (its CsvError text, the io source of an IoError, or another variant) and std::io::Error from the operating system
+1 | src/write/geodata/geojson.rs | write | only serde_json::Error from writing a feature
+2 | src/write/geodata/kml.rs | write_kmz | only zip::result::ZipError from the KMZ archive
+1 | src/write/geodata/mod.rs | io | only std::io::Error from the operating system (opening, writing or flushing the output)
+2 | src/write/json.rs | write_array_to | only std::io::Error from the operating system or the output compressor
+1 | src/write/json/rows.rs | write_record | only serde_json::Error from serializing a Value into a memory buffer
+1 | src/write/json/sharing.rs | emit | only std::io::Error from the operating system or the output compressor
+1 | src/write/json/sharing.rs | write_pieces | only std::io::Error from the operating system or the output compressor
+1 | src/write/ods.rs | failed | zip::result::ZipError and the first std::io::Error recorded by the output sink (FirstFailure)
+1 | src/write/ods.rs | write_package | zip::result::ZipError and the first std::io::Error recorded by the output sink (FirstFailure)
+1 | src/write/ods.rs | write_to | zip::result::ZipError and the first std::io::Error recorded by the output sink (FirstFailure)
+1 | src/write/ods/sheets.rs | write_package | zip::result::ZipError and the first std::io::Error recorded by the output sink (FirstFailure)
+1 | src/write/ods/sheets.rs | write_text_sheets | zip::result::ZipError and the first std::io::Error recorded by the output sink (FirstFailure)
+1 | src/write/text.rs | flush | std::io::Error from the operating system and the xz library's error text from liblzma
+8 | src/write/text.rs | write | std::io::Error from the operating system and the xz library's error text from liblzma
+1 | src/write/text.rs | write_to_full_device | std::io::Error from the operating system and the xz library's error text from liblzma
+1 | src/write/xlsx.rs | saved_or_failed | rust_xlsxwriter::XlsxError and std::io::Error from the operating system
+3 | src/write/xlsx.rs | write_workbook | rust_xlsxwriter::XlsxError, arrow::error::ArrowError from building the text of the split column, and std::io::Error from the operating system
+2 | src/write/xlsx/cells.rs | write_row | only rust_xlsxwriter::XlsxError from writing a cell
+1 | src/write/xlsx/parts.rs | add | only rust_xlsxwriter::XlsxError; the sheet limit is tagged split-too-many-sheets before the call
+1 | src/write/xlsx/parts.rs | finish | only rust_xlsxwriter::XlsxError from naming a sheet
+1 | src/write/xlsx/parts.rs | next_row | only rust_xlsxwriter::XlsxError from finding a sheet by its index
+2 | src/write/xlsx_sheets.rs | write_workbook | rust_xlsxwriter::XlsxError, csv::Error from re-reading the staged text, and std::io::Error from the operating system

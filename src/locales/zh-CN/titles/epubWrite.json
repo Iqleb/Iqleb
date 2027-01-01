@@ -1,0 +1,13 @@
+{
+  "reasonTitleEpubWriteControlRemoved": "已移除控制字符",
+  "reasonTitleEpubWriteFixedPagesOmitted": "已略去页面布局",
+  "reasonTitleEpubWriteHeadersFootersOmitted": "已略去页眉和页脚",
+  "reasonTitleEpubWriteImageEmpty": "已略去空图片",
+  "reasonTitleEpubWriteImageMismatched": "已略去损坏的图片",
+  "reasonTitleEpubWriteImageOmitted": "已略去图片",
+  "reasonTitleEpubWriteImageTransformOmitted": "已略去图片翻转和旋转",
+  "reasonTitleEpubWriteInlineImageOmitted": "内联图片写为文本",
+  "reasonTitleEpubWriteLinkInert": "不安全链接写为文本",
+  "reasonTitleEpubWriteTextStyleOmitted": "已略去字体、字号和颜色",
+  "reasonTitleEpubWriteListMarkerChanged": "列表标记已变为编号"
+}

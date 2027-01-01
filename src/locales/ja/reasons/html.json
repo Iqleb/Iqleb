@@ -1,0 +1,22 @@
+{
+  "reasonHtmlAttributeDropped": "大きすぎる属性: 読み込みの上限を超える属性を除外しました: {count}。",
+  "reasonHtmlBlockQuoteFlattened": "引用ブロック: 引用ブロックの構造は再現されません。引用文は読み順どおりに保持します。",
+  "reasonHtmlCodeBlockNormalized": "整形済みブロック: 正規モデルはコードスパンのみ対応のため、整形済みブロックはコード書式の1段落にします。",
+  "reasonHtmlDefinitionListFlattened": "定義リスト: 定義リストの構造は再現されません。用語は太字にし、説明は読み順どおりに続けます。",
+  "reasonHtmlEmbeddedContentRemoved": "埋め込みコンテンツ: フレーム、オブジェクト、embed、アプレット、canvas、音声、映像、ベクターグラフィックを除去し、何も読み込んでいません: {count}。",
+  "reasonHtmlEncodingAssumed": "文字コード: ページに文字コードの宣言がなく有効なUTF-8でもないため、{encoding}として読み込みました。",
+  "reasonHtmlEquationLinear": "数式: 数式はa/b、x^2、√(x)のような1行のテキストとして読み込み、レイアウトは再現しません: {count}。",
+  "reasonHtmlEventAttributeRemoved": "イベント属性: イベントハンドラー属性を除去し、実行していません: {count}。",
+  "reasonHtmlFormFlattened": "フォーム: フォームと入力部品を除去し、テキストは保持しました: {count}。",
+  "reasonHtmlFormattingPlain": "文字書式: 取り消し線、下付き、上付きは再現されません。テキストは通常の書式で保持します。",
+  "reasonHtmlImageDropped": "画像: 読み込むのは埋め込まれたPNGとJPEGのdata画像だけです。ほかの画像は除外し、何も取得していません: {count}。",
+  "reasonHtmlInvalidBytesReplaced": "無効なバイト: {encoding}として無効なバイトをU+FFFDに置き換えました: {count}。",
+  "reasonHtmlLinkNotInert": "安全でないリンク先: 保持するのは絶対指定のhttp、https、mailtoリンクとページ内リンクだけです。ほかのリンク先は除外し、リンクの文字列は残ります: {count}。",
+  "reasonHtmlListDepthClamped": "リスト: Wordの9レベルを超える入れ子はレベル9で書き込みます。項目の文字列と順序は保持します。",
+  "reasonHtmlNestedTableFlattened": "入れ子のテーブル: セル内のテーブルはセルのテキストに展開します: {count}。",
+  "reasonHtmlScriptRemoved": "スクリプト: スクリプト要素を除去し、実行していません: {count}。",
+  "reasonHtmlStyleRemoved": "スタイルシート: style要素を除去し、CSSは適用していません: {count}。",
+  "reasonHtmlTableMergedCells": "結合セル: 行や列をまたぐセルは、またいだ位置を空のセルにして書き込みます: {count}。",
+  "reasonHtmlTemplateRemoved": "テンプレート: template要素は展開せずに除去しました: {count}。",
+  "reasonHtmlThematicBreakOmitted": "区切り線: 区切り線は除外します。"
+}

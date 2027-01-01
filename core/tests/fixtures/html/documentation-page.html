@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Widget API reference</title></head>
+<body>
+<h1 id="top">Widget API</h1>
+<p>Create a widget with <code>Widget::new</code>; see <a href="#options">Options</a>.</p>
+<h2 id="install">Installation</h2>
+<ol>
+<li>Add the crate to <code>Cargo.toml</code>.</li>
+<li>Run the build:
+<ol><li>Press <kbd>Ctrl</kbd>+<kbd>B</kbd>.</li><li>Wait for it to finish.</li></ol></li>
+<li>Import it.</li>
+</ol>
+<pre><code>use widget::Widget;
+
+fn main() {
+    let w = Widget::new(3);
+    println!("{}", w.size());
+}
+</code></pre>
+<h2 id="options">Options</h2>
+<table>
+<caption>Constructor options</caption>
+<thead><tr><th>Name</th><th>Type</th><th>Default</th></tr></thead>
+<tbody>
+<tr><td><code>size</code></td><td>integer</td><td>1</td></tr>
+<tr><td><code>label</code></td><td>string</td><td>(none)</td></tr>
+<tr><td colspan="2">All other options</td><td>see below<sup><a href="#note1">1</a></sup></td></tr>
+</tbody>
+</table>
+<h2>Terms</h2>
+<dl><dt>Widget</dt><dd>A small configurable object.</dd><dt>Size</dt><dd>The number of cells.</dd></dl>
+<h3 id="note1">Notes</h3>
+<p><sup>1</sup> Defaults may change between <del>minor</del> major versions. H<sub>2</sub>O is not a widget.</p>
+<hr>
+<p>Last updated 2026-10-20.</p>
+</body>
+</html>

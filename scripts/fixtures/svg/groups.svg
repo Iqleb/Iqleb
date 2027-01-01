@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="120">
+  <defs>
+    <linearGradient id="g" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="60" y2="0"><stop offset="0" stop-color="#e03131"/><stop offset="1" stop-color="#1c7ed6"/></linearGradient>
+    <clipPath id="c"><path d="M10 10 L120 10 L60 90 Z"/></clipPath>
+  </defs>
+  <g transform="translate(10 10) rotate(8)" opacity="0.6">
+    <rect width="60" height="40" fill="url(#g)"/>
+    <circle cx="50" cy="30" r="18" fill="#2f9e44"/>
+  </g>
+  <g transform="translate(90 20) scale(1.2 0.8)">
+    <g opacity="0.5"><rect width="50" height="50" fill="url(#g)" stroke="#000" stroke-width="3" stroke-dasharray="6 3"/></g>
+  </g>
+  <rect x="10" y="70" width="70" height="40" fill="#fab005"/>
+  <rect x="40" y="80" width="70" height="30" fill="#4c6ef5" style="mix-blend-mode:multiply"/>
+  <g transform="translate(90 70) scale(0.4)"><g clip-path="url(#c)"><rect width="140" height="100" fill="url(#g)"/></g></g>
+</svg>

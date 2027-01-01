@@ -1,0 +1,164 @@
+name: Benchmark Rust job
+
+on:
+  workflow_call:
+    inputs:
+      label:
+        type: string
+        required: true
+      runner:
+        type: string
+        required: true
+      revision:
+        type: string
+        required: true
+      scope:
+        type: string
+        required: true
+      toolchain:
+        type: string
+        required: true
+      reclaim:
+        type: boolean
+        required: true
+      cache:
+        type: string
+        required: true
+      cache_key:
+        type: string
+        default: ""
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+  CARGO_INCREMENTAL: "0"
+
+jobs:
+  measure:
+    name: ${{ inputs.label }}
+    runs-on: ${{ fromJSON(inputs.runner) }}
+    timeout-minutes: 120
+    defaults:
+      run:
+        shell: bash
+    env:
+      SCOPE: ${{ inputs.scope }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ inputs.revision }}
+          persist-credentials: false
+
+      - name: Record the machine and free disk
+        run: |
+          echo "cpus=$(nproc)"
+          if [ -r /proc/meminfo ]; then grep MemTotal /proc/meminfo; fi
+          df -h .
+
+      - name: Reclaim disk
+        if: inputs.reclaim && runner.os == 'Linux' && runner.environment == 'github-hosted'
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL
+          sudo docker image prune --all --force
+          df -h .
+
+      - name: Use a disposable target directory
+        if: inputs.cache == 'none'
+        env:
+          LABEL: ${{ inputs.label }}
+        run: echo "CARGO_TARGET_DIR=$RUNNER_TEMP/target-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-$LABEL" >> "$GITHUB_ENV"
+
+      - uses: ./.github/actions/setup-rust
+        with:
+          toolchain: ${{ inputs.toolchain }}
+          cache: "false"
+          tauri-deps: ${{ runner.environment == 'github-hosted' }}
+
+      - name: Install strace
+        if: runner.os == 'Linux'
+        run: sudo apt-get install -y strace
+
+      - name: Cache restore and upload
+        id: cache
+        if: inputs.cache != 'none'
+        uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          shared-key: ${{ inputs.cache_key }}
+          save-if: ${{ inputs.cache == 'save' }}
+          cache-on-failure: "true"
+
+      - name: Prove no workspace artefact came from another revision
+        env:
+          CACHE: ${{ inputs.cache }}
+          CACHE_HIT: ${{ steps.cache.outputs.cache-hit }}
+        run: |
+          set -eu
+          echo "cache=$CACHE exact-hit=${CACHE_HIT:-none}" | tee -a "$GITHUB_STEP_SUMMARY"
+          target="${CARGO_TARGET_DIR:-target}"
+          if [ "$CACHE" = restore ] && [ ! -d "$target" ]; then
+            echo "::error::the warm job restored nothing from the cold job's cache"
+            exit 1
+          fi
+          if [ -d "$target" ]; then
+            stale=$(find "$target" \( -name '*iqleb*' -o -name '*xtask*' \) -print)
+            if [ -n "$stale" ]; then
+              echo "::error::workspace artefacts present before the build"
+              echo "$stale" | head -20
+              exit 1
+            fi
+          fi
+
+      - name: Time the linker
+        if: runner.os == 'Linux'
+        run: |
+          set -eu
+          log="$RUNNER_TEMP/link-seconds.log"
+          wrapper="$RUNNER_TEMP/timed-cc"
+          : > "$log"
+          # shellcheck disable=SC2016
+          printf '#!/bin/sh\nstart=$(date +%%s.%%N)\ncc "$@"\nstatus=$?\necho "$(date +%%s.%%N) $start" >> "%s"\nexit $status\n' "$log" > "$wrapper"
+          chmod +x "$wrapper"
+          host=$(rustc -vV | sed -n 's/^host: //p' | tr 'a-z-' 'A-Z_')
+          echo "CARGO_TARGET_${host}_LINKER=$wrapper" >> "$GITHUB_ENV"
+
+      - name: Compile and link
+        run: |
+          # shellcheck disable=SC2086
+          cargo test $SCOPE --locked --no-run --timings
+
+      - name: List the test inventory
+        env:
+          REVISION: ${{ inputs.revision }}
+        run: |
+          set -euo pipefail
+          # shellcheck disable=SC2086
+          cargo test $SCOPE --locked -- --list | tr -d '\r' | grep -E ': (test|benchmark)$' | sort > names.txt
+          mkdir -p inventory
+          echo "$REVISION $RUNNER_OS $(sha256sum names.txt | cut -d' ' -f1) $(wc -l < names.txt)" | tee inventory/inventory.txt
+
+      - name: Test
+        run: |
+          # shellcheck disable=SC2086
+          cargo test $SCOPE --locked
+
+      - name: Record link time, disk and target size
+        if: always()
+        run: |
+          if [ -f "$RUNNER_TEMP/link-seconds.log" ]; then
+            awk '{ total += $1 - $2 } END { printf "linker calls=%d summed seconds=%.0f\n", NR, total }' "$RUNNER_TEMP/link-seconds.log" | tee -a "$GITHUB_STEP_SUMMARY"
+          fi
+          du -sh "${CARGO_TARGET_DIR:-target}" || true
+          df -h .
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always() && hashFiles('inventory/inventory.txt') != ''
+        with:
+          name: inventory-${{ inputs.label }}
+          path: inventory/inventory.txt
+          retention-days: 1
+
+      - name: Delete the disposable target
+        if: always() && inputs.cache == 'none'
+        run: rm -rf "${CARGO_TARGET_DIR:?}"

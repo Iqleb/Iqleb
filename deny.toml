@@ -1,0 +1,243 @@
+# cargo-deny configuration — the supply-chain gate for Iqleb's Rust
+# dependency tree. Run it with `cargo xtask deny` (which shells out to
+# `cargo deny check`); see CONTRIBUTING.md. Four checks run: security
+# advisories, license policy, banned / duplicate crates, and crate sources.
+#
+# Iqleb is an offline file converter (see the README's "What this is not"):
+# its own code contains no networking, so every crate below is a build-,
+# parse-, or UI-time dependency and the surface stays small. That lets the
+# policy be strict — permissive licenses only, unknown registries denied —
+# without a pile of exceptions.
+
+[graph]
+# Also check the dependencies behind the workspace crates' optional features
+# (ts-rs and termcolor via the ts-export features), so an advisory or license
+# problem there is caught.
+all-features = true
+# The five desktop targets Iqleb builds for, the same list as TARGETS in
+# xtask/src/third_party_notices/graph.rs. The network-crate bans below are
+# judged on these graphs only; see docs/engineering/dependency-policy.md.
+targets = [
+    "x86_64-pc-windows-msvc",
+    "aarch64-pc-windows-msvc",
+    "x86_64-unknown-linux-gnu",
+    "x86_64-apple-darwin",
+    "aarch64-apple-darwin",
+]
+
+[advisories]
+# The RustSec advisory database (cargo-deny's default source).
+db-urls = ["https://github.com/rustsec/advisory-db"]
+# A crate version yanked from crates.io is a hard failure — it's usually
+# yanked for a reason (broken build, security issue). Security
+# *vulnerabilities* are always a hard failure too, across the whole graph;
+# that isn't a setting, it's cargo-deny's default and we don't relax it.
+yanked = "deny"
+# Unmaintained-crate scope. "workspace" flags an unmaintained crate only when
+# it's a direct dependency of one of our own crates — something we chose and
+# could swap out. It deliberately does NOT chase unmaintained advisories
+# buried in our frameworks' trees: the Tauri Linux webview stack drags in the
+# whole gtk-rs GTK3 binding set, urlpattern → the rust-unic crates, plus
+# paste and proc-macro-error, all long-unmaintained upstream with no upgrade
+# available. Those aren't Iqleb's to fix (they clear when Tauri/calamine
+# modernize), and failing on them every run would just train everyone to
+# ignore the tool. Vulnerabilities in those same crates still fail — only the
+# "unmaintained" signal is scoped.
+unmaintained = "workspace"
+# `unsound` advisories — memory-/thread-safety findings RustSec files without
+# a CVSS vector — fail the check wherever they sit in the graph. This setting
+# exists because RUSTSEC-2026-0221 once sat in the tree while the check
+# reported green. Since 0.19, cargo-deny's default scope is
+# "workspace", which fails only direct dependencies of our own crates and
+# lets a transitive one pass (EmbarkStudios/cargo-deny#826). Releases before
+# 0.19 reject this key, so run the version CONTRIBUTING.md pins. An unsound
+# finding that can't be acted on yet goes in `ignore` with a written reason,
+# same as any other.
+unsound = "all"
+# An `ignore` entry that matches no crate fails the check instead of
+# warning, so a changed default that stops reporting an accepted advisory
+# can't pass silently. When an advisory leaves the graph, delete its entry.
+unused-ignored-advisory = "deny"
+# Advisories consciously accepted (a real finding we can't act on yet) go
+# here, each with a comment and a tracking link. Keep this as short as
+# possible.
+ignore = [
+    # Unsoundness in gtk-rs's glib 0.18 Iterator/DoubleEndedIterator impls for
+    # VariantStrIter: a NULL-pointer deref from passing an out-argument by
+    # immutable reference. Fixed in glib 0.20, but glib is pinned by the
+    # gtk-rs 0.18 series (atk/gdk/gtk release in lockstep with it) and is
+    # reached here transitively on Linux only, through
+    # tauri -> muda/tao -> gtk -> atk -> glib. Iqleb never calls
+    # VariantStrIter itself, and no manifest this project owns names glib.
+    # Verified 2026-08-15: `cargo update -p glib`, and the same for atk, gtk,
+    # tao, muda and tauri, each resolve 0 packages — no released
+    # tauri/muda/tao carries the gtk-rs 0.20 series yet. Revisited 2026-11-15
+    # from the upstream dev manifests: tauri 2.12.5, muda 0.21.2, tao 0.37.2
+    # and wry 0.57.2 still name gtk 0.18, so the ignore stands. Revisit by
+    # 2027-02-15, or sooner if tauri, muda, tao or wry releases with a gtk-rs
+    # 0.20 series, muda's gtk4 backend becomes selectable by tauri, or
+    # Dependabot proposes such a bump.
+    # https://rustsec.org/advisories/RUSTSEC-2024-0429
+    "RUSTSEC-2024-0429",
+    # chrono is unmaintained (informational; no affected function, no patched
+    # version). Reported because iqleb-core
+    # names chrono directly; arrow-array, arrow-arith, arrow-cast, arrow-csv,
+    # arrow-json, parquet, calamine, rust_xlsxwriter, chrono-tz and the
+    # orc-rust fork need it too, and it is not optional in any arrow-array
+    # 59.x or 60.x. Finding of 2026-11-19: no vulnerability or unsound
+    # advisory matches 0.4.45 (RUSTSEC-2020-0159 is patched in >=0.4.20), and
+    # neither Iqleb nor those crates call chrono's clock or local-time-zone
+    # code; the uses are calendar arithmetic, parsing and formatting of values
+    # read from files. This entry covers only this advisory: a vulnerability
+    # filed against chrono still fails. Revisit by 2027-03-31; recorded in
+    # docs/engineering/dependency-policy.md.
+    # https://rustsec.org/advisories/RUSTSEC-2026-0543
+    "RUSTSEC-2026-0543",
+]
+
+[licenses]
+# Allowlist model: a crate passes only if its SPDX expression is satisfiable
+# from this list. Everything Iqleb ships today is permissive or weak
+# (file-level) copyleft. A dependency under anything stronger is a deliberate
+# choice, so it should fail here and force that conversation rather than slip
+# in unnoticed.
+allow = [
+    "MIT",
+    "MIT-0",
+    "Apache-2.0",
+    "Apache-2.0 WITH LLVM-exception",
+    "BSD-2-Clause",
+    "BSD-3-Clause",
+    "Zlib",
+    "0BSD",
+    "BSL-1.0",
+    "Unicode-3.0", # the ICU / unicode-* crates pulled in via Arrow and Tauri
+    "CC0-1.0",     # tiny-keccak, a public-domain dedication reached only through the const-random-macro proc-macro
+    "Unlicense",
+    "MPL-2.0",     # file-level copyleft; shipped: symphonia-core, -bundle-mp3, -codec-vorbis, -common, -metadata and option-ext
+]
+# cargo-deny's default. A crate whose license text matches a known license
+# below this confidence is treated as unlicensed and fails the check.
+confidence-threshold = 0.8
+unused-allowed-license = "deny"
+# Per-crate license exceptions (a license allowed for one named crate only)
+# would go here. None needed today.
+exceptions = []
+
+[bans]
+# Duplicate versions of the same crate bloat both the build graph and the
+# shipped binary. Warn rather than deny: a shared transitive dependency
+# lagging a version behind is common and not worth blocking a build over, but
+# it stays visible in the report so the count can be driven down over time
+# (Dependabot helps here).
+multiple-versions = "warn"
+# Wildcard (`*`) version requirements are still allowed, for one reason:
+# `iqleb-core`, which is to be published, depends on the `orc-rust`
+# fork by git revision, and cargo-deny counts a git dependency without a
+# `version` as a wildcard. The workspace path dependencies already carry
+# `version = "=<workspace version>"`. Set this to "deny" in the change that
+# replaces the git dependency with the published `iqleb-orc-rust`; see
+# "Publishing the library crates" in docs/engineering/releases.md.
+wildcards = "allow"
+std-replacements = { level = "deny" }
+# Crates the dependency audit replaced on purpose, the network crates banned
+# on the desktop targets (reason starts "network:") and the named exceptions
+# to them (a `wrappers` entry); see docs/engineering/dependency-policy.md.
+deny = [
+    { crate = "thrift", reason = "replaced by Iqleb-owned Parquet wire types" },
+    { crate = "xz2", reason = "unmaintained; use liblzma" },
+    { crate = "lzma-sys", reason = "unmaintained; use liblzma-sys via liblzma" },
+
+    { crate = "reqwest", reason = "network: HTTP client" },
+    { crate = "hyper", reason = "network: HTTP client and server" },
+    { crate = "hyper-util", reason = "network: HTTP client and server" },
+    { crate = "h2", reason = "network: HTTP/2" },
+    { crate = "h3", reason = "network: HTTP/3" },
+    { crate = "ureq", reason = "network: HTTP client" },
+    { crate = "attohttpc", reason = "network: HTTP client" },
+    { crate = "isahc", reason = "network: HTTP client" },
+    { crate = "surf", reason = "network: HTTP client" },
+    { crate = "minreq", reason = "network: HTTP client" },
+    { crate = "curl", reason = "network: HTTP client" },
+    { crate = "curl-sys", reason = "network: HTTP client" },
+    { crate = "tiny_http", reason = "network: HTTP server" },
+    { crate = "axum", reason = "network: HTTP server" },
+    { crate = "warp", reason = "network: HTTP server" },
+    { crate = "actix-web", reason = "network: HTTP server" },
+    { crate = "rouille", reason = "network: HTTP server" },
+    { crate = "tonic", reason = "network: gRPC" },
+    { crate = "tungstenite", reason = "network: WebSocket" },
+    { crate = "tokio-tungstenite", reason = "network: WebSocket" },
+    { crate = "quinn", reason = "network: QUIC" },
+    { crate = "quinn-proto", reason = "network: QUIC" },
+    { crate = "libp2p", reason = "network: peer-to-peer stack" },
+    { crate = "rustls", reason = "network: TLS stack" },
+    { crate = "rustls-webpki", reason = "network: TLS certificate verification" },
+    { crate = "rustls-native-certs", reason = "network: TLS root certificates" },
+    { crate = "tokio-rustls", reason = "network: TLS stack" },
+    { crate = "native-tls", reason = "network: TLS stack" },
+    { crate = "tokio-native-tls", reason = "network: TLS stack" },
+    { crate = "openssl", reason = "network: TLS stack" },
+    { crate = "openssl-sys", reason = "network: TLS stack" },
+    { crate = "schannel", reason = "network: Windows TLS binding" },
+    { crate = "security-framework", reason = "network: macOS TLS binding" },
+    { crate = "security-framework-sys", reason = "network: macOS TLS binding" },
+    { crate = "hickory-resolver", reason = "network: DNS resolver" },
+    { crate = "hickory-client", reason = "network: DNS client" },
+    { crate = "hickory-server", reason = "network: DNS server" },
+    { crate = "async-tungstenite", reason = "network: WebSocket" },
+    { crate = "soketto", reason = "network: WebSocket" },
+    { crate = "fastwebsockets", reason = "network: WebSocket" },
+    { crate = "hickory-proto", reason = "network: DNS protocol" },
+    { crate = "trust-dns-resolver", reason = "network: DNS resolver" },
+    { crate = "trust-dns-proto", reason = "network: DNS protocol" },
+    { crate = "c-ares", reason = "network: DNS resolver" },
+    { crate = "dns-lookup", reason = "network: DNS resolver" },
+    { crate = "mio", reason = "network: socket event loop" },
+    { crate = "socket2", reason = "network: socket crate" },
+    { crate = "net2", reason = "network: socket crate" },
+    { crate = "async-std", reason = "network: async runtime with sockets" },
+    { crate = "smol", reason = "network: async runtime with sockets" },
+    { crate = "async-net", reason = "network: async sockets" },
+    { crate = "tauri-plugin-http", reason = "network: Tauri HTTP client plugin" },
+    { crate = "tauri-plugin-updater", reason = "network: Tauri updater" },
+    { crate = "tauri-plugin-websocket", reason = "network: Tauri WebSocket plugin" },
+    { crate = "tokio", wrappers = ["tauri"], reason = "iqleb-app, all five targets: tauri's async command runtime; the net feature stays denied below, so tokio opens no socket" },
+    { crate = "zbus", wrappers = ["tauri-plugin-opener"], reason = "iqleb-app, Linux only: tauri-plugin-opener reaches the desktop's D-Bus file-manager service over a local session-bus socket" },
+    { crate = "async-io", wrappers = ["zbus", "async-process", "async-signal"], reason = "iqleb-app, Linux only: zbus's local D-Bus executor" },
+    { crate = "async-process", wrappers = ["zbus"], reason = "iqleb-app, Linux only: zbus's local D-Bus executor" },
+    { crate = "polling", wrappers = ["async-io"], reason = "iqleb-app, Linux only: async-io's local event poller" },
+    { crate = "dbus", wrappers = ["tao"], reason = "iqleb-app, Linux only: tao's libdbus binding for the local desktop session bus" },
+    { crate = "soup3", wrappers = ["webkit2gtk", "wry"], reason = "iqleb-app, Linux only: WebKitGTK's libsoup binding, used for the app's own tauri:// asset scheme" },
+    { crate = "soup3-sys", wrappers = ["soup3", "webkit2gtk-sys"], reason = "iqleb-app, Linux only: raw libsoup bindings behind soup3" },
+]
+
+[[bans.features]]
+crate = "tokio"
+deny = ["net"]
+
+[[bans.features]]
+crate = "zstd"
+deny = ["experimental", "zstdmt"]
+
+[[bans.features]]
+crate = "zstd-safe"
+deny = ["experimental", "seekable", "zstdmt"]
+
+[[bans.features]]
+crate = "zstd-sys"
+deny = ["experimental", "seekable", "zstdmt"]
+
+[sources]
+# crates.io only. A dependency from an unknown registry or a bare git URL is
+# a classic vector for a typosquatted or backdoored crate, so both are hard
+# failures.
+unknown-registry = "deny"
+unknown-git = "deny"
+allow-registry = ["https://github.com/rust-lang/crates.io-index"]
+# Arrow-59-compatible ORC reader fork and SVG reader fork; Cargo.toml pins the
+# reviewed commit of each.
+allow-git = [
+    "https://github.com/ahed-jneed/orc-rust",
+    "https://github.com/ahed-jneed/resvg",
+]

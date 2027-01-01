@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:document xmlns:wpc="http://schemas.microsoft.com/office/word/2010/wordprocessingCanvas"
+            xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+            xmlns:o="urn:schemas-microsoft-com:office:office"
+            xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"
+            xmlns:m="http://schemas.openxmlformats.org/officeDocument/2006/math"
+            xmlns:v="urn:schemas-microsoft-com:vml"
+            xmlns:w10="urn:schemas-microsoft-com:office:word"
+            xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"
+            xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml"
+            xmlns:w15="http://schemas.microsoft.com/office/word/2012/wordml"
+            xmlns:w16se="http://schemas.microsoft.com/office/word/2015/wordml/symex"
+            xmlns:wne="http://schemas.microsoft.com/office/word/2006/wordml"
+            mc:Ignorable="w14 w15 w16se">
+  <w:body>
+    <w:p w14:paraId="3C1F0A01" w14:textId="3C1F0A01" w:rsidR="00D2471B" w:rsidRDefault="00D2471B">
+      <w:r><w:t xml:space="preserve">Call 555</w:t></w:r>
+      <w:r><w:noBreakHyphen/><w:t xml:space="preserve">1234 for details.</w:t></w:r>
+    </w:p>
+    <w:p w14:paraId="3C1F0A02" w14:textId="3C1F0A02" w:rsidR="00D2471B" w:rsidRDefault="00D2471B">
+      <w:r><w:t xml:space="preserve">Status: </w:t></w:r>
+      <w:r><w:rPr><w:rFonts w:ascii="Wingdings" w:hAnsi="Wingdings"/></w:rPr><w:sym w:font="Wingdings" w:char="F0FC"/></w:r>
+      <w:r><w:t xml:space="preserve"> approved. Step 1 </w:t></w:r>
+      <w:r><w:rPr><w:rFonts w:ascii="Wingdings" w:hAnsi="Wingdings"/></w:rPr><w:sym w:font="Wingdings" w:char="F0E0"/></w:r>
+      <w:r><w:t xml:space="preserve"> Step 2 </w:t></w:r>
+      <w:r>
+        <mc:AlternateContent>
+          <mc:Choice Requires="w16se"><w16se:symEx w16se:font="Segoe UI Emoji" w16se:char="1F60A"/></mc:Choice>
+          <mc:Fallback><w:t>😊</w:t></mc:Fallback>
+        </mc:AlternateContent>
+      </w:r>
+    </w:p>
+    <w:p w14:paraId="3C1F0A03" w14:textId="3C1F0A03" w:rsidR="00D2471B" w:rsidRDefault="00D2471B">
+      <w:bookmarkStart w:id="0" w:name="Appendix"/>
+      <w:r><w:t xml:space="preserve">Call </w:t></w:r>
+      <w:proofErr w:type="spellStart"/>
+      <w:r><w:t>Iqleb</w:t></w:r>
+      <w:proofErr w:type="spellEnd"/>
+      <w:r><w:t xml:space="preserve"> on 555</w:t></w:r>
+      <w:r><w:noBreakHyphen/><w:t>1234</w:t></w:r>
+      <w:bookmarkStart w:id="1" w:name="_GoBack"/>
+      <w:bookmarkEnd w:id="1"/>
+    </w:p>
+    <w:p w14:paraId="3C1F0A04" w14:textId="3C1F0A04" w:rsidR="00D2471B" w:rsidRDefault="00D2471B">
+      <w:r><w:lastRenderedPageBreak/><w:t xml:space="preserve">Done </w:t></w:r>
+      <w:r><w:rPr><w:rFonts w:ascii="Wingdings" w:hAnsi="Wingdings"/></w:rPr><w:sym w:font="Wingdings" w:char="F0FC"/></w:r>
+      <w:r><w:t xml:space="preserve"> and co</w:t></w:r>
+      <w:r><w:softHyphen/><w:t>operate</w:t><w:cr/><w:t>next line</w:t></w:r>
+    </w:p>
+    <w:p w14:paraId="3C1F0A05" w14:textId="3C1F0A05" w:rsidR="00D2471B" w:rsidRDefault="00D2471B">
+      <w:r><w:lastRenderedPageBreak/><w:t xml:space="preserve">Ratio </w:t></w:r>
+      <w:r><w:rPr><w:rFonts w:ascii="Symbol" w:hAnsi="Symbol"/></w:rPr><w:sym w:font="Symbol" w:char="F061"/></w:r>
+      <w:r><w:t xml:space="preserve"> </w:t></w:r>
+      <w:r><w:rPr><w:rFonts w:ascii="Symbol" w:hAnsi="Symbol"/></w:rPr><w:sym w:font="Symbol" w:char="F0B3"/></w:r>
+      <w:r><w:t xml:space="preserve"> 2</w:t></w:r>
+    </w:p>
+    <w:bookmarkEnd w:id="0"/>
+    <w:sectPr w:rsidR="00D2471B">
+      <w:pgSz w:w="12240" w:h="15840"/>
+      <w:pgMar w:top="1440" w:right="1440" w:bottom="1440" w:left="1440" w:header="720" w:footer="720" w:gutter="0"/>
+      <w:cols w:space="720"/>
+      <w:docGrid w:linePitch="360"/>
+    </w:sectPr>
+  </w:body>
+</w:document>

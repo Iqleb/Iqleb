@@ -1,0 +1,7 @@
+1 src/image.rs
+1 src/read/dimensions/entries.rs
+4 src/read/dimensions/ods.rs
+1 src/read/excel/sax/row.rs
+1 src/read/excel/workbook.rs
+1 src/read/sqlite/errors.rs
+1 src/verify.rs

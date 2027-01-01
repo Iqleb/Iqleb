@@ -1,0 +1,4794 @@
+{
+ "commit": "8fafff82e195cfc2ca5645cf2450d2b4b57d86e8",
+ "host": {
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+  "logical_cpus": 4,
+  "memory_bytes": 16868569088,
+  "system": "Linux-6.18.44-fc-v5796-x86_64-with-glibc2.39"
+ },
+ "iterations": 5,
+ "versions": {
+  "iqleb": "iqleb 0.1.0",
+  "duckdb": "v2.0.1 (Cyanoptera) 8d78114e90",
+  "polars": "2.2.0",
+  "pandas": "3.1.2",
+  "pyarrow": "27.0.0",
+  "calamine": "0.12.0",
+  "libreoffice": "LibreOffice 26.8.4.1",
+  "ssconvert": "ssconvert version '1.12.56'",
+  "ogr2ogr": "GDAL 3.8.4, released 2024/02/08",
+  "miller": "mlr 6.25.0",
+  "msgpack": "1.2.4",
+  "pyreadstat": "1.3.9",
+  "filee": "filee 2.8.0",
+  "rustyfiles": "v1.3.5 (f64254b), built from source for Linux",
+  "imagemagick": "ImageMagick 6.9.12-98 Q16 x86_64 18038",
+  "libvips": "vips-8.15.1",
+  "pillow": "13.0.0",
+  "pandoc": "pandoc 3.9",
+  "pdftotext": "pdftotext version 24.02.0",
+  "ffmpeg": "ffmpeg version 6.1.1-3ubuntu5",
+  "flac": "flac 1.5.0",
+  "sox": "SoX v14.4.2",
+  "pysubs2": "1.9.1",
+  "7zip": "7-Zip (z) 26.06 (x64)",
+  "fonttools": "4.69.1",
+  "assimp": "Assimp 5.3.1",
+  "pandas_pyarrow": "3.1.2 27.0.0",
+  "qsv": "qsv 16.1.0-mimalloc",
+  "libreoffice (large tabular)": "LibreOffice 24.2.7.2",
+  "python_calamine": "0.12.0 27.0.0",
+  "python_openpyxl": "3.1.5 27.0.0"
+ },
+ "cases": [
+  {
+   "id": "csv_to_parquet_snappy",
+   "family": "large tabular",
+   "title": "csv to parquet snappy",
+   "note": "",
+   "different_work": false,
+   "modes": {
+    "single": {
+     "iqleb": {
+      "status": "ok",
+      "detail": "parquet verified: 9500000 rows, 12 columns, codec=SNAPPY",
+      "median_s": 4.828197,
+      "peak_rss_bytes": 50626560,
+      "output_bytes": 437035793
+     },
+     "duckdb": {
+      "status": "ok",
+      "detail": "parquet verified: 9500000 rows, 12 columns, codec=SNAPPY",
+      "median_s": 7.385701,
+      "peak_rss_bytes": 352251904,
+      "output_bytes": 355699809
+     },
+     "polars": {
+      "status": "ok",
+      "detail": "parquet verified: 9500000 rows, 12 columns, codec=SNAPPY",
+      "median_s": 5.784967,
+      "peak_rss_bytes": 2007638016,
+      "output_bytes": 479570390
+     },
+     "pandas_pyarrow": {
+      "status": "ok",
+      "detail": "parquet verified: 9500000 rows, 12 columns, codec=SNAPPY",
+      "median_s": 6.603778,
+      "peak_rss_bytes": 3176718336,
+      "output_bytes": 364841344
+     }
+    },
+    "default": {
+     "iqleb": {
+      "status": "ok",
+      "detail": "parquet verified: 9500000 rows, 12 columns, codec=SNAPPY",
+      "median_s": 1.540425,
+      "peak_rss_bytes": 89976832,
+      "output_bytes": 437035793
+     },
+     "duckdb": {
+      "status": "ok",
+      "detail": "parquet verified: 9500000 rows, 12 columns, codec=SNAPPY",
+      "median_s": 2.468379,
+      "peak_rss_bytes": 930766848,
+      "output_bytes": 355703975
+     },
+     "polars": {
+      "status": "ok",
+      "detail": "parquet verified: 9500000 rows, 12 columns, codec=SNAPPY",
+      "median_s": 2.182553,
+      "peak_rss_bytes": 2321285120,
+      "output_bytes": 479570390
+     },
+     "pandas_pyarrow": {
+      "status": "ok",
+      "detail": "parquet verified: 9500000 rows, 12 columns, codec=SNAPPY",
+      "median_s": 3.7503420000000003,
+      "peak_rss_bytes": 3233390592,
+      "output_bytes": 364841344
+     }
+    }
+   }
+  },
+  {
+   "id": "csv_to_parquet_zstd3",
+   "family": "large tabular",
+   "title": "csv to parquet zstd3",
+   "note": "",
+   "different_work": false,
+   "modes": {
+    "single": {
+     "iqleb": {
+      "status": "ok",
+      "detail": "parquet verified: 9500000 rows, 12 columns, codec=ZSTD",
+      "median_s": 5.902844,
+      "peak_rss_bytes": 52129792,
+      "output_bytes": 338238296
+     },
+     "duckdb": {
+      "status": "ok",
+      "detail": "parquet verified: 9500000 rows, 12 columns, codec=ZSTD",
+      "median_s": 8.677688,
+      "peak_rss_bytes": 322801664,
+      "output_bytes": 255170674
+     },
+     "polars": {
+      "status": "ok",
+      "detail": "parquet verified: 9500000 rows, 12 columns, codec=ZSTD",
+      "median_s": 7.629714,
+      "peak_rss_bytes": 1933713408,
+      "output_bytes": 297374487
+     },
+     "pandas_pyarrow": {
+      "status": "ok",
+      "detail": "parquet verified: 9500000 rows, 12 columns, codec=ZSTD",
+      "median_s": 7.715358,
+      "peak_rss_bytes": 3170480128,
+      "output_bytes": 269807089
+     }
+    },
+    "default": {
+     "iqleb": {
+      "status": "ok",
+      "detail": "parquet verified: 9500000 rows, 12 columns, codec=ZSTD",
+      "median_s": 1.812071,
+      "peak_rss_bytes": 97648640,
+      "output_bytes": 338238296
+     },
+     "duckdb": {
+      "status": "ok",
+      "detail": "parquet verified: 9500000 rows, 12 columns, codec=ZSTD",
+      "median_s": 2.750873,
+      "peak_rss_bytes": 1099001856,
+      "output_bytes": 255170674
+     },
+     "polars": {
+      "status": "ok",
+      "detail": "parquet verified: 9500000 rows, 12 columns, codec=ZSTD",
+      "median_s": 2.540136,
+      "peak_rss_bytes": 2310176768,
+      "output_bytes": 297374487
+     },
+     "pandas_pyarrow": {
+      "status": "ok",
+      "detail": "parquet verified: 9500000 rows, 12 columns, codec=ZSTD",
+      "median_s": 4.751149000000001,
+      "peak_rss_bytes": 3224027136,
+      "output_bytes": 269807089
+     }
+    }
+   }
+  },
+  {
+   "id": "csv_to_parquet_zstd_bare",
+   "family": "large tabular",
+   "title": "csv to parquet zstd bare",
+   "note": "",
+   "different_work": false,
+   "modes": {
+    "single": {
+     "iqleb": {
+      "status": "ok",
+      "detail": "parquet verified: 9500000 rows, 12 columns, codec=ZSTD",
+      "median_s": 5.684158999999999,
+      "peak_rss_bytes": 52334592,
+      "output_bytes": 338238296
+     }
+    },
+    "default": {
+     "iqleb": {
+      "status": "ok",
+      "detail": "parquet verified: 9500000 rows, 12 columns, codec=ZSTD",
+      "median_s": 2.1336500000000003,
+      "peak_rss_bytes": 97603584,
+      "output_bytes": 338238296
+     }
+    }
+   }
+  },
+  {
+   "id": "csv_gz_to_parquet_snappy",
+   "family": "large tabular",
+   "title": "csv gz to parquet snappy",
+   "note": "",
+   "different_work": false,
+   "modes": {
+    "single": {
+     "iqleb": {
+      "status": "ok",
+      "detail": "parquet verified: 9500000 rows, 12 columns, codec=SNAPPY",
+      "median_s": 7.710729000000001,
+      "peak_rss_bytes": 51666944,
+      "output_bytes": 437035793
+     },
+     "duckdb": {
+      "status": "ok",
+      "detail": "parquet verified: 9500000 rows, 12 columns, codec=SNAPPY",
+      "median_s": 11.572790000000001,
+      "peak_rss_bytes": 256081920,
+      "output_bytes": 355699809
+     },
+     "polars": {
+      "status": "ok",
+      "detail": "parquet verified: 9500000 rows, 12 columns, codec=SNAPPY",
+      "median_s": 6.160635,
+      "peak_rss_bytes": 1912672256,
+      "output_bytes": 480023424
+     },
+     "pandas_pyarrow": {
+      "status": "ok",
+      "detail": "parquet verified: 9500000 rows, 12 columns, codec=SNAPPY",
+      "median_s": 7.238347,
+      "peak_rss_bytes": 3210002432,
+      "output_bytes": 364841344
+     }
+    },
+    "default": {
+     "iqleb": {
+      "status": "ok",
+      "detail": "parquet verified: 9500000 rows, 12 columns, codec=SNAPPY",
+      "median_s": 3.387066,
+      "peak_rss_bytes": 80510976,
+      "output_bytes": 437035793
+     },
+     "duckdb": {
+      "status": "ok",
+      "detail": "parquet verified: 9500000 rows, 12 columns, codec=SNAPPY",
+      "median_s": 6.0310500000000005,
+      "peak_rss_bytes": 762298368,
+      "output_bytes": 355700597
+     },
+     "polars": {
+      "status": "ok",
+      "detail": "parquet verified: 9500000 rows, 12 columns, codec=SNAPPY",
+      "median_s": 3.8370450000000003,
+      "peak_rss_bytes": 1970798592,
+      "output_bytes": 480023424
+     },
+     "pandas_pyarrow": {
+      "status": "ok",
+      "detail": "parquet verified: 9500000 rows, 12 columns, codec=SNAPPY",
+      "median_s": 6.800355,
+      "peak_rss_bytes": 3189006336,
+      "output_bytes": 364841344
+     }
+    }
+   }
+  },
+  {
+   "id": "jsonl_zst_to_parquet_snappy",
+   "family": "large tabular",
+   "title": "jsonl zst to parquet snappy",
+   "note": "",
+   "different_work": false,
+   "modes": {
+    "single": {
+     "iqleb": {
+      "status": "ok",
+      "detail": "parquet verified: 4350000 rows, 12 columns, codec=SNAPPY",
+      "median_s": 7.0603940000000005,
+      "peak_rss_bytes": 58245120,
+      "output_bytes": 238110784
+     },
+     "duckdb": {
+      "status": "ok",
+      "detail": "parquet verified: 4350000 rows, 12 columns, codec=SNAPPY",
+      "median_s": 6.508356,
+      "peak_rss_bytes": 197455872,
+      "output_bytes": 205697146
+     },
+     "polars": {
+      "status": "ok",
+      "detail": "parquet verified: 4350000 rows, 12 columns, codec=SNAPPY",
+      "median_s": 5.766573999999999,
+      "peak_rss_bytes": 1494433792,
+      "output_bytes": 219788023
+     },
+     "pandas_pyarrow": {
+      "status": "ok",
+      "detail": "parquet verified: 4350000 rows, 12 columns, codec=SNAPPY",
+      "median_s": 5.932301000000001,
+      "peak_rss_bytes": 1866317824,
+      "output_bytes": 209212609
+     }
+    },
+    "default": {
+     "iqleb": {
+      "status": "ok",
+      "detail": "parquet verified: 4350000 rows, 12 columns, codec=SNAPPY",
+      "median_s": 3.132581,
+      "peak_rss_bytes": 93388800,
+      "output_bytes": 238110784
+     },
+     "duckdb": {
+      "status": "ok",
+      "detail": "parquet verified: 4350000 rows, 12 columns, codec=SNAPPY",
+      "median_s": 2.512432,
+      "peak_rss_bytes": 985444352,
+      "output_bytes": 205712167
+     },
+     "polars": {
+      "status": "ok",
+      "detail": "parquet verified: 4350000 rows, 12 columns, codec=SNAPPY",
+      "median_s": 2.54404,
+      "peak_rss_bytes": 1503490048,
+      "output_bytes": 219788023
+     },
+     "pandas_pyarrow": {
+      "status": "ok",
+      "detail": "parquet verified: 4350000 rows, 12 columns, codec=SNAPPY",
+      "median_s": 3.688886,
+      "peak_rss_bytes": 1927536640,
+      "output_bytes": 209212609
+     }
+    }
+   }
+  },
+  {
+   "id": "json_to_parquet_snappy",
+   "family": "large tabular",
+   "title": "json to parquet snappy",
+   "note": "",
+   "different_work": false,
+   "modes": {
+    "single": {
+     "iqleb": {
+      "status": "ok",
+      "detail": "parquet verified: 200000 rows, 12 columns, codec=SNAPPY",
+      "median_s": 0.324382,
+      "peak_rss_bytes": 48730112,
+      "output_bytes": 10938146
+     },
+     "duckdb": {
+      "status": "ok",
+      "detail": "parquet verified: 200000 rows, 12 columns, codec=SNAPPY",
+      "median_s": 0.5172709999999999,
+      "peak_rss_bytes": 272941056,
+      "output_bytes": 9473736
+     },
+     "polars": {
+      "status": "ok",
+      "detail": "parquet verified: 200000 rows, 12 columns, codec=SNAPPY",
+      "median_s": 0.617555,
+      "peak_rss_bytes": 659611648,
+      "output_bytes": 10091359
+     },
+     "pandas_pyarrow": {
+      "status": "ok",
+      "detail": "parquet verified: 200000 rows, 12 columns, codec=SNAPPY",
+      "median_s": 1.1825340000000002,
+      "peak_rss_bytes": 571838464,
+      "output_bytes": 10378200
+     }
+    },
+    "default": {
+     "iqleb": {
+      "status": "ok",
+      "detail": "parquet verified: 200000 rows, 12 columns, codec=SNAPPY",
+      "median_s": 0.111128,
+      "peak_rss_bytes": 81326080,
+      "output_bytes": 10938146
+     },
+     "duckdb": {
+      "status": "ok",
+      "detail": "parquet verified: 200000 rows, 12 columns, codec=SNAPPY",
+      "median_s": 0.500271,
+      "peak_rss_bytes": 382726144,
+      "output_bytes": 9473736
+     },
+     "polars": {
+      "status": "ok",
+      "detail": "parquet verified: 200000 rows, 12 columns, codec=SNAPPY",
+      "median_s": 0.586731,
+      "peak_rss_bytes": 659517440,
+      "output_bytes": 10091359
+     },
+     "pandas_pyarrow": {
+      "status": "ok",
+      "detail": "parquet verified: 200000 rows, 12 columns, codec=SNAPPY",
+      "median_s": 1.1632580000000001,
+      "peak_rss_bytes": 571916288,
+      "output_bytes": 10378200
+     }
+    }
+   }
+  },
+  {
+   "id": "jsonl_to_parquet_snappy",
+   "family": "large tabular",
+   "title": "jsonl to parquet snappy",
+   "note": "",
+   "different_work": false,
+   "modes": {
+    "single": {
+     "iqleb": {
+      "status": "ok",
+      "detail": "parquet verified: 4350000 rows, 12 columns, codec=SNAPPY",
+      "median_s": 5.189916,
+      "peak_rss_bytes": 54870016,
+      "output_bytes": 238110784
+     },
+     "duckdb": {
+      "status": "ok",
+      "detail": "parquet verified: 4350000 rows, 12 columns, codec=SNAPPY",
+      "median_s": 5.788281,
+      "peak_rss_bytes": 142462976,
+      "output_bytes": 205697146
+     },
+     "polars": {
+      "status": "ok",
+      "detail": "parquet verified: 4350000 rows, 12 columns, codec=SNAPPY",
+      "median_s": 6.688265,
+      "peak_rss_bytes": 2365177856,
+      "output_bytes": 219788023
+     },
+     "pandas_pyarrow": {
+      "status": "ok",
+      "detail": "parquet verified: 4350000 rows, 12 columns, codec=SNAPPY",
+      "median_s": 6.239319999999999,
+      "peak_rss_bytes": 1864151040,
+      "output_bytes": 209212609
+     }
+    },
+    "default": {
+     "iqleb": {
+      "status": "ok",
+      "detail": "parquet verified: 4350000 rows, 12 columns, codec=SNAPPY",
+      "median_s": 1.469181,
+      "peak_rss_bytes": 102850560,
+      "output_bytes": 238110784
+     },
+     "duckdb": {
+      "status": "ok",
+      "detail": "parquet verified: 4350000 rows, 12 columns, codec=SNAPPY",
+      "median_s": 1.80862,
+      "peak_rss_bytes": 824950784,
+      "output_bytes": 205702269
+     },
+     "polars": {
+      "status": "ok",
+      "detail": "parquet verified: 4350000 rows, 12 columns, codec=SNAPPY",
+      "median_s": 1.962537,
+      "peak_rss_bytes": 2455285760,
+      "output_bytes": 219788023
+     },
+     "pandas_pyarrow": {
+      "status": "ok",
+      "detail": "parquet verified: 4350000 rows, 12 columns, codec=SNAPPY",
+      "median_s": 2.919607,
+      "peak_rss_bytes": 1906352128,
+      "output_bytes": 209212609
+     }
+    }
+   }
+  },
+  {
+   "id": "xlsx_to_parquet_snappy",
+   "family": "large tabular",
+   "title": "xlsx to parquet snappy",
+   "note": "",
+   "different_work": false,
+   "modes": {
+    "single": {
+     "iqleb": {
+      "status": "ok",
+      "detail": "parquet verified: 100000 rows, 12 columns, codec=SNAPPY",
+      "median_s": 1.371098,
+      "peak_rss_bytes": 47722496,
+      "output_bytes": 4615585
+     },
+     "python_calamine": {
+      "status": "ok",
+      "detail": "parquet verified: 100000 rows, 12 columns, codec=SNAPPY",
+      "median_s": 1.381941,
+      "peak_rss_bytes": 246648832,
+      "output_bytes": 4627255
+     },
+     "python_openpyxl": {
+      "status": "ok",
+      "detail": "parquet verified: 100000 rows, 12 columns, codec=SNAPPY",
+      "median_s": 6.22138,
+      "peak_rss_bytes": 242384896,
+      "output_bytes": 4641740
+     }
+    },
+    "default": {
+     "iqleb": {
+      "status": "ok",
+      "detail": "parquet verified: 100000 rows, 12 columns, codec=SNAPPY",
+      "median_s": 1.283818,
+      "peak_rss_bytes": 52678656,
+      "output_bytes": 4615585
+     },
+     "python_calamine": {
+      "status": "ok",
+      "detail": "parquet verified: 100000 rows, 12 columns, codec=SNAPPY",
+      "median_s": 1.423588,
+      "peak_rss_bytes": 247328768,
+      "output_bytes": 4627255
+     },
+     "python_openpyxl": {
+      "status": "ok",
+      "detail": "parquet verified: 100000 rows, 12 columns, codec=SNAPPY",
+      "median_s": 5.0172870000000005,
+      "peak_rss_bytes": 242679808,
+      "output_bytes": 4641740
+     }
+    }
+   }
+  },
+  {
+   "id": "xlsx_to_csv",
+   "family": "large tabular",
+   "title": "xlsx to csv",
+   "note": "",
+   "different_work": false,
+   "modes": {
+    "single": {
+     "iqleb": {
+      "status": "ok",
+      "detail": "csv verified: 100000 rows, 12 columns",
+      "median_s": 1.432239,
+      "peak_rss_bytes": 24514560,
+      "output_bytes": 11403592
+     },
+     "libreoffice": {
+      "status": "ok",
+      "detail": "csv verified: 100000 rows, 12 columns",
+      "median_s": 2.817545,
+      "peak_rss_bytes": 230744064,
+      "output_bytes": 10701765
+     },
+     "python_calamine": {
+      "status": "ok",
+      "detail": "csv verified: 100000 rows, 12 columns",
+      "median_s": 1.389532,
+      "peak_rss_bytes": 130535424,
+      "output_bytes": 12103136
+     },
+     "python_openpyxl": {
+      "status": "ok",
+      "detail": "csv verified: 100000 rows, 12 columns",
+      "median_s": 5.978911,
+      "peak_rss_bytes": 102617088,
+      "output_bytes": 12401024
+     }
+    },
+    "default": {
+     "iqleb": {
+      "status": "ok",
+      "detail": "csv verified: 100000 rows, 12 columns",
+      "median_s": 1.276241,
+      "peak_rss_bytes": 25718784,
+      "output_bytes": 11403592
+     },
+     "libreoffice": {
+      "status": "ok",
+      "detail": "csv verified: 100000 rows, 12 columns",
+      "median_s": 2.4736439999999997,
+      "peak_rss_bytes": 229109760,
+      "output_bytes": 10701765
+     },
+     "python_calamine": {
+      "status": "ok",
+      "detail": "csv verified: 100000 rows, 12 columns",
+      "median_s": 1.056821,
+      "peak_rss_bytes": 130453504,
+      "output_bytes": 12103136
+     },
+     "python_openpyxl": {
+      "status": "ok",
+      "detail": "csv verified: 100000 rows, 12 columns",
+      "median_s": 4.812087,
+      "peak_rss_bytes": 102645760,
+      "output_bytes": 12401024
+     }
+    }
+   }
+  },
+  {
+   "id": "sqlite_all_to_parquet_snappy",
+   "family": "large tabular",
+   "title": "sqlite all to parquet snappy",
+   "note": "",
+   "different_work": false,
+   "modes": {
+    "single": {
+     "iqleb": {
+      "status": "ok",
+      "detail": "5 tables verified: 1000000 rows, codec=SNAPPY",
+      "median_s": 2.551096,
+      "peak_rss_bytes": 70258688,
+      "output_bytes": 44724525
+     },
+     "duckdb": {
+      "status": "ok",
+      "detail": "5 tables verified: 1000000 rows, codec=SNAPPY",
+      "median_s": 1.548353,
+      "peak_rss_bytes": 95305728,
+      "output_bytes": 40002254
+     }
+    },
+    "default": {
+     "iqleb": {
+      "status": "ok",
+      "detail": "5 tables verified: 1000000 rows, codec=SNAPPY",
+      "median_s": 0.869343,
+      "peak_rss_bytes": 152662016,
+      "output_bytes": 44724525
+     },
+     "duckdb": {
+      "status": "ok",
+      "detail": "5 tables verified: 1000000 rows, codec=SNAPPY",
+      "median_s": 0.840074,
+      "peak_rss_bytes": 137527296,
+      "output_bytes": 39961620
+     }
+    }
+   }
+  },
+  {
+   "id": "parquet_snappy_to_csv",
+   "family": "large tabular",
+   "title": "parquet snappy to csv",
+   "note": "",
+   "different_work": false,
+   "modes": {
+    "single": {
+     "iqleb": {
+      "status": "ok",
+      "detail": "csv verified: 13500000 rows, 12 columns",
+      "median_s": 11.595082,
+      "peak_rss_bytes": 31928320,
+      "output_bytes": 1570232983
+     },
+     "duckdb": {
+      "status": "ok",
+      "detail": "csv verified: 13500000 rows, 12 columns",
+      "median_s": 11.656711,
+      "peak_rss_bytes": 336752640,
+      "output_bytes": 1568773267
+     },
+     "polars": {
+      "status": "ok",
+      "detail": "csv verified: 13500000 rows, 12 columns",
+      "median_s": 7.329726,
+      "peak_rss_bytes": 1953406976,
+      "output_bytes": 1570273702
+     },
+     "pandas_pyarrow": {
+      "status": "ok",
+      "detail": "csv verified: 13500000 rows, 12 columns",
+      "median_s": 7.461698,
+      "peak_rss_bytes": 1826451456,
+      "output_bytes": 1668543950
+     }
+    },
+    "default": {
+     "iqleb": {
+      "status": "ok",
+      "detail": "csv verified: 13500000 rows, 12 columns",
+      "median_s": 4.155593,
+      "peak_rss_bytes": 39059456,
+      "output_bytes": 1570232983
+     },
+     "duckdb": {
+      "status": "ok",
+      "detail": "csv verified: 13500000 rows, 12 columns",
+      "median_s": 3.6213960000000003,
+      "peak_rss_bytes": 3259957248,
+      "output_bytes": 1568773267
+     },
+     "polars": {
+      "status": "ok",
+      "detail": "csv verified: 13500000 rows, 12 columns",
+      "median_s": 2.505125,
+      "peak_rss_bytes": 2036936704,
+      "output_bytes": 1570273702
+     },
+     "pandas_pyarrow": {
+      "status": "ok",
+      "detail": "csv verified: 13500000 rows, 12 columns",
+      "median_s": 5.32531,
+      "peak_rss_bytes": 1937068032,
+      "output_bytes": 1668543950
+     }
+    }
+   }
+  },
+  {
+   "id": "parquet_zstd_to_jsonl",
+   "family": "large tabular",
+   "title": "parquet zstd to jsonl",
+   "note": "",
+   "different_work": false,
+   "modes": {
+    "single": {
+     "iqleb": {
+      "status": "ok",
+      "detail": "jsonl verified: 13500000 rows, 12 columns",
+      "median_s": 7.0277460000000005,
+      "peak_rss_bytes": 32206848,
+      "output_bytes": 3375213094
+     },
+     "duckdb": {
+      "status": "ok",
+      "detail": "jsonl verified: 13500000 rows, 12 columns",
+      "median_s": 13.435326,
+      "peak_rss_bytes": 297922560,
+      "output_bytes": 3373755709
+     },
+     "polars": {
+      "status": "ok",
+      "detail": "jsonl verified: 13500000 rows, 12 columns",
+      "median_s": 10.664034,
+      "peak_rss_bytes": 1927802880,
+      "output_bytes": 3375213094
+     },
+     "pandas_pyarrow": {
+      "status": "failed",
+      "detail": "ended by signal 9 after 36 s",
+      "median_s": null,
+      "peak_rss_bytes": null,
+      "output_bytes": null
+     }
+    },
+    "default": {
+     "iqleb": {
+      "status": "ok",
+      "detail": "jsonl verified: 13500000 rows, 12 columns",
+      "median_s": 3.096172,
+      "peak_rss_bytes": 39145472,
+      "output_bytes": 3375213094
+     },
+     "duckdb": {
+      "status": "ok",
+      "detail": "jsonl verified: 13500000 rows, 12 columns",
+      "median_s": 5.290918,
+      "peak_rss_bytes": 4472688640,
+      "output_bytes": 3373755709
+     },
+     "polars": {
+      "status": "ok",
+      "detail": "jsonl verified: 13500000 rows, 12 columns",
+      "median_s": 3.9944349999999997,
+      "peak_rss_bytes": 2011881472,
+      "output_bytes": 3375213094
+     },
+     "pandas_pyarrow": {
+      "status": "failed",
+      "detail": "ended by signal 9 after 28 s",
+      "median_s": null,
+      "peak_rss_bytes": null,
+      "output_bytes": null
+     }
+    }
+   }
+  },
+  {
+   "id": "parquet_to_arrow",
+   "family": "large tabular",
+   "title": "parquet to arrow",
+   "note": "",
+   "different_work": false,
+   "modes": {
+    "single": {
+     "iqleb": {
+      "status": "ok",
+      "detail": "arrow verified: 13500000 rows, 12 columns",
+      "median_s": 2.187643,
+      "peak_rss_bytes": 29458432,
+      "output_bytes": 1382029938
+     },
+     "polars": {
+      "status": "ok",
+      "detail": "arrow verified: 13500000 rows, 12 columns",
+      "median_s": 2.504711,
+      "peak_rss_bytes": 1944150016,
+      "output_bytes": 1781720541
+     },
+     "pandas_pyarrow": {
+      "status": "ok",
+      "detail": "arrow verified: 13500000 rows, 12 columns",
+      "median_s": 2.440284,
+      "peak_rss_bytes": 1825964032,
+      "output_bytes": 1380185586
+     }
+    },
+    "default": {
+     "iqleb": {
+      "status": "ok",
+      "detail": "arrow verified: 13500000 rows, 12 columns",
+      "median_s": 1.986337,
+      "peak_rss_bytes": 32878592,
+      "output_bytes": 1382029938
+     },
+     "polars": {
+      "status": "ok",
+      "detail": "arrow verified: 13500000 rows, 12 columns",
+      "median_s": 1.6654280000000001,
+      "peak_rss_bytes": 2043133952,
+      "output_bytes": 1781720541
+     },
+     "pandas_pyarrow": {
+      "status": "ok",
+      "detail": "arrow verified: 13500000 rows, 12 columns",
+      "median_s": 1.228989,
+      "peak_rss_bytes": 1936457728,
+      "output_bytes": 1380185586
+     }
+    }
+   }
+  },
+  {
+   "id": "arrow_to_parquet_snappy",
+   "family": "large tabular",
+   "title": "arrow to parquet snappy",
+   "note": "",
+   "different_work": false,
+   "modes": {
+    "single": {
+     "iqleb": {
+      "status": "ok",
+      "detail": "parquet verified: 2000000 rows, 12 columns, codec=SNAPPY",
+      "median_s": 0.979952,
+      "peak_rss_bytes": 63471616,
+      "output_bytes": 93508553
+     },
+     "polars": {
+      "status": "ok",
+      "detail": "parquet verified: 2000000 rows, 12 columns, codec=SNAPPY",
+      "median_s": 0.779248,
+      "peak_rss_bytes": 538804224,
+      "output_bytes": 80745790
+     },
+     "pandas_pyarrow": {
+      "status": "ok",
+      "detail": "parquet verified: 2000000 rows, 12 columns, codec=SNAPPY",
+      "median_s": 0.663704,
+      "peak_rss_bytes": 362246144,
+      "output_bytes": 76633407
+     }
+    },
+    "default": {
+     "iqleb": {
+      "status": "ok",
+      "detail": "parquet verified: 2000000 rows, 12 columns, codec=SNAPPY",
+      "median_s": 0.875655,
+      "peak_rss_bytes": 149995520,
+      "output_bytes": 93508553
+     },
+     "polars": {
+      "status": "ok",
+      "detail": "parquet verified: 2000000 rows, 12 columns, codec=SNAPPY",
+      "median_s": 0.36701999999999996,
+      "peak_rss_bytes": 545484800,
+      "output_bytes": 80745790
+     },
+     "pandas_pyarrow": {
+      "status": "ok",
+      "detail": "parquet verified: 2000000 rows, 12 columns, codec=SNAPPY",
+      "median_s": 0.647398,
+      "peak_rss_bytes": 362508288,
+      "output_bytes": 76633407
+     }
+    }
+   }
+  },
+  {
+   "id": "csv_to_jsonl",
+   "family": "large tabular",
+   "title": "csv to jsonl",
+   "note": "",
+   "different_work": false,
+   "modes": {
+    "single": {
+     "iqleb": {
+      "status": "ok",
+      "detail": "jsonl verified: 9500000 rows, 12 columns",
+      "median_s": 8.823996999999999,
+      "peak_rss_bytes": 21618688,
+      "output_bytes": 2372338848
+     },
+     "duckdb": {
+      "status": "ok",
+      "detail": "jsonl verified: 9500000 rows, 12 columns",
+      "median_s": 10.633486000000001,
+      "peak_rss_bytes": 278528000,
+      "output_bytes": 2371310535
+     },
+     "polars": {
+      "status": "ok",
+      "detail": "jsonl verified: 9500000 rows, 12 columns",
+      "median_s": 6.839060000000001,
+      "peak_rss_bytes": 1924939776,
+      "output_bytes": 2372367549
+     },
+     "qsv": {
+      "status": "ok",
+      "detail": "jsonl verified: 9500000 rows, 12 columns",
+      "median_s": 28.36809,
+      "peak_rss_bytes": 8134451200,
+      "output_bytes": 2372367549
+     },
+     "miller": {
+      "status": "ok",
+      "detail": "jsonl verified: 9500000 rows, 12 columns",
+      "median_s": 17.299579,
+      "peak_rss_bytes": 277475328,
+      "output_bytes": 2590979214
+     }
+    },
+    "default": {
+     "iqleb": {
+      "status": "ok",
+      "detail": "jsonl verified: 9500000 rows, 12 columns",
+      "median_s": 3.975588,
+      "peak_rss_bytes": 36167680,
+      "output_bytes": 2372338848
+     },
+     "duckdb": {
+      "status": "ok",
+      "detail": "jsonl verified: 9500000 rows, 12 columns",
+      "median_s": 4.503996,
+      "peak_rss_bytes": 1955700736,
+      "output_bytes": 2371310535
+     },
+     "polars": {
+      "status": "ok",
+      "detail": "jsonl verified: 9500000 rows, 12 columns",
+      "median_s": 3.343991,
+      "peak_rss_bytes": 2277789696,
+      "output_bytes": 2372367549
+     },
+     "qsv": {
+      "status": "ok",
+      "detail": "jsonl verified: 9500000 rows, 12 columns",
+      "median_s": 13.876657,
+      "peak_rss_bytes": 2093965312,
+      "output_bytes": 2372367549
+     },
+     "miller": {
+      "status": "ok",
+      "detail": "jsonl verified: 9500000 rows, 12 columns",
+      "median_s": 17.437595,
+      "peak_rss_bytes": 277602304,
+      "output_bytes": 2590979214
+     }
+    }
+   }
+  },
+  {
+   "id": "csv_to_xlsx",
+   "family": "tabular",
+   "title": "CSV to Excel (200,000 rows x 10 columns)",
+   "note": "",
+   "different_work": false,
+   "modes": {
+    "default": {
+     "iqleb": {
+      "status": "ok",
+      "detail": "200000 rows, id sum matches",
+      "median_s": 1.494634,
+      "peak_rss_bytes": 36798464,
+      "output_bytes": 12292027
+     },
+     "duckdb": {
+      "status": "ok",
+      "detail": "200000 rows, id sum matches",
+      "median_s": 2.047272,
+      "peak_rss_bytes": 70717440,
+      "output_bytes": 12316059
+     },
+     "polars": {
+      "status": "ok",
+      "detail": "200000 rows, id sum matches",
+      "median_s": 11.924967,
+      "peak_rss_bytes": 663752704,
+      "output_bytes": 12431188
+     },
+     "pandas": {
+      "status": "ok",
+      "detail": "200000 rows, id sum matches",
+      "median_s": 15.926916,
+      "peak_rss_bytes": 422240256,
+      "output_bytes": 12013871
+     },
+     "gnumeric": {
+      "status": "ok",
+      "detail": "200000 rows, id sum matches",
+      "median_s": 26.096994,
+      "peak_rss_bytes": 385138688,
+      "output_bytes": 13202352
+     },
+     "libreoffice": {
+      "status": "ok",
+      "detail": "200000 rows, id sum matches",
+      "median_s": 8.136865,
+      "peak_rss_bytes": 704651264,
+      "output_bytes": 12387460
+     },
+     "filee": {
+      "status": "ok",
+      "detail": "200000 rows, id sum matches",
+      "median_s": 5.452371,
+      "peak_rss_bytes": 1389649920,
+      "output_bytes": 12895626
+     },
+     "rustyfiles": {
+      "status": "ok",
+      "detail": "200000 rows, id sum matches",
+      "median_s": 2.623563,
+      "peak_rss_bytes": 445140992,
+      "output_bytes": 12571878
+     }
+    },
+    "single": {
+     "iqleb": {
+      "status": "ok",
+      "detail": "200000 rows, id sum matches",
+      "median_s": 1.650404,
+      "peak_rss_bytes": 23060480,
+      "output_bytes": 12292027
+     },
+     "duckdb": {
+      "status": "ok",
+      "detail": "200000 rows, id sum matches",
+      "median_s": 2.051156,
+      "peak_rss_bytes": 70467584,
+      "output_bytes": 12316059
+     },
+     "polars": {
+      "status": "ok",
+      "detail": "200000 rows, id sum matches",
+      "median_s": 12.524746,
+      "peak_rss_bytes": 661843968,
+      "output_bytes": 12431188
+     },
+     "pandas": {
+      "status": "ok",
+      "detail": "200000 rows, id sum matches",
+      "median_s": 15.754235,
+      "peak_rss_bytes": 413233152,
+      "output_bytes": 12013871
+     },
+     "gnumeric": {
+      "status": "ok",
+      "detail": "200000 rows, id sum matches",
+      "median_s": 26.589858,
+      "peak_rss_bytes": 385019904,
+      "output_bytes": 13202352
+     },
+     "libreoffice": {
+      "status": "ok",
+      "detail": "200000 rows, id sum matches",
+      "median_s": 9.87625,
+      "peak_rss_bytes": 704876544,
+      "output_bytes": 12387460
+     },
+     "filee": {
+      "status": "ok",
+      "detail": "200000 rows, id sum matches",
+      "median_s": 8.08424,
+      "peak_rss_bytes": 1333424128,
+      "output_bytes": 12895626
+     },
+     "rustyfiles": {
+      "status": "ok",
+      "detail": "200000 rows, id sum matches",
+      "median_s": 2.443025,
+      "peak_rss_bytes": 445210624,
+      "output_bytes": 12571877
+     }
+    }
+   }
+  },
+  {
+   "id": "parquet_to_xlsx",
+   "family": "tabular",
+   "title": "Parquet to Excel (200,000 rows x 10 columns)",
+   "note": "",
+   "different_work": false,
+   "modes": {
+    "default": {
+     "iqleb": {
+      "status": "ok",
+      "detail": "200000 rows, id sum matches",
+      "median_s": 1.372827,
+      "peak_rss_bytes": 31412224,
+      "output_bytes": 12292027
+     },
+     "duckdb": {
+      "status": "ok",
+      "detail": "200000 rows, id sum matches",
+      "median_s": 1.837508,
+      "peak_rss_bytes": 61784064,
+      "output_bytes": 12316059
+     },
+     "polars": {
+      "status": "ok",
+      "detail": "200000 rows, id sum matches",
+      "median_s": 10.544305,
+      "peak_rss_bytes": 662065152,
+      "output_bytes": 12591297
+     },
+     "pandas": {
+      "status": "ok",
+      "detail": "200000 rows, id sum matches",
+      "median_s": 15.714604,
+      "peak_rss_bytes": 504246272,
+      "output_bytes": 12098979
+     }
+    },
+    "single": {
+     "iqleb": {
+      "status": "ok",
+      "detail": "200000 rows, id sum matches",
+      "median_s": 1.516632,
+      "peak_rss_bytes": 29052928,
+      "output_bytes": 12292027
+     },
+     "duckdb": {
+      "status": "ok",
+      "detail": "200000 rows, id sum matches",
+      "median_s": 1.96997,
+      "peak_rss_bytes": 61378560,
+      "output_bytes": 12316059
+     },
+     "polars": {
+      "status": "ok",
+      "detail": "200000 rows, id sum matches",
+      "median_s": 10.851992,
+      "peak_rss_bytes": 659779584,
+      "output_bytes": 12591296
+     },
+     "pandas": {
+      "status": "ok",
+      "detail": "200000 rows, id sum matches",
+      "median_s": 17.002002,
+      "peak_rss_bytes": 472793088,
+      "output_bytes": 12098979
+     }
+    }
+   }
+  },
+  {
+   "id": "xlsx_to_csv_apps",
+   "family": "tabular",
+   "title": "Excel to CSV (200,000 rows x 10 columns)",
+   "note": "",
+   "different_work": false,
+   "modes": {
+    "default": {
+     "iqleb": {
+      "status": "ok",
+      "detail": "200000 rows, id sum matches",
+      "median_s": 2.365604,
+      "peak_rss_bytes": 27152384,
+      "output_bytes": 18457685
+     },
+     "duckdb": {
+      "status": "ok",
+      "detail": "200000 rows, id sum matches",
+      "median_s": 1.002613,
+      "peak_rss_bytes": 67457024,
+      "output_bytes": 19657685
+     },
+     "xlsx2csv": {
+      "status": "ok",
+      "detail": "200000 rows, id sum matches",
+      "median_s": 5.691937,
+      "peak_rss_bytes": 36388864,
+      "output_bytes": 18459248
+     },
+     "gnumeric": {
+      "status": "ok",
+      "detail": "200000 rows, id sum matches",
+      "median_s": 4.579219,
+      "peak_rss_bytes": 327688192,
+      "output_bytes": 18853655
+     },
+     "libreoffice": {
+      "status": "ok",
+      "detail": "200000 rows, id sum matches",
+      "median_s": 4.13336,
+      "peak_rss_bytes": 349286400,
+      "output_bytes": 18453655
+     },
+     "filee": {
+      "status": "ok",
+      "detail": "200000 rows, id sum matches",
+      "median_s": 6.256707,
+      "peak_rss_bytes": 1418788864,
+      "output_bytes": 18653659
+     },
+     "rustyfiles": {
+      "status": "ok",
+      "detail": "200000 rows, id sum matches",
+      "median_s": 1.080582,
+      "peak_rss_bytes": 252112896,
+      "output_bytes": 19053659
+     }
+    },
+    "single": {
+     "iqleb": {
+      "status": "ok",
+      "detail": "200000 rows, id sum matches",
+      "median_s": 2.376471,
+      "peak_rss_bytes": 26537984,
+      "output_bytes": 18457685
+     },
+     "duckdb": {
+      "status": "ok",
+      "detail": "200000 rows, id sum matches",
+      "median_s": 1.007074,
+      "peak_rss_bytes": 66887680,
+      "output_bytes": 19657685
+     },
+     "xlsx2csv": {
+      "status": "ok",
+      "detail": "200000 rows, id sum matches",
+      "median_s": 6.064837,
+      "peak_rss_bytes": 36388864,
+      "output_bytes": 18459248
+     },
+     "gnumeric": {
+      "status": "ok",
+      "detail": "200000 rows, id sum matches",
+      "median_s": 4.394301,
+      "peak_rss_bytes": 327757824,
+      "output_bytes": 18853655
+     },
+     "libreoffice": {
+      "status": "ok",
+      "detail": "200000 rows, id sum matches",
+      "median_s": 4.403754,
+      "peak_rss_bytes": 349429760,
+      "output_bytes": 18453655
+     },
+     "filee": {
+      "status": "ok",
+      "detail": "200000 rows, id sum matches",
+      "median_s": 7.46434,
+      "peak_rss_bytes": 1421639680,
+      "output_bytes": 18653659
+     },
+     "rustyfiles": {
+      "status": "ok",
+      "detail": "200000 rows, id sum matches",
+      "median_s": 0.880708,
+      "peak_rss_bytes": 252018688,
+      "output_bytes": 19053659
+     }
+    }
+   }
+  },
+  {
+   "id": "csv_to_json_apps",
+   "family": "tabular",
+   "title": "CSV to JSON (200,000 rows x 10 columns)",
+   "note": "",
+   "different_work": false,
+   "modes": {
+    "default": {
+     "iqleb": {
+      "status": "ok",
+      "detail": "200000 rows, id sum matches",
+      "median_s": 0.092159,
+      "peak_rss_bytes": 31055872,
+      "output_bytes": 39057620
+     },
+     "duckdb": {
+      "status": "ok",
+      "detail": "200000 rows, id sum matches",
+      "median_s": 0.219449,
+      "peak_rss_bytes": 189272064,
+      "output_bytes": 38857620
+     },
+     "polars": {
+      "status": "ok",
+      "detail": "200000 rows, id sum matches",
+      "median_s": 0.239806,
+      "peak_rss_bytes": 126091264,
+      "output_bytes": 38457618
+     },
+     "pandas": {
+      "status": "ok",
+      "detail": "200000 rows, id sum matches",
+      "median_s": 0.615083,
+      "peak_rss_bytes": 262696960,
+      "output_bytes": 38457618
+     },
+     "miller": {
+      "status": "ok",
+      "detail": "200000 rows, id sum matches",
+      "median_s": 0.372043,
+      "peak_rss_bytes": 204845056,
+      "output_bytes": 47257620
+     },
+     "filee": {
+      "status": "ok",
+      "detail": "200000 rows, id sum matches",
+      "median_s": 2.318475,
+      "peak_rss_bytes": 1044963328,
+      "output_bytes": 51657620
+     },
+     "rustyfiles": {
+      "status": "ok",
+      "detail": "200000 rows, id sum matches",
+      "median_s": 0.572095,
+      "peak_rss_bytes": 245633024,
+      "output_bytes": 51657620
+     }
+    },
+    "single": {
+     "iqleb": {
+      "status": "ok",
+      "detail": "200000 rows, id sum matches",
+      "median_s": 0.150052,
+      "peak_rss_bytes": 22040576,
+      "output_bytes": 39057620
+     },
+     "duckdb": {
+      "status": "ok",
+      "detail": "200000 rows, id sum matches",
+      "median_s": 0.298149,
+      "peak_rss_bytes": 192348160,
+      "output_bytes": 38857620
+     },
+     "polars": {
+      "status": "ok",
+      "detail": "200000 rows, id sum matches",
+      "median_s": 0.251035,
+      "peak_rss_bytes": 124203008,
+      "output_bytes": 38457618
+     },
+     "pandas": {
+      "status": "ok",
+      "detail": "200000 rows, id sum matches",
+      "median_s": 0.596587,
+      "peak_rss_bytes": 242077696,
+      "output_bytes": 38457618
+     },
+     "miller": {
+      "status": "ok",
+      "detail": "200000 rows, id sum matches",
+      "median_s": 0.619866,
+      "peak_rss_bytes": 190980096,
+      "output_bytes": 47257620
+     },
+     "filee": {
+      "status": "ok",
+      "detail": "200000 rows, id sum matches",
+      "median_s": 2.792312,
+      "peak_rss_bytes": 1117712384,
+      "output_bytes": 51657620
+     },
+     "rustyfiles": {
+      "status": "ok",
+      "detail": "200000 rows, id sum matches",
+      "median_s": 0.420841,
+      "peak_rss_bytes": 245796864,
+      "output_bytes": 51657620
+     }
+    }
+   }
+  },
+  {
+   "id": "ods_to_csv",
+   "family": "tabular",
+   "title": "OpenDocument sheet to CSV (200,000 rows x 10 columns)",
+   "note": "Filee stops here at its own safety limit: content.xml is over 256 MB unpacked.",
+   "different_work": false,
+   "modes": {
+    "default": {
+     "iqleb": {
+      "status": "ok",
+      "detail": "200000 rows, id sum matches",
+      "median_s": 14.887401,
+      "peak_rss_bytes": 265711616,
+      "output_bytes": 18457685
+     },
+     "pandas": {
+      "status": "ok",
+      "detail": "200000 rows, id sum matches",
+      "median_s": 2.882147,
+      "peak_rss_bytes": 550105088,
+      "output_bytes": 18457685
+     },
+     "gnumeric": {
+      "status": "ok",
+      "detail": "200000 rows, id sum matches",
+      "median_s": 13.876315,
+      "peak_rss_bytes": 321802240,
+      "output_bytes": 18853655
+     },
+     "libreoffice": {
+      "status": "ok",
+      "detail": "200000 rows, id sum matches",
+      "median_s": 5.093417,
+      "peak_rss_bytes": 269185024,
+      "output_bytes": 18453655
+     },
+     "filee": {
+      "status": "failed",
+      "detail": "exit 1: ",
+      "median_s": null,
+      "peak_rss_bytes": null,
+      "output_bytes": null
+     },
+     "rustyfiles": {
+      "status": "ok",
+      "detail": "200000 rows, id sum matches",
+      "median_s": 1.31296,
+      "peak_rss_bytes": 329867264,
+      "output_bytes": 18653659
+     }
+    },
+    "single": {
+     "iqleb": {
+      "status": "ok",
+      "detail": "200000 rows, id sum matches",
+      "median_s": 17.080518,
+      "peak_rss_bytes": 265809920,
+      "output_bytes": 18457685
+     },
+     "pandas": {
+      "status": "ok",
+      "detail": "200000 rows, id sum matches",
+      "median_s": 4.286041,
+      "peak_rss_bytes": 550318080,
+      "output_bytes": 18457685
+     },
+     "gnumeric": {
+      "status": "ok",
+      "detail": "200000 rows, id sum matches",
+      "median_s": 17.384864,
+      "peak_rss_bytes": 321990656,
+      "output_bytes": 18853655
+     },
+     "libreoffice": {
+      "status": "ok",
+      "detail": "200000 rows, id sum matches",
+      "median_s": 9.537576,
+      "peak_rss_bytes": 269418496,
+      "output_bytes": 18453655
+     },
+     "filee": {
+      "status": "failed",
+      "detail": "exit 1: ",
+      "median_s": null,
+      "peak_rss_bytes": null,
+      "output_bytes": null
+     },
+     "rustyfiles": {
+      "status": "ok",
+      "detail": "200000 rows, id sum matches",
+      "median_s": 1.603989,
+      "peak_rss_bytes": 329969664,
+      "output_bytes": 18653659
+     }
+    }
+   }
+  },
+  {
+   "id": "avro_to_parquet",
+   "family": "tabular",
+   "title": "Avro to Parquet (200,000 rows x 10 columns)",
+   "note": "",
+   "different_work": false,
+   "modes": {
+    "default": {
+     "iqleb": {
+      "status": "ok",
+      "detail": "200000 rows, id sum matches",
+      "median_s": 0.491387,
+      "peak_rss_bytes": 64212992,
+      "output_bytes": 6296885
+     },
+     "duckdb": {
+      "status": "ok",
+      "detail": "200000 rows, id sum matches",
+      "median_s": 0.253087,
+      "peak_rss_bytes": 158461952,
+      "output_bytes": 5899090
+     },
+     "polars": {
+      "status": "ok",
+      "detail": "200000 rows, id sum matches",
+      "median_s": 0.395144,
+      "peak_rss_bytes": 152690688,
+      "output_bytes": 5974849
+     }
+    },
+    "single": {
+     "iqleb": {
+      "status": "ok",
+      "detail": "200000 rows, id sum matches",
+      "median_s": 0.469556,
+      "peak_rss_bytes": 53739520,
+      "output_bytes": 6296885
+     },
+     "duckdb": {
+      "status": "ok",
+      "detail": "200000 rows, id sum matches",
+      "median_s": 0.433373,
+      "peak_rss_bytes": 161312768,
+      "output_bytes": 5899090
+     },
+     "polars": {
+      "status": "ok",
+      "detail": "200000 rows, id sum matches",
+      "median_s": 0.444262,
+      "peak_rss_bytes": 139100160,
+      "output_bytes": 5974849
+     }
+    }
+   }
+  },
+  {
+   "id": "orc_to_parquet",
+   "family": "tabular",
+   "title": "ORC to Parquet (200,000 rows x 10 columns)",
+   "note": "",
+   "different_work": false,
+   "modes": {
+    "default": {
+     "iqleb": {
+      "status": "ok",
+      "detail": "200000 rows, id sum matches",
+      "median_s": 0.079781,
+      "peak_rss_bytes": 94838784,
+      "output_bytes": 6295588
+     },
+     "pyarrow": {
+      "status": "ok",
+      "detail": "200000 rows, id sum matches",
+      "median_s": 0.280234,
+      "peak_rss_bytes": 163516416,
+      "output_bytes": 6300839
+     }
+    },
+    "single": {
+     "iqleb": {
+      "status": "ok",
+      "detail": "200000 rows, id sum matches",
+      "median_s": 0.098539,
+      "peak_rss_bytes": 82182144,
+      "output_bytes": 6295588
+     },
+     "pyarrow": {
+      "status": "ok",
+      "detail": "200000 rows, id sum matches",
+      "median_s": 0.259056,
+      "peak_rss_bytes": 162287616,
+      "output_bytes": 6300839
+     }
+    }
+   }
+  },
+  {
+   "id": "msgpack_to_json",
+   "family": "tabular",
+   "title": "MessagePack to JSON (200,000 rows x 10 columns)",
+   "note": "",
+   "different_work": false,
+   "modes": {
+    "default": {
+     "iqleb": {
+      "status": "ok",
+      "detail": "200000 rows, id sum matches",
+      "median_s": 1.128283,
+      "peak_rss_bytes": 30035968,
+      "output_bytes": 39057620
+     },
+     "msgpack": {
+      "status": "ok",
+      "detail": "200000 rows, id sum matches",
+      "median_s": 0.581283,
+      "peak_rss_bytes": 214749184,
+      "output_bytes": 42457617
+     }
+    },
+    "single": {
+     "iqleb": {
+      "status": "ok",
+      "detail": "200000 rows, id sum matches",
+      "median_s": 1.192034,
+      "peak_rss_bytes": 29528064,
+      "output_bytes": 39057620
+     },
+     "msgpack": {
+      "status": "ok",
+      "detail": "200000 rows, id sum matches",
+      "median_s": 0.579079,
+      "peak_rss_bytes": 214773760,
+      "output_bytes": 42457617
+     }
+    }
+   }
+  },
+  {
+   "id": "geojson_to_csv",
+   "family": "tabular",
+   "title": "GeoJSON points to CSV (200,000 features)",
+   "note": "",
+   "different_work": false,
+   "modes": {
+    "default": {
+     "iqleb": {
+      "status": "ok",
+      "detail": "200000 rows, id sum matches",
+      "median_s": 1.450588,
+      "peak_rss_bytes": 701054976,
+      "output_bytes": 21514335
+     },
+     "ogr2ogr": {
+      "status": "ok",
+      "detail": "200000 rows, id sum matches",
+      "median_s": 3.97442,
+      "peak_rss_bytes": 59572224,
+      "output_bytes": 21209981
+     },
+     "duckdb": {
+      "status": "ok",
+      "detail": "200000 rows, id sum matches",
+      "median_s": 3.962243,
+      "peak_rss_bytes": 89030656,
+      "output_bytes": 21514331
+     },
+     "filee": {
+      "status": "ok",
+      "detail": "200000 rows, id sum matches",
+      "median_s": 3.709307,
+      "peak_rss_bytes": 1050296320,
+      "output_bytes": 20110319
+     }
+    },
+    "single": {
+     "iqleb": {
+      "status": "ok",
+      "detail": "200000 rows, id sum matches",
+      "median_s": 1.535236,
+      "peak_rss_bytes": 700653568,
+      "output_bytes": 21514335
+     },
+     "ogr2ogr": {
+      "status": "ok",
+      "detail": "200000 rows, id sum matches",
+      "median_s": 3.707502,
+      "peak_rss_bytes": 59629568,
+      "output_bytes": 21209981
+     },
+     "duckdb": {
+      "status": "ok",
+      "detail": "200000 rows, id sum matches",
+      "median_s": 3.942928,
+      "peak_rss_bytes": 89624576,
+      "output_bytes": 21514331
+     },
+     "filee": {
+      "status": "ok",
+      "detail": "200000 rows, id sum matches",
+      "median_s": 6.104522,
+      "peak_rss_bytes": 1051201536,
+      "output_bytes": 20110319
+     }
+    }
+   }
+  },
+  {
+   "id": "xml_to_csv",
+   "family": "tabular",
+   "title": "XML records to CSV (200,000 rows x 10 columns)",
+   "note": "",
+   "different_work": false,
+   "modes": {
+    "default": {
+     "iqleb": {
+      "status": "ok",
+      "detail": "200000 rows, id sum matches",
+      "median_s": 2.744072,
+      "peak_rss_bytes": 20676608,
+      "output_bytes": 18457685
+     },
+     "pandas": {
+      "status": "ok",
+      "detail": "200000 rows, id sum matches",
+      "median_s": 8.079751,
+      "peak_rss_bytes": 1051144192,
+      "output_bytes": 18457685
+     },
+     "filee": {
+      "status": "ok",
+      "detail": "200000 rows, id sum matches",
+      "median_s": 5.264476,
+      "peak_rss_bytes": 936124416,
+      "output_bytes": 18657689
+     }
+    },
+    "single": {
+     "iqleb": {
+      "status": "ok",
+      "detail": "200000 rows, id sum matches",
+      "median_s": 2.652549,
+      "peak_rss_bytes": 19030016,
+      "output_bytes": 18457685
+     },
+     "pandas": {
+      "status": "ok",
+      "detail": "200000 rows, id sum matches",
+      "median_s": 7.785973,
+      "peak_rss_bytes": 1051275264,
+      "output_bytes": 18457685
+     },
+     "filee": {
+      "status": "ok",
+      "detail": "200000 rows, id sum matches",
+      "median_s": 5.129385,
+      "peak_rss_bytes": 887758848,
+      "output_bytes": 18657689
+     }
+    }
+   }
+  },
+  {
+   "id": "dbf_to_csv",
+   "family": "tabular",
+   "title": "dBase (DBF) to CSV (200,000 rows x 10 columns)",
+   "note": "",
+   "different_work": false,
+   "modes": {
+    "default": {
+     "iqleb": {
+      "status": "ok",
+      "detail": "200000 rows, id sum matches",
+      "median_s": 0.118179,
+      "peak_rss_bytes": 20832256,
+      "output_bytes": 17777557
+     },
+     "ogr2ogr": {
+      "status": "ok",
+      "detail": "200000 rows, id sum matches",
+      "median_s": 0.864727,
+      "peak_rss_bytes": 43913216,
+      "output_bytes": 17777557
+     },
+     "csvkit": {
+      "status": "ok",
+      "detail": "200000 rows, id sum matches",
+      "median_s": 4.678767,
+      "peak_rss_bytes": 303013888,
+      "output_bytes": 18457685
+     }
+    },
+    "single": {
+     "iqleb": {
+      "status": "ok",
+      "detail": "200000 rows, id sum matches",
+      "median_s": 0.177608,
+      "peak_rss_bytes": 18444288,
+      "output_bytes": 17777557
+     },
+     "ogr2ogr": {
+      "status": "ok",
+      "detail": "200000 rows, id sum matches",
+      "median_s": 1.203637,
+      "peak_rss_bytes": 43700224,
+      "output_bytes": 17777557
+     },
+     "csvkit": {
+      "status": "ok",
+      "detail": "200000 rows, id sum matches",
+      "median_s": 5.935063,
+      "peak_rss_bytes": 303009792,
+      "output_bytes": 18457685
+     }
+    }
+   }
+  },
+  {
+   "id": "stata_to_csv",
+   "family": "tabular",
+   "title": "Stata to CSV (200,000 rows x 10 columns)",
+   "note": "",
+   "different_work": false,
+   "modes": {
+    "default": {
+     "iqleb": {
+      "status": "ok",
+      "detail": "200000 rows, id sum matches",
+      "median_s": 0.090169,
+      "peak_rss_bytes": 22261760,
+      "output_bytes": 17757366
+     },
+     "pandas": {
+      "status": "ok",
+      "detail": "200000 rows, id sum matches",
+      "median_s": 1.098952,
+      "peak_rss_bytes": 247975936,
+      "output_bytes": 17757366
+     },
+     "pyreadstat": {
+      "status": "ok",
+      "detail": "200000 rows, id sum matches",
+      "median_s": 1.140574,
+      "peak_rss_bytes": 232009728,
+      "output_bytes": 17757366
+     }
+    },
+    "single": {
+     "iqleb": {
+      "status": "ok",
+      "detail": "200000 rows, id sum matches",
+      "median_s": 0.148463,
+      "peak_rss_bytes": 19861504,
+      "output_bytes": 17757366
+     },
+     "pandas": {
+      "status": "ok",
+      "detail": "200000 rows, id sum matches",
+      "median_s": 1.074839,
+      "peak_rss_bytes": 247820288,
+      "output_bytes": 17757366
+     },
+     "pyreadstat": {
+      "status": "ok",
+      "detail": "200000 rows, id sum matches",
+      "median_s": 1.140342,
+      "peak_rss_bytes": 231895040,
+      "output_bytes": 17757366
+     }
+    }
+   }
+  },
+  {
+   "id": "tiny_csv_to_json",
+   "family": "startup",
+   "title": "Start-up cost: 10-row CSV to JSON",
+   "note": "",
+   "different_work": false,
+   "modes": {
+    "default": {
+     "iqleb": {
+      "status": "ok",
+      "detail": "10 records",
+      "median_s": 0.007757,
+      "peak_rss_bytes": 19476480,
+      "output_bytes": 418
+     },
+     "duckdb": {
+      "status": "ok",
+      "detail": "10 records",
+      "median_s": 0.038962,
+      "peak_rss_bytes": 45842432,
+      "output_bytes": 408
+     },
+     "polars": {
+      "status": "ok",
+      "detail": "10 records",
+      "median_s": 0.165886,
+      "peak_rss_bytes": 64335872,
+      "output_bytes": 386
+     },
+     "pandas": {
+      "status": "ok",
+      "detail": "10 records",
+      "median_s": 0.324917,
+      "peak_rss_bytes": 107835392,
+      "output_bytes": 386
+     },
+     "miller": {
+      "status": "ok",
+      "detail": "10 records",
+      "median_s": 0.019977,
+      "peak_rss_bytes": 32309248,
+      "output_bytes": 528
+     },
+     "filee": {
+      "status": "ok",
+      "detail": "10 records",
+      "median_s": 0.532986,
+      "peak_rss_bytes": 115077120,
+      "output_bytes": 628
+     },
+     "rustyfiles": {
+      "status": "ok",
+      "detail": "10 records",
+      "median_s": 0.004255,
+      "peak_rss_bytes": 13934592,
+      "output_bytes": 628
+     }
+    },
+    "single": {
+     "iqleb": {
+      "status": "ok",
+      "detail": "10 records",
+      "median_s": 0.008316,
+      "peak_rss_bytes": 19415040,
+      "output_bytes": 418
+     },
+     "duckdb": {
+      "status": "ok",
+      "detail": "10 records",
+      "median_s": 0.039088,
+      "peak_rss_bytes": 46055424,
+      "output_bytes": 408
+     },
+     "polars": {
+      "status": "ok",
+      "detail": "10 records",
+      "median_s": 0.155784,
+      "peak_rss_bytes": 62509056,
+      "output_bytes": 386
+     },
+     "pandas": {
+      "status": "ok",
+      "detail": "10 records",
+      "median_s": 0.317627,
+      "peak_rss_bytes": 107606016,
+      "output_bytes": 386
+     },
+     "miller": {
+      "status": "ok",
+      "detail": "10 records",
+      "median_s": 0.020251,
+      "peak_rss_bytes": 31850496,
+      "output_bytes": 528
+     },
+     "filee": {
+      "status": "ok",
+      "detail": "10 records",
+      "median_s": 0.562192,
+      "peak_rss_bytes": 115326976,
+      "output_bytes": 628
+     },
+     "rustyfiles": {
+      "status": "ok",
+      "detail": "10 records",
+      "median_s": 0.00524,
+      "peak_rss_bytes": 13942784,
+      "output_bytes": 628
+     }
+    }
+   }
+  },
+  {
+   "id": "tiny_png_to_jpg",
+   "family": "startup",
+   "title": "Start-up cost: 64x64 PNG to JPEG",
+   "note": "",
+   "different_work": false,
+   "modes": {
+    "default": {
+     "iqleb": {
+      "status": "ok",
+      "detail": "PSNR 51.5 dB",
+      "median_s": 0.004568,
+      "peak_rss_bytes": 15192064,
+      "output_bytes": 1194
+     },
+     "imagemagick": {
+      "status": "ok",
+      "detail": "PSNR 51.1 dB",
+      "median_s": 0.00568,
+      "peak_rss_bytes": 11304960,
+      "output_bytes": 613
+     },
+     "libvips": {
+      "status": "ok",
+      "detail": "PSNR 51.7 dB",
+      "median_s": 0.029918,
+      "peak_rss_bytes": 33091584,
+      "output_bytes": 1388
+     },
+     "pillow": {
+      "status": "ok",
+      "detail": "PSNR 51.7 dB",
+      "median_s": 0.043714,
+      "peak_rss_bytes": 19910656,
+      "output_bytes": 1216
+     },
+     "filee": {
+      "status": "ok",
+      "detail": "PSNR 51.1 dB",
+      "median_s": 0.567151,
+      "peak_rss_bytes": 117219328,
+      "output_bytes": 613
+     },
+     "rustyfiles": {
+      "status": "ok",
+      "detail": "PSNR 51.5 dB",
+      "median_s": 0.004373,
+      "peak_rss_bytes": 15273984,
+      "output_bytes": 1194
+     }
+    },
+    "single": {
+     "iqleb": {
+      "status": "ok",
+      "detail": "PSNR 51.5 dB",
+      "median_s": 0.005534,
+      "peak_rss_bytes": 14905344,
+      "output_bytes": 1194
+     },
+     "imagemagick": {
+      "status": "ok",
+      "detail": "PSNR 51.1 dB",
+      "median_s": 0.006896,
+      "peak_rss_bytes": 11321344,
+      "output_bytes": 613
+     },
+     "libvips": {
+      "status": "ok",
+      "detail": "PSNR 51.7 dB",
+      "median_s": 0.031098,
+      "peak_rss_bytes": 33280000,
+      "output_bytes": 1388
+     },
+     "pillow": {
+      "status": "ok",
+      "detail": "PSNR 51.7 dB",
+      "median_s": 0.044758,
+      "peak_rss_bytes": 19877888,
+      "output_bytes": 1216
+     },
+     "filee": {
+      "status": "ok",
+      "detail": "PSNR 51.1 dB",
+      "median_s": 0.622433,
+      "peak_rss_bytes": 117665792,
+      "output_bytes": 613
+     },
+     "rustyfiles": {
+      "status": "ok",
+      "detail": "PSNR 51.5 dB",
+      "median_s": 0.006344,
+      "peak_rss_bytes": 15200256,
+      "output_bytes": 1194
+     }
+    }
+   }
+  },
+  {
+   "id": "png_to_jpg",
+   "family": "images",
+   "title": "PNG to JPEG, quality 90 (4000x3000)",
+   "note": "All writers use quality 90 without chroma subsampling.",
+   "different_work": false,
+   "modes": {
+    "default": {
+     "iqleb": {
+      "status": "ok",
+      "detail": "PSNR 35.6 dB",
+      "median_s": 0.480874,
+      "peak_rss_bytes": 51052544,
+      "output_bytes": 2867998
+     },
+     "imagemagick": {
+      "status": "ok",
+      "detail": "PSNR 35.5 dB",
+      "median_s": 0.462624,
+      "peak_rss_bytes": 179322880,
+      "output_bytes": 2885756
+     },
+     "libvips": {
+      "status": "ok",
+      "detail": "PSNR 35.6 dB",
+      "median_s": 0.364424,
+      "peak_rss_bytes": 44486656,
+      "output_bytes": 3062130
+     },
+     "pillow": {
+      "status": "ok",
+      "detail": "PSNR 35.6 dB",
+      "median_s": 0.387029,
+      "peak_rss_bytes": 115724288,
+      "output_bytes": 3061958
+     },
+     "filee": {
+      "status": "ok",
+      "detail": "PSNR 35.5 dB",
+      "median_s": 0.973132,
+      "peak_rss_bytes": 226263040,
+      "output_bytes": 2885756
+     },
+     "rustyfiles": {
+      "status": "ok",
+      "detail": "PSNR 35.6 dB",
+      "median_s": 0.416941,
+      "peak_rss_bytes": 137449472,
+      "output_bytes": 2867998
+     }
+    },
+    "single": {
+     "iqleb": {
+      "status": "ok",
+      "detail": "PSNR 35.6 dB",
+      "median_s": 0.392909,
+      "peak_rss_bytes": 51056640,
+      "output_bytes": 2867998
+     },
+     "imagemagick": {
+      "status": "ok",
+      "detail": "PSNR 35.5 dB",
+      "median_s": 0.462347,
+      "peak_rss_bytes": 179392512,
+      "output_bytes": 2885756
+     },
+     "libvips": {
+      "status": "ok",
+      "detail": "PSNR 35.6 dB",
+      "median_s": 0.389886,
+      "peak_rss_bytes": 41238528,
+      "output_bytes": 3062130
+     },
+     "pillow": {
+      "status": "ok",
+      "detail": "PSNR 35.6 dB",
+      "median_s": 0.403536,
+      "peak_rss_bytes": 115785728,
+      "output_bytes": 3061958
+     },
+     "filee": {
+      "status": "ok",
+      "detail": "PSNR 35.5 dB",
+      "median_s": 1.011969,
+      "peak_rss_bytes": 225116160,
+      "output_bytes": 2885756
+     },
+     "rustyfiles": {
+      "status": "ok",
+      "detail": "PSNR 35.6 dB",
+      "median_s": 0.434547,
+      "peak_rss_bytes": 137363456,
+      "output_bytes": 2867998
+     }
+    }
+   }
+  },
+  {
+   "id": "jpg_to_png",
+   "family": "images",
+   "title": "JPEG to PNG (4000x3000)",
+   "note": "PNG writers spend different effort by default, so read time together with output size.",
+   "different_work": false,
+   "modes": {
+    "default": {
+     "iqleb": {
+      "status": "ok",
+      "detail": "PSNR 56.6 dB",
+      "median_s": 0.146081,
+      "peak_rss_bytes": 72945664,
+      "output_bytes": 17386135
+     },
+     "imagemagick": {
+      "status": "ok",
+      "detail": "pixel-exact",
+      "median_s": 4.619128,
+      "peak_rss_bytes": 108879872,
+      "output_bytes": 13619193
+     },
+     "libvips": {
+      "status": "ok",
+      "detail": "pixel-exact",
+      "median_s": 0.981979,
+      "peak_rss_bytes": 49410048,
+      "output_bytes": 21713364
+     },
+     "pillow": {
+      "status": "ok",
+      "detail": "pixel-exact",
+      "median_s": 3.489253,
+      "peak_rss_bytes": 68280320,
+      "output_bytes": 13610140
+     },
+     "filee": {
+      "status": "ok",
+      "detail": "pixel-exact",
+      "median_s": 6.766281,
+      "peak_rss_bytes": 191344640,
+      "output_bytes": 13619356
+     },
+     "rustyfiles": {
+      "status": "ok",
+      "detail": "PSNR 56.6 dB",
+      "median_s": 1.155751,
+      "peak_rss_bytes": 162930688,
+      "output_bytes": 13794360
+     }
+    },
+    "single": {
+     "iqleb": {
+      "status": "ok",
+      "detail": "PSNR 56.6 dB",
+      "median_s": 0.143299,
+      "peak_rss_bytes": 72519680,
+      "output_bytes": 17386135
+     },
+     "imagemagick": {
+      "status": "ok",
+      "detail": "pixel-exact",
+      "median_s": 4.816104,
+      "peak_rss_bytes": 108843008,
+      "output_bytes": 13619193
+     },
+     "libvips": {
+      "status": "ok",
+      "detail": "pixel-exact",
+      "median_s": 1.023999,
+      "peak_rss_bytes": 44974080,
+      "output_bytes": 21713364
+     },
+     "pillow": {
+      "status": "ok",
+      "detail": "pixel-exact",
+      "median_s": 3.288501,
+      "peak_rss_bytes": 68071424,
+      "output_bytes": 13610140
+     },
+     "filee": {
+      "status": "ok",
+      "detail": "pixel-exact",
+      "median_s": 6.657658,
+      "peak_rss_bytes": 191389696,
+      "output_bytes": 13619356
+     },
+     "rustyfiles": {
+      "status": "ok",
+      "detail": "PSNR 56.6 dB",
+      "median_s": 1.154208,
+      "peak_rss_bytes": 162779136,
+      "output_bytes": 13794360
+     }
+    }
+   }
+  },
+  {
+   "id": "png_to_webp_lossless",
+   "family": "images",
+   "title": "PNG to WebP (4000x3000)",
+   "note": "Iqleb writes lossless WebP. ImageMagick, libvips and Pillow are set to lossless. A tool whose command line has no lossless switch is marked LOSSY and not ranked. Writers spend different effort by default, so read time together with output size.",
+   "different_work": false,
+   "modes": {
+    "default": {
+     "iqleb": {
+      "status": "ok",
+      "detail": "pixel-exact",
+      "median_s": 0.281568,
+      "peak_rss_bytes": 170418176,
+      "output_bytes": 23347052
+     },
+     "imagemagick": {
+      "status": "ok",
+      "detail": "pixel-exact",
+      "median_s": 4.786507,
+      "peak_rss_bytes": 516358144,
+      "output_bytes": 19988232
+     },
+     "libvips": {
+      "status": "ok",
+      "detail": "pixel-exact",
+      "median_s": 4.767213,
+      "peak_rss_bytes": 478994432,
+      "output_bytes": 19988444
+     },
+     "pillow": {
+      "status": "ok",
+      "detail": "pixel-exact",
+      "median_s": 4.451252,
+      "peak_rss_bytes": 524079104,
+      "output_bytes": 19979610
+     },
+     "filee": {
+      "status": "ok",
+      "detail": "LOSSY, PSNR 35.2 dB, not the same work as a lossless output",
+      "median_s": 2.198109,
+      "peak_rss_bytes": 263450624,
+      "output_bytes": 2076158
+     },
+     "rustyfiles": {
+      "status": "ok",
+      "detail": "LOSSY, PSNR 35.3 dB, not the same work as a lossless output",
+      "median_s": 5.33728,
+      "peak_rss_bytes": 263729152,
+      "output_bytes": 2264940
+     }
+    },
+    "single": {
+     "iqleb": {
+      "status": "ok",
+      "detail": "pixel-exact",
+      "median_s": 0.304839,
+      "peak_rss_bytes": 170405888,
+      "output_bytes": 23347052
+     },
+     "imagemagick": {
+      "status": "ok",
+      "detail": "pixel-exact",
+      "median_s": 5.483818,
+      "peak_rss_bytes": 516382720,
+      "output_bytes": 19988232
+     },
+     "libvips": {
+      "status": "ok",
+      "detail": "pixel-exact",
+      "median_s": 5.440382,
+      "peak_rss_bytes": 478810112,
+      "output_bytes": 19988444
+     },
+     "pillow": {
+      "status": "ok",
+      "detail": "pixel-exact",
+      "median_s": 5.089067,
+      "peak_rss_bytes": 524005376,
+      "output_bytes": 19979610
+     },
+     "filee": {
+      "status": "ok",
+      "detail": "LOSSY, PSNR 35.2 dB, not the same work as a lossless output",
+      "median_s": 2.396128,
+      "peak_rss_bytes": 265609216,
+      "output_bytes": 2076158
+     },
+     "rustyfiles": {
+      "status": "ok",
+      "detail": "LOSSY, PSNR 35.3 dB, not the same work as a lossless output",
+      "median_s": 5.642266,
+      "peak_rss_bytes": 263548928,
+      "output_bytes": 2264940
+     }
+    }
+   }
+  },
+  {
+   "id": "tiff_to_png",
+   "family": "images",
+   "title": "TIFF to PNG (4000x3000)",
+   "note": "PNG writers spend different effort by default, so read time together with output size.",
+   "different_work": false,
+   "modes": {
+    "default": {
+     "iqleb": {
+      "status": "ok",
+      "detail": "pixel-exact",
+      "median_s": 0.247934,
+      "peak_rss_bytes": 86732800,
+      "output_bytes": 23940868
+     },
+     "imagemagick": {
+      "status": "ok",
+      "detail": "pixel-exact",
+      "median_s": 2.331939,
+      "peak_rss_bytes": 142774272,
+      "output_bytes": 20766627
+     },
+     "libvips": {
+      "status": "ok",
+      "detail": "pixel-exact",
+      "median_s": 1.026872,
+      "peak_rss_bytes": 45350912,
+      "output_bytes": 34341908
+     },
+     "pillow": {
+      "status": "ok",
+      "detail": "pixel-exact",
+      "median_s": 2.651024,
+      "peak_rss_bytes": 101560320,
+      "output_bytes": 21673494
+     },
+     "filee": {
+      "status": "ok",
+      "detail": "pixel-exact",
+      "median_s": 3.380801,
+      "peak_rss_bytes": 191328256,
+      "output_bytes": 20766756
+     },
+     "rustyfiles": {
+      "status": "ok",
+      "detail": "pixel-exact",
+      "median_s": 1.029775,
+      "peak_rss_bytes": 178569216,
+      "output_bytes": 21651437
+     }
+    },
+    "single": {
+     "iqleb": {
+      "status": "ok",
+      "detail": "pixel-exact",
+      "median_s": 0.263315,
+      "peak_rss_bytes": 86761472,
+      "output_bytes": 23940868
+     },
+     "imagemagick": {
+      "status": "ok",
+      "detail": "pixel-exact",
+      "median_s": 2.484209,
+      "peak_rss_bytes": 142245888,
+      "output_bytes": 20766627
+     },
+     "libvips": {
+      "status": "ok",
+      "detail": "pixel-exact",
+      "median_s": 1.295332,
+      "peak_rss_bytes": 41291776,
+      "output_bytes": 34341908
+     },
+     "pillow": {
+      "status": "ok",
+      "detail": "pixel-exact",
+      "median_s": 2.708517,
+      "peak_rss_bytes": 101609472,
+      "output_bytes": 21673494
+     },
+     "filee": {
+      "status": "ok",
+      "detail": "pixel-exact",
+      "median_s": 4.170753,
+      "peak_rss_bytes": 191188992,
+      "output_bytes": 20766756
+     },
+     "rustyfiles": {
+      "status": "ok",
+      "detail": "pixel-exact",
+      "median_s": 0.981595,
+      "peak_rss_bytes": 178425856,
+      "output_bytes": 21651437
+     }
+    }
+   }
+  },
+  {
+   "id": "png_to_bmp",
+   "family": "images",
+   "title": "PNG to BMP (4000x3000)",
+   "note": "",
+   "different_work": false,
+   "modes": {
+    "default": {
+     "iqleb": {
+      "status": "ok",
+      "detail": "pixel-exact",
+      "median_s": 0.194495,
+      "peak_rss_bytes": 50896896,
+      "output_bytes": 36000054
+     },
+     "imagemagick": {
+      "status": "ok",
+      "detail": "pixel-exact",
+      "median_s": 0.405612,
+      "peak_rss_bytes": 142454784,
+      "output_bytes": 36000138
+     },
+     "libvips": {
+      "status": "ok",
+      "detail": "pixel-exact",
+      "median_s": 0.50684,
+      "peak_rss_bytes": 169250816,
+      "output_bytes": 36000138
+     },
+     "pillow": {
+      "status": "ok",
+      "detail": "pixel-exact",
+      "median_s": 0.415795,
+      "peak_rss_bytes": 66568192,
+      "output_bytes": 36000054
+     },
+     "filee": {
+      "status": "ok",
+      "detail": "pixel-exact",
+      "median_s": 1.137401,
+      "peak_rss_bytes": 189984768,
+      "output_bytes": 36000138
+     },
+     "rustyfiles": {
+      "status": "ok",
+      "detail": "pixel-exact",
+      "median_s": 0.242746,
+      "peak_rss_bytes": 170467328,
+      "output_bytes": 36000054
+     }
+    },
+    "single": {
+     "iqleb": {
+      "status": "ok",
+      "detail": "pixel-exact",
+      "median_s": 0.194859,
+      "peak_rss_bytes": 50962432,
+      "output_bytes": 36000054
+     },
+     "imagemagick": {
+      "status": "ok",
+      "detail": "pixel-exact",
+      "median_s": 0.414684,
+      "peak_rss_bytes": 142553088,
+      "output_bytes": 36000138
+     },
+     "libvips": {
+      "status": "ok",
+      "detail": "pixel-exact",
+      "median_s": 0.532651,
+      "peak_rss_bytes": 169267200,
+      "output_bytes": 36000138
+     },
+     "pillow": {
+      "status": "ok",
+      "detail": "pixel-exact",
+      "median_s": 0.393242,
+      "peak_rss_bytes": 66600960,
+      "output_bytes": 36000054
+     },
+     "filee": {
+      "status": "ok",
+      "detail": "pixel-exact",
+      "median_s": 1.142362,
+      "peak_rss_bytes": 188895232,
+      "output_bytes": 36000138
+     },
+     "rustyfiles": {
+      "status": "ok",
+      "detail": "pixel-exact",
+      "median_s": 0.229817,
+      "peak_rss_bytes": 170389504,
+      "output_bytes": 36000054
+     }
+    }
+   }
+  },
+  {
+   "id": "bmp_to_png",
+   "family": "images",
+   "title": "BMP to PNG (4000x3000)",
+   "note": "PNG writers spend different effort by default, so read time together with output size.",
+   "different_work": false,
+   "modes": {
+    "default": {
+     "iqleb": {
+      "status": "ok",
+      "detail": "pixel-exact",
+      "median_s": 0.252721,
+      "peak_rss_bytes": 74752000,
+      "output_bytes": 23940889
+     },
+     "imagemagick": {
+      "status": "ok",
+      "detail": "pixel-exact",
+      "median_s": 2.051447,
+      "peak_rss_bytes": 177905664,
+      "output_bytes": 20766522
+     },
+     "libvips": {
+      "status": "ok",
+      "detail": "pixel-exact",
+      "median_s": 1.214939,
+      "peak_rss_bytes": 207769600,
+      "output_bytes": 34341908
+     },
+     "pillow": {
+      "status": "ok",
+      "detail": "pixel-exact",
+      "median_s": 2.66388,
+      "peak_rss_bytes": 67026944,
+      "output_bytes": 21673494
+     },
+     "filee": {
+      "status": "ok",
+      "detail": "pixel-exact",
+      "median_s": 3.642144,
+      "peak_rss_bytes": 222801920,
+      "output_bytes": 20766685
+     },
+     "rustyfiles": {
+      "status": "ok",
+      "detail": "pixel-exact",
+      "median_s": 1.100585,
+      "peak_rss_bytes": 177950720,
+      "output_bytes": 21651437
+     }
+    },
+    "single": {
+     "iqleb": {
+      "status": "ok",
+      "detail": "pixel-exact",
+      "median_s": 0.276915,
+      "peak_rss_bytes": 75005952,
+      "output_bytes": 23940889
+     },
+     "imagemagick": {
+      "status": "ok",
+      "detail": "pixel-exact",
+      "median_s": 2.294203,
+      "peak_rss_bytes": 177950720,
+      "output_bytes": 20766522
+     },
+     "libvips": {
+      "status": "ok",
+      "detail": "pixel-exact",
+      "median_s": 1.396716,
+      "peak_rss_bytes": 207728640,
+      "output_bytes": 34341908
+     },
+     "pillow": {
+      "status": "ok",
+      "detail": "pixel-exact",
+      "median_s": 2.597716,
+      "peak_rss_bytes": 66981888,
+      "output_bytes": 21673494
+     },
+     "filee": {
+      "status": "ok",
+      "detail": "pixel-exact",
+      "median_s": 3.883399,
+      "peak_rss_bytes": 222871552,
+      "output_bytes": 20766685
+     },
+     "rustyfiles": {
+      "status": "ok",
+      "detail": "pixel-exact",
+      "median_s": 1.071348,
+      "peak_rss_bytes": 177926144,
+      "output_bytes": 21651437
+     }
+    }
+   }
+  },
+  {
+   "id": "png_to_pdf",
+   "family": "images",
+   "title": "PNG to PDF (4000x3000)",
+   "note": "",
+   "different_work": false,
+   "modes": {
+    "default": {
+     "iqleb": {
+      "status": "ok",
+      "detail": "1 page, lossless image",
+      "median_s": 1.168199,
+      "peak_rss_bytes": 51195904,
+      "output_bytes": 34784218
+     },
+     "imagemagick": {
+      "status": "ok",
+      "detail": "1 page, lossless image",
+      "median_s": 2.083247,
+      "peak_rss_bytes": 177115136,
+      "output_bytes": 34312342
+     },
+     "pillow": {
+      "status": "ok",
+      "detail": "LOSSY, 1 page with a JPEG image, not the same work as a lossless embed",
+      "median_s": 0.461997,
+      "peak_rss_bytes": 69709824,
+      "output_bytes": 870307
+     },
+     "filee": {
+      "status": "ok",
+      "detail": "1 page, lossless image",
+      "median_s": 5.637881,
+      "peak_rss_bytes": 575537152,
+      "output_bytes": 34786271
+     },
+     "rustyfiles": {
+      "status": "ok",
+      "detail": "1 page, lossless image",
+      "median_s": 1.256236,
+      "peak_rss_bytes": 180371456,
+      "output_bytes": 34784439
+     }
+    },
+    "single": {
+     "iqleb": {
+      "status": "ok",
+      "detail": "1 page, lossless image",
+      "median_s": 1.146632,
+      "peak_rss_bytes": 51003392,
+      "output_bytes": 34784218
+     },
+     "imagemagick": {
+      "status": "ok",
+      "detail": "1 page, lossless image",
+      "median_s": 1.894816,
+      "peak_rss_bytes": 177090560,
+      "output_bytes": 34312342
+     },
+     "pillow": {
+      "status": "ok",
+      "detail": "LOSSY, 1 page with a JPEG image, not the same work as a lossless embed",
+      "median_s": 0.436554,
+      "peak_rss_bytes": 69820416,
+      "output_bytes": 870307
+     },
+     "filee": {
+      "status": "ok",
+      "detail": "1 page, lossless image",
+      "median_s": 5.632948,
+      "peak_rss_bytes": 574660608,
+      "output_bytes": 34786271
+     },
+     "rustyfiles": {
+      "status": "ok",
+      "detail": "1 page, lossless image",
+      "median_s": 1.258909,
+      "peak_rss_bytes": 180301824,
+      "output_bytes": 34784439
+     }
+    }
+   }
+  },
+  {
+   "id": "png_batch_to_jpg",
+   "family": "images",
+   "title": "12 PNG files to JPEG (4000x3000 each)",
+   "note": "Each tool gets all files in one command.",
+   "different_work": false,
+   "modes": {
+    "default": {
+     "iqleb": {
+      "status": "ok",
+      "detail": "12 files, first PSNR 35.6 dB",
+      "median_s": 1.82246,
+      "peak_rss_bytes": 160301056,
+      "output_bytes": 34415976
+     },
+     "imagemagick": {
+      "status": "ok",
+      "detail": "12 files, first PSNR 35.5 dB",
+      "median_s": 6.66299,
+      "peak_rss_bytes": 179638272,
+      "output_bytes": 34629072
+     },
+     "filee": {
+      "status": "ok",
+      "detail": "12 files, first PSNR 35.5 dB",
+      "median_s": 2.811331,
+      "peak_rss_bytes": 831496192,
+      "output_bytes": 34629072
+     },
+     "rustyfiles": {
+      "status": "ok",
+      "detail": "12 files, first PSNR 35.6 dB",
+      "median_s": 6.761848,
+      "peak_rss_bytes": 137572352,
+      "output_bytes": 34415976
+     }
+    },
+    "single": {
+     "iqleb": {
+      "status": "ok",
+      "detail": "12 files, first PSNR 35.6 dB",
+      "median_s": 6.247194,
+      "peak_rss_bytes": 51552256,
+      "output_bytes": 34415976
+     },
+     "imagemagick": {
+      "status": "ok",
+      "detail": "12 files, first PSNR 35.5 dB",
+      "median_s": 6.873482,
+      "peak_rss_bytes": 179675136,
+      "output_bytes": 34629072
+     },
+     "filee": {
+      "status": "ok",
+      "detail": "12 files, first PSNR 35.5 dB",
+      "median_s": 7.395298,
+      "peak_rss_bytes": 732655616,
+      "output_bytes": 34629072
+     },
+     "rustyfiles": {
+      "status": "ok",
+      "detail": "12 files, first PSNR 35.6 dB",
+      "median_s": 6.394979,
+      "peak_rss_bytes": 137584640,
+      "output_bytes": 34415976
+     }
+    }
+   }
+  },
+  {
+   "id": "md_to_docx",
+   "family": "documents",
+   "title": "Markdown to Word (300 sections)",
+   "note": "",
+   "different_work": false,
+   "modes": {
+    "default": {
+     "iqleb": {
+      "status": "ok",
+      "detail": "all 300 section markers present",
+      "median_s": 0.053296,
+      "peak_rss_bytes": 28704768,
+      "output_bytes": 19940
+     },
+     "pandoc": {
+      "status": "ok",
+      "detail": "all 300 section markers present",
+      "median_s": 1.026654,
+      "peak_rss_bytes": 182669312,
+      "output_bytes": 36867
+     },
+     "filee": {
+      "status": "ok",
+      "detail": "all 300 section markers present",
+      "median_s": 0.828528,
+      "peak_rss_bytes": 166875136,
+      "output_bytes": 40193
+     },
+     "rustyfiles": {
+      "status": "ok",
+      "detail": "all 300 section markers present",
+      "median_s": 0.096079,
+      "peak_rss_bytes": 36085760,
+      "output_bytes": 22504
+     }
+    },
+    "single": {
+     "iqleb": {
+      "status": "ok",
+      "detail": "all 300 section markers present",
+      "median_s": 0.057389,
+      "peak_rss_bytes": 29163520,
+      "output_bytes": 19940
+     },
+     "pandoc": {
+      "status": "ok",
+      "detail": "all 300 section markers present",
+      "median_s": 1.116017,
+      "peak_rss_bytes": 182906880,
+      "output_bytes": 36868
+     },
+     "filee": {
+      "status": "ok",
+      "detail": "all 300 section markers present",
+      "median_s": 0.922711,
+      "peak_rss_bytes": 172810240,
+      "output_bytes": 40193
+     },
+     "rustyfiles": {
+      "status": "ok",
+      "detail": "all 300 section markers present",
+      "median_s": 0.135326,
+      "peak_rss_bytes": 36126720,
+      "output_bytes": 22504
+     }
+    }
+   }
+  },
+  {
+   "id": "md_to_html",
+   "family": "documents",
+   "title": "Markdown to HTML (300 sections)",
+   "note": "",
+   "different_work": false,
+   "modes": {
+    "default": {
+     "iqleb": {
+      "status": "ok",
+      "detail": "all 300 section markers present",
+      "median_s": 0.017201,
+      "peak_rss_bytes": 19898368,
+      "output_bytes": 311451
+     },
+     "pandoc": {
+      "status": "ok",
+      "detail": "all 300 section markers present",
+      "median_s": 1.222746,
+      "peak_rss_bytes": 174919680,
+      "output_bytes": 291353
+     },
+     "filee": {
+      "status": "ok",
+      "detail": "all 300 section markers present",
+      "median_s": 0.792254,
+      "peak_rss_bytes": 123215872,
+      "output_bytes": 285951
+     },
+     "rustyfiles": {
+      "status": "ok",
+      "detail": "all 300 section markers present",
+      "median_s": 0.100607,
+      "peak_rss_bytes": 35057664,
+      "output_bytes": 294579
+     }
+    },
+    "single": {
+     "iqleb": {
+      "status": "ok",
+      "detail": "all 300 section markers present",
+      "median_s": 0.016359,
+      "peak_rss_bytes": 19644416,
+      "output_bytes": 311451
+     },
+     "pandoc": {
+      "status": "ok",
+      "detail": "all 300 section markers present",
+      "median_s": 1.035848,
+      "peak_rss_bytes": 174927872,
+      "output_bytes": 291353
+     },
+     "filee": {
+      "status": "ok",
+      "detail": "all 300 section markers present",
+      "median_s": 0.718509,
+      "peak_rss_bytes": 123224064,
+      "output_bytes": 285951
+     },
+     "rustyfiles": {
+      "status": "ok",
+      "detail": "all 300 section markers present",
+      "median_s": 0.095287,
+      "peak_rss_bytes": 35246080,
+      "output_bytes": 294579
+     }
+    }
+   }
+  },
+  {
+   "id": "docx_to_md",
+   "family": "documents",
+   "title": "Word to Markdown (300 sections)",
+   "note": "",
+   "different_work": false,
+   "modes": {
+    "default": {
+     "iqleb": {
+      "status": "ok",
+      "detail": "all 300 section markers present",
+      "median_s": 0.043775,
+      "peak_rss_bytes": 23224320,
+      "output_bytes": 217398
+     },
+     "pandoc": {
+      "status": "ok",
+      "detail": "all 300 section markers present",
+      "median_s": 2.202124,
+      "peak_rss_bytes": 218333184,
+      "output_bytes": 220063
+     },
+     "filee": {
+      "status": "ok",
+      "detail": "all 300 section markers present",
+      "median_s": 3.374425,
+      "peak_rss_bytes": 199237632,
+      "output_bytes": 220063
+     },
+     "rustyfiles": {
+      "status": "ok",
+      "detail": "all 300 section markers present",
+      "median_s": 0.028634,
+      "peak_rss_bytes": 23449600,
+      "output_bytes": 217998
+     }
+    },
+    "single": {
+     "iqleb": {
+      "status": "ok",
+      "detail": "all 300 section markers present",
+      "median_s": 0.056142,
+      "peak_rss_bytes": 23175168,
+      "output_bytes": 217398
+     },
+     "pandoc": {
+      "status": "ok",
+      "detail": "all 300 section markers present",
+      "median_s": 1.849095,
+      "peak_rss_bytes": 218333184,
+      "output_bytes": 220063
+     },
+     "filee": {
+      "status": "ok",
+      "detail": "all 300 section markers present",
+      "median_s": 3.197298,
+      "peak_rss_bytes": 199352320,
+      "output_bytes": 220063
+     },
+     "rustyfiles": {
+      "status": "ok",
+      "detail": "all 300 section markers present",
+      "median_s": 0.028831,
+      "peak_rss_bytes": 23379968,
+      "output_bytes": 217998
+     }
+    }
+   }
+  },
+  {
+   "id": "docx_to_txt",
+   "family": "documents",
+   "title": "Word to plain text (300 sections)",
+   "note": "",
+   "different_work": false,
+   "modes": {
+    "default": {
+     "iqleb": {
+      "status": "ok",
+      "detail": "all 300 section markers present",
+      "median_s": 0.039733,
+      "peak_rss_bytes": 23261184,
+      "output_bytes": 201304
+     },
+     "pandoc": {
+      "status": "ok",
+      "detail": "all 300 section markers present",
+      "median_s": 1.879208,
+      "peak_rss_bytes": 218189824,
+      "output_bytes": 279604
+     },
+     "libreoffice": {
+      "status": "ok",
+      "detail": "all 300 section markers present",
+      "median_s": 1.600703,
+      "peak_rss_bytes": 233623552,
+      "output_bytes": 202807
+     },
+     "filee": {
+      "status": "ok",
+      "detail": "all 300 section markers present",
+      "median_s": 3.365329,
+      "peak_rss_bytes": 199258112,
+      "output_bytes": 190807
+     },
+     "rustyfiles": {
+      "status": "ok",
+      "detail": "all 300 section markers present",
+      "median_s": 0.024927,
+      "peak_rss_bytes": 23420928,
+      "output_bytes": 204196
+     }
+    },
+    "single": {
+     "iqleb": {
+      "status": "ok",
+      "detail": "all 300 section markers present",
+      "median_s": 0.044017,
+      "peak_rss_bytes": 23035904,
+      "output_bytes": 201304
+     },
+     "pandoc": {
+      "status": "ok",
+      "detail": "all 300 section markers present",
+      "median_s": 1.80491,
+      "peak_rss_bytes": 218189824,
+      "output_bytes": 279604
+     },
+     "libreoffice": {
+      "status": "ok",
+      "detail": "all 300 section markers present",
+      "median_s": 1.52446,
+      "peak_rss_bytes": 234266624,
+      "output_bytes": 202807
+     },
+     "filee": {
+      "status": "ok",
+      "detail": "all 300 section markers present",
+      "median_s": 3.060325,
+      "peak_rss_bytes": 199311360,
+      "output_bytes": 190807
+     },
+     "rustyfiles": {
+      "status": "ok",
+      "detail": "all 300 section markers present",
+      "median_s": 0.024337,
+      "peak_rss_bytes": 23490560,
+      "output_bytes": 204196
+     }
+    }
+   }
+  },
+  {
+   "id": "html_to_md",
+   "family": "documents",
+   "title": "HTML to Markdown (300 sections)",
+   "note": "",
+   "different_work": false,
+   "modes": {
+    "default": {
+     "iqleb": {
+      "status": "ok",
+      "detail": "all 300 section markers present",
+      "median_s": 0.029922,
+      "peak_rss_bytes": 23080960,
+      "output_bytes": 220418
+     },
+     "pandoc": {
+      "status": "ok",
+      "detail": "all 300 section markers present",
+      "median_s": 1.063323,
+      "peak_rss_bytes": 223993856,
+      "output_bytes": 220122
+     },
+     "filee": {
+      "status": "ok",
+      "detail": "all 300 section markers present",
+      "median_s": 2.803796,
+      "peak_rss_bytes": 198537216,
+      "output_bytes": 220137
+     }
+    },
+    "single": {
+     "iqleb": {
+      "status": "ok",
+      "detail": "all 300 section markers present",
+      "median_s": 0.023503,
+      "peak_rss_bytes": 23195648,
+      "output_bytes": 220418
+     },
+     "pandoc": {
+      "status": "ok",
+      "detail": "all 300 section markers present",
+      "median_s": 1.026716,
+      "peak_rss_bytes": 229318656,
+      "output_bytes": 220122
+     },
+     "filee": {
+      "status": "ok",
+      "detail": "all 300 section markers present",
+      "median_s": 2.331794,
+      "peak_rss_bytes": 198578176,
+      "output_bytes": 220137
+     }
+    }
+   }
+  },
+  {
+   "id": "epub_to_md",
+   "family": "documents",
+   "title": "EPUB to Markdown (300 sections)",
+   "note": "",
+   "different_work": false,
+   "modes": {
+    "default": {
+     "iqleb": {
+      "status": "ok",
+      "detail": "all 300 section markers present",
+      "median_s": 0.020931,
+      "peak_rss_bytes": 21000192,
+      "output_bytes": 218045
+     },
+     "pandoc": {
+      "status": "ok",
+      "detail": "all 300 section markers present",
+      "median_s": 1.210252,
+      "peak_rss_bytes": 195809280,
+      "output_bytes": 240196
+     },
+     "filee": {
+      "status": "ok",
+      "detail": "all 300 section markers present",
+      "median_s": 0.913238,
+      "peak_rss_bytes": 162017280,
+      "output_bytes": 218661
+     },
+     "rustyfiles": {
+      "status": "ok",
+      "detail": "all 300 section markers present",
+      "median_s": 0.020263,
+      "peak_rss_bytes": 21512192,
+      "output_bytes": 218018
+     }
+    },
+    "single": {
+     "iqleb": {
+      "status": "ok",
+      "detail": "all 300 section markers present",
+      "median_s": 0.021191,
+      "peak_rss_bytes": 21274624,
+      "output_bytes": 218045
+     },
+     "pandoc": {
+      "status": "ok",
+      "detail": "all 300 section markers present",
+      "median_s": 1.202592,
+      "peak_rss_bytes": 195694592,
+      "output_bytes": 240196
+     },
+     "filee": {
+      "status": "ok",
+      "detail": "all 300 section markers present",
+      "median_s": 0.912505,
+      "peak_rss_bytes": 164786176,
+      "output_bytes": 218661
+     },
+     "rustyfiles": {
+      "status": "ok",
+      "detail": "all 300 section markers present",
+      "median_s": 0.020703,
+      "peak_rss_bytes": 21622784,
+      "output_bytes": 218018
+     }
+    }
+   }
+  },
+  {
+   "id": "odt_to_md",
+   "family": "documents",
+   "title": "OpenDocument text to Markdown (300 sections)",
+   "note": "",
+   "different_work": false,
+   "modes": {
+    "default": {
+     "iqleb": {
+      "status": "ok",
+      "detail": "all 300 section markers present",
+      "median_s": 0.065325,
+      "peak_rss_bytes": 24592384,
+      "output_bytes": 219798
+     },
+     "pandoc": {
+      "status": "ok",
+      "detail": "all 300 section markers present",
+      "median_s": 1.439481,
+      "peak_rss_bytes": 220332032,
+      "output_bytes": 226388
+     },
+     "filee": {
+      "status": "ok",
+      "detail": "all 300 section markers present",
+      "median_s": 2.624377,
+      "peak_rss_bytes": 192491520,
+      "output_bytes": 235880
+     },
+     "rustyfiles": {
+      "status": "ok",
+      "detail": "all 300 section markers present",
+      "median_s": 0.072726,
+      "peak_rss_bytes": 36589568,
+      "output_bytes": 215598
+     }
+    },
+    "single": {
+     "iqleb": {
+      "status": "ok",
+      "detail": "all 300 section markers present",
+      "median_s": 0.075713,
+      "peak_rss_bytes": 24784896,
+      "output_bytes": 219798
+     },
+     "pandoc": {
+      "status": "ok",
+      "detail": "all 300 section markers present",
+      "median_s": 1.39668,
+      "peak_rss_bytes": 220291072,
+      "output_bytes": 226388
+     },
+     "filee": {
+      "status": "ok",
+      "detail": "all 300 section markers present",
+      "median_s": 2.652815,
+      "peak_rss_bytes": 192557056,
+      "output_bytes": 235880
+     },
+     "rustyfiles": {
+      "status": "ok",
+      "detail": "all 300 section markers present",
+      "median_s": 0.074072,
+      "peak_rss_bytes": 36548608,
+      "output_bytes": 215598
+     }
+    }
+   }
+  },
+  {
+   "id": "pdf_to_txt",
+   "family": "documents",
+   "title": "PDF with tables and lists to plain text (300 sections)",
+   "note": "Iqleb refuses a page with no single-column reading order, such as this one.",
+   "different_work": false,
+   "modes": {
+    "default": {
+     "iqleb": {
+      "status": "failed",
+      "detail": "exit 1: are-bench/runs/pdf_to_txt/default/iqleb/in/report.pdf' was refused during document processing (unsupported-feature at pdf-parser): text sits side by side (columns, a table that is not a rectangular grid, or parts of one line placed separately), so the page has no single-column reading order in PDF-1",
+      "median_s": null,
+      "peak_rss_bytes": null,
+      "output_bytes": null
+     },
+     "pdftotext": {
+      "status": "ok",
+      "detail": "all 300 section markers present",
+      "median_s": 0.206456,
+      "peak_rss_bytes": 17723392,
+      "output_bytes": 232306
+     },
+     "filee": {
+      "status": "wrong_output",
+      "detail": "ValueError: 285 of 300 section markers present",
+      "median_s": null,
+      "peak_rss_bytes": null,
+      "output_bytes": null
+     }
+    },
+    "single": {
+     "iqleb": {
+      "status": "failed",
+      "detail": "exit 1: pare-bench/runs/pdf_to_txt/single/iqleb/in/report.pdf' was refused during document processing (unsupported-feature at pdf-parser): text sits side by side (columns, a table that is not a rectangular grid, or parts of one line placed separately), so the page has no single-column reading order in PDF-1",
+      "median_s": null,
+      "peak_rss_bytes": null,
+      "output_bytes": null
+     },
+     "pdftotext": {
+      "status": "ok",
+      "detail": "all 300 section markers present",
+      "median_s": 0.189791,
+      "peak_rss_bytes": 17596416,
+      "output_bytes": 232306
+     },
+     "filee": {
+      "status": "wrong_output",
+      "detail": "ValueError: 285 of 300 section markers present",
+      "median_s": null,
+      "peak_rss_bytes": null,
+      "output_bytes": null
+     }
+    }
+   }
+  },
+  {
+   "id": "pdf_prose_to_txt",
+   "family": "documents",
+   "title": "Single-column PDF to plain text (300 sections)",
+   "note": "",
+   "different_work": false,
+   "modes": {
+    "default": {
+     "iqleb": {
+      "status": "ok",
+      "detail": "all 300 section markers present",
+      "median_s": 0.304659,
+      "peak_rss_bytes": 21794816,
+      "output_bytes": 262709
+     },
+     "pdftotext": {
+      "status": "ok",
+      "detail": "all 300 section markers present",
+      "median_s": 0.11066,
+      "peak_rss_bytes": 17100800,
+      "output_bytes": 259184
+     },
+     "filee": {
+      "status": "ok",
+      "detail": "all 300 section markers present",
+      "median_s": 3.511677,
+      "peak_rss_bytes": 405864448,
+      "output_bytes": 260838
+     }
+    },
+    "single": {
+     "iqleb": {
+      "status": "ok",
+      "detail": "all 300 section markers present",
+      "median_s": 0.306081,
+      "peak_rss_bytes": 21962752,
+      "output_bytes": 262709
+     },
+     "pdftotext": {
+      "status": "ok",
+      "detail": "all 300 section markers present",
+      "median_s": 0.156223,
+      "peak_rss_bytes": 16982016,
+      "output_bytes": 259184
+     },
+     "filee": {
+      "status": "ok",
+      "detail": "all 300 section markers present",
+      "median_s": 3.648324,
+      "peak_rss_bytes": 400994304,
+      "output_bytes": 260838
+     }
+    }
+   }
+  },
+  {
+   "id": "wav_to_flac",
+   "family": "media",
+   "title": "WAV to FLAC, level 5 (10 min stereo 16-bit)",
+   "note": "",
+   "different_work": false,
+   "modes": {
+    "default": {
+     "iqleb": {
+      "status": "ok",
+      "detail": "flac, samples identical",
+      "median_s": 3.503601,
+      "peak_rss_bytes": 14753792,
+      "output_bytes": 50814521
+     },
+     "flac": {
+      "status": "ok",
+      "detail": "flac, samples identical",
+      "median_s": 0.810862,
+      "peak_rss_bytes": 3690496,
+      "output_bytes": 50189276
+     },
+     "ffmpeg": {
+      "status": "ok",
+      "detail": "flac, samples identical",
+      "median_s": 2.495021,
+      "peak_rss_bytes": 59138048,
+      "output_bytes": 49697537
+     },
+     "sox": {
+      "status": "ok",
+      "detail": "flac, samples identical",
+      "median_s": 1.173447,
+      "peak_rss_bytes": 8609792,
+      "output_bytes": 50181108
+     },
+     "filee": {
+      "status": "ok",
+      "detail": "flac, samples identical",
+      "median_s": 3.543546,
+      "peak_rss_bytes": 117354496,
+      "output_bytes": 49697537
+     },
+     "rustyfiles": {
+      "status": "ok",
+      "detail": "flac, samples identical",
+      "median_s": 2.701957,
+      "peak_rss_bytes": 58765312,
+      "output_bytes": 49697537
+     }
+    },
+    "single": {
+     "iqleb": {
+      "status": "ok",
+      "detail": "flac, samples identical",
+      "median_s": 3.596153,
+      "peak_rss_bytes": 15114240,
+      "output_bytes": 50814521
+     },
+     "flac": {
+      "status": "ok",
+      "detail": "flac, samples identical",
+      "median_s": 0.726566,
+      "peak_rss_bytes": 3756032,
+      "output_bytes": 50189276
+     },
+     "ffmpeg": {
+      "status": "ok",
+      "detail": "flac, samples identical",
+      "median_s": 1.169723,
+      "peak_rss_bytes": 59285504,
+      "output_bytes": 49697537
+     },
+     "sox": {
+      "status": "ok",
+      "detail": "flac, samples identical",
+      "median_s": 1.267057,
+      "peak_rss_bytes": 8617984,
+      "output_bytes": 50181108
+     },
+     "filee": {
+      "status": "ok",
+      "detail": "flac, samples identical",
+      "median_s": 2.223912,
+      "peak_rss_bytes": 118460416,
+      "output_bytes": 49697537
+     },
+     "rustyfiles": {
+      "status": "ok",
+      "detail": "flac, samples identical",
+      "median_s": 1.469183,
+      "peak_rss_bytes": 58974208,
+      "output_bytes": 49697537
+     }
+    }
+   }
+  },
+  {
+   "id": "flac_to_wav",
+   "family": "media",
+   "title": "FLAC to WAV (10 min stereo 16-bit)",
+   "note": "",
+   "different_work": false,
+   "modes": {
+    "default": {
+     "iqleb": {
+      "status": "ok",
+      "detail": "pcm_s16le, samples identical",
+      "median_s": 1.492849,
+      "peak_rss_bytes": 14487552,
+      "output_bytes": 105840080
+     },
+     "flac": {
+      "status": "ok",
+      "detail": "pcm_s16le, samples identical",
+      "median_s": 0.533296,
+      "peak_rss_bytes": 3076096,
+      "output_bytes": 105840044
+     },
+     "ffmpeg": {
+      "status": "ok",
+      "detail": "pcm_s16le, samples identical",
+      "median_s": 0.572454,
+      "peak_rss_bytes": 54034432,
+      "output_bytes": 105840078
+     },
+     "sox": {
+      "status": "ok",
+      "detail": "pcm_s16le, samples identical",
+      "median_s": 0.609458,
+      "peak_rss_bytes": 7966720,
+      "output_bytes": 105840044
+     },
+     "filee": {
+      "status": "ok",
+      "detail": "pcm_s16le, samples identical",
+      "median_s": 1.328535,
+      "peak_rss_bytes": 116899840,
+      "output_bytes": 105840114
+     },
+     "rustyfiles": {
+      "status": "ok",
+      "detail": "pcm_s16le, samples identical",
+      "median_s": 0.882736,
+      "peak_rss_bytes": 150368256,
+      "output_bytes": 105840078
+     }
+    },
+    "single": {
+     "iqleb": {
+      "status": "ok",
+      "detail": "pcm_s16le, samples identical",
+      "median_s": 1.566473,
+      "peak_rss_bytes": 14815232,
+      "output_bytes": 105840080
+     },
+     "flac": {
+      "status": "ok",
+      "detail": "pcm_s16le, samples identical",
+      "median_s": 0.594201,
+      "peak_rss_bytes": 3035136,
+      "output_bytes": 105840044
+     },
+     "ffmpeg": {
+      "status": "ok",
+      "detail": "pcm_s16le, samples identical",
+      "median_s": 0.870052,
+      "peak_rss_bytes": 53923840,
+      "output_bytes": 105840078
+     },
+     "sox": {
+      "status": "ok",
+      "detail": "pcm_s16le, samples identical",
+      "median_s": 0.726458,
+      "peak_rss_bytes": 8007680,
+      "output_bytes": 105840044
+     },
+     "filee": {
+      "status": "ok",
+      "detail": "pcm_s16le, samples identical",
+      "median_s": 1.789189,
+      "peak_rss_bytes": 115343360,
+      "output_bytes": 105840114
+     },
+     "rustyfiles": {
+      "status": "ok",
+      "detail": "pcm_s16le, samples identical",
+      "median_s": 1.187056,
+      "peak_rss_bytes": 150495232,
+      "output_bytes": 105840078
+     }
+    }
+   }
+  },
+  {
+   "id": "wav_to_aiff",
+   "family": "media",
+   "title": "WAV to AIFF (10 min stereo 16-bit)",
+   "note": "",
+   "different_work": false,
+   "modes": {
+    "default": {
+     "iqleb": {
+      "status": "ok",
+      "detail": "pcm_s16be, samples identical",
+      "median_s": 0.086693,
+      "peak_rss_bytes": 14258176,
+      "output_bytes": 105840054
+     },
+     "ffmpeg": {
+      "status": "ok",
+      "detail": "pcm_s16be, samples identical",
+      "median_s": 1.81637,
+      "peak_rss_bytes": 53374976,
+      "output_bytes": 105840054
+     },
+     "sox": {
+      "status": "ok",
+      "detail": "pcm_s16be, samples identical",
+      "median_s": 0.169262,
+      "peak_rss_bytes": 3936256,
+      "output_bytes": 105840088
+     },
+     "filee": {
+      "status": "ok",
+      "detail": "pcm_s16be, samples identical",
+      "median_s": 2.549519,
+      "peak_rss_bytes": 117080064,
+      "output_bytes": 105840054
+     }
+    },
+    "single": {
+     "iqleb": {
+      "status": "ok",
+      "detail": "pcm_s16be, samples identical",
+      "median_s": 0.079524,
+      "peak_rss_bytes": 14352384,
+      "output_bytes": 105840054
+     },
+     "ffmpeg": {
+      "status": "ok",
+      "detail": "pcm_s16be, samples identical",
+      "median_s": 0.451464,
+      "peak_rss_bytes": 53878784,
+      "output_bytes": 105840054
+     },
+     "sox": {
+      "status": "ok",
+      "detail": "pcm_s16be, samples identical",
+      "median_s": 0.147354,
+      "peak_rss_bytes": 3932160,
+      "output_bytes": 105840088
+     },
+     "filee": {
+      "status": "ok",
+      "detail": "pcm_s16be, samples identical",
+      "median_s": 1.434474,
+      "peak_rss_bytes": 118091776,
+      "output_bytes": 105840054
+     }
+    }
+   }
+  },
+  {
+   "id": "wav_to_m4a",
+   "family": "media",
+   "title": "WAV to M4A (10 min stereo 16-bit)",
+   "note": "Iqleb writes lossless ALAC and ffmpeg is set to ALAC. Rows marked LOSSY encode AAC, which is different work.",
+   "different_work": false,
+   "modes": {
+    "default": {
+     "iqleb": {
+      "status": "ok",
+      "detail": "alac, samples identical",
+      "median_s": 6.53418,
+      "peak_rss_bytes": 15937536,
+      "output_bytes": 52916685
+     },
+     "ffmpeg": {
+      "status": "ok",
+      "detail": "alac, samples identical",
+      "median_s": 4.698981,
+      "peak_rss_bytes": 54693888,
+      "output_bytes": 53445159
+     },
+     "filee": {
+      "status": "ok",
+      "detail": "LOSSY aac, not the same work as a lossless output",
+      "median_s": 17.850503,
+      "peak_rss_bytes": 119304192,
+      "output_bytes": 14525268
+     },
+     "rustyfiles": {
+      "status": "ok",
+      "detail": "LOSSY aac, not the same work as a lossless output",
+      "median_s": 17.529021,
+      "peak_rss_bytes": 55353344,
+      "output_bytes": 14525268
+     }
+    },
+    "single": {
+     "iqleb": {
+      "status": "ok",
+      "detail": "alac, samples identical",
+      "median_s": 6.658082,
+      "peak_rss_bytes": 15671296,
+      "output_bytes": 52916685
+     },
+     "ffmpeg": {
+      "status": "ok",
+      "detail": "alac, samples identical",
+      "median_s": 2.443581,
+      "peak_rss_bytes": 54861824,
+      "output_bytes": 53445159
+     },
+     "filee": {
+      "status": "ok",
+      "detail": "LOSSY aac, not the same work as a lossless output",
+      "median_s": 13.900608,
+      "peak_rss_bytes": 118788096,
+      "output_bytes": 14525268
+     },
+     "rustyfiles": {
+      "status": "ok",
+      "detail": "LOSSY aac, not the same work as a lossless output",
+      "median_s": 13.459945,
+      "peak_rss_bytes": 55496704,
+      "output_bytes": 14525268
+     }
+    }
+   }
+  },
+  {
+   "id": "mp3_to_wav",
+   "family": "media",
+   "title": "MP3 to WAV (10 min stereo 16-bit)",
+   "note": "MP3 decoders differ in the last bits and in padding, so only duration is checked. Iqleb writes 32-bit float WAV here, twice the size of 16-bit.",
+   "different_work": true,
+   "modes": {
+    "default": {
+     "iqleb": {
+      "status": "ok",
+      "detail": "pcm_f32le, full duration",
+      "median_s": 0.652764,
+      "peak_rss_bytes": 15867904,
+      "output_bytes": 211680080
+     },
+     "ffmpeg": {
+      "status": "ok",
+      "detail": "pcm_s16le, full duration",
+      "median_s": 2.097857,
+      "peak_rss_bytes": 54345728,
+      "output_bytes": 105840078
+     },
+     "filee": {
+      "status": "ok",
+      "detail": "pcm_s16le, full duration",
+      "median_s": 2.924299,
+      "peak_rss_bytes": 117583872,
+      "output_bytes": 105840114
+     },
+     "rustyfiles": {
+      "status": "ok",
+      "detail": "pcm_s16le, full duration",
+      "median_s": 2.25625,
+      "peak_rss_bytes": 54263808,
+      "output_bytes": 105840078
+     }
+    },
+    "single": {
+     "iqleb": {
+      "status": "ok",
+      "detail": "pcm_f32le, full duration",
+      "median_s": 0.724304,
+      "peak_rss_bytes": 15851520,
+      "output_bytes": 211680080
+     },
+     "ffmpeg": {
+      "status": "ok",
+      "detail": "pcm_s16le, full duration",
+      "median_s": 0.974773,
+      "peak_rss_bytes": 54493184,
+      "output_bytes": 105840078
+     },
+     "filee": {
+      "status": "ok",
+      "detail": "pcm_s16le, full duration",
+      "median_s": 1.948158,
+      "peak_rss_bytes": 115503104,
+      "output_bytes": 105840114
+     },
+     "rustyfiles": {
+      "status": "ok",
+      "detail": "pcm_s16le, full duration",
+      "median_s": 1.009516,
+      "peak_rss_bytes": 54145024,
+      "output_bytes": 105840078
+     }
+    }
+   }
+  },
+  {
+   "id": "mp4_to_mkv",
+   "family": "media",
+   "title": "MP4 to MKV (60 s 720p H.264 + AAC)",
+   "note": "",
+   "different_work": false,
+   "modes": {
+    "default": {
+     "iqleb": {
+      "status": "ok",
+      "detail": "video stream copied (h264+aac)",
+      "median_s": 0.020058,
+      "peak_rss_bytes": 15646720,
+      "output_bytes": 20522526
+     },
+     "ffmpeg": {
+      "status": "ok",
+      "detail": "video stream copied (h264+aac)",
+      "median_s": 0.183497,
+      "peak_rss_bytes": 57360384,
+      "output_bytes": 20521199
+     },
+     "filee": {
+      "status": "ok",
+      "detail": "video stream copied (h264+aac)",
+      "median_s": 0.992458,
+      "peak_rss_bytes": 115642368,
+      "output_bytes": 20521108
+     }
+    },
+    "single": {
+     "iqleb": {
+      "status": "ok",
+      "detail": "video stream copied (h264+aac)",
+      "median_s": 0.021215,
+      "peak_rss_bytes": 15695872,
+      "output_bytes": 20522526
+     },
+     "ffmpeg": {
+      "status": "ok",
+      "detail": "video stream copied (h264+aac)",
+      "median_s": 0.112268,
+      "peak_rss_bytes": 57536512,
+      "output_bytes": 20521199
+     },
+     "filee": {
+      "status": "ok",
+      "detail": "video stream copied (h264+aac)",
+      "median_s": 0.93556,
+      "peak_rss_bytes": 118317056,
+      "output_bytes": 20521108
+     }
+    }
+   }
+  },
+  {
+   "id": "mkv_to_mp4",
+   "family": "media",
+   "title": "MKV to MP4 (60 s 720p H.264 + AAC)",
+   "note": "",
+   "different_work": false,
+   "modes": {
+    "default": {
+     "iqleb": {
+      "status": "ok",
+      "detail": "video stream copied (h264+aac)",
+      "median_s": 0.030982,
+      "peak_rss_bytes": 16805888,
+      "output_bytes": 20562169
+     },
+     "ffmpeg": {
+      "status": "ok",
+      "detail": "video stream copied (h264+aac)",
+      "median_s": 0.14898,
+      "peak_rss_bytes": 56999936,
+      "output_bytes": 20564259
+     },
+     "filee": {
+      "status": "ok",
+      "detail": "video stream copied (h264+aac)",
+      "median_s": 0.970306,
+      "peak_rss_bytes": 115642368,
+      "output_bytes": 20564259
+     },
+     "rustyfiles": {
+      "status": "ok",
+      "detail": "RE-ENCODED to h264+aac, not the same work as a stream copy (60.033333s, frames differ)",
+      "median_s": 9.647402,
+      "peak_rss_bytes": 220815360,
+      "output_bytes": 17979844
+     }
+    },
+    "single": {
+     "iqleb": {
+      "status": "ok",
+      "detail": "video stream copied (h264+aac)",
+      "median_s": 0.033107,
+      "peak_rss_bytes": 16871424,
+      "output_bytes": 20562169
+     },
+     "ffmpeg": {
+      "status": "ok",
+      "detail": "video stream copied (h264+aac)",
+      "median_s": 0.110097,
+      "peak_rss_bytes": 57184256,
+      "output_bytes": 20564259
+     },
+     "filee": {
+      "status": "ok",
+      "detail": "video stream copied (h264+aac)",
+      "median_s": 0.957019,
+      "peak_rss_bytes": 118292480,
+      "output_bytes": 20564259
+     },
+     "rustyfiles": {
+      "status": "ok",
+      "detail": "RE-ENCODED to h264+aac, not the same work as a stream copy (60.033333s, frames differ)",
+      "median_s": 25.624358,
+      "peak_rss_bytes": 144932864,
+      "output_bytes": 17918624
+     }
+    }
+   }
+  },
+  {
+   "id": "mp4_to_wav",
+   "family": "media",
+   "title": "Audio from MP4 to WAV (60 s 720p H.264 + AAC)",
+   "note": "Iqleb does not decode AAC, so it refuses this conversion by design.",
+   "different_work": false,
+   "modes": {
+    "default": {
+     "iqleb": {
+      "status": "failed",
+      "detail": "exit 1: y but is still maturing; its limits are in docs/reference/beta-routes.md#mp4-to-wav\nCannot write '/home/user/Iqleb/target/compare-bench/runs/mp4_to_wav/default/iqleb/out/result.wav': WAV cannot carry AAC streams, and Iqleb copies packets without re-encoding them. Choose a container that carries AAC.",
+      "median_s": null,
+      "peak_rss_bytes": null,
+      "output_bytes": null
+     },
+     "ffmpeg": {
+      "status": "ok",
+      "detail": "pcm_s16le, full duration",
+      "median_s": 0.23961,
+      "peak_rss_bytes": 57450496,
+      "output_bytes": 5761102
+     },
+     "filee": {
+      "status": "ok",
+      "detail": "pcm_s16le, full duration",
+      "median_s": 1.027614,
+      "peak_rss_bytes": 115568640,
+      "output_bytes": 5761138
+     },
+     "rustyfiles": {
+      "status": "ok",
+      "detail": "pcm_s16le, full duration",
+      "median_s": 0.31637,
+      "peak_rss_bytes": 56979456,
+      "output_bytes": 5761102
+     }
+    },
+    "single": {
+     "iqleb": {
+      "status": "failed",
+      "detail": "exit 1: ly but is still maturing; its limits are in docs/reference/beta-routes.md#mp4-to-wav\nCannot write '/home/user/Iqleb/target/compare-bench/runs/mp4_to_wav/single/iqleb/out/result.wav': WAV cannot carry AAC streams, and Iqleb copies packets without re-encoding them. Choose a container that carries AAC.",
+      "median_s": null,
+      "peak_rss_bytes": null,
+      "output_bytes": null
+     },
+     "ffmpeg": {
+      "status": "ok",
+      "detail": "pcm_s16le, full duration",
+      "median_s": 0.125153,
+      "peak_rss_bytes": 57262080,
+      "output_bytes": 5761102
+     },
+     "filee": {
+      "status": "ok",
+      "detail": "pcm_s16le, full duration",
+      "median_s": 0.985371,
+      "peak_rss_bytes": 118243328,
+      "output_bytes": 5761138
+     },
+     "rustyfiles": {
+      "status": "ok",
+      "detail": "pcm_s16le, full duration",
+      "median_s": 0.188757,
+      "peak_rss_bytes": 57303040,
+      "output_bytes": 5761102
+     }
+    }
+   }
+  },
+  {
+   "id": "srt_to_vtt",
+   "family": "captions",
+   "title": "SRT to WebVTT (20,000 cues)",
+   "note": "",
+   "different_work": false,
+   "modes": {
+    "default": {
+     "iqleb": {
+      "status": "ok",
+      "detail": "all 20000 cues and timings",
+      "median_s": 0.032665,
+      "peak_rss_bytes": 20680704,
+      "output_bytes": 1308897
+     },
+     "ffmpeg": {
+      "status": "ok",
+      "detail": "all 20000 cues and timings",
+      "median_s": 1.291978,
+      "peak_rss_bytes": 61136896,
+      "output_bytes": 1294497
+     },
+     "pysubs2": {
+      "status": "ok",
+      "detail": "all 20000 cues and timings",
+      "median_s": 0.332476,
+      "peak_rss_bytes": 39292928,
+      "output_bytes": 1417792
+     },
+     "filee": {
+      "status": "ok",
+      "detail": "all 20000 cues and timings",
+      "median_s": 0.758404,
+      "peak_rss_bytes": 231747584,
+      "output_bytes": 1308898
+     }
+    },
+    "single": {
+     "iqleb": {
+      "status": "ok",
+      "detail": "all 20000 cues and timings",
+      "median_s": 0.030953,
+      "peak_rss_bytes": 20680704,
+      "output_bytes": 1308897
+     },
+     "ffmpeg": {
+      "status": "ok",
+      "detail": "all 20000 cues and timings",
+      "median_s": 0.341905,
+      "peak_rss_bytes": 61087744,
+      "output_bytes": 1294497
+     },
+     "pysubs2": {
+      "status": "ok",
+      "detail": "all 20000 cues and timings",
+      "median_s": 0.313451,
+      "peak_rss_bytes": 39219200,
+      "output_bytes": 1417792
+     },
+     "filee": {
+      "status": "ok",
+      "detail": "all 20000 cues and timings",
+      "median_s": 0.714512,
+      "peak_rss_bytes": 232251392,
+      "output_bytes": 1308898
+     }
+    }
+   }
+  },
+  {
+   "id": "vtt_to_srt",
+   "family": "captions",
+   "title": "WebVTT to SRT (20,000 cues)",
+   "note": "",
+   "different_work": false,
+   "modes": {
+    "default": {
+     "iqleb": {
+      "status": "ok",
+      "detail": "all 20000 cues and timings",
+      "median_s": 0.033184,
+      "peak_rss_bytes": 19390464,
+      "output_bytes": 1417783
+     },
+     "ffmpeg": {
+      "status": "ok",
+      "detail": "all 20000 cues and timings",
+      "median_s": 1.210568,
+      "peak_rss_bytes": 61091840,
+      "output_bytes": 1417784
+     },
+     "pysubs2": {
+      "status": "ok",
+      "detail": "all 20000 cues and timings",
+      "median_s": 0.325656,
+      "peak_rss_bytes": 37744640,
+      "output_bytes": 1417784
+     },
+     "filee": {
+      "status": "ok",
+      "detail": "all 20000 cues and timings",
+      "median_s": 0.65649,
+      "peak_rss_bytes": 216743936,
+      "output_bytes": 1497787
+     }
+    },
+    "single": {
+     "iqleb": {
+      "status": "ok",
+      "detail": "all 20000 cues and timings",
+      "median_s": 0.034451,
+      "peak_rss_bytes": 19521536,
+      "output_bytes": 1417783
+     },
+     "ffmpeg": {
+      "status": "ok",
+      "detail": "all 20000 cues and timings",
+      "median_s": 0.370497,
+      "peak_rss_bytes": 61173760,
+      "output_bytes": 1417784
+     },
+     "pysubs2": {
+      "status": "ok",
+      "detail": "all 20000 cues and timings",
+      "median_s": 0.322812,
+      "peak_rss_bytes": 37736448,
+      "output_bytes": 1417784
+     },
+     "filee": {
+      "status": "ok",
+      "detail": "all 20000 cues and timings",
+      "median_s": 0.682987,
+      "peak_rss_bytes": 219369472,
+      "output_bytes": 1497787
+     }
+    }
+   }
+  },
+  {
+   "id": "ass_to_srt",
+   "family": "captions",
+   "title": "ASS to SRT (20,000 cues)",
+   "note": "",
+   "different_work": false,
+   "modes": {
+    "default": {
+     "iqleb": {
+      "status": "ok",
+      "detail": "all 20000 cues and timings",
+      "median_s": 0.03265,
+      "peak_rss_bytes": 22208512,
+      "output_bytes": 1417783
+     },
+     "ffmpeg": {
+      "status": "ok",
+      "detail": "all 20000 cues and timings",
+      "median_s": 1.100005,
+      "peak_rss_bytes": 61513728,
+      "output_bytes": 1877784
+     },
+     "pysubs2": {
+      "status": "ok",
+      "detail": "all 20000 cues and timings",
+      "median_s": 0.267412,
+      "peak_rss_bytes": 36556800,
+      "output_bytes": 1417784
+     },
+     "filee": {
+      "status": "ok",
+      "detail": "all 20000 cues and timings",
+      "median_s": 0.659685,
+      "peak_rss_bytes": 260988928,
+      "output_bytes": 1497787
+     }
+    },
+    "single": {
+     "iqleb": {
+      "status": "ok",
+      "detail": "all 20000 cues and timings",
+      "median_s": 0.03455,
+      "peak_rss_bytes": 22163456,
+      "output_bytes": 1417783
+     },
+     "ffmpeg": {
+      "status": "ok",
+      "detail": "all 20000 cues and timings",
+      "median_s": 0.337356,
+      "peak_rss_bytes": 61632512,
+      "output_bytes": 1877784
+     },
+     "pysubs2": {
+      "status": "ok",
+      "detail": "all 20000 cues and timings",
+      "median_s": 0.266916,
+      "peak_rss_bytes": 36651008,
+      "output_bytes": 1417784
+     },
+     "filee": {
+      "status": "ok",
+      "detail": "all 20000 cues and timings",
+      "median_s": 0.698289,
+      "peak_rss_bytes": 260816896,
+      "output_bytes": 1497787
+     }
+    }
+   }
+  },
+  {
+   "id": "zip_to_targz",
+   "family": "archives",
+   "title": "ZIP to TAR.GZ, level 6 (40 files, 80 MiB)",
+   "note": "",
+   "different_work": false,
+   "modes": {
+    "default": {
+     "iqleb": {
+      "status": "ok",
+      "detail": "all 40 entries identical",
+      "median_s": 1.723756,
+      "peak_rss_bytes": 15269888,
+      "output_bytes": 34264693
+     },
+     "7zip+tar+gzip": {
+      "status": "ok",
+      "detail": "all 40 entries identical",
+      "median_s": 2.79311,
+      "peak_rss_bytes": 6713344,
+      "output_bytes": 34202928
+     },
+     "7zip+tar+pigz": {
+      "status": "ok",
+      "detail": "all 40 entries identical",
+      "median_s": 0.919227,
+      "peak_rss_bytes": 6791168,
+      "output_bytes": 34202159
+     },
+     "filee": {
+      "status": "ok",
+      "detail": "all 40 entries identical",
+      "median_s": 2.469121,
+      "peak_rss_bytes": 123478016,
+      "output_bytes": 34239830
+     }
+    },
+    "single": {
+     "iqleb": {
+      "status": "ok",
+      "detail": "all 40 entries identical",
+      "median_s": 1.800507,
+      "peak_rss_bytes": 15335424,
+      "output_bytes": 34264693
+     },
+     "7zip+tar+gzip": {
+      "status": "ok",
+      "detail": "all 40 entries identical",
+      "median_s": 2.705522,
+      "peak_rss_bytes": 6762496,
+      "output_bytes": 34202928
+     },
+     "7zip+tar+pigz": {
+      "status": "ok",
+      "detail": "all 40 entries identical",
+      "median_s": 2.42435,
+      "peak_rss_bytes": 6750208,
+      "output_bytes": 34202156
+     },
+     "filee": {
+      "status": "ok",
+      "detail": "all 40 entries identical",
+      "median_s": 2.51994,
+      "peak_rss_bytes": 120684544,
+      "output_bytes": 34239775
+     }
+    }
+   }
+  },
+  {
+   "id": "targz_to_zip",
+   "family": "archives",
+   "title": "TAR.GZ to ZIP, level 6 (40 files, 80 MiB)",
+   "note": "7-Zip's Deflate levels are not zlib's; -mx=3 is its closest effort to level 6. Compare output size.",
+   "different_work": false,
+   "modes": {
+    "default": {
+     "iqleb": {
+      "status": "ok",
+      "detail": "all 40 entries identical",
+      "median_s": 0.722519,
+      "peak_rss_bytes": 24580096,
+      "output_bytes": 34245132
+     },
+     "tar+7zip": {
+      "status": "ok",
+      "detail": "all 40 entries identical",
+      "median_s": 0.922025,
+      "peak_rss_bytes": 39981056,
+      "output_bytes": 35481665
+     },
+     "tar+zip": {
+      "status": "ok",
+      "detail": "all 40 entries identical",
+      "median_s": 2.965229,
+      "peak_rss_bytes": 3592192,
+      "output_bytes": 34178835
+     },
+     "filee": {
+      "status": "ok",
+      "detail": "all 40 entries identical",
+      "median_s": 2.625197,
+      "peak_rss_bytes": 127754240,
+      "output_bytes": 34242870
+     }
+    },
+    "single": {
+     "iqleb": {
+      "status": "ok",
+      "detail": "all 40 entries identical",
+      "median_s": 1.846249,
+      "peak_rss_bytes": 15978496,
+      "output_bytes": 34245132
+     },
+     "tar+7zip": {
+      "status": "ok",
+      "detail": "all 40 entries identical",
+      "median_s": 1.9117,
+      "peak_rss_bytes": 40202240,
+      "output_bytes": 35481665
+     },
+     "tar+zip": {
+      "status": "ok",
+      "detail": "all 40 entries identical",
+      "median_s": 3.025944,
+      "peak_rss_bytes": 3674112,
+      "output_bytes": 34178835
+     },
+     "filee": {
+      "status": "ok",
+      "detail": "all 40 entries identical",
+      "median_s": 3.06293,
+      "peak_rss_bytes": 121143296,
+      "output_bytes": 34242870
+     }
+    }
+   }
+  },
+  {
+   "id": "zip_to_7z",
+   "family": "archives",
+   "title": "ZIP to 7z (40 files, 80 MiB)",
+   "note": "Compression settings differ between 7z writers; compare time together with output size.",
+   "different_work": false,
+   "modes": {
+    "default": {
+     "iqleb": {
+      "status": "ok",
+      "detail": "all 40 entries identical",
+      "median_s": 14.178993,
+      "peak_rss_bytes": 221450240,
+      "output_bytes": 31648744
+     },
+     "7zip": {
+      "status": "ok",
+      "detail": "all 40 entries identical",
+      "median_s": 48.503453,
+      "peak_rss_bytes": 399708160,
+      "output_bytes": 31627272
+     },
+     "filee": {
+      "status": "ok",
+      "detail": "all 40 entries identical",
+      "median_s": 50.369048,
+      "peak_rss_bytes": 399654912,
+      "output_bytes": 31627271
+     }
+    },
+    "single": {
+     "iqleb": {
+      "status": "ok",
+      "detail": "all 40 entries identical",
+      "median_s": 47.033168,
+      "peak_rss_bytes": 61558784,
+      "output_bytes": 31648744
+     },
+     "7zip": {
+      "status": "ok",
+      "detail": "all 40 entries identical",
+      "median_s": 57.359849,
+      "peak_rss_bytes": 399843328,
+      "output_bytes": 31627272
+     },
+     "filee": {
+      "status": "ok",
+      "detail": "all 40 entries identical",
+      "median_s": 54.946269,
+      "peak_rss_bytes": 399745024,
+      "output_bytes": 31627272
+     }
+    }
+   }
+  },
+  {
+   "id": "tar_to_tarzst",
+   "family": "archives",
+   "title": "TAR to TAR.ZST, level 3 (40 files, 80 MiB)",
+   "note": "zstd compresses the TAR stream as it is; Iqleb reads the entries and writes a new TAR.",
+   "different_work": false,
+   "modes": {
+    "default": {
+     "iqleb": {
+      "status": "ok",
+      "detail": "all 40 entries identical",
+      "median_s": 0.282973,
+      "peak_rss_bytes": 18296832,
+      "output_bytes": 35884167
+     },
+     "zstd": {
+      "status": "ok",
+      "detail": "all 40 entries identical",
+      "median_s": 0.279894,
+      "peak_rss_bytes": 45948928,
+      "output_bytes": 35758546
+     }
+    },
+    "single": {
+     "iqleb": {
+      "status": "ok",
+      "detail": "all 40 entries identical",
+      "median_s": 0.284206,
+      "peak_rss_bytes": 18227200,
+      "output_bytes": 35884167
+     },
+     "zstd": {
+      "status": "ok",
+      "detail": "all 40 entries identical",
+      "median_s": 0.335057,
+      "peak_rss_bytes": 46505984,
+      "output_bytes": 35758546
+     }
+    }
+   }
+  },
+  {
+   "id": "zip_to_tar",
+   "family": "archives",
+   "title": "ZIP to TAR (40 files, 80 MiB)",
+   "note": "",
+   "different_work": false,
+   "modes": {
+    "default": {
+     "iqleb": {
+      "status": "ok",
+      "detail": "all 40 entries identical",
+      "median_s": 0.098627,
+      "peak_rss_bytes": 14905344,
+      "output_bytes": 83922432
+     },
+     "7zip+tar": {
+      "status": "ok",
+      "detail": "all 40 entries identical",
+      "median_s": 0.289465,
+      "peak_rss_bytes": 6705152,
+      "output_bytes": 83927040
+     },
+     "filee": {
+      "status": "ok",
+      "detail": "all 40 entries identical",
+      "median_s": 0.798589,
+      "peak_rss_bytes": 118849536,
+      "output_bytes": 83964928
+     }
+    },
+    "single": {
+     "iqleb": {
+      "status": "ok",
+      "detail": "all 40 entries identical",
+      "median_s": 0.098206,
+      "peak_rss_bytes": 14934016,
+      "output_bytes": 83922432
+     },
+     "7zip+tar": {
+      "status": "ok",
+      "detail": "all 40 entries identical",
+      "median_s": 0.287607,
+      "peak_rss_bytes": 6787072,
+      "output_bytes": 83927040
+     },
+     "filee": {
+      "status": "ok",
+      "detail": "all 40 entries identical",
+      "median_s": 0.819086,
+      "peak_rss_bytes": 120627200,
+      "output_bytes": 83964928
+     }
+    }
+   }
+  },
+  {
+   "id": "ttf_to_woff2",
+   "family": "assets",
+   "title": "TTF to WOFF2 (DejaVu Sans, 6253 glyphs)",
+   "note": "Iqleb spends less effort and writes a larger WOFF2 than the other encoders.",
+   "different_work": true,
+   "modes": {
+    "default": {
+     "iqleb": {
+      "status": "ok",
+      "detail": "6253 glyphs",
+      "median_s": 1.206241,
+      "peak_rss_bytes": 42602496,
+      "output_bytes": 307364
+     },
+     "woff2_compress": {
+      "status": "ok",
+      "detail": "6253 glyphs",
+      "median_s": 1.549408,
+      "peak_rss_bytes": 30736384,
+      "output_bytes": 258652
+     },
+     "fonttools": {
+      "status": "ok",
+      "detail": "6253 glyphs",
+      "median_s": 1.970703,
+      "peak_rss_bytes": 60059648,
+      "output_bytes": 258840
+     },
+     "filee": {
+      "status": "ok",
+      "detail": "6253 glyphs",
+      "median_s": 2.114098,
+      "peak_rss_bytes": 147910656,
+      "output_bytes": 259328
+     }
+    },
+    "single": {
+     "iqleb": {
+      "status": "ok",
+      "detail": "6253 glyphs",
+      "median_s": 1.368267,
+      "peak_rss_bytes": 42647552,
+      "output_bytes": 307364
+     },
+     "woff2_compress": {
+      "status": "ok",
+      "detail": "6253 glyphs",
+      "median_s": 1.71346,
+      "peak_rss_bytes": 30752768,
+      "output_bytes": 258652
+     },
+     "fonttools": {
+      "status": "ok",
+      "detail": "6253 glyphs",
+      "median_s": 2.308749,
+      "peak_rss_bytes": 59895808,
+      "output_bytes": 258540
+     },
+     "filee": {
+      "status": "ok",
+      "detail": "6253 glyphs",
+      "median_s": 2.764198,
+      "peak_rss_bytes": 150650880,
+      "output_bytes": 259328
+     }
+    }
+   }
+  },
+  {
+   "id": "woff2_to_ttf",
+   "family": "assets",
+   "title": "WOFF2 to TTF (6253 glyphs)",
+   "note": "",
+   "different_work": false,
+   "modes": {
+    "default": {
+     "iqleb": {
+      "status": "ok",
+      "detail": "6253 glyphs",
+      "median_s": 0.018866,
+      "peak_rss_bytes": 16560128,
+      "output_bytes": 759644
+     },
+     "woff2_decompress": {
+      "status": "ok",
+      "detail": "6253 glyphs",
+      "median_s": 0.017568,
+      "peak_rss_bytes": 6414336,
+      "output_bytes": 759644
+     },
+     "fonttools": {
+      "status": "ok",
+      "detail": "6253 glyphs",
+      "median_s": 0.542891,
+      "peak_rss_bytes": 36560896,
+      "output_bytes": 752728
+     },
+     "filee": {
+      "status": "ok",
+      "detail": "6253 glyphs",
+      "median_s": 0.648721,
+      "peak_rss_bytes": 120586240,
+      "output_bytes": 759644
+     }
+    },
+    "single": {
+     "iqleb": {
+      "status": "ok",
+      "detail": "6253 glyphs",
+      "median_s": 0.016107,
+      "peak_rss_bytes": 16580608,
+      "output_bytes": 759644
+     },
+     "woff2_decompress": {
+      "status": "ok",
+      "detail": "6253 glyphs",
+      "median_s": 0.014918,
+      "peak_rss_bytes": 6447104,
+      "output_bytes": 759644
+     },
+     "fonttools": {
+      "status": "ok",
+      "detail": "6253 glyphs",
+      "median_s": 0.47312,
+      "peak_rss_bytes": 36507648,
+      "output_bytes": 752728
+     },
+     "filee": {
+      "status": "ok",
+      "detail": "6253 glyphs",
+      "median_s": 0.597131,
+      "peak_rss_bytes": 120766464,
+      "output_bytes": 759644
+     }
+    }
+   }
+  },
+  {
+   "id": "ttf_to_woff",
+   "family": "assets",
+   "title": "TTF to WOFF (6253 glyphs)",
+   "note": "",
+   "different_work": false,
+   "modes": {
+    "default": {
+     "iqleb": {
+      "status": "ok",
+      "detail": "6253 glyphs",
+      "median_s": 0.035078,
+      "peak_rss_bytes": 15110144,
+      "output_bytes": 380576
+     },
+     "fonttools": {
+      "status": "ok",
+      "detail": "6253 glyphs",
+      "median_s": 0.165026,
+      "peak_rss_bytes": 26447872,
+      "output_bytes": 379400
+     },
+     "filee": {
+      "status": "ok",
+      "detail": "6253 glyphs",
+      "median_s": 0.687723,
+      "peak_rss_bytes": 116355072,
+      "output_bytes": 380576
+     }
+    },
+    "single": {
+     "iqleb": {
+      "status": "ok",
+      "detail": "6253 glyphs",
+      "median_s": 0.036596,
+      "peak_rss_bytes": 15007744,
+      "output_bytes": 380576
+     },
+     "fonttools": {
+      "status": "ok",
+      "detail": "6253 glyphs",
+      "median_s": 0.155362,
+      "peak_rss_bytes": 26443776,
+      "output_bytes": 379400
+     },
+     "filee": {
+      "status": "ok",
+      "detail": "6253 glyphs",
+      "median_s": 0.713121,
+      "peak_rss_bytes": 120123392,
+      "output_bytes": 380576
+     }
+    }
+   }
+  },
+  {
+   "id": "stl_to_obj",
+   "family": "assets",
+   "title": "STL to OBJ (500,000 triangles)",
+   "note": "Iqleb writes unwelded vertices, which is less work and a larger file; assimp and Filee merge them.",
+   "different_work": true,
+   "modes": {
+    "default": {
+     "iqleb": {
+      "status": "ok",
+      "detail": "500000 triangles",
+      "median_s": 0.408586,
+      "peak_rss_bytes": 101613568,
+      "output_bytes": 41581582
+     },
+     "assimp": {
+      "status": "ok",
+      "detail": "500000 triangles",
+      "median_s": 0.73375,
+      "peak_rss_bytes": 249241600,
+      "output_bytes": 21147556
+     },
+     "filee": {
+      "status": "ok",
+      "detail": "500000 triangles",
+      "median_s": 1.024651,
+      "peak_rss_bytes": 135860224,
+      "output_bytes": 16055462
+     }
+    },
+    "single": {
+     "iqleb": {
+      "status": "ok",
+      "detail": "500000 triangles",
+      "median_s": 0.397307,
+      "peak_rss_bytes": 101560320,
+      "output_bytes": 41581582
+     },
+     "assimp": {
+      "status": "ok",
+      "detail": "500000 triangles",
+      "median_s": 0.754156,
+      "peak_rss_bytes": 249212928,
+      "output_bytes": 21147556
+     },
+     "filee": {
+      "status": "ok",
+      "detail": "500000 triangles",
+      "median_s": 1.049327,
+      "peak_rss_bytes": 138526720,
+      "output_bytes": 16055462
+     }
+    }
+   }
+  },
+  {
+   "id": "obj_to_stl",
+   "family": "assets",
+   "title": "OBJ to STL (500,000 triangles)",
+   "note": "Writers may differ: binary or ASCII STL. Compare output size.",
+   "different_work": false,
+   "modes": {
+    "default": {
+     "iqleb": {
+      "status": "ok",
+      "detail": "500000 triangles",
+      "median_s": 0.348854,
+      "peak_rss_bytes": 69562368,
+      "output_bytes": 25000084
+     },
+     "assimp": {
+      "status": "ok",
+      "detail": "500000 triangles",
+      "median_s": 0.56225,
+      "peak_rss_bytes": 209555456,
+      "output_bytes": 25000084
+     },
+     "filee": {
+      "status": "ok",
+      "detail": "500000 triangles",
+      "median_s": 1.174924,
+      "peak_rss_bytes": 212291584,
+      "output_bytes": 25000084
+     }
+    },
+    "single": {
+     "iqleb": {
+      "status": "ok",
+      "detail": "500000 triangles",
+      "median_s": 0.371271,
+      "peak_rss_bytes": 69267456,
+      "output_bytes": 25000084
+     },
+     "assimp": {
+      "status": "ok",
+      "detail": "500000 triangles",
+      "median_s": 0.607888,
+      "peak_rss_bytes": 209584128,
+      "output_bytes": 25000084
+     },
+     "filee": {
+      "status": "ok",
+      "detail": "500000 triangles",
+      "median_s": 1.551321,
+      "peak_rss_bytes": 208850944,
+      "output_bytes": 25000084
+     }
+    }
+   }
+  }
+ ]
+}

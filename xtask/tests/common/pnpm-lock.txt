@@ -1,0 +1,34 @@
+lockfileVersion: '9.0'
+
+importers:
+
+  .:
+    dependencies:
+      '@scope/web':
+        specifier: ^1.0.0
+        version: 1.0.0
+      lib_a:
+        specifier: ^2.0.0
+        version: 2.0.0(peer@1.0.0)
+    devDependencies:
+      dev_only:
+        specifier: ^3.0.0
+        version: 3.0.0
+
+packages:
+
+  lib_a@2.0.0:
+    resolution: {integrity: sha512-x}
+
+snapshots:
+
+  '@scope/web@1.0.0': {}
+
+  dev_only@3.0.0: {}
+
+  lib_a@2.0.0(peer@1.0.0):
+    dependencies:
+      '@scope/web': 1.0.0
+      helper: 0.5.0
+
+  helper@0.5.0: {}

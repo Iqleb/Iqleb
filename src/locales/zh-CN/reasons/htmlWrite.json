@@ -1,0 +1,14 @@
+{
+  "reasonHtmlWriteControlRemoved": "控制字符：已移除的控制字符：{count}。HTML 无法承载它们。",
+  "reasonHtmlWriteFixedPagesOmitted": "固定页面：固定页面几何信息不在可重排的 HTML 输出范围内。",
+  "reasonHtmlWriteHeadersFootersOmitted": "页眉和页脚：HTML 输出不包含页眉或页脚内容。",
+  "reasonHtmlWriteImageEmpty": "空图像：没有字节的图像：{count}。空的图像部分无法显示；每处略去都有备注标记。",
+  "reasonHtmlWriteImageMismatched": "损坏的图像：字节与声明类型不符的图像：{count}。HTML 输出会略去它们；每处略去都有备注标记。",
+  "reasonHtmlWriteImageOmitted": "图像：已略去的图像：{count}。HTML 输出只嵌入单张和总大小上限内的 PNG、JPEG、GIF、WebP 和 BMP 图像；每处略去都有备注标记。",
+  "reasonHtmlWriteImageTransformOmitted": "图像变换：带翻转或旋转的图像：{count}。HTML 输出按未翻转、未旋转显示它们。",
+  "reasonHtmlWriteInlineImageOmitted": "内联图像：写为文本的内联图像：{count}。文档模型不含内联图像的像素数据；其描述按文本保留。",
+  "reasonHtmlWriteLinkInert": "超链接目标：写为纯文本的链接：{count}。只保留 http、https 和 mailto 链接；链接文字仍在。",
+  "reasonHtmlWriteMetadataOmitted": "元数据：文档主题在 HTML 中没有对应项，未写出。",
+  "reasonHtmlWriteTextStyleOmitted": "文本样式：带字体、字号或颜色的文本段：{count}。HTML 输出使用自己的易读默认样式；保留粗体、斜体、下划线和代码。",
+  "reasonHtmlWriteListMarkerChanged": "列表标记：使用其他标记的列表项：{count}。HTML 列表支持数字、字母和罗马数字；其他标记（如 2.1）写为该项的编号。"
+}

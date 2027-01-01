@@ -1,0 +1,9 @@
+# Exact Rust toolchain pin for contributors, Docker builds, and CI runners,
+# keeping clippy, rustdoc JSON, and Cargo behavior uniform across
+# hosts. Deliberately distinct from the MSRV floor (`rust-version` = 1.90.0 in
+# Cargo.toml, checked by ci.yml's `msrv` job); pinning contributors to the MSRV
+# would mean developing against a compiler older than anyone actually ships.
+# See CONTRIBUTING.md.
+[toolchain]
+channel = "1.100.1"
+components = ["clippy", "rustfmt"]

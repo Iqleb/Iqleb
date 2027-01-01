@@ -1,0 +1,71 @@
+From t@x Mon Oct 26 10:00:00 2026
+From: Alex Morgan <alex@example.com>
+To: Sam Lee <sam@example.org>
+Cc: team@example.org
+Subject: Q3 budget
+Date: Tue, 20 Oct 2026 09:15:00 +0100
+Message-ID: <6a1f@example.com>
+User-Agent: Mozilla Thunderbird
+X-Mozilla-Status: 0001
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="------------AAA111"
+
+This is a multi-part message in MIME format.
+--------------AAA111
+Content-Type: multipart/alternative; boundary="------------BBB222"
+
+--------------BBB222
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: quoted-printable
+
+Hi Sam,
+the Q3 caf=C3=A9 budget is attached.
+See http://example.com/budget for the live copy.
+
+Thanks,
+Alex
+
+--------------BBB222
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+<html><body><p>Hi Sam,</p><p>the Q3 <b>café</b> budget is attached.</p><p>See <a href="http://example.com/budget">the live copy</a>.</p></body></html>
+
+--------------BBB222--
+--------------AAA111
+Content-Type: application/pdf; name="budget.pdf"
+Content-Disposition: attachment; filename="budget.pdf"
+Content-Transfer-Encoding: base64
+
+JVBERi0xLjQKMSAwIG9iajw8L1R5cGUvQ2F0YWxvZz4+ZW5kb2JqCnRyYWlsZXI8PC9Sb290IDEg
+MCBSPj4KJSVFT0YK
+
+--------------AAA111--
+
+
+From a@x Mon Oct 26 10:00:00 2026
+Delivered-To: me@example.com
+Received: by 2002:a05:6000:1 with SMTP id abc; Thu, 22 Oct 2026 07:00:00 -0700 (PDT)
+MIME-Version: 1.0
+From: =?UTF-8?Q?Ren=C3=A9e_Dupont?= <renee@example.fr>
+Date: Thu, 22 Oct 2026 16:00:00 +0200
+Message-ID: <CAB+xyz@mail.gmail.example>
+Subject: =?UTF-8?Q?Rappel_=E2=80=94_s=C3=A9minaire?=
+To: Me <me@example.com>
+Content-Type: multipart/alternative; boundary="000000000000a1b2c3"
+X-Gm-Message-State: AOJu0Y
+
+--000000000000a1b2c3
+Content-Type: text/plain; charset="UTF-8"
+
+Reminder: the offsite starts at 10:00.
+Agenda: https://example.com/agenda
+
+--000000000000a1b2c3
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div dir=3D"ltr">Reminder: the offsite starts at <b>10:00</b>.<br><a href=
+=3D"https://example.com/agenda">Agenda</a></div>
+
+--000000000000a1b2c3--

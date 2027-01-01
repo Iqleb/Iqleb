@@ -1,0 +1,22 @@
+{
+  "reasonTitleHtmlAttributeDropped": "Atributos grandes demais omitidos",
+  "reasonTitleHtmlBlockQuoteFlattened": "Citações viram parágrafos",
+  "reasonTitleHtmlCodeBlockNormalized": "Código vira um parágrafo",
+  "reasonTitleHtmlDefinitionListFlattened": "Listas de definições viram parágrafos",
+  "reasonTitleHtmlEmbeddedContentRemoved": "Conteúdo incorporado omitido",
+  "reasonTitleHtmlEncodingAssumed": "Codificação de texto presumida",
+  "reasonTitleHtmlEquationLinear": "Equações viram texto simples",
+  "reasonTitleHtmlEventAttributeRemoved": "Manipuladores de evento omitidos",
+  "reasonTitleHtmlFormFlattened": "Formulários viram texto",
+  "reasonTitleHtmlFormattingPlain": "Parte da formatação omitida",
+  "reasonTitleHtmlImageDropped": "Imagens omitidas",
+  "reasonTitleHtmlInvalidBytesReplaced": "Bytes ilegíveis substituídos",
+  "reasonTitleHtmlLinkNotInert": "Links inseguros viram texto",
+  "reasonTitleHtmlListDepthClamped": "Listas profundas gravadas no nível 9",
+  "reasonTitleHtmlNestedTableFlattened": "Tabelas aninhadas viram texto",
+  "reasonTitleHtmlScriptRemoved": "Scripts omitidos",
+  "reasonTitleHtmlStyleRemoved": "Folhas de estilo omitidas",
+  "reasonTitleHtmlTableMergedCells": "Células mescladas divididas",
+  "reasonTitleHtmlTemplateRemoved": "Modelos omitidos",
+  "reasonTitleHtmlThematicBreakOmitted": "Linhas divisórias omitidas"
+}

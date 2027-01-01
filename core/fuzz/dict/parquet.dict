@@ -1,0 +1,62 @@
+# libFuzzer dictionary for the Parquet targets (parquet_read,
+# parquet_page_header). Compact-protocol (Thrift) header bytes for the
+# hazardous fields of PageHeader / DataPageHeader / DataPageHeaderV2, plus
+# the varint and layout bytes a valid page header is built from.
+#
+# Format note: every comment is a full line starting with '#'. libFuzzer
+# rejects a line with a token followed by an inline comment ("error in
+# line N"), so entries never carry trailing text. Validate edits locally
+# with: python scripts/fixtures/validate_parquet_dict.py
+#
+# Compact-protocol field header: (field_id_delta << 4) | type_code, where
+# type_code is 0 STOP, 1/2 BOOL, 3 I08, 4 I16, 5 I32, 6 I64, 7 DOUBLE,
+# 8 BINARY, 9 LIST, 10 SET, 11 MAP, 12 STRUCT. I32 values are zigzag-varint
+# encoded; a field id N arrives as a delta from the previous field id.
+
+# PageHeader field headers
+"\x15"
+"\x1c"
+"\x16"
+"\x2c"
+
+# PageHeader.type values (zigzag I32)
+"\x00"
+"\x01"
+"\x02"
+"\x03"
+
+# DataPageHeader fields
+"\x15\x00"
+"\x15\x01"
+"\x15\x0a"
+"\x15\x14"
+"\x1c"
+
+# DataPageHeaderV2 fields
+"\x15\x03"
+"\x15\x04"
+"\x15\x0b"
+"\x11"
+"\x12"
+
+# Statistics binary field headers
+"\x18"
+"\x28"
+
+# Binary length varints
+"\x02"
+"\x04"
+"\x08"
+"\x0c"
+"\x14"
+"\x28"
+
+# Zigzag varints of interest
+"\x05"
+"\x7f"
+"\x80\x00"
+"\xfe\xff\xff\xff\x0f"
+"\x80\x80\x80\x80\x10"
+
+# File magic
+"PAR1"

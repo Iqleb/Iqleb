@@ -1,0 +1,22 @@
+{
+  "reasonTitleHtmlAttributeDropped": "Übergroße Attribute weggelassen",
+  "reasonTitleHtmlBlockQuoteFlattened": "Blockzitate werden zu Absätzen",
+  "reasonTitleHtmlCodeBlockNormalized": "Code wird zu einem Absatz",
+  "reasonTitleHtmlDefinitionListFlattened": "Definitionslisten werden zu Absätzen",
+  "reasonTitleHtmlEmbeddedContentRemoved": "Eingebettete Inhalte weggelassen",
+  "reasonTitleHtmlEncodingAssumed": "Textkodierung angenommen",
+  "reasonTitleHtmlEquationLinear": "Formeln werden zu reinem Text",
+  "reasonTitleHtmlEventAttributeRemoved": "Event-Handler weggelassen",
+  "reasonTitleHtmlFormFlattened": "Formulare werden zu Text",
+  "reasonTitleHtmlFormattingPlain": "Etwas Textformatierung entfällt",
+  "reasonTitleHtmlImageDropped": "Bilder weggelassen",
+  "reasonTitleHtmlInvalidBytesReplaced": "Unlesbare Bytes ersetzt",
+  "reasonTitleHtmlLinkNotInert": "Unsichere Links bleiben Text",
+  "reasonTitleHtmlListDepthClamped": "Tiefe Listen auf Ebene 9 geschrieben",
+  "reasonTitleHtmlNestedTableFlattened": "Verschachtelte Tabellen werden zu Text",
+  "reasonTitleHtmlScriptRemoved": "Skripte weggelassen",
+  "reasonTitleHtmlStyleRemoved": "Stylesheets weggelassen",
+  "reasonTitleHtmlTableMergedCells": "Verbundene Zellen geteilt",
+  "reasonTitleHtmlTemplateRemoved": "Template-Elemente weggelassen",
+  "reasonTitleHtmlThematicBreakOmitted": "Trennlinien weggelassen"
+}

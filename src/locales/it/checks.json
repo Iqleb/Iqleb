@@ -1,0 +1,76 @@
+{
+  "duplicateColumn": "La colonna '{name}' compare due volte nello schema {format}: Iqleb richiede nomi di colonna univoci, quindi rinominane una nel programma che ha scritto il file.",
+  "englishWords": [
+    "file"
+  ],
+  "fixedCount": [
+    "failedSuffix",
+    "cancelledSuffix",
+    "skippedSuffix"
+  ],
+  "leftOutPhrases": [
+    "Bridge multimediale",
+    "Componenti aggiuntivi e aggiornamenti",
+    "Aggiorna automaticamente",
+    "Converte davvero",
+    "Salva tutto come ZIP",
+    "i tuoi download",
+    "nel browser",
+    "in questa vista"
+  ],
+  "notConfirmed": "non è confermato",
+  "raggedRow": {
+    "oneField": "ha 1 campo invece",
+    "twoFields": "ha 2 campi invece",
+    "shortFix": "aggiungi i valori mancanti",
+    "longFix": "rimuovi i valori in eccesso"
+  },
+  "readFromOriginal": "quanto (Iqleb )?(ha |aveva )?letto dall’originale",
+  "recordLimit": "16,0 MiB",
+  "sameAsEnglish": [
+    "outlinePixels"
+  ],
+  "savedNothing": {
+    "retired": "nulla è stato scritto|non è stato scritto nulla",
+    "stopped": "Interrotto.",
+    "sentence": "Nessun nuovo file è stato salvato; l’originale è invariato."
+  },
+  "shownValues": "mostrat[oaie]",
+  "sideWords": "\\b(?:sinistr[ao]|destr[ao])\\b",
+  "tryAgainThenRestart": "Riprova[^.]*riavvia Iqleb",
+  "wholeFile": "([Nn]el|[Dd]el) file intero|([Nn]ell|[Dd]ell)[’']intero file|([Ii]n|[Dd]i) tutto il file|[Tt]utte le righe",
+  "says": {
+    "byDefault": "Di norma ",
+    "checkFolder": "Controlla che tu possa scrivere nella sua cartella e che il disco non sia pieno, poi riprova.",
+    "chooseDocument": "Scegli Word o un altro formato di documento.",
+    "choosePreset": "Scegli un altro preset.",
+    "comicFiles": [
+      "1 file aggiuntivo escluso",
+      "3 file aggiuntivi esclusi"
+    ],
+    "converted": "41 di 42 convertiti",
+    "deleteOrSaveNew": "Eliminalo o salvane uno nuovo ",
+    "deleteThenSave": "Eliminalo, poi salvalo di nuovo ",
+    "eachKind": "una destinazione per ogni tipo di file",
+    "encrypted": "Il file è cifrato",
+    "enterScale": "Inserisci una scala come 2x",
+    "mapItems": [
+      "3 elementi della mappa esclusi",
+      "righe senza posizione"
+    ],
+    "openFile": "Aprilo tu dal tuo gestore di file.",
+    "openFolder": "Apri tu la cartella dal tuo gestore di file.",
+    "otherWindow": "Riprova tra un attimo o chiudi prima l’altra finestra.",
+    "pressAnother": "Premine un’altra.",
+    "saveAgain": "Aprilo nel programma che l’ha creato, salvane una nuova copia, poi converti quella copia.",
+    "saveAsUtf8": "Salva di nuovo il file in UTF-8, poi aprilo.",
+    "savePresetsAgain": "Salvali di nuovo ",
+    "saveWithoutPassword": "Salvane una copia senza la password, poi apri quella copia.",
+    "scansInWord": "Word conserva le pagine scansionate come immagini.",
+    "target": "(la|dalla) destinazione",
+    "tryFolderAgain": "Riprova;",
+    "updateIqleb": "Aggiorna Iqleb ",
+    "warningColour": "ambra|giall|aranci",
+    "warningMark": "segno di avviso"
+  }
+}

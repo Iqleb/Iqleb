@@ -1,0 +1,22 @@
+{
+  "reasonTitleHtmlAttributeDropped": "Atributos demasiado grandes omitidos",
+  "reasonTitleHtmlBlockQuoteFlattened": "Las citas pasan a párrafos",
+  "reasonTitleHtmlCodeBlockNormalized": "El código pasa a un solo párrafo",
+  "reasonTitleHtmlDefinitionListFlattened": "Las listas de definiciones pasan a párrafos",
+  "reasonTitleHtmlEmbeddedContentRemoved": "Contenido incrustado omitido",
+  "reasonTitleHtmlEncodingAssumed": "Codificación de texto supuesta",
+  "reasonTitleHtmlEquationLinear": "Las ecuaciones pasan a texto sin formato",
+  "reasonTitleHtmlEventAttributeRemoved": "Controladores de eventos omitidos",
+  "reasonTitleHtmlFormFlattened": "Los formularios pasan a texto",
+  "reasonTitleHtmlFormattingPlain": "Parte del formato de texto omitida",
+  "reasonTitleHtmlImageDropped": "Imágenes omitidas",
+  "reasonTitleHtmlInvalidBytesReplaced": "Bytes ilegibles reemplazados",
+  "reasonTitleHtmlLinkNotInert": "Enlaces no seguros conservados como texto",
+  "reasonTitleHtmlListDepthClamped": "Listas profundas escritas en el nivel 9",
+  "reasonTitleHtmlNestedTableFlattened": "Las tablas anidadas pasan a texto",
+  "reasonTitleHtmlScriptRemoved": "Scripts omitidos",
+  "reasonTitleHtmlStyleRemoved": "Hojas de estilo omitidas",
+  "reasonTitleHtmlTableMergedCells": "Celdas combinadas separadas",
+  "reasonTitleHtmlTemplateRemoved": "Plantillas omitidas",
+  "reasonTitleHtmlThematicBreakOmitted": "Líneas divisorias omitidas"
+}

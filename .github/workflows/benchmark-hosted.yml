@@ -1,0 +1,266 @@
+name: Hosted benchmark
+
+on:
+  workflow_dispatch:
+    inputs:
+      suite:
+        description: bridge is private light jobs, self-hosted is heavy Rust on owned capacity, public is the full hosted matrix.
+        type: choice
+        options: [bridge, self-hosted, public]
+        default: bridge
+      base:
+        description: Full SHA of the base revision, on a branch of this repository.
+        type: string
+        required: true
+      head:
+        description: Full SHA of the PR revision. Repeat base to compare cache and reclaim on one revision.
+        type: string
+        required: true
+      scope:
+        description: Cargo package selection for the Rust jobs.
+        type: string
+        default: --workspace
+      toolchain:
+        description: Rust toolchain.
+        type: string
+        default: "1.100.1"
+      runner_labels:
+        description: JSON array of labels for the self-hosted suite.
+        type: string
+        default: '["self-hosted","windows","x64","iqleb-bench"]'
+
+permissions: {}
+
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+
+jobs:
+  guard:
+    name: Guard and classify
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+
+      - name: Check the inputs
+        env:
+          SUITE: ${{ inputs.suite }}
+          BASE: ${{ inputs.base }}
+          HEAD: ${{ inputs.head }}
+          SCOPE: ${{ inputs.scope }}
+          PRIVATE: ${{ github.event.repository.private }}
+          RUNNER_LABELS: ${{ inputs.runner_labels }}
+        run: |
+          set -eu
+          if [ "$SUITE" = self-hosted ] && ! jq -e 'type == "array" and index("self-hosted") != null' <<< "$RUNNER_LABELS" > /dev/null; then
+            echo "::error::runner_labels must be a JSON array holding self-hosted"
+            exit 1
+          fi
+          if [ "$SUITE" = public ] && [ "$PRIVATE" != false ]; then
+            echo "::error::the public suite runs only on a public repository"
+            exit 1
+          fi
+          [[ "$SCOPE" =~ ^[A-Za-z0-9_\ -]+$ ]] || { echo "::error::scope has a disallowed character"; exit 1; }
+          for revision in "$BASE" "$HEAD"; do
+            [[ "$revision" =~ ^[0-9a-f]{40}$ ]] || { echo "::error::$revision is not a full SHA"; exit 1; }
+            [ -n "$(git branch -r --contains "$revision")" ] || { echo "::error::$revision is on no branch of this repository"; exit 1; }
+          done
+
+      - uses: ./.github/actions/setup-node
+        with:
+          install: "false"
+
+      - name: Classify the diff
+        env:
+          BASE: ${{ inputs.base }}
+          HEAD: ${{ inputs.head }}
+        run: git diff --name-only --no-renames "$BASE" "$HEAD" | node scripts/ci/classify-changes.mjs
+
+  docs-lint:
+    name: Docs lint
+    if: inputs.suite != 'self-hosted'
+    needs: guard
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ inputs.head }}
+          fetch-depth: 0
+
+      - uses: ./.github/actions/setup-node
+        with:
+          install: "false"
+
+      - name: Lint changed documentation
+        env:
+          BASE: ${{ inputs.base }}
+        run: git diff --name-only --no-renames "$BASE" HEAD | node scripts/ci/docs-lint.mjs
+
+  node-tests:
+    name: Node script tests
+    if: inputs.suite != 'self-hosted'
+    needs: guard
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ inputs.head }}
+          fetch-depth: 0
+
+      - uses: ./.github/actions/setup-node
+        with:
+          install: "false"
+
+      - name: Run Node test suites
+        run: node --test "scripts/**/*.test.mjs" ".agents/policy/*.test.mjs" ".codex/hooks/*.test.mjs"
+
+  frontend:
+    name: Frontend
+    if: inputs.suite != 'self-hosted'
+    needs: guard
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ inputs.head }}
+
+      - uses: ./.github/actions/setup-node
+        with:
+          install: "false"
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Test
+        run: pnpm test
+
+      - name: Typecheck and build
+        run: pnpm build
+
+      - name: GUI smoke test
+        run: pnpm gui-smoke
+
+  cold:
+    name: Cold
+    if: inputs.suite == 'public'
+    needs: guard
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: ubuntu-latest, reclaim: false }
+          - { os: ubuntu-latest, reclaim: true }
+          - { os: windows-latest, reclaim: false }
+    permissions:
+      contents: read
+    uses: ./.github/workflows/benchmark-rust.yml
+    with:
+      label: cold-${{ matrix.os }}-reclaim-${{ matrix.reclaim }}
+      runner: '["${{ matrix.os }}"]'
+      revision: ${{ inputs.base }}
+      scope: ${{ inputs.scope }}
+      toolchain: ${{ inputs.toolchain }}
+      reclaim: ${{ matrix.reclaim }}
+      cache: save
+      cache_key: bench-${{ github.run_id }}-${{ github.run_attempt }}-${{ matrix.os }}-${{ matrix.reclaim }}
+
+  warm:
+    name: Warm
+    if: ${{ !cancelled() && inputs.suite == 'public' && needs.guard.result == 'success' }}
+    needs: [guard, cold]
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: ubuntu-latest, reclaim: false }
+          - { os: ubuntu-latest, reclaim: true }
+          - { os: windows-latest, reclaim: false }
+    permissions:
+      contents: read
+    uses: ./.github/workflows/benchmark-rust.yml
+    with:
+      label: warm-${{ matrix.os }}-reclaim-${{ matrix.reclaim }}
+      runner: '["${{ matrix.os }}"]'
+      revision: ${{ inputs.head }}
+      scope: ${{ inputs.scope }}
+      toolchain: ${{ inputs.toolchain }}
+      reclaim: ${{ matrix.reclaim }}
+      cache: restore
+      cache_key: bench-${{ github.run_id }}-${{ github.run_attempt }}-${{ matrix.os }}-${{ matrix.reclaim }}
+
+  owned:
+    name: Owned
+    if: inputs.suite == 'self-hosted'
+    needs: guard
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { slot: base, revision: "${{ inputs.base }}" }
+          - { slot: head, revision: "${{ inputs.head }}" }
+    permissions:
+      contents: read
+    uses: ./.github/workflows/benchmark-rust.yml
+    with:
+      label: owned-${{ matrix.slot }}
+      runner: ${{ inputs.runner_labels }}
+      revision: ${{ matrix.revision }}
+      scope: ${{ inputs.scope }}
+      toolchain: ${{ inputs.toolchain }}
+      reclaim: false
+      cache: none
+
+  report:
+    name: Report
+    if: ${{ !cancelled() }}
+    needs: [guard, docs-lint, node-tests, frontend, cold, warm, owned]
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+    timeout-minutes: 3
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Time every job and step
+        run: |
+          set -euo pipefail
+          run="repos/$GH_REPO/actions/runs/$GITHUB_RUN_ID/attempts/$GITHUB_RUN_ATTEMPT"
+          gh api "$run" > run.json
+          gh api "$run/jobs?per_page=100" > jobs.json
+          jq -r --slurpfile run run.json '
+            def seconds($from; $to): if $from and $to then ($to | fromdate) - ($from | fromdate) else null end;
+            [.jobs[] | select(.status == "completed" and .conclusion != "skipped")] as $jobs
+            | "End to end: \(seconds($run[0].run_started_at; [$jobs[].completed_at] | max)) s over \($jobs | length) jobs, attempt \($run[0].run_attempt)",
+              "",
+              "| Job | Runner labels | Conclusion | Queue s | Run s | Minutes, rounded up |",
+              "| --- | --- | --- | --- | --- | --- |",
+              ($jobs[] | "| \(.name) | \(.labels | join(" ")) | \(.conclusion) | \(seconds(.created_at; .started_at)) | \(seconds(.started_at; .completed_at)) | \(seconds(.started_at; .completed_at) | if . then . / 60 | ceil else . end) |"),
+              "",
+              "| Job | Step | Seconds |",
+              "| --- | --- | --- |",
+              ($jobs[] | .name as $job | .steps[] | select(.conclusion != "skipped") | "| \($job) | \(.name) | \(seconds(.started_at; .completed_at)) |")
+          ' jobs.json | tee report.md >> "$GITHUB_STEP_SUMMARY"
+          cat report.md
+
+      - name: Compare the test inventories
+        if: inputs.suite != 'bridge'
+        run: |
+          set -eu
+          gh run download "$GITHUB_RUN_ID" --dir inventories
+          find inventories -name inventory.txt -exec cat {} + | tee all.txt
+          awk '{ key = $1 " " $2; if (key in hash && hash[key] != $3) { print "inventory differs for " key; bad = 1 } hash[key] = $3 } END { exit bad }' all.txt

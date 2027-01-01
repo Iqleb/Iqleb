@@ -1,0 +1,17 @@
+{
+  "reasonMarkupBlockFlattened": "{construct}: la struttura non è rappresentata; il testo resta in ordine di lettura; trovati: {count}.",
+  "reasonMarkupCodeBlockNormalized": "blocco di codice: i blocchi di codice restano un paragrafo di testo in stile codice perché il modello canonico supporta solo span di codice; trovati: {count}.",
+  "reasonMarkupConditionalDropped": "direttiva condizionale: le direttive condizionali non sono valutate e le loro righe sono eliminate, mentre il contenuto tra esse resta; eliminate: {count}.",
+  "reasonMarkupDefinitionDropped": "attributo o definizione: voci di attributo e definizioni di sostituzioni, ruoli o metadati non sono valutate; eliminate: {count}.",
+  "reasonMarkupHeadingLevelClamped": "livello di sezione: i livelli oltre il sesto sono scritti al livello sei; interessati: {count}.",
+  "reasonMarkupImageReferenced": "immagine: le immagini referenziate sono contate e mai recuperate; resta un segnaposto con la descrizione; referenziate: {count}.",
+  "reasonMarkupIncludeDropped": "direttiva di inclusione: le direttive di inclusione non sono mai seguite, quindi nessun altro file è stato letto; eliminate: {count}.",
+  "reasonMarkupLinkUnsafe": "destinazione di link non sicura: si conservano solo link inerti http, https e mailto semplici; il testo del link resta; interessati: {count}.",
+  "reasonMarkupMacroDropped": "macro o direttiva: macro e direttive che eseguono codice, leggono file o incorporano media non sono valutate; eliminate: {count}.",
+  "reasonMarkupRawDropped": "blocco di output grezzo: l’output grezzo e passthrough non viene mai trasmesso; eliminati: {count}.",
+  "reasonMarkupReferenceLiteral": "riferimento ad attributo: i riferimenti ad attributi restano come scritti e mai valutati; trovati: {count}.",
+  "reasonMarkupScriptFormattingPlain": "formattazione apice e pedice: Apice e pedice sono mantenuti come testo normale perché il modello canonico non ha una capacità equivalente; trovati: {count}.",
+  "reasonMarkupSourceKept": "{construct}: il testo sorgente resta come scritto perché {construct} richiede un motore di rendering; trovati: {count}.",
+  "reasonMarkupTableSimplified": "tabella: unioni di celle, allineamento e contenuto nidificato sono appiattiti in celle semplici; interessate: {count}.",
+  "reasonMarkupThematicBreakOmitted": "interruzione tematica: il modello canonico non prevede interruzioni tematiche; trovate: {count}."
+}

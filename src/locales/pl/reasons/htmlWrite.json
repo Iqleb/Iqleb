@@ -1,0 +1,14 @@
+{
+  "reasonHtmlWriteControlRemoved": "znaki sterujące: Usunięte znaki sterujące: {count}. HTML nie może ich przenieść.",
+  "reasonHtmlWriteFixedPagesOmitted": "stałe strony: Geometria stałych stron jest poza płynnym wyjściem HTML.",
+  "reasonHtmlWriteHeadersFootersOmitted": "nagłówki i stopki: Wyjście HTML nie zawiera nagłówków ani stopek.",
+  "reasonHtmlWriteImageEmpty": "pusty obraz: Obrazy bez bajtów: {count}. Pustej części obrazu nie można pokazać; każde pominięcie oznacza uwaga.",
+  "reasonHtmlWriteImageMismatched": "uszkodzony obraz: Obrazy, których bajty nie są zadeklarowanego typu: {count}. Wyjście HTML je pomija; każde pominięcie oznacza uwaga.",
+  "reasonHtmlWriteImageOmitted": "obraz: Pominięte obrazy: {count}. Wyjście HTML osadza tylko obrazy PNG, JPEG, GIF, WebP i BMP w granicach limitów na obraz i łącznych; każde pominięcie oznacza uwaga.",
+  "reasonHtmlWriteImageTransformOmitted": "przekształcenie obrazu: Obrazy z odbiciem lub obrotem: {count}. Wyjście HTML pokazuje je bez odbicia i obrotu.",
+  "reasonHtmlWriteInlineImageOmitted": "obraz w tekście: Obrazy w tekście zapisane jako tekst: {count}. Model dokumentu nie ma dla nich danych pikseli; ich opis zachowano jako tekst.",
+  "reasonHtmlWriteLinkInert": "cel linku: Linki zapisane jako zwykły tekst: {count}. Zachowywane są tylko linki http, https i mailto; tekst linku pozostaje.",
+  "reasonHtmlWriteMetadataOmitted": "metadane: Temat dokumentu nie ma odpowiednika w HTML i nie został zapisany.",
+  "reasonHtmlWriteTextStyleOmitted": "styl tekstu: Fragmenty z czcionką, rozmiarem lub kolorem: {count}. Wyjście HTML ma własne czytelne ustawienia; pogrubienie, kursywa, podkreślenie i kod są zachowane.",
+  "reasonHtmlWriteListMarkerChanged": "znacznik listy: Elementy listy z innym znacznikiem: {count}. Listy HTML obsługują cyfry, litery i liczby rzymskie; każdy inny znacznik, np. 2.1, jest zapisywany jako numer elementu."
+}

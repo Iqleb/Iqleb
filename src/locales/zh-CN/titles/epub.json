@@ -1,0 +1,21 @@
+{
+  "reasonTitleEpubBlockQuoteFlattened": "引用块变为段落",
+  "reasonTitleEpubEmbeddedObjectOmitted": "已略去嵌入内容",
+  "reasonTitleEpubFormOmitted": "表单变为文本",
+  "reasonTitleEpubImageFormatOmitted": "已略去图片",
+  "reasonTitleEpubImageInCellOmitted": "已略去单元格中的图片",
+  "reasonTitleEpubImageMissing": "书中缺少图片",
+  "reasonTitleEpubImageTooLargeOmitted": "已略去过大的图片",
+  "reasonTitleEpubLinkUnsafeOmitted": "不安全链接保留为文本",
+  "reasonTitleEpubMathOmitted": "已略去公式",
+  "reasonTitleEpubMediaOmitted": "已略去音频和视频",
+  "reasonTitleEpubNestedTableFlattened": "嵌套表格变为文本",
+  "reasonTitleEpubRemoteImageOmitted": "已略去远程图片",
+  "reasonTitleEpubRemoteResourceIgnored": "已略去远程文件",
+  "reasonTitleEpubScriptOmitted": "已略去脚本",
+  "reasonTitleEpubSpineItemSkipped": "已跳过非文本部分",
+  "reasonTitleEpubStyleOmitted": "已略去样式表",
+  "reasonTitleEpubSvgOmitted": "已略去矢量图片",
+  "reasonTitleEpubTableSpanFlattened": "合并单元格已拆分",
+  "reasonTitleEpubTextFormattingPlain": "已略去部分文本格式"
+}

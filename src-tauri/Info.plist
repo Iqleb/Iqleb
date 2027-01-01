@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleLocalizations</key>
+	<array>
+		<string>en</string>
+		<string>ar</string>
+		<string>de</string>
+		<string>es</string>
+		<string>fr</string>
+		<string>it</string>
+		<string>ja</string>
+		<string>ko</string>
+		<string>nl</string>
+		<string>pl</string>
+		<string>pt-BR</string>
+		<string>zh-Hans</string>
+	</array>
+	<key>NSDesktopFolderUsageDescription</key>
+	<string>Iqleb reads the files you choose to convert and saves the results, which can be on your Desktop.</string>
+	<key>NSDocumentsFolderUsageDescription</key>
+	<string>Iqleb reads the files you choose to convert and saves the results, which can be in your Documents folder.</string>
+	<key>NSDownloadsFolderUsageDescription</key>
+	<string>Iqleb reads the files you choose to convert and saves the results, which can be in your Downloads folder.</string>
+	<key>NSNetworkVolumesUsageDescription</key>
+	<string>Iqleb reads the files you choose to convert and saves the results, which can be on a network drive.</string>
+	<key>NSRemovableVolumesUsageDescription</key>
+	<string>Iqleb reads the files you choose to convert and saves the results, which can be on a removable drive.</string>
+	<key>UTImportedTypeDeclarations</key>
+	<array>
+		<dict>
+			<key>UTTypeIdentifier</key>
+			<string>org.matroska.mkv</string>
+			<key>UTTypeDescription</key>
+			<string>Matroska video</string>
+			<key>UTTypeConformsTo</key>
+			<array>
+				<string>public.movie</string>
+			</array>
+			<key>UTTypeTagSpecification</key>
+			<dict>
+				<key>public.filename-extension</key>
+				<array>
+					<string>mkv</string>
+				</array>
+			</dict>
+		</dict>
+	</array>
+</dict>
+</plist>

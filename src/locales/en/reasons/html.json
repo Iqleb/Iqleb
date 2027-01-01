@@ -1,0 +1,22 @@
+{
+  "reasonHtmlAttributeDropped": "oversized attributes: Attributes larger than the reader's limit were dropped: {count}.",
+  "reasonHtmlBlockQuoteFlattened": "block quote: Block-quote structure is not represented; the quoted text is kept in reading order.",
+  "reasonHtmlCodeBlockNormalized": "preformatted block: Preformatted blocks are kept as one paragraph of code-styled text because the canonical model supports code spans only.",
+  "reasonHtmlDefinitionListFlattened": "definition list: Definition-list structure is not represented; terms are bold and descriptions follow them in reading order.",
+  "reasonHtmlEmbeddedContentRemoved": "embedded content: Frames, objects, embeds, applets, canvases, audio, video and vector graphics were removed and nothing was loaded: {count}.",
+  "reasonHtmlEncodingAssumed": "text encoding: The page declares no encoding and is not valid UTF-8; it was read as {encoding}.",
+  "reasonHtmlEquationLinear": "equation: Equations are read as linear text, for example a/b, x^2 and √(x); their layout is not represented: {count}.",
+  "reasonHtmlEventAttributeRemoved": "event attributes: Event handler attributes were removed and never executed: {count}.",
+  "reasonHtmlFormFlattened": "forms: Forms and form controls were removed and their text was kept: {count}.",
+  "reasonHtmlFormattingPlain": "text formatting: Strikethrough, subscript and superscript are not represented; the text is kept plain.",
+  "reasonHtmlImageDropped": "images: Only embedded PNG and JPEG data images are read; other images were dropped and nothing was fetched: {count}.",
+  "reasonHtmlInvalidBytesReplaced": "invalid bytes: Bytes that are not valid {encoding} were replaced with U+FFFD: {count}.",
+  "reasonHtmlLinkNotInert": "unsafe hyperlink target: Only absolute http, https and mailto links and links within the page are kept; other targets were dropped and the link text remains: {count}.",
+  "reasonHtmlListDepthClamped": "list: List nesting beyond Word's 9 levels is written at level 9; item text and order are kept.",
+  "reasonHtmlNestedTableFlattened": "nested tables: Tables inside table cells are flattened into the text of the cell: {count}.",
+  "reasonHtmlScriptRemoved": "scripts: Script elements were removed and never executed: {count}.",
+  "reasonHtmlStyleRemoved": "style sheets: Style elements were removed and CSS is not rendered: {count}.",
+  "reasonHtmlTableMergedCells": "merged table cells: Cells that span rows or columns are written with empty cells in the spanned positions: {count}.",
+  "reasonHtmlTemplateRemoved": "templates: Template elements were removed without being instantiated: {count}.",
+  "reasonHtmlThematicBreakOmitted": "horizontal rule: Horizontal rules are omitted."
+}

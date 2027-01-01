@@ -1,0 +1,92 @@
+{
+  "format": "pptx",
+  "family": "presentation",
+  "columns": [],
+  "rowCount": null,
+  "sample": [],
+  "sheetNames": [],
+  "inspectedSheet": null,
+  "looksNonTabular": false,
+  "suggestedDelimiter": null,
+  "notes": [
+    "Beta, read-only PPTX inspection; convert the deck to PDF to render it (--to pdf on the command line)."
+  ],
+  "statsScope": {
+    "source": "scan",
+    "rows": 0,
+    "complete": true
+  },
+  "image": null,
+  "document": null,
+  "pdf": null,
+  "audio": null,
+  "subtitle": null,
+  "archive": null,
+  "video": null,
+  "font": null,
+  "presentation": {
+    "slides": 2,
+    "slideWidthEmu": 10080625,
+    "slideHeightEmu": 5670550,
+    "hiddenSlides": [],
+    "slidesWithNotes": [
+      1
+    ],
+    "masters": 1,
+    "layouts": 2,
+    "themes": 1,
+    "shapes": 4,
+    "pictures": 0,
+    "tables": 0,
+    "groups": 0,
+    "paragraphs": 6,
+    "rightToLeftParagraphs": 2,
+    "characters": 74,
+    "fonts": [
+      "Times New Roman"
+    ],
+    "unsupported": [
+      {
+        "kind": "transition",
+        "count": 2,
+        "slides": [
+          1,
+          2
+        ]
+      }
+    ],
+    "textPreview": "LibreOffice export First point Second point Box مرحبا بالعالم 2026 שלום עולם 42",
+    "diagnostics": [
+      {
+        "code": "unsupported-content",
+        "severity": "warning",
+        "location": {
+          "packagePart": "ppt/slides/slide1.xml",
+          "page": null,
+          "slide": 1,
+          "object": null
+        },
+        "construct": "transition",
+        "action": "omitted",
+        "fidelityImpact": "minor",
+        "message": "slide transitions are not read"
+      },
+      {
+        "code": "unsupported-content",
+        "severity": "warning",
+        "location": {
+          "packagePart": "ppt/slides/slide2.xml",
+          "page": null,
+          "slide": 2,
+          "object": null
+        },
+        "construct": "transition",
+        "action": "omitted",
+        "fidelityImpact": "minor",
+        "message": "slide transitions are not read"
+      }
+    ]
+  },
+  "encoding": null,
+  "delimiter": null
+}

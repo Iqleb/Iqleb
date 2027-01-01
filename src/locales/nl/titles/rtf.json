@@ -1,0 +1,13 @@
+{
+  "reasonTitleRtfHeadersFootersOmitted": "Kop- en voetteksten weggelaten",
+  "reasonTitleRtfObjectOmitted": "Ingesloten objecten weggelaten",
+  "reasonTitleRtfFieldFlattened": "Velden als hun tekst behouden",
+  "reasonTitleRtfPictureOmitted": "Afbeeldingen weggelaten",
+  "reasonTitleRtfFootnoteOmitted": "Voetnoten weggelaten",
+  "reasonTitleRtfTextFormattingOmitted": "Lettertypen en kleuren weggelaten",
+  "reasonTitleRtfHiddenTextOmitted": "Verborgen tekst weggelaten",
+  "reasonTitleRtfDeletedTextOmitted": "Verwijderde tekst weggelaten",
+  "reasonTitleRtfLinkUnsafeOmitted": "Onveilige links als tekst behouden",
+  "reasonTitleRtfSymbolUnmapped": "Symbolen weggelaten",
+  "reasonTitleRtfAttachmentOmitted": "Bijlagen weggelaten"
+}

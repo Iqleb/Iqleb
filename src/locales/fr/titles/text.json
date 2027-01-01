@@ -1,0 +1,13 @@
+{
+  "reasonTitleTextControlRemoved": "Caractères de contrôle supprimés",
+  "reasonTitleTextControlRemovedAtLine": "Caractères de contrôle supprimés",
+  "reasonTitleTextControlRemovedOnPage": "Caractères de contrôle supprimés",
+  "reasonTitleTextControlRemovedOnPages": "Caractères de contrôle supprimés",
+  "reasonTitleTextCarriageReturnReplaced": "Retours chariot remplacés par des sauts de ligne",
+  "reasonTitleTextCarriageReturnReplacedAtLine": "Retours chariot remplacés par des sauts de ligne",
+  "reasonTitleTextCarriageReturnReplacedOnPage": "Retours chariot remplacés par des sauts de ligne",
+  "reasonTitleTextCarriageReturnReplacedOnPages": "Retours chariot remplacés par des sauts de ligne",
+  "reasonTitleTextHeadersFootersOmitted": "En-têtes et pieds de page omis",
+  "reasonTitleTextDocumentFormattingFlattened": "La mise en forme devient du texte brut",
+  "reasonTitleContentLeftOut": "Contenu non lu omis"
+}

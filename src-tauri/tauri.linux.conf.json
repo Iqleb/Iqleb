@@ -1,0 +1,6 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "build": {
+    "beforeBundleCommand": "command -v cargo-auditable >/dev/null 2>&1 && cargo auditable build --release --locked -p iqleb-cli || cargo build --release --locked -p iqleb-cli"
+  }
+}

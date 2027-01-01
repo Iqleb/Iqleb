@@ -1,0 +1,12 @@
+{
+  "reasonTitleMailAttachmentsListed": "Attachments listed, not extracted",
+  "reasonTitleMailCharsetAssumed": "Text encoding assumed",
+  "reasonTitleMailCharsetUnsupported": "Text encoding not read",
+  "reasonTitleMailEncodingUnknown": "Unknown mail encoding shown as written",
+  "reasonTitleMailEndsEarly": "Message may end early",
+  "reasonTitleMailHeaderMalformed": "Damaged header lines skipped",
+  "reasonTitleMailInlineImagesCounted": "Some inline pictures left out",
+  "reasonTitleMailInvalidBytesReplaced": "Unreadable bytes replaced",
+  "reasonTitleMailMessageUnreadable": "Unreadable messages marked",
+  "reasonTitleMailSignatureNotVerified": "Signatures not checked"
+}

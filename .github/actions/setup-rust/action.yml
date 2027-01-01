@@ -1,0 +1,98 @@
+name: Set up Rust
+description: >-
+  Installs the Linux system libraries the workspace and src-tauri link
+  against, a Rust toolchain, and the shared cargo/target cache.
+
+inputs:
+  toolchain:
+    description: >-
+      Toolchain to install and pin, in rustup syntax (1.100.1, nightly,
+      1.90.0). It is exported as RUSTUP_TOOLCHAIN for the rest of the job,
+      because rust-toolchain.toml at the repo root beats `rustup default`.
+    default: "1.100.1"
+  components:
+    description: >-
+      Comma-separated rustup components, e.g. "clippy, rustfmt". Because
+      RUSTUP_TOOLCHAIN bypasses rust-toolchain.toml, its `components` list is
+      bypassed too — anything a job needs must be named here.
+    default: ""
+  targets:
+    description: Comma-separated rustup target triples to add.
+    default: ""
+  cache:
+    description: Whether to restore and save the cargo registry + target cache.
+    default: "true"
+  cache-key:
+    description: >-
+      Passed to rust-cache as `shared-key`. Jobs that share a key share a
+      cache, so give jobs that build the same crates the same key and jobs
+      that build different ones different keys.
+    default: ""
+  cache-workspaces:
+    description: >-
+      Passed to rust-cache as `workspaces`. Override for a nested workspace —
+      `core/fuzz` builds its own, outside the root workspace.
+    default: ". -> target"
+  tauri-deps:
+    description: >-
+      Install the GTK/WebKit dev libraries src-tauri links against. Only
+      needed when compiling src-tauri, since every other workspace member
+      needs at most the workspace system libraries (liblzma-dev). Linux
+      only — Windows and macOS runners ship WebView2/WebKit already — so this
+      is a no-op on other runners regardless of its value.
+    default: "true"
+
+runs:
+  using: composite
+  steps:
+    - name: Install Linux system dependencies
+      if: runner.os == 'Linux'
+      shell: bash
+      run: |
+        for attempt in 1 2 3; do
+          sudo apt-get update && break
+          echo "apt-get update failed (attempt ${attempt}/3); retrying in 15s"
+          sleep 15
+        done
+        sudo apt-get install -y liblzma-dev
+
+    # Same apt list as .claude/hooks/session-start.sh. Change one, change the
+    # other.
+    - name: Install Tauri system dependencies
+      if: inputs.tauri-deps == 'true' && runner.os == 'Linux'
+      shell: bash
+      run: |
+        sudo apt-get install -y libwebkit2gtk-4.1-dev libgtk-3-dev \
+          librsvg2-dev libsoup-3.0-dev libjavascriptcoregtk-4.1-dev patchelf \
+          xdg-utils
+
+    - name: Install the Rust toolchain
+      shell: bash
+      env:
+        TOOLCHAIN: ${{ inputs.toolchain }}
+        COMPONENTS: ${{ inputs.components }}
+        TARGETS: ${{ inputs.targets }}
+      run: |
+        set -eu
+        flags=""
+        for component in $(printf '%s' "$COMPONENTS" | tr ',' ' '); do
+          flags="$flags --component $component"
+        done
+        for target in $(printf '%s' "$TARGETS" | tr ',' ' '); do
+          flags="$flags --target $target"
+        done
+        # shellcheck disable=SC2086  # $flags must split into separate args
+        rustup toolchain install "$TOOLCHAIN" --profile minimal --no-self-update $flags
+        echo "RUSTUP_TOOLCHAIN=$TOOLCHAIN" >> "$GITHUB_ENV"
+        rustup run "$TOOLCHAIN" rustc --version
+
+    - name: Restore the cargo and target cache
+      if: inputs.cache == 'true'
+      uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+      with:
+        shared-key: ${{ inputs.cache-key }}
+        workspaces: ${{ inputs.cache-workspaces }}
+        # A run that fails in `cargo test` has already compiled every
+        # dependency; keeping that makes the retry fast.
+        cache-on-failure: "true"
+        save-if: ${{ github.event_name != 'pull_request' && github.event_name != 'merge_group' }}

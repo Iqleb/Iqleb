@@ -1,0 +1,5 @@
+# AUTO-GENERATED — do not edit by hand. Run `cargo xtask gen-agent-skills`.
+interface:
+  display_name: "PR Ready"
+  short_description: "Check whether an Iqleb branch is PR-ready"
+  default_prompt: "Use $pr-ready to audit the current branch before opening a pull request."

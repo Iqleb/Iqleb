@@ -1,0 +1,10 @@
+{"event_seq":1,"event_id":"b7de1474-66f9-44b9-a8bd-57f0d796ef4e","occurred_at":"2026-01-01T00:00:00.189743","event_type":"view","platform":"cli","duration_ms":108.351,"status_code":297,"is_error":false}
+{"event_seq":2,"event_id":"3e6bc380-277c-4805-b7cb-58178fa51897","occurred_at":"2026-01-01T00:00:00.369988","event_type":"view","platform":"web","duration_ms":85.411,"status_code":285,"is_error":false}
+{"event_seq":3,"event_id":"71def539-1a12-4b76-821b-841d33e91331","occurred_at":"2026-01-01T00:00:00.679547","event_type":"view","platform":"ios","duration_ms":121.966,"status_code":499,"is_error":false}
+{"event_seq":4,"event_id":"c775285a-f3a6-4c38-b14b-803ff782ccf2","occurred_at":"2026-01-01T00:00:00.821195","event_type":"click","platform":"ios","duration_ms":53.83,"status_code":387,"is_error":false}
+{"event_seq":5,"event_id":"37b42558-95f9-4d9f-9c2b-5a73a080903c","occurred_at":"2026-01-01T00:00:01.113154","event_type":"view","platform":"android","duration_ms":4.345,"status_code":434,"is_error":false}
+{"event_seq":6,"event_id":"1e22e080-fe6d-4e56-b863-92bed31e58cb","occurred_at":"2026-01-01T00:00:01.393301","event_type":"view","platform":"web","duration_ms":34.921,"status_code":459,"is_error":true}
+{"event_seq":7,"event_id":"1a22cdb6-89d4-454b-9de8-83535b0a6673","occurred_at":"2026-01-01T00:00:01.566603","event_type":"click","platform":"ios","duration_ms":223.077,"status_code":453,"is_error":false}
+{"event_seq":8,"event_id":"d2cf385d-2f40-4ddb-ae3f-7aa9294d8af2","occurred_at":"2026-01-01T00:00:01.976181","event_type":"view","platform":"android","duration_ms":207.132,"status_code":327,"is_error":false}
+{"event_seq":9,"event_id":"cd9ba892-bbfa-4831-992c-eaa7e7491cc7","occurred_at":"2026-01-01T00:00:02.219902","event_type":"click","platform":"cli","duration_ms":182.601,"status_code":536,"is_error":false}
+{"event_seq":10,"event_id":"5a523017-2774-4cbb-a85c-6669544895d7","occurred_at":"2026-01-01T00:00:02.460437","event_type":"click","platform":"cli","duration_ms":490.814,"status_code":444,"is_error":false}

@@ -1,0 +1,5 @@
+# AUTO-GENERATED — do not edit by hand. Run `cargo xtask gen-agent-skills`.
+interface:
+  display_name: "Update Documentation"
+  short_description: "Synchronize docs with verified behavior"
+  default_prompt: "Use $update-docs to synchronize Iqleb documentation with the current implementation."

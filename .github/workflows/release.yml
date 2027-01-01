@@ -1,0 +1,914 @@
+# Release pipeline — build on Windows, Linux and macOS side by side,
+# then publish them with one SHA256SUMS checksum manifest.
+#
+# Triggers (never on an ordinary branch push, so it can't break CI):
+#   * push of a `v*` tag  → builds, signs, and creates the GitHub Release
+#                           with the artifacts + SHA256SUMS attached.
+#   * workflow_dispatch   → same build/sign/checksum and the same merged
+#                           manifest, uploaded as workflow artifacts only. Run
+#                           it from a branch: from a tag it publishes.
+#
+# What it does:
+#   1. Build the frontend, iqleb-app.exe, iqleb.exe (CLI), and
+#      iqleb_shell_ext.dll (release) — via `cargo auditable build`,
+#      so the shipped binaries embed their own dependency list, readable by
+#      `cargo audit` or `trivy` without the SBOM below.
+#   2. Generate + pack the sparse MSIX package (manifest from xtask,
+#      makeappx from the runner's Windows SDK).
+#   3. If Windows signing is set up: Authenticode-sign the
+#      app exe, the CLI exe, the DLL, and the .msix (SHA-256, RFC-3161
+#      timestamped). Setting it up takes the whole procedure in
+#      docs/engineering/releases.md#how-signing-is-wired, including
+#      `environment: release`. Otherwise the signing steps are skipped and
+#      the run says so, and a tag push then fails at the gate in step 4,
+#      except v0.1.0 and its prereleases, which publish unsigned.
+#   4. Assemble the release deliverables: the per-user NSIS installer
+#      (Iqleb_<version>_x64-setup.exe, built by `pnpm tauri build --bundles
+#      nsis` as scripts/windows/build-and-package.ps1 -Installer builds it),
+#      the context-menu install directory zipped as iqleb-windows-x64.zip,
+#      and the standalone CLI as iqleb-cli-x64.exe with LICENSE and
+#      THIRD-PARTY-NOTICES.md beside it. When signing is set up, or on a tag
+#      push other than v0.1.0 and its prereleases,
+#      scripts/windows/verify-signatures.ps1 then requires a valid,
+#      timestamped signature by the sparse package's Publisher on every
+#      shipped exe, DLL and msix, and fails the job before checksums or publication.
+#   5. Generate the CycloneDX SBOMs `cargo xtask sbom-files --job windows`
+#      names, one per component and target, and validate each with a pinned
+#      cyclonedx-cli. The `linux` job does the same for its two. See
+#      docs/engineering/releases/packaging-and-publishing.md.
+#   6. Write a SHA256SUMS manifest over those deliverables
+#      (`cargo xtask sha256sums`) so downloads can be verified with
+#      `sha256sum -c` on any OS. `cargo xtask verify-checksums` then asserts
+#      the manifest covers exactly the expected file set and every checksum
+#      verifies. See docs/engineering/releases.md.
+#   7. On a tag push, attest build provenance for every deliverable this job
+#      produced (`actions/attest-build-provenance`) — a signed,
+#      verifiable record of which workflow run and source commit built it.
+#
+# The `linux` job builds a .deb and a standalone CLI tarball. It
+# doesn't wait for `windows`, so a Windows signing problem never stops the
+# Linux build. No certificate is needed or used there. See
+# docs/platform/linux.md for the file-manager integration (scripts/linux/)
+# these artifacts don't include.
+#
+# The `macos` job builds a universal .dmg and CLI tarball, signed with a
+# Developer ID and notarized. See docs/engineering/releases/macos-signing.md.
+#
+# The `publish` job waits for all three and needs `windows` and `linux` to
+# succeed. When `macos` fails, it leaves the macOS files out and says so. It
+# checks each build's manifest, writes iqleb-release-manifest.json (source
+# commit, hashes and the SBOM files that cover each deliverable), adds the full
+# change list as iqleb-changes.md,
+# writes one SHA256SUMS over every platform and, on a tag, creates the GitHub
+# Release in a single step. See docs/engineering/releases.md#cutting-a-release.
+#
+# The toolchain/Node/SDK setup steps live in .github/actions/* and are shared
+# with ci.yml — see docs/ci.md. Everything below the setup is specific to
+# releasing and stays here.
+#
+# Non-secret identifiers that turn on Azure Trusted Signing (rebranded Azure
+# Artifact Signing at GA) — Settings → Secrets and variables →
+# Actions; none exist yet, because the Azure-side setup (account,
+# certificate profile, identity validation, OIDC app registration) isn't
+# done yet either. See
+# docs/engineering/releases.md#how-signing-is-wired for the full sequence:
+#
+#   AZURE_TENANT_ID                     the Entra tenant the app registration lives in
+#   AZURE_CLIENT_ID                     the Entra app registration's client ID
+#   AZURE_SUBSCRIPTION_ID               the subscription holding the Trusted Signing account
+#   TRUSTED_SIGNING_ACCOUNT_NAME        the Trusted Signing account name
+#   TRUSTED_SIGNING_ENDPOINT            its regional endpoint, e.g. https://eus.codesigning.azure.net/
+#   TRUSTED_SIGNING_CERT_PROFILE_NAME   the Public Trust certificate profile name
+#   TRUSTED_SIGNING_CERT_SUBJECT        the resulting certificate's subject, byte-for-byte
+#                                       (e.g. "CN=Ahed Jneed"); it becomes the sparse
+#                                       package's Publisher, which MUST match the
+#                                       signature or registration fails on end machines
+#
+# None of the seven above are secret the way a PFX password was — nothing
+# here is a private key. The trust boundary is a federated credential on the
+# Entra app, scoped to `repo:Iqleb/Iqleb:environment:release`, so only a
+# run deployed against this repo's `release` GitHub Environment can exchange
+# its OIDC token for an Azure login (azure/login, no client-secret input).
+# Signing itself happens inside Azure's HSM via azure/artifact-signing-action
+# — the key never leaves it and never touches this runner, unlike the old
+# PFX design's decode-to-disk step.
+#
+# Put those seven on a GitHub *Environment* anyway, for the same reason a
+# purchased certificate's secrets would have gone there: a repository secret
+# is readable by any workflow this repo ever gains, whereas an environment's
+# is readable only by a job that names it, and an environment can
+# additionally require a human approval before the job that holds signing
+# access starts. Create the `release` environment with a required
+# reviewer first (docs/ci/public-repository.md, Before the first release).
+# It also holds the Apple secrets of the `macos` job. Add the seven there,
+# then uncomment the `environment:` line on the `windows` job below. It is
+# left commented until the Azure side is set up, and this workflow has run only as
+# dry runs, listed in docs/engineering/releases/packaging-and-publishing.md —
+# so it is not something to switch on blind.
+#
+# Not done yet:
+#   * Linux .rpm (only the .deb ships today)
+#   * TAURI_SIGNING_PRIVATE_KEY if an update channel is added
+#   * The Linux app build (`pnpm tauri build`) isn't
+#     `cargo auditable`, unlike the Windows one: Tauri's own bundler invokes
+#     cargo internally there, where the Windows job calls cargo directly
+
+name: Release
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "v*"
+
+# Deny by default. `contents: write` is granted only to `publish`, whose last
+# step creates the Release on a tag push.
+permissions: {}
+
+concurrency:
+  group: release-${{ github.ref }}
+  # Never cancel a release mid-flight: a half-published tag is worse than a
+  # redundant run.
+  cancel-in-progress: false
+
+env:
+  CARGO_TERM_COLOR: always
+  CYCLONEDX_CLI_URL: https://github.com/CycloneDX/cyclonedx-cli/releases/download/v0.33.1
+
+jobs:
+  windows:
+    name: Windows (build, package, sign if possible, checksum)
+    runs-on: windows-latest
+    timeout-minutes: 150
+    # id-token mints two independent kinds of OIDC
+    # token: Azure login for Trusted Signing (this job only, every run) and
+    # the Sigstore signing certificate behind the "Attest build provenance"
+    # step below (tag-push only) — each consumer requests its own
+    # token with its own audience claim, so one grant serves both.
+    # attestations and artifact-metadata back only the provenance step:
+    # persisting the result and recording it against the artifact,
+    # respectively. Job scope is the narrowest GitHub offers; there is no
+    # step-level permissions block.
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
+      artifact-metadata: write
+    # environment: release   # see the secrets note in the header
+    outputs:
+      signed: ${{ env.HAVE_TRUSTED_SIGNING }}
+    env:
+      # `secrets` isn't available inside step `if:` expressions, so surface
+      # the presence check (and the publisher fallback) as env vars here.
+      HAVE_TRUSTED_SIGNING: ${{ secrets.AZURE_CLIENT_ID != '' }}
+      SPARSE_PUBLISHER: ${{ secrets.TRUSTED_SIGNING_CERT_SUBJECT || 'CN=Iqleb Unsigned Dev Build' }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: ./.github/actions/setup-node
+
+      - uses: ./.github/actions/setup-rust
+        with:
+          # Release profile artifacts, so a bucket of its own — sharing
+          # ci.yml's would mean each evicting the other's target dir.
+          cache-key: release-windows
+
+      # cargo-auditable wraps `cargo build` and embeds the resolved
+      # dependency tree in a linker section, so it works on any target this
+      # runner can already build. cargo-cyclonedx is unrelated to that build
+      # — it reads Cargo.lock, not compiled output — but installing both
+      # tools together in one step matches ci.yml's supply-chain job.
+      - uses: taiki-e/install-action@4fead11d320dd82fe0017341561c0da863a5896b # v2.91.7
+        with:
+          tool: cargo-auditable,cargo-cyclonedx@0.5.10
+
+      - name: Build the frontend
+        run: pnpm build
+
+      - name: Build iqleb-app.exe, iqleb.exe (CLI), and iqleb_shell_ext.dll (release)
+        env:
+          CARGO_TARGET_X86_64_PC_WINDOWS_MSVC_LINKER: link.exe
+          CARGO_BUILD_BUILD_DIR: C:\b
+        run: cargo auditable build --release --locked -p iqleb -p iqleb-cli -p iqleb-shell-ext --features iqleb/custom-protocol
+
+      - name: Check that the shipped binaries import no networking library and no Visual C++ runtime
+        run: cargo xtask check-pe-imports target/release/iqleb.exe target/release/iqleb_shell_ext.dll target/release/iqleb-app.exe
+
+      # cargo-cyclonedx writes one BOM per workspace member next to that
+      # member's Cargo.toml and cannot select or merge members, so the shipped
+      # members' files are copied to their release names.
+      - name: Generate the CycloneDX SBOMs
+        shell: pwsh
+        run: |
+          $PSNativeCommandUseErrorActionPreference = $true
+          cargo cyclonedx --format json --target x86_64-pc-windows-msvc
+          New-Item -ItemType Directory -Force -Path dist/release | Out-Null
+          Copy-Item cli/iqleb-cli.cdx.json dist/release/iqleb-cli-windows-x64.cdx.json
+          Copy-Item src-tauri/iqleb.cdx.json dist/release/iqleb-desktop-windows-x64.cdx.json
+          Copy-Item src-tauri/shell-ext/iqleb-shell-ext.cdx.json dist/release/iqleb-shell-ext-windows-x64.cdx.json
+          cargo xtask frontend-sbom --out dist/release/iqleb-frontend.cdx.json
+
+      - name: Validate the CycloneDX SBOMs
+        shell: pwsh
+        env:
+          CYCLONEDX_CLI_SHA256: 9b360974c41a5d612eb026fb5e3bb1fa28e08865f7a4f915665b8bc94bd3bc31
+        run: |
+          $PSNativeCommandUseErrorActionPreference = $true
+          $tool = Join-Path $env:RUNNER_TEMP 'cyclonedx.exe'
+          Invoke-WebRequest "$env:CYCLONEDX_CLI_URL/cyclonedx-win-x64.exe" -OutFile $tool
+          if ((Get-FileHash $tool -Algorithm SHA256).Hash -ne $env:CYCLONEDX_CLI_SHA256) {
+            throw 'cyclonedx-win-x64.exe does not match its pinned SHA-256'
+          }
+          & $tool --version
+          foreach ($name in (cargo xtask sbom-files --job windows)) {
+            & $tool validate --input-file "dist/release/$name" --input-format json --input-version v1_3 --fail-on-errors
+          }
+
+      - name: Generate the sparse-package staging directory
+        shell: pwsh
+        run: cargo xtask gen-sparse-package --publisher "$env:SPARSE_PUBLISHER" --out-dir target/sparse-package
+
+      - uses: ./.github/actions/windows-sdk
+        id: sdk
+
+      - name: Pack the sparse package
+        shell: pwsh
+        run: |
+          & "${{ steps.sdk.outputs.makeappx }}" pack /d target/sparse-package /p target/iqleb-sparse.msix /nv
+
+      # ---- Signing: every Sign step below is skipped until signing is set up (docs/engineering/releases.md#how-signing-is-wired) ----
+
+      - name: Log in to Azure (OIDC, no stored credential)
+        if: env.HAVE_TRUSTED_SIGNING == 'true'
+        uses: azure/login@dd104cccd42cbd608de2c6d3d0c5822097a29b4e # v3.1.1
+        with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+
+      # Two calls, not one: the action signs a folder by extension filter
+      # (files-folder-recurse: false, so it never descends into target's own
+      # deps/build subdirectories full of intermediate objects), and the
+      # exe/dll build outputs and the msix live in different directories —
+      # see the "Build iqleb-app.exe..." and "Pack the sparse package" steps
+      # above.
+      - name: Sign iqleb-app.exe, iqleb.exe, and iqleb_shell_ext.dll
+        if: env.HAVE_TRUSTED_SIGNING == 'true'
+        uses: azure/artifact-signing-action@c7ab2a863ab5f9a846ddb8265964877ef296ee82 # v2.0.0
+        with:
+          endpoint: ${{ secrets.TRUSTED_SIGNING_ENDPOINT }}
+          signing-account-name: ${{ secrets.TRUSTED_SIGNING_ACCOUNT_NAME }}
+          certificate-profile-name: ${{ secrets.TRUSTED_SIGNING_CERT_PROFILE_NAME }}
+          files-folder: ${{ github.workspace }}\target\release
+          files-folder-filter: exe,dll
+          files-folder-recurse: false
+          file-digest: SHA256
+          timestamp-rfc3161: http://timestamp.acs.microsoft.com
+          timestamp-digest: SHA256
+
+      - name: Sign the sparse package
+        if: env.HAVE_TRUSTED_SIGNING == 'true'
+        uses: azure/artifact-signing-action@c7ab2a863ab5f9a846ddb8265964877ef296ee82 # v2.0.0
+        with:
+          endpoint: ${{ secrets.TRUSTED_SIGNING_ENDPOINT }}
+          signing-account-name: ${{ secrets.TRUSTED_SIGNING_ACCOUNT_NAME }}
+          certificate-profile-name: ${{ secrets.TRUSTED_SIGNING_CERT_PROFILE_NAME }}
+          files-folder: ${{ github.workspace }}\target
+          files-folder-filter: msix
+          files-folder-recurse: false
+          file-digest: SHA256
+          timestamp-rfc3161: http://timestamp.acs.microsoft.com
+          timestamp-digest: SHA256
+
+      - name: Build the NSIS installer
+        shell: pwsh
+        run: |
+          cargo xtask stage-install-dir --msix target/iqleb-sparse.msix --out-dir target/installer-files
+          Copy-Item target/release/iqleb.exe target/installer-files/iqleb.exe -Force
+          pnpm tauri bundle --bundles nsis --config src-tauri/windows/installer.conf.json
+
+      - name: Sign the installer
+        if: env.HAVE_TRUSTED_SIGNING == 'true'
+        uses: azure/artifact-signing-action@c7ab2a863ab5f9a846ddb8265964877ef296ee82 # v2.0.0
+        with:
+          endpoint: ${{ secrets.TRUSTED_SIGNING_ENDPOINT }}
+          signing-account-name: ${{ secrets.TRUSTED_SIGNING_ACCOUNT_NAME }}
+          certificate-profile-name: ${{ secrets.TRUSTED_SIGNING_CERT_PROFILE_NAME }}
+          files-folder: ${{ github.workspace }}\target\release\bundle\nsis
+          files-folder-filter: exe
+          files-folder-recurse: false
+          file-digest: SHA256
+          timestamp-rfc3161: http://timestamp.acs.microsoft.com
+          timestamp-digest: SHA256
+
+      - name: Note that signing was skipped
+        if: env.HAVE_TRUSTED_SIGNING != 'true'
+        shell: pwsh
+        run: |
+          echo "This job cannot read AZURE_CLIENT_ID (not set, or environment: release is still commented out) - the exe, CLI, DLL,"
+          echo "and .msix in this run's artifact are UNSIGNED. An unsigned .msix"
+          echo "does NOT register via register-context-menu, even with Developer"
+          echo "Mode on (verified 2026-07-19: 0x800B0100). To use this artifact,"
+          echo "sign the .msix first - e.g. with a local dev certificate per"
+          echo "docs/platform/win11-testing-guide.md - or register it manually with"
+          echo "Add-AppxPackage -AllowUnsigned on Win11 22H2+ with Developer"
+          echo "Mode. For signed builds, follow docs/engineering/releases.md#how-signing-is-wired"
+          echo "in full, including uncommenting environment: release."
+
+      # ---- Stage + package + checksum: identical with or without signing ----
+
+      - name: Stage the install directory
+        run: cargo xtask stage-install-dir --msix target/iqleb-sparse.msix --out-dir dist/iqleb-windows
+
+      - name: Verify the staged Windows install layout
+        run: cargo xtask check-release-layout --layout windows-zip --dir dist/iqleb-windows
+
+      - name: Assemble the release deliverables
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path dist/release | Out-Null
+          # The context-menu install bundle (app + DLL + msix, side by side as
+          # registration requires) as one zip.
+          Compress-Archive -Path dist/iqleb-windows/* -DestinationPath dist/release/iqleb-windows-x64.zip -Force
+          # The standalone CLI, for users who only want `iqleb convert`.
+          Copy-Item target/release/iqleb.exe dist/release/iqleb-cli-x64.exe -Force
+          Copy-Item LICENSE, THIRD-PARTY-NOTICES.md dist/release/ -Force
+          Copy-Item target/release/bundle/nsis/*-setup.exe dist/release/ -Force
+
+      - name: Verify the installed Windows installer layout
+        timeout-minutes: 10
+        shell: pwsh
+        run: |
+          $setup = (Get-ChildItem dist/release/*-setup.exe).FullName
+          $installed = Join-Path $env:RUNNER_TEMP 'iqleb-installed'
+          $install = Start-Process $setup -ArgumentList '/S', "/D=$installed" -Wait -PassThru
+          if ($install.ExitCode -ne 0) { throw "the installer exited with $($install.ExitCode)" }
+          cargo xtask check-release-layout --layout windows-installer --dir $installed
+
+      - name: Verify Authenticode signatures on the shipped files
+        if: env.HAVE_TRUSTED_SIGNING == 'true' || (startsWith(github.ref, 'refs/tags/') && github.ref_name != 'v0.1.0' && !startsWith(github.ref_name, 'v0.1.0-'))
+        shell: pwsh
+        run: |
+          $extracted = Join-Path $env:RUNNER_TEMP 'verify-zip'
+          Expand-Archive dist/release/iqleb-windows-x64.zip -DestinationPath $extracted -Force
+          $setup = (Get-ChildItem dist/release/*-setup.exe).FullName
+          ./scripts/windows/verify-signatures.ps1 -Publisher $env:SPARSE_PUBLISHER -Path "$extracted\iqleb-app.exe", "$extracted\iqleb_shell_ext.dll", "$extracted\iqleb-sparse.msix", dist/release/iqleb-cli-x64.exe, $setup, target/installer-files/iqleb.exe, target/installer-files/iqleb_shell_ext.dll, target/installer-files/iqleb-sparse.msix
+
+      - name: Write the SHA256SUMS manifest
+        shell: pwsh
+        run: cargo xtask sha256sums --dir dist/release --out dist/release/SHA256SUMS
+
+      - name: Verify the manifest covers exactly the expected deliverables
+        shell: pwsh
+        run: |
+          $PSNativeCommandUseErrorActionPreference = $true
+          $sboms = cargo xtask sbom-files --job windows | ForEach-Object { '--expect', $_ }
+          cargo xtask verify-checksums --dir dist/release --expect "Iqleb_*_x64-setup.exe" --expect iqleb-windows-x64.zip --expect iqleb-cli-x64.exe --expect LICENSE --expect THIRD-PARTY-NOTICES.md @sboms
+
+      # ---- Provenance (tag push only): sign a record of which workflow run
+      # ---- and source commit produced these exact bytes. SHA256SUMS
+      # ---- is attested by `publish`, whose copy covers every platform.
+
+      - name: Attest build provenance for the Windows deliverables
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: |
+            dist/release/*-setup.exe
+            dist/release/iqleb-windows-x64.zip
+            dist/release/iqleb-cli-x64.exe
+            dist/release/LICENSE
+            dist/release/THIRD-PARTY-NOTICES.md
+            dist/release/*.cdx.json
+
+      - name: Upload the release deliverables
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: iqleb-windows-${{ env.HAVE_TRUSTED_SIGNING == 'true' && 'signed' || 'unsigned' }}
+          path: dist/release
+          if-no-files-found: error
+          retention-days: 90
+
+  linux:
+    name: Linux (build, package, checksum)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    # id-token, attestations and artifact-metadata back "Attest build
+    # provenance" below, as on `windows`.
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
+      artifact-metadata: write
+    env:
+      LZMA_API_STATIC: "1"
+      BZIP2_NO_PKG_CONFIG: "1"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: ./.github/actions/setup-node
+
+      # tauri-deps defaults on, which is what `pnpm tauri build` needs here.
+      - uses: ./.github/actions/setup-rust
+        with:
+          cache-key: release-linux-24.04
+
+      # cargo-auditable for the CLI build below. It can't reach the Tauri app
+      # build a few steps down (`pnpm tauri build` invokes cargo internally,
+      # not this workflow) — see the header's "Not done yet" note.
+      - uses: taiki-e/install-action@4fead11d320dd82fe0017341561c0da863a5896b # v2.91.7
+        with:
+          tool: cargo-auditable,cargo-cyclonedx@0.5.10
+
+      - name: Build the frontend
+        run: pnpm build
+
+      - name: Build iqleb (CLI, release)
+        run: cargo auditable build --release --locked -p iqleb-cli
+
+      - name: Build the .deb bundle
+        run: pnpm tauri build --bundles deb
+
+      - name: Assemble the release deliverables
+        run: |
+          mkdir -p dist/release
+          # `target/`, not `src-tauri/target/`: src-tauri is a member of the
+          # root workspace (see Cargo.toml), so cargo — and therefore Tauri's
+          # bundler, which reads `cargo metadata`'s target_directory — puts
+          # everything under the workspace target dir. The Windows job's
+          # target/release/*.exe paths above rely on the same thing.
+          cp target/release/bundle/deb/*.deb dist/release/
+          # The standalone CLI, for users who only want `iqleb convert` — the
+          # Linux counterpart of the Windows job's iqleb-cli-x64.exe. LICENSE
+          # and THIRD-PARTY-NOTICES.md travel with it since, unlike the
+          # .deb, nothing else in the tarball carries them.
+          tar --owner=0 --group=0 --numeric-owner -czf dist/release/iqleb-cli-x64.tar.gz -C target/release iqleb -C "$GITHUB_WORKSPACE" LICENSE THIRD-PARTY-NOTICES.md
+
+      - name: Generate the CycloneDX SBOMs
+        run: |
+          cargo cyclonedx --format json --target x86_64-unknown-linux-gnu
+          cp cli/iqleb-cli.cdx.json dist/release/iqleb-cli-linux-x64.cdx.json
+          cp src-tauri/iqleb.cdx.json dist/release/iqleb-desktop-linux-x64.cdx.json
+
+      - name: Validate the CycloneDX SBOMs
+        env:
+          CYCLONEDX_CLI_SHA256: bfc8b2538da86fe239bc53658bbb63c1c8c510a293c1e6891aa5bea5d3c58746
+        run: |
+          tool="$RUNNER_TEMP/cyclonedx"
+          curl -fsSL --retry 3 -o "$tool" "$CYCLONEDX_CLI_URL/cyclonedx-linux-x64"
+          echo "$CYCLONEDX_CLI_SHA256  $tool" | sha256sum -c -
+          chmod +x "$tool"
+          "$tool" --version
+          names=$(cargo xtask sbom-files --job linux)
+          for name in $names; do
+            "$tool" validate --input-file "dist/release/$name" --input-format json --input-version v1_3 --fail-on-errors
+          done
+
+      - name: Verify the Linux release layouts
+        run: |
+          tmp_root=$(mktemp -d)
+          trap 'rm -rf "$tmp_root"' EXIT
+          mkdir -p "$tmp_root/cli" "$tmp_root/deb"
+          tar -xzf dist/release/iqleb-cli-x64.tar.gz -C "$tmp_root/cli"
+          cargo xtask check-release-layout --layout cli-tarball --dir "$tmp_root/cli"
+          set -- dist/release/*.deb
+          if [ "$#" -ne 1 ] || [ ! -f "$1" ]; then
+            echo "expected exactly one .deb in dist/release, found $#" >&2
+            exit 1
+          fi
+          dpkg-deb -x "$1" "$tmp_root/deb"
+          # The same checks scripts/linux/build-deb.mjs runs in its container
+          # (docs/engineering/releases.md); not yet run on Actions.
+          cargo xtask check-release-layout --layout deb --dir "$tmp_root/deb"
+          version=$(cargo pkgid -p iqleb | sed 's/.*[@#]//')
+          node scripts/linux/deb-checks.mjs --deb "$1" --payload "$tmp_root/deb" --version "$version" --template src-tauri/linux/iqleb.desktop
+
+      - name: Install and run the packages on clean systems
+        run: node scripts/linux/build-deb.mjs --check dist/release
+
+      - name: Write the SHA256SUMS manifest
+        run: cargo xtask sha256sums --dir dist/release --out dist/release/SHA256SUMS
+
+      - name: Verify the manifest covers exactly the expected deliverables
+        run: |
+          names=$(cargo xtask sbom-files --job linux)
+          sboms=()
+          for name in $names; do sboms+=(--expect "$name"); done
+          cargo xtask verify-checksums --dir dist/release --expect "*.deb" --expect iqleb-cli-x64.tar.gz "${sboms[@]}"
+
+      - name: Attest build provenance for the Linux deliverables
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: |
+            dist/release/*.deb
+            dist/release/iqleb-cli-x64.tar.gz
+            dist/release/*.cdx.json
+
+      - name: Upload the Linux deliverables
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: iqleb-linux
+          path: dist/release
+          if-no-files-found: error
+          retention-days: 90
+
+  macos:
+    name: macOS (build, sign, notarize, checksum)
+    runs-on: macos-latest
+    timeout-minutes: 240
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
+      artifact-metadata: write
+    environment: release
+    defaults:
+      run:
+        shell: bash
+    env:
+      HAVE_APPLE_SIGNING: ${{ secrets.APPLE_CERTIFICATE != '' && secrets.APPLE_CERTIFICATE_PASSWORD != '' && secrets.APPLE_SIGNING_IDENTITY != '' && secrets.APPLE_API_ISSUER != '' && secrets.APPLE_API_KEY != '' && secrets.APPLE_API_KEY_BASE64 != '' && secrets.KEYCHAIN_PASSWORD != '' }}
+      MACOSX_DEPLOYMENT_TARGET: "13.0"
+      LZMA_API_STATIC: "1"
+      BZIP2_NO_PKG_CONFIG: "1"
+      UNIVERSAL_DIR: target/universal-apple-darwin/release
+    steps:
+      - name: Require the Apple signing secrets on a tag
+        if: startsWith(github.ref, 'refs/tags/') && env.HAVE_APPLE_SIGNING != 'true'
+        run: |
+          echo "::error::A release tag needs all seven Apple secrets of the release environment. See docs/engineering/releases/macos-signing.md."
+          exit 1
+
+      - name: Note that signing is skipped
+        if: env.HAVE_APPLE_SIGNING != 'true'
+        run: echo "::warning::At least one Apple secret is missing, so this run's .dmg and CLI are UNSIGNED and not for distribution. See docs/engineering/releases/macos-signing.md."
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: ./.github/actions/setup-node
+
+      - uses: ./.github/actions/setup-rust
+        with:
+          cache-key: release-macos
+          targets: aarch64-apple-darwin,x86_64-apple-darwin
+
+      - uses: taiki-e/install-action@4fead11d320dd82fe0017341561c0da863a5896b # v2.91.7
+        with:
+          tool: cargo-auditable,cargo-cyclonedx@0.5.10
+
+      - name: Build the frontend
+        run: pnpm build
+
+      - name: Build iqleb-app and iqleb (CLI) for both architectures
+        env:
+          APPLE_SIGNING_IDENTITY: ${{ secrets.APPLE_SIGNING_IDENTITY }}
+        run: |
+          if [ "$HAVE_APPLE_SIGNING" = true ]; then
+            publisher=${APPLE_SIGNING_IDENTITY#Developer ID Application: }
+            export IQLEB_SIGNED_PUBLISHER="${publisher% (*)}"
+          fi
+          for target in aarch64-apple-darwin x86_64-apple-darwin; do
+            cargo auditable build --release --locked --target "$target" -p iqleb -p iqleb-cli --features iqleb/custom-protocol
+          done
+          mkdir -p "$UNIVERSAL_DIR"
+          for binary in iqleb-app iqleb; do
+            lipo -create -output "$UNIVERSAL_DIR/$binary" "target/aarch64-apple-darwin/release/$binary" "target/x86_64-apple-darwin/release/$binary"
+            lipo "$UNIVERSAL_DIR/$binary" -verify_arch arm64 x86_64
+          done
+
+      - name: Check that the shipped binaries link only libraries macOS includes
+        run: |
+          for binary in iqleb-app iqleb; do
+            libraries=$(otool -L "$UNIVERSAL_DIR/$binary")
+            echo "$libraries"
+            if grep '^[[:space:]]' <<< "$libraries" | grep -vE '^[[:space:]]+(/usr/lib/|/System/Library/)'; then
+              echo "::error::$binary links a library that macOS does not include."
+              exit 1
+            fi
+          done
+
+      - name: Generate the Finder Quick Action
+        run: cargo xtask gen-macos-actions --out-dir target/macos-actions
+
+      - name: Generate the CycloneDX SBOMs
+        run: |
+          mkdir -p dist/release
+          for pair in aarch64-apple-darwin:arm64 x86_64-apple-darwin:x64; do
+            cargo cyclonedx --format json --target "${pair%%:*}"
+            cp cli/iqleb-cli.cdx.json "dist/release/iqleb-cli-macos-${pair##*:}.cdx.json"
+            cp src-tauri/iqleb.cdx.json "dist/release/iqleb-desktop-macos-${pair##*:}.cdx.json"
+          done
+
+      - name: Validate the CycloneDX SBOMs
+        env:
+          CYCLONEDX_CLI_SHA256: 750c148780154833f6401f9067d08c5a4c31567b6ee3c26c062c3a95c62d741c
+        run: |
+          tool="$RUNNER_TEMP/cyclonedx"
+          curl -fsSL --retry 3 -o "$tool" "$CYCLONEDX_CLI_URL/cyclonedx-osx-arm64"
+          echo "$CYCLONEDX_CLI_SHA256  $tool" | shasum -a 256 -c -
+          chmod +x "$tool"
+          "$tool" --version
+          names=$(cargo xtask sbom-files --job macos)
+          for name in $names; do
+            "$tool" validate --input-file "dist/release/$name" --input-format json --input-version v1_3 --fail-on-errors
+          done
+
+      - name: Import the Developer ID certificate into a temporary keychain
+        if: env.HAVE_APPLE_SIGNING == 'true'
+        env:
+          APPLE_CERTIFICATE: ${{ secrets.APPLE_CERTIFICATE }}
+          APPLE_CERTIFICATE_PASSWORD: ${{ secrets.APPLE_CERTIFICATE_PASSWORD }}
+          APPLE_SIGNING_IDENTITY: ${{ secrets.APPLE_SIGNING_IDENTITY }}
+          KEYCHAIN_PASSWORD: ${{ secrets.KEYCHAIN_PASSWORD }}
+          INTERMEDIATE_URL: https://www.apple.com/certificateauthority/DeveloperIDG2CA.cer
+          INTERMEDIATE_SHA256: f16cd3c54c7f83cea4bf1a3e6a0819c8aaa8e4a1528fd144715f350643d2df3a
+        run: |
+          umask 077
+          keychain="$RUNNER_TEMP/release.keychain-db"
+          certificate="$RUNNER_TEMP/developer-id.p12"
+          intermediate="$RUNNER_TEMP/DeveloperIDG2CA.cer"
+          trap 'rm -f "$certificate"' EXIT
+
+          curl -fsSL --retry 3 -o "$intermediate" "$INTERMEDIATE_URL"
+          echo "$INTERMEDIATE_SHA256  $intermediate" | shasum -a 256 -c -
+
+          security create-keychain -p "$KEYCHAIN_PASSWORD" "$keychain"
+          security set-keychain-settings -lut 21600 "$keychain"
+          security unlock-keychain -p "$KEYCHAIN_PASSWORD" "$keychain"
+          security list-keychains -d user -s "$keychain" login.keychain-db
+          security default-keychain -d user -s "$keychain"
+
+          printf '%s' "$APPLE_CERTIFICATE" | base64 --decode > "$certificate"
+          security import "$certificate" -k "$keychain" -P "$APPLE_CERTIFICATE_PASSWORD" -T /usr/bin/codesign
+          rm -f "$certificate"
+          security import "$intermediate" -k "$keychain"
+          security set-key-partition-list -S apple-tool:,apple:,codesign: -s -k "$KEYCHAIN_PASSWORD" "$keychain" > /dev/null
+
+          identities=$(security find-identity -v -p codesigning "$keychain")
+          if ! grep -qF "\"$APPLE_SIGNING_IDENTITY\"" <<< "$identities"; then
+            echo "::error::The keychain holds no valid code-signing identity named APPLE_SIGNING_IDENTITY."
+            exit 1
+          fi
+
+      - name: Store the notarization key
+        if: env.HAVE_APPLE_SIGNING == 'true'
+        env:
+          APPLE_API_KEY: ${{ secrets.APPLE_API_KEY }}
+          APPLE_API_KEY_BASE64: ${{ secrets.APPLE_API_KEY_BASE64 }}
+        run: |
+          umask 077
+          keys="$HOME/.appstoreconnect/private_keys"
+          mkdir -p "$keys"
+          printf '%s' "$APPLE_API_KEY_BASE64" | base64 --decode > "$keys/AuthKey_${APPLE_API_KEY}.p8"
+          chmod 600 "$keys/AuthKey_${APPLE_API_KEY}.p8"
+
+      - name: Sign the CLI that goes into the app
+        if: env.HAVE_APPLE_SIGNING == 'true'
+        env:
+          APPLE_SIGNING_IDENTITY: ${{ secrets.APPLE_SIGNING_IDENTITY }}
+        run: codesign --force --options runtime --timestamp --identifier com.iqleb.desktop.cli --sign "$APPLE_SIGNING_IDENTITY" "$UNIVERSAL_DIR/iqleb"
+
+      - name: Bundle, sign and notarize the app, and sign the .dmg
+        if: env.HAVE_APPLE_SIGNING == 'true'
+        env:
+          APPLE_SIGNING_IDENTITY: ${{ secrets.APPLE_SIGNING_IDENTITY }}
+          APPLE_API_KEY: ${{ secrets.APPLE_API_KEY }}
+          APPLE_API_ISSUER: ${{ secrets.APPLE_API_ISSUER }}
+        run: pnpm tauri bundle --target universal-apple-darwin --bundles app,dmg --config src-tauri/macos/bundle.conf.json
+
+      - name: Bundle the app and the .dmg unsigned
+        if: env.HAVE_APPLE_SIGNING != 'true'
+        run: pnpm tauri bundle --target universal-apple-darwin --bundles app,dmg --config src-tauri/macos/bundle.conf.json --no-sign
+
+      - name: Notarize the CLI and the .dmg, and staple the .dmg
+        if: env.HAVE_APPLE_SIGNING == 'true'
+        env:
+          APPLE_API_KEY: ${{ secrets.APPLE_API_KEY }}
+          APPLE_API_ISSUER: ${{ secrets.APPLE_API_ISSUER }}
+        run: |
+          credentials=(--key "$HOME/.appstoreconnect/private_keys/AuthKey_${APPLE_API_KEY}.p8" --key-id "$APPLE_API_KEY" --issuer "$APPLE_API_ISSUER")
+          notarize() {
+            local result id
+            result=$(xcrun notarytool submit "$1" "${credentials[@]}" --wait --output-format json) || true
+            echo "$result"
+            if [ "$(jq -r .status <<< "$result")" != Accepted ]; then
+              id=$(jq -r '.id // empty' <<< "$result") || true
+              if [ -n "$id" ]; then
+                xcrun notarytool log "$id" "${credentials[@]}" || true
+              fi
+              echo "::error::Apple did not accept $(basename "$1") for notarization."
+              exit 1
+            fi
+          }
+
+          ditto -c -k --keepParent "$UNIVERSAL_DIR/iqleb" "$RUNNER_TEMP/iqleb-cli.zip"
+          notarize "$RUNNER_TEMP/iqleb-cli.zip"
+
+          dmg=$(echo "$UNIVERSAL_DIR"/bundle/dmg/*.dmg)
+          notarize "$dmg"
+          xcrun stapler staple "$dmg"
+
+      - name: Remove the temporary keychain and the notarization key
+        if: always()
+        run: |
+          rm -rf "$HOME/.appstoreconnect/private_keys" "$RUNNER_TEMP/developer-id.p12"
+          keychain="$RUNNER_TEMP/release.keychain-db"
+          if [ -f "$keychain" ]; then
+            security default-keychain -d user -s login.keychain-db
+            security delete-keychain "$keychain"
+          fi
+
+      - name: Assemble the release deliverables
+        env:
+          COPYFILE_DISABLE: "1"
+        run: |
+          cp "$UNIVERSAL_DIR"/bundle/dmg/*.dmg dist/release/
+          tar -czf dist/release/iqleb-cli-macos-universal.tar.gz -C "$UNIVERSAL_DIR" iqleb -C "$GITHUB_WORKSPACE" LICENSE THIRD-PARTY-NOTICES.md
+
+      - name: Verify the macOS release layouts
+        run: |
+          mkdir -p "$RUNNER_TEMP/cli"
+          tar -xzf dist/release/iqleb-cli-macos-universal.tar.gz -C "$RUNNER_TEMP/cli"
+          cargo xtask check-release-layout --layout cli-tarball --dir "$RUNNER_TEMP/cli"
+          "$RUNNER_TEMP/cli/iqleb" --version
+          app="$UNIVERSAL_DIR/bundle/macos/Iqleb.app"
+          test -s "$app/Contents/Resources/THIRD-PARTY-NOTICES.md"
+          cmp "$app/Contents/MacOS/iqleb" "$RUNNER_TEMP/cli/iqleb"
+          lipo "$app/Contents/MacOS/iqleb" -verify_arch arm64 x86_64
+          "$app/Contents/MacOS/iqleb" --version
+          workflow="$app/Contents/Resources/Convert with Iqleb.workflow/Contents"
+          plutil -lint "$workflow/Info.plist" "$workflow/document.wflow"
+          test -s "$workflow/Resources/formats.tsv"
+          test -s "$workflow/Resources/iqleb-quick-action.sh"
+
+      - name: Verify the signatures and the notarization of the shipped files
+        if: startsWith(github.ref, 'refs/tags/') || env.HAVE_APPLE_SIGNING == 'true'
+        run: |
+          app="$UNIVERSAL_DIR/bundle/macos/Iqleb.app"
+          dmg=$(echo dist/release/*.dmg)
+          codesign --verify --deep --strict --verbose=2 "$app"
+          codesign --verify --strict --verbose=2 "$RUNNER_TEMP/cli/iqleb"
+          codesign --verify --strict --verbose=2 "$app/Contents/MacOS/iqleb"
+          signature=$(codesign -dvv "$app/Contents/MacOS/iqleb" 2>&1)
+          echo "$signature"
+          grep -qE '^CodeDirectory .* flags=0x[0-9a-f]+\([a-z,-]*runtime' <<< "$signature"
+          grep -qx 'Identifier=com.iqleb.desktop.cli' <<< "$signature"
+          grep -q '^Authority=Developer ID Application: ' <<< "$signature"
+          codesign --verify --strict --verbose=2 "$dmg"
+          xcrun stapler validate "$app"
+          xcrun stapler validate "$dmg"
+          assess() {
+            local verdict
+            verdict=$(spctl -a "$@" -vvv 2>&1) || { echo "$verdict"; exit 1; }
+            echo "$verdict"
+            grep -qx 'source=Notarized Developer ID' <<< "$verdict"
+          }
+          assess -t exec "$app"
+          assess -t open --context context:primary-signature "$dmg"
+
+      - name: Write the SHA256SUMS manifest
+        run: cargo xtask sha256sums --dir dist/release --out dist/release/SHA256SUMS
+
+      - name: Verify the manifest covers exactly the expected deliverables
+        run: |
+          names=$(cargo xtask sbom-files --job macos)
+          sboms=()
+          for name in $names; do sboms+=(--expect "$name"); done
+          cargo xtask verify-checksums --dir dist/release --expect "Iqleb_*_universal.dmg" --expect iqleb-cli-macos-universal.tar.gz "${sboms[@]}"
+
+      - name: Attest build provenance for the macOS deliverables
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: |
+            dist/release/*.dmg
+            dist/release/iqleb-cli-macos-universal.tar.gz
+            dist/release/*.cdx.json
+
+      - name: Upload the macOS deliverables
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: iqleb-macos-${{ env.HAVE_APPLE_SIGNING == 'true' && 'signed' || 'unsigned' }}
+          path: dist/release
+          if-no-files-found: error
+          retention-days: 90
+
+  publish:
+    name: Publish (one checksum manifest, GitHub Release)
+    needs: [windows, linux, macos]
+    if: ${{ !cancelled() && needs.windows.result == 'success' && needs.linux.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      WITH_MACOS: ${{ needs.macos.result == 'success' }}
+      WINDOWS_SIGNED: ${{ needs.windows.outputs.signed }}
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+      artifact-metadata: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: ./.github/actions/setup-rust
+        with:
+          cache-key: release-linux
+          tauri-deps: false
+
+      - name: Download the deliverables of every build
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: ${{ needs.macos.result == 'success' && 'iqleb-{windows-*,linux,macos-*}' || 'iqleb-{windows-*,linux}' }}
+          path: dist/builds
+
+      - name: Check each build's manifest and bring the deliverables together
+        run: |
+          mkdir -p dist/release
+          for build in dist/builds/*/; do
+            (cd "$build" && sha256sum -c SHA256SUMS && rm SHA256SUMS)
+            cp "$build"* dist/release/
+          done
+
+      - name: Write the release manifest
+        run: |
+          manifest_args=()
+          if [ "$WITH_MACOS" != true ]; then manifest_args+=(--without-macos); fi
+          cargo xtask sbom-manifest --dir dist/release --source-sha "$(git rev-parse HEAD)" --out dist/release/iqleb-release-manifest.json "${manifest_args[@]}"
+
+      - name: Require a release version on every format of the website data
+        if: startsWith(github.ref, 'refs/tags/') && !contains(github.ref_name, '-')
+        run: cargo xtask gen-site-data --check-released "${GITHUB_REF_NAME#v}"
+
+      - name: Assemble the release text and the full change list
+        run: |
+          notes_args=()
+          if [ "$GITHUB_REF_TYPE" = tag ]; then
+            notes_args=(--version "${GITHUB_REF_NAME#v}" --from-changelog)
+          fi
+          if [ "$WINDOWS_SIGNED" = true ]; then
+            notes_args+=(--signed-windows)
+          else
+            echo "::warning::The Windows files of this release are not signed."
+          fi
+          if [ "$WITH_MACOS" != true ]; then
+            notes_args+=(--without-macos)
+            echo "::warning::The macOS build did not succeed, so this release has no macOS files."
+          fi
+          cargo xtask release-notes "${notes_args[@]}" --out dist/release/iqleb-changes.md --body "$RUNNER_TEMP/release-body.md"
+          cat "$RUNNER_TEMP/release-body.md"
+
+      - name: Write one SHA256SUMS manifest covering every platform
+        run: cargo xtask sha256sums --dir dist/release --out dist/release/SHA256SUMS
+
+      - name: Verify the manifest covers exactly the expected deliverables
+        run: |
+          names=$(cargo xtask sbom-files)
+          macos=(--expect "Iqleb_*_universal.dmg" --expect iqleb-cli-macos-universal.tar.gz)
+          if [ "$WITH_MACOS" != true ]; then
+            names=$(cargo xtask sbom-files --job windows && cargo xtask sbom-files --job linux)
+            macos=()
+          fi
+          sboms=()
+          for name in $names; do sboms+=(--expect "$name"); done
+          cargo xtask verify-checksums --dir dist/release --expect "Iqleb_*_x64-setup.exe" --expect iqleb-windows-x64.zip --expect iqleb-cli-x64.exe --expect LICENSE --expect THIRD-PARTY-NOTICES.md --expect "*.deb" --expect iqleb-cli-x64.tar.gz --expect iqleb-changes.md --expect iqleb-release-manifest.json "${macos[@]}" "${sboms[@]}"
+
+      - name: Upload the checked release files
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: iqleb-release
+          overwrite: true
+          path: dist/release
+          if-no-files-found: error
+          retention-days: 90
+
+      - name: Attest build provenance for the change list and the manifests
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: |
+            dist/release/iqleb-changes.md
+            dist/release/iqleb-release-manifest.json
+            dist/release/SHA256SUMS
+
+      - name: Publish the GitHub Release
+        if: startsWith(github.ref, 'refs/tags/')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          prerelease=()
+          case "$GITHUB_REF_NAME" in *-*) prerelease=(--prerelease) ;; esac
+          gh release create "$GITHUB_REF_NAME" dist/release/* --title "Iqleb $GITHUB_REF_NAME" --notes-file "$RUNNER_TEMP/release-body.md" "${prerelease[@]}"
+
+  site:
+    name: Rebuild the website
+    needs: [publish]
+    if: ${{ !cancelled() && needs.publish.result == 'success' && startsWith(github.ref, 'refs/tags/') && !contains(github.ref_name, '-') && !github.event.repository.private }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      actions: write
+    steps:
+      - name: Start the Pages workflow
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run pages.yml --ref main -R "$GITHUB_REPOSITORY"

@@ -1,0 +1,13 @@
+{
+  "reasonTitleRtfHeadersFootersOmitted": "已略去页眉和页脚",
+  "reasonTitleRtfObjectOmitted": "已略去嵌入对象",
+  "reasonTitleRtfFieldFlattened": "域保留为其文字",
+  "reasonTitleRtfPictureOmitted": "已略去图片",
+  "reasonTitleRtfFootnoteOmitted": "已略去脚注",
+  "reasonTitleRtfTextFormattingOmitted": "已略去字体和颜色",
+  "reasonTitleRtfHiddenTextOmitted": "已略去隐藏文字",
+  "reasonTitleRtfDeletedTextOmitted": "已略去删除的文字",
+  "reasonTitleRtfLinkUnsafeOmitted": "不安全链接保留为文本",
+  "reasonTitleRtfSymbolUnmapped": "已略去符号",
+  "reasonTitleRtfAttachmentOmitted": "已略去附件"
+}

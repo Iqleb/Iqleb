@@ -1,0 +1,143 @@
+{
+  "format": "pptx",
+  "family": "presentation",
+  "columns": [],
+  "rowCount": null,
+  "sample": [],
+  "sheetNames": [],
+  "inspectedSheet": null,
+  "looksNonTabular": false,
+  "suggestedDelimiter": null,
+  "notes": [
+    "Beta, read-only PPTX inspection; convert the deck to PDF to render it (--to pdf on the command line)."
+  ],
+  "statsScope": {
+    "source": "scan",
+    "rows": 0,
+    "complete": true
+  },
+  "image": null,
+  "document": null,
+  "pdf": null,
+  "audio": null,
+  "subtitle": null,
+  "archive": null,
+  "video": null,
+  "font": null,
+  "presentation": {
+    "slides": 4,
+    "slideWidthEmu": 12192000,
+    "slideHeightEmu": 6858000,
+    "hiddenSlides": [
+      4
+    ],
+    "slidesWithNotes": [
+      4
+    ],
+    "masters": 1,
+    "layouts": 2,
+    "themes": 1,
+    "shapes": 9,
+    "pictures": 1,
+    "tables": 1,
+    "groups": 1,
+    "paragraphs": 14,
+    "rightToLeftParagraphs": 0,
+    "characters": 139,
+    "fonts": [
+      "Calibri",
+      "Calibri Light"
+    ],
+    "unsupported": [
+      {
+        "kind": "chart",
+        "count": 1,
+        "slides": [
+          3
+        ]
+      },
+      {
+        "kind": "smartart",
+        "count": 1,
+        "slides": [
+          3
+        ]
+      },
+      {
+        "kind": "animation",
+        "count": 1,
+        "slides": [
+          3
+        ]
+      },
+      {
+        "kind": "transition",
+        "count": 1,
+        "slides": [
+          3
+        ]
+      }
+    ],
+    "textPreview": "Quarterly review Prepared offline Highlights Revenue grew Costs held First step Second step Visit the site Numbers Region Sales North 42 Backup material",
+    "diagnostics": [
+      {
+        "code": "unsupported-content",
+        "severity": "warning",
+        "location": {
+          "packagePart": "ppt/slides/slide3.xml",
+          "page": null,
+          "slide": 3,
+          "object": null
+        },
+        "construct": "chart",
+        "action": "omitted",
+        "fidelityImpact": "partial-content",
+        "message": "the object is kept as a typed placeholder at its frame"
+      },
+      {
+        "code": "unsupported-content",
+        "severity": "warning",
+        "location": {
+          "packagePart": "ppt/slides/slide3.xml",
+          "page": null,
+          "slide": 3,
+          "object": null
+        },
+        "construct": "smartart",
+        "action": "omitted",
+        "fidelityImpact": "partial-content",
+        "message": "the object is kept as a typed placeholder at its frame"
+      },
+      {
+        "code": "unsupported-content",
+        "severity": "warning",
+        "location": {
+          "packagePart": "ppt/slides/slide3.xml",
+          "page": null,
+          "slide": 3,
+          "object": null
+        },
+        "construct": "animation",
+        "action": "omitted",
+        "fidelityImpact": "minor",
+        "message": "animations are not read"
+      },
+      {
+        "code": "unsupported-content",
+        "severity": "warning",
+        "location": {
+          "packagePart": "ppt/slides/slide3.xml",
+          "page": null,
+          "slide": 3,
+          "object": null
+        },
+        "construct": "transition",
+        "action": "omitted",
+        "fidelityImpact": "minor",
+        "message": "slide transitions are not read"
+      }
+    ]
+  },
+  "encoding": null,
+  "delimiter": null
+}

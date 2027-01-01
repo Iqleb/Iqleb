@@ -1,0 +1,42 @@
+[package]
+name = "xtask"
+description = "Repo automation: sparse MSIX package generation, install-dir staging, supply-chain checks (cargo-deny), and changelog assembly from docs/changes fragments"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+autotests = false
+
+[features]
+cli-docs = ["dep:clap", "dep:clap_complete", "dep:clap_mangen", "dep:iqleb-cli"]
+
+[dependencies]
+iqleb-formats = { workspace = true }
+iqleb-shell-ext = { workspace = true }
+iqleb-cli = { path = "../cli", version = "=0.1.0", optional = true }
+clap = { workspace = true, features = ["string"], optional = true }
+clap_complete = { version = "4.6.12", optional = true }
+clap_mangen = { version = "0.3.4", optional = true }
+sha2 = "0.11"
+serde_json = { workspace = true }
+# gen-sample-images writes the manual-test fixtures with the codec crate
+# directly rather than through iqleb-image, so a broken Iqleb encoder shows up
+# as a failing conversion instead of a matching pair of wrong files. Same
+# workspace pin, so no new subtree.
+image = { workspace = true }
+zstd = { workspace = true }
+
+[dev-dependencies]
+clap = { workspace = true, features = ["string"] }
+clap_complete = "4.6.12"
+clap_mangen = "0.3.4"
+tempfile = { workspace = true }
+
+[dev-dependencies.iqleb-cli]
+path = "../cli"
+
+[[test]]
+name = "integration_xtask"
+path = "tests/integration.rs"

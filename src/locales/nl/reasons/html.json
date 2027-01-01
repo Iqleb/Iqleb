@@ -1,0 +1,22 @@
+{
+  "reasonHtmlAttributeDropped": "te grote attributen: Attributen boven de limiet van de lezer zijn weggelaten: {count}.",
+  "reasonHtmlBlockQuoteFlattened": "blokcitaat: De structuur van blokcitaten wordt niet weergegeven; de geciteerde tekst blijft in leesvolgorde.",
+  "reasonHtmlCodeBlockNormalized": "voorgeformatteerd blok: Voorgeformatteerde blokken blijven één alinea tekst in codestijl omdat het canonieke model alleen codefragmenten ondersteunt.",
+  "reasonHtmlDefinitionListFlattened": "definitielijst: De structuur van definitielijsten wordt niet weergegeven; termen zijn vet en de beschrijvingen volgen in leesvolgorde.",
+  "reasonHtmlEmbeddedContentRemoved": "ingesloten inhoud: Frames, objecten, embeds, applets, canvassen, audio, video en vectorafbeeldingen zijn verwijderd en er is niets geladen: {count}.",
+  "reasonHtmlEncodingAssumed": "tekstcodering: De pagina geeft geen codering op en is geen geldige UTF-8; gelezen als {encoding}.",
+  "reasonHtmlEquationLinear": "vergelijking: Vergelijkingen worden als lineaire tekst gelezen, bijvoorbeeld a/b, x^2 en √(x); hun opmaak wordt niet weergegeven: {count}.",
+  "reasonHtmlEventAttributeRemoved": "gebeurtenisattributen: Attributen met event-handlers zijn verwijderd en nooit uitgevoerd: {count}.",
+  "reasonHtmlFormFlattened": "formulieren: Formulieren en invoerelementen zijn verwijderd en hun tekst is behouden: {count}.",
+  "reasonHtmlFormattingPlain": "tekstopmaak: Doorhalen, subscript en superscript worden niet weergegeven; de tekst blijft gewoon.",
+  "reasonHtmlImageDropped": "afbeeldingen: Alleen ingesloten PNG- en JPEG-data-afbeeldingen worden gelezen; andere afbeeldingen zijn weggelaten en er is niets opgehaald: {count}.",
+  "reasonHtmlInvalidBytesReplaced": "ongeldige bytes: Bytes die geen geldige {encoding} zijn, zijn vervangen door U+FFFD: {count}.",
+  "reasonHtmlLinkNotInert": "onveilig linkdoel: Alleen absolute http-, https- en mailto-links en links binnen de pagina blijven; andere doelen zijn weggelaten en de linktekst blijft: {count}.",
+  "reasonHtmlListDepthClamped": "lijst: Lijstniveaus boven de 9 van Word worden op niveau 9 geschreven; tekst en volgorde van items blijven behouden.",
+  "reasonHtmlNestedTableFlattened": "geneste tabellen: Tabellen in tabelcellen zijn platgemaakt in de tekst van de cel: {count}.",
+  "reasonHtmlScriptRemoved": "scripts: Script-elementen zijn verwijderd en nooit uitgevoerd: {count}.",
+  "reasonHtmlStyleRemoved": "stijlbladen: Stijlelementen zijn verwijderd en CSS wordt niet weergegeven: {count}.",
+  "reasonHtmlTableMergedCells": "samengevoegde tabelcellen: Cellen over meerdere rijen of kolommen zijn geschreven met lege cellen op de overspannen posities: {count}.",
+  "reasonHtmlTemplateRemoved": "sjablonen: Template-elementen zijn verwijderd zonder te worden geïnstantieerd: {count}.",
+  "reasonHtmlThematicBreakOmitted": "horizontale lijn: Horizontale lijnen worden weggelaten."
+}

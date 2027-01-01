@@ -1,0 +1,22 @@
+{
+  "reasonTitleHtmlAttributeDropped": "已略去超大属性",
+  "reasonTitleHtmlBlockQuoteFlattened": "引用块变为段落",
+  "reasonTitleHtmlCodeBlockNormalized": "代码变为一个段落",
+  "reasonTitleHtmlDefinitionListFlattened": "定义列表变为段落",
+  "reasonTitleHtmlEmbeddedContentRemoved": "已略去嵌入内容",
+  "reasonTitleHtmlEncodingAssumed": "文本编码为推定值",
+  "reasonTitleHtmlEquationLinear": "公式变为纯文本",
+  "reasonTitleHtmlEventAttributeRemoved": "已略去事件处理程序",
+  "reasonTitleHtmlFormFlattened": "表单变为文本",
+  "reasonTitleHtmlFormattingPlain": "已略去部分文本格式",
+  "reasonTitleHtmlImageDropped": "已略去图片",
+  "reasonTitleHtmlInvalidBytesReplaced": "已替换无法读取的字节",
+  "reasonTitleHtmlLinkNotInert": "不安全链接保留为文本",
+  "reasonTitleHtmlListDepthClamped": "深层列表按第 9 级写出",
+  "reasonTitleHtmlNestedTableFlattened": "嵌套表格变为文本",
+  "reasonTitleHtmlScriptRemoved": "已略去脚本",
+  "reasonTitleHtmlStyleRemoved": "已略去样式表",
+  "reasonTitleHtmlTableMergedCells": "合并单元格已拆分",
+  "reasonTitleHtmlTemplateRemoved": "已略去模板",
+  "reasonTitleHtmlThematicBreakOmitted": "已略去分隔线"
+}

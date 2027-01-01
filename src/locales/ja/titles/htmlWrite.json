@@ -1,0 +1,14 @@
+{
+  "reasonTitleHtmlWriteControlRemoved": "制御文字を除去",
+  "reasonTitleHtmlWriteFixedPagesOmitted": "ページレイアウトを除外",
+  "reasonTitleHtmlWriteHeadersFootersOmitted": "ヘッダーとフッターを除外",
+  "reasonTitleHtmlWriteImageEmpty": "空の画像を除外",
+  "reasonTitleHtmlWriteImageMismatched": "破損した画像を除外",
+  "reasonTitleHtmlWriteImageOmitted": "画像を除外",
+  "reasonTitleHtmlWriteImageTransformOmitted": "画像の反転と回転を除外",
+  "reasonTitleHtmlWriteInlineImageOmitted": "インライン画像はテキストに",
+  "reasonTitleHtmlWriteLinkInert": "安全でないリンクはテキストに",
+  "reasonTitleHtmlWriteMetadataOmitted": "メタデータを除外",
+  "reasonTitleHtmlWriteTextStyleOmitted": "フォント、サイズ、色を除外",
+  "reasonTitleHtmlWriteListMarkerChanged": "リスト記号を番号に変更"
+}

@@ -1,0 +1,73 @@
+{
+  "duplicateColumn": "La colonne '{name}' apparaît deux fois dans le schéma {format} — Iqleb a besoin de noms de colonnes uniques, renommez-en une dans le programme qui a écrit le fichier.",
+  "englishWords": [],
+  "fixedCount": [],
+  "leftOutPhrases": [
+    "Pont multimédia",
+    "Modules et mises à jour",
+    "Mettre à jour automatiquement",
+    "Convertit réellement",
+    "Tout enregistrer en ZIP",
+    "vos téléchargements",
+    "dans le navigateur",
+    "dans cette vue"
+  ],
+  "notConfirmed": "n’est pas confirmé",
+  "raggedRow": {
+    "oneField": "compte 1 champ là",
+    "twoFields": "compte 2 champs là",
+    "shortFix": "ajoutez les valeurs manquantes",
+    "longFix": "retirez les valeurs en trop"
+  },
+  "readFromOriginal": "ce qu’(Iqleb|il) a lu dans l’original",
+  "recordLimit": "16,0 Mio",
+  "sameAsEnglish": [
+    "outlineCode",
+    "outlinePages",
+    "outlinePixels",
+    "viewStructure"
+  ],
+  "savedNothing": {
+    "retired": "rien n[’']a (?:donc )?été écrit",
+    "stopped": "Arrêté.",
+    "sentence": "Aucun nouveau fichier n’a été enregistré\u202f; l’original est inchangé."
+  },
+  "shownValues": "\\baffichées\\b",
+  "sideWords": "\\b(gauche|droite)\\b",
+  "tryAgainThenRestart": "réessayez.*redémarrez Iqleb",
+  "wholeFile": "\\b(dans|de) tout le fichier\\b|\\btoutes les lignes\\b",
+  "says": {
+    "byDefault": "Par défaut, ",
+    "checkFolder": "Vérifiez que vous pouvez écrire dans son dossier et que le disque n’est pas plein, puis réessayez.",
+    "chooseDocument": "Choisissez plutôt Word ou un autre format de document.",
+    "choosePreset": "Choisissez un autre préréglage.",
+    "comicFiles": [
+      "1 fichier supplémentaire omis",
+      "3 fichiers supplémentaires omis"
+    ],
+    "converted": "41 sur 42 convertis",
+    "deleteOrSaveNew": "Supprimez-le ou enregistrez-en un nouveau ",
+    "deleteThenSave": "Supprimez-le, puis enregistrez-le à nouveau ",
+    "eachKind": "une cible pour chaque type de fichier",
+    "encrypted": "Le fichier est chiffré",
+    "enterScale": "Saisissez une échelle comme 2x",
+    "mapItems": [
+      "3 éléments de la carte omis",
+      "lignes sans position"
+    ],
+    "openFile": "Ouvrez-le vous-même depuis votre gestionnaire de fichiers.",
+    "openFolder": "Ouvrez le dossier vous-même depuis votre gestionnaire de fichiers.",
+    "otherWindow": "Réessayez dans un instant ou fermez d’abord l’autre fenêtre.",
+    "pressAnother": "Appuyez sur un autre.",
+    "saveAgain": "Ouvrez-le dans le programme qui l’a créé, enregistrez une nouvelle copie, puis convertissez-la.",
+    "saveAsUtf8": "Réenregistrez le fichier en UTF-8, puis ouvrez-le.",
+    "savePresetsAgain": "Enregistrez-les à nouveau ",
+    "saveWithoutPassword": "Enregistrez-en une copie sans le mot de passe, puis ouvrez cette copie.",
+    "scansInWord": "Word garde les pages numérisées comme images.",
+    "target": "la cible",
+    "tryFolderAgain": "Réessayez\u202f;",
+    "updateIqleb": "Mettez Iqleb à jour ",
+    "warningColour": "ambre|jaune|orange",
+    "warningMark": "marque d’avertissement"
+  }
+}

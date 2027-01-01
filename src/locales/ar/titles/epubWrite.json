@@ -1,0 +1,13 @@
+{
+  "reasonTitleEpubWriteControlRemoved": "أُزيلت محارف تحكم",
+  "reasonTitleEpubWriteFixedPagesOmitted": "تُرك تخطيط الصفحات",
+  "reasonTitleEpubWriteHeadersFootersOmitted": "تُركت الرؤوس والتذييلات",
+  "reasonTitleEpubWriteImageEmpty": "تُركت الصور الفارغة",
+  "reasonTitleEpubWriteImageMismatched": "تُركت الصور التالفة",
+  "reasonTitleEpubWriteImageOmitted": "تُركت الصور",
+  "reasonTitleEpubWriteImageTransformOmitted": "تُرك قلب الصور وتدويرها",
+  "reasonTitleEpubWriteInlineImageOmitted": "كُتبت الصور السطرية نصًا",
+  "reasonTitleEpubWriteLinkInert": "كُتبت الروابط غير الآمنة نصًا",
+  "reasonTitleEpubWriteTextStyleOmitted": "تُركت الخطوط والأحجام والألوان",
+  "reasonTitleEpubWriteListMarkerChanged": "تحولت علامات القائمة إلى أرقام"
+}

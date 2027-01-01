@@ -1,0 +1,142 @@
+# Text is stored and checked out with LF on every platform, whatever
+# core.autocrlf says. Later rules override earlier ones.
+* text=auto eol=lf
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# Test inputs are byte-exact: several carry CRLF, mixed endings or a BOM on
+# purpose, so git must never convert them.
+core/fuzz/corpus/** -text
+**/fixtures/** -text
+cli/tests/presentation_inspect/goldens/** -text
+core/tests/video_pipeline/golden/** -text
+
+# Never convert, diff or merge these as text.
+*.3g2 binary
+*.3gp binary
+*.7z binary
+*.arrow binary
+*.au binary
+*.avro binary
+*.bin binary
+*.bmp binary
+*.bz2 binary
+*.cab binary
+*.caf binary
+*.cb7 binary
+*.cbz binary
+*.dbf binary
+*.docx binary
+*.dta binary
+*.eot binary
+*.epub binary
+*.feather binary
+*.gif binary
+*.gpkg binary
+*.gz binary
+*.icc binary
+*.icns binary
+*.ico binary
+*.iso binary
+*.jpeg binary
+*.jpg binary
+*.lz4 binary
+*.lzma binary
+*.m2ts binary
+*.m4a binary
+*.m4v binary
+*.mkv binary
+*.mov binary
+*.mp3 binary
+*.mp4 binary
+*.mpg binary
+*.odp binary
+*.ods binary
+*.odt binary
+*.oga binary
+*.ogg binary
+*.orc binary
+*.otc binary
+*.otf binary
+*.parquet binary
+*.pdf binary
+*.png binary
+*.ppsx binary
+*.pptx binary
+*.psd binary
+*.shp binary
+*.tar binary
+*.tgz binary
+*.tif binary
+*.tiff binary
+*.ttc binary
+*.ttf binary
+*.vob binary
+*.webm binary
+*.webp binary
+*.woff binary
+*.woff2 binary
+*.xls binary
+*.xlsb binary
+*.xlsm binary
+*.xlsx binary
+*.xz binary
+*.zip binary
+*.zst binary
+
+# Shell scripts and Linux packaging files: a CRLF shebang fails with
+# "bad interpreter".
+scripts/linux/** text eol=lf
+src-tauri/linux/** text eol=lf
+
+# Compared byte for byte with freshly generated output (tools/mockdata
+# tests/test_samples.py).
+data/test_datasets/**/*.csv text eol=lf
+data/test_datasets/**/*.tsv text eol=lf
+data/test_datasets/**/*.txt text eol=lf
+data/test_datasets/**/*.json text eol=lf
+data/test_datasets/**/*.jsonl text eol=lf
+data/test_datasets/**/*.md text eol=lf
+
+# Output of `cargo xtask gen-cli-docs`, compared byte for byte by xtask.
+completions/** text eol=lf
+man/** text eol=lf
+
+# `docs-lint` requires LF.
+*.md text eol=lf
+
+# Written with LF by `node scripts/locales.mjs set`.
+src/locales/**/*.json text eol=lf
+
+# Rewritten with LF by `pnpm tauri build` and the xtask generators; xtask's
+# line_endings test covers these.
+src-tauri/Cargo.toml text eol=lf
+.agents/skills/*/agents/openai.yaml text eol=lf
+src/formats.generated.ts text eol=lf
+website/data/formats.json text eol=lf
+src/ipc.generated.ts text eol=lf
+
+# Integration test registries hold only `mod` lines, so a union merge keeps
+# both sides. Pinned LF for `cargo xtask gen-test-registry --check`.
+core/tests/integration.rs merge=union text eol=lf
+core/tests/integration_archives.rs merge=union text eol=lf
+core/tests/integration_columnar.rs merge=union text eol=lf
+core/tests/integration_documents.rs merge=union text eol=lf
+core/tests/integration_markup.rs merge=union text eol=lf
+core/tests/integration_media.rs merge=union text eol=lf
+core/tests/integration_spreadsheets.rs merge=union text eol=lf
+core/tests/integration_text.rs merge=union text eol=lf
+cli/tests/integration.rs merge=union text eol=lf
+iqleb-image/tests/integration.rs merge=union text eol=lf
+xtask/tests/integration.rs merge=union text eol=lf
+THIRD-PARTY-NOTICES.md text eol=lf
+docs/architecture/library-api-surface.tsv text eol=lf
+.github/ISSUE_TEMPLATE/*.yml text eol=lf
+
+# Tests compare these byte for byte with LF text.
+src/i18n.oursParams.json text eol=lf
+core/tests/fixtures/mail/*.mbox text eol=lf
+
+# GDAL ends the `<bounds>` line of the GPX files it writes with spaces, and the
+# fixture keeps the bytes GDAL wrote.
+core/tests/fixtures/geodata/ogr2ogr/trip.gpx -whitespace

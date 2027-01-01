@@ -1,0 +1,12 @@
+{
+  "reasonMailAttachmentsListed": "anexos: Os anexos são listados por nome, tipo e tamanho e nunca extraídos: {count}.",
+  "reasonMailCharsetAssumed": "codificação de texto: Um cabeçalho ou uma parte de texto não é UTF-8 válido e nenhum conjunto de caracteres declarado serve; a leitura foi feita como {encoding}.",
+  "reasonMailCharsetUnsupported": "codificação de texto: O conjunto de caracteres {encoding} não é lido; só os caracteres ASCII são mantidos.",
+  "reasonMailEncodingUnknown": "codificação de transferência: Partes de texto que indicam uma codificação de transferência desconhecida são mostradas como estão escritas: {count}.",
+  "reasonMailEndsEarly": "fim da mensagem: Falta a linha que encerra uma mensagem de várias partes, então o fim da mensagem também pode faltar: {count}.",
+  "reasonMailHeaderMalformed": "linhas de cabeçalho: Linhas de cabeçalho que não são campos válidos foram ignoradas: {count}.",
+  "reasonMailInlineImagesCounted": "imagens em linha: As imagens em linha são contadas; só pequenas imagens PNG e JPEG referenciadas pelo corpo HTML são incorporadas: {count}.",
+  "reasonMailInvalidBytesReplaced": "bytes inválidos: Bytes que não são {encoding} válido foram substituídos por U+FFFD: {count}.",
+  "reasonMailMessageUnreadable": "mensagens ilegíveis: Mensagens que não puderam ser lidas são marcadas no lugar: {count}.",
+  "reasonMailSignatureNotVerified": "assinatura: O conteúdo assinado é exibido e as assinaturas não são verificadas."
+}

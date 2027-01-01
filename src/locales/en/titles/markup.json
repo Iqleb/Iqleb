@@ -1,0 +1,17 @@
+{
+  "reasonTitleMarkupBlockFlattened": "Structure becomes paragraphs",
+  "reasonTitleMarkupCodeBlockNormalized": "Code becomes one paragraph",
+  "reasonTitleMarkupConditionalDropped": "Conditional lines left out",
+  "reasonTitleMarkupDefinitionDropped": "Definitions left out",
+  "reasonTitleMarkupHeadingLevelClamped": "Deep headings written at level 6",
+  "reasonTitleMarkupImageReferenced": "Pictures left out",
+  "reasonTitleMarkupIncludeDropped": "Included files left out",
+  "reasonTitleMarkupLinkUnsafe": "Unsafe links kept as text",
+  "reasonTitleMarkupMacroDropped": "Macros left out",
+  "reasonTitleMarkupRawDropped": "Raw output left out",
+  "reasonTitleMarkupReferenceLiteral": "References kept as written",
+  "reasonTitleMarkupScriptFormattingPlain": "Superscript and subscript become plain",
+  "reasonTitleMarkupSourceKept": "Source text kept as written",
+  "reasonTitleMarkupTableSimplified": "Tables simplified",
+  "reasonTitleMarkupThematicBreakOmitted": "Divider lines left out"
+}

@@ -1,0 +1,22 @@
+{
+  "reasonHtmlAttributeDropped": "Übergroße Attribute: Attribute über der Grenze des Lesers wurden entfernt: {count}.",
+  "reasonHtmlBlockQuoteFlattened": "Blockzitat: Die Zitatstruktur wird nicht abgebildet; der zitierte Text bleibt in Lesereihenfolge.",
+  "reasonHtmlCodeBlockNormalized": "Vorformatierter Block: Vorformatierte Blöcke bleiben als ein Absatz im Codestil, weil das kanonische Modell nur Code-Spans unterstützt.",
+  "reasonHtmlDefinitionListFlattened": "Definitionsliste: Die Listenstruktur wird nicht abgebildet; Begriffe sind fett, Beschreibungen folgen in Lesereihenfolge.",
+  "reasonHtmlEmbeddedContentRemoved": "Eingebettete Inhalte: Frames, Objekte, Embeds, Applets, Canvas, Audio, Video und Vektorgrafiken wurden entfernt, nichts wurde geladen: {count}.",
+  "reasonHtmlEncodingAssumed": "Textkodierung: Die Seite gibt keine Kodierung an und ist kein gültiges UTF-8; sie wurde als {encoding} gelesen.",
+  "reasonHtmlEquationLinear": "Formel: Formeln werden als linearer Text gelesen, zum Beispiel a/b, x^2 und √(x); ihr Layout wird nicht dargestellt: {count}.",
+  "reasonHtmlEventAttributeRemoved": "Ereignisattribute: Event-Handler-Attribute wurden entfernt und nie ausgeführt: {count}.",
+  "reasonHtmlFormFlattened": "Formulare: Formulare und Steuerelemente wurden entfernt, ihr Text blieb: {count}.",
+  "reasonHtmlFormattingPlain": "Textformatierung: Durchstreichung sowie Hoch- und Tiefstellung werden nicht abgebildet; der Text bleibt unformatiert.",
+  "reasonHtmlImageDropped": "Bilder: Nur eingebettete PNG- und JPEG-Datenbilder werden gelesen; andere wurden entfernt, nichts wurde abgerufen: {count}.",
+  "reasonHtmlInvalidBytesReplaced": "Ungültige Bytes: Bytes, die kein gültiges {encoding} sind, wurden durch U+FFFD ersetzt: {count}.",
+  "reasonHtmlLinkNotInert": "Unsicheres Linkziel: Nur absolute http-, https- und mailto-Links sowie Links innerhalb der Seite bleiben; andere Ziele wurden entfernt, der Linktext bleibt: {count}.",
+  "reasonHtmlListDepthClamped": "Liste: Verschachtelung über die 9 Ebenen von Word hinaus wird auf Ebene 9 geschrieben; Text und Reihenfolge bleiben.",
+  "reasonHtmlNestedTableFlattened": "Verschachtelte Tabellen: Tabellen in Tabellenzellen werden in den Zellentext aufgelöst: {count}.",
+  "reasonHtmlScriptRemoved": "Skripte: Skriptelemente wurden entfernt und nie ausgeführt: {count}.",
+  "reasonHtmlStyleRemoved": "Stylesheets: Style-Elemente wurden entfernt, CSS wird nicht dargestellt: {count}.",
+  "reasonHtmlTableMergedCells": "Verbundene Tabellenzellen: Zellen über mehrere Zeilen oder Spalten erhalten leere Zellen an den überdeckten Positionen: {count}.",
+  "reasonHtmlTemplateRemoved": "Templates: Template-Elemente wurden ohne Instanziierung entfernt: {count}.",
+  "reasonHtmlThematicBreakOmitted": "Trennlinie: Horizontale Linien werden ausgelassen."
+}

@@ -1,0 +1,25 @@
+From a@x Mon Oct 26 10:00:00 2026
+From: sara@example.com
+To: team@example.com
+Subject: =?UTF-8?B?2YXZitiy2KfZhtmK2Kkg2KfZhNix2KjYuSDYp9mE2KvYp9mE2Ks=?=
+Date: Sat, 24 Oct 2026 12:00:00 +0300
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: base64
+
+2YXYsdit2KjYpyDYqNmD2YUg2YHZiiDYp9mE2KfYrNiq2YXYp9i5Ctiz2YbZhtin2YLYtCDYp9mE
+2YXZitiy2KfZhtmK2Kk=
+
+From b@x Mon Oct 26 10:01:00 2026
+From: =?UTF-8?B?15PXoNeZ?= <dani@example.co.il>
+To: team@example.co.il
+Subject: =?windows-1255?Q?=F4=E2=E9=F9=FA_=F6=E5=E5=FA?=
+Date: Sun, 25 Oct 2026 09:00:00 +0200
+MIME-Version: 1.0
+Content-Type: text/plain; charset=windows-1255
+Content-Transfer-Encoding: quoted-printable
+
+=F9=EC=E5=ED =EC=EB=E5=EC=ED,
+=E4=F4=E2=E9=F9=E4 =FA=FA=F7=E9=E9=ED =E1=E9=E5=ED =F8=E0=F9=E5=EF =E1=F2=
+=F9=F8.
+=FA=E5=E3=E4

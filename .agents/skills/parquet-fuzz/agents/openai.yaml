@@ -1,0 +1,5 @@
+# AUTO-GENERATED — do not edit by hand. Run `cargo xtask gen-agent-skills`.
+interface:
+  display_name: "Parquet Fuzzing"
+  short_description: "Run and interpret Parquet fuzz targets"
+  default_prompt: "Use $parquet-fuzz to validate a Parquet parser or fuzzing change."

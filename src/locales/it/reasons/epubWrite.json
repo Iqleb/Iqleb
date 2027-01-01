@@ -1,0 +1,13 @@
+{
+  "reasonEpubWriteControlRemoved": "caratteri di controllo: caratteri di controllo rimossi: {count}. EPUB non può contenerli.",
+  "reasonEpubWriteFixedPagesOmitted": "pagine fisse: la geometria a pagine fisse non rientra nell’output EPUB ridisponibile.",
+  "reasonEpubWriteHeadersFootersOmitted": "intestazioni e piè di pagina: l’output EPUB non include il loro contenuto.",
+  "reasonEpubWriteImageEmpty": "immagine vuota: immagini senza byte: {count}. Una parte immagine vuota non può essere mostrata; una nota segnala ogni omissione.",
+  "reasonEpubWriteImageMismatched": "immagine danneggiata: immagini i cui byte non sono del tipo dichiarato: {count}. L’output EPUB le omette; una nota segnala ogni omissione.",
+  "reasonEpubWriteImageOmitted": "immagine: immagini omesse: {count}. L’output EPUB incorpora solo immagini PNG, JPEG, GIF e WebP entro i limiti di dimensione per immagine e totale; una nota segnala ogni omissione.",
+  "reasonEpubWriteImageTransformOmitted": "trasformazione immagine: immagini capovolte o ruotate: {count}. L’output EPUB le mostra non capovolte e non ruotate.",
+  "reasonEpubWriteInlineImageOmitted": "immagine in linea: immagini in linea scritte come testo: {count}. Il modello di documento non ha i dati dei pixel; la descrizione è conservata come testo.",
+  "reasonEpubWriteLinkInert": "destinazione del collegamento: link scritti come testo semplice: {count}. Si conservano solo link http, https e mailto; il testo del link resta.",
+  "reasonEpubWriteTextStyleOmitted": "stile del testo: parti con font, dimensione o colore: {count}. L’output EPUB usa i propri valori predefiniti leggibili; grassetto, corsivo, sottolineato e codice sono conservati.",
+  "reasonEpubWriteListMarkerChanged": "marcatore di elenco: voci con un altro marcatore: {count}. Gli elenchi EPUB ammettono cifre, lettere e numeri romani; ogni altro marcatore, come 2.1, è scritto come numero della voce."
+}

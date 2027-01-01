@@ -1,0 +1,21 @@
+{
+  "reasonTitleEpubBlockQuoteFlattened": "Citações viram parágrafos",
+  "reasonTitleEpubEmbeddedObjectOmitted": "Conteúdo incorporado omitido",
+  "reasonTitleEpubFormOmitted": "Formulários viram texto",
+  "reasonTitleEpubImageFormatOmitted": "Imagens omitidas",
+  "reasonTitleEpubImageInCellOmitted": "Imagens em células omitidas",
+  "reasonTitleEpubImageMissing": "Imagens ausentes no livro",
+  "reasonTitleEpubImageTooLargeOmitted": "Imagens grandes omitidas",
+  "reasonTitleEpubLinkUnsafeOmitted": "Links inseguros viram texto",
+  "reasonTitleEpubMathOmitted": "Fórmulas omitidas",
+  "reasonTitleEpubMediaOmitted": "Áudio e vídeo omitidos",
+  "reasonTitleEpubNestedTableFlattened": "Tabelas aninhadas viram texto",
+  "reasonTitleEpubRemoteImageOmitted": "Imagens remotas omitidas",
+  "reasonTitleEpubRemoteResourceIgnored": "Arquivos remotos omitidos",
+  "reasonTitleEpubScriptOmitted": "Scripts omitidos",
+  "reasonTitleEpubSpineItemSkipped": "Partes sem texto ignoradas",
+  "reasonTitleEpubStyleOmitted": "Folhas de estilo omitidas",
+  "reasonTitleEpubSvgOmitted": "Imagens vetoriais omitidas",
+  "reasonTitleEpubTableSpanFlattened": "Células mescladas divididas",
+  "reasonTitleEpubTextFormattingPlain": "Parte da formatação omitida"
+}

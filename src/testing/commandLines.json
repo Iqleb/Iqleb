@@ -1,0 +1,2591 @@
+{
+  "convertOptions": [
+    "--all-strings",
+    "--archive-level",
+    "--au-encoding",
+    "--audio-quality",
+    "--audio-stream",
+    "--bitrate",
+    "--channels",
+    "--codec",
+    "--column-type",
+    "--combine",
+    "--comment",
+    "--delimiter",
+    "--dpi",
+    "--dry-run",
+    "--escape",
+    "--fail-on-loss",
+    "--fixed-widths",
+    "--flac-level",
+    "--frame-rate",
+    "--from",
+    "--input-encoding",
+    "--jobs",
+    "--json",
+    "--keep-partial",
+    "--line-ending",
+    "--lossless",
+    "--margin",
+    "--max-size",
+    "--message",
+    "--no-header",
+    "--no-repeat-header",
+    "--orientation",
+    "--output",
+    "--output-compression",
+    "--output-delimiter",
+    "--output-dir",
+    "--output-line-ending",
+    "--output-no-header",
+    "--overwrite",
+    "--page",
+    "--page-size",
+    "--png-preset",
+    "--quality",
+    "--quote",
+    "--record",
+    "--row-group-size",
+    "--sample-rate",
+    "--schema-file",
+    "--sheet",
+    "--skip-existing",
+    "--source-root",
+    "--split-by",
+    "--split-rows",
+    "--split-sheets",
+    "--strip-metadata",
+    "--svg-pdf",
+    "--svg-size",
+    "--table",
+    "--to",
+    "--verify",
+    "--video-stream"
+  ],
+  "fixtures": [
+    {
+      "name": "a default single file",
+      "request": {
+        "command": "convert_file",
+        "args": {
+          "input": "/data/orders.csv",
+          "to": "parquet",
+          "codec": "snappy",
+          "rowGroupSize": 122880,
+          "dialect": {
+            "delimiter": null,
+            "quote": null,
+            "escape": null,
+            "comment": null,
+            "fixedWidths": null,
+            "noHeader": false,
+            "allStrings": false
+          },
+          "image": {
+            "quality": 90,
+            "lossless": false,
+            "stripMetadata": true
+          },
+          "pdf": {
+            "pageSize": "original",
+            "marginMm": 0,
+            "orientation": "auto",
+            "repeatHeader": true,
+            "allFrames": false,
+            "allSheets": false
+          },
+          "audio": {
+            "sampleRate": null,
+            "channels": null,
+            "flacLevel": null,
+            "quality": null,
+            "auEncoding": null
+          }
+        },
+        "formats": [
+          "csv"
+        ]
+      },
+      "planned": [
+        {
+          "path": "/data/orders.parquet",
+          "replaces": false,
+          "renamed": false
+        }
+      ],
+      "args": [
+        "iqleb",
+        "convert",
+        "/data/orders.csv",
+        "--to",
+        "parquet",
+        "-o",
+        "/data/orders.parquet"
+      ],
+      "expect": {
+        "to": "parquet",
+        "output": "/data/orders.parquet",
+        "outputDir": null,
+        "sourceRoot": null,
+        "sheet": null,
+        "switches": []
+      }
+    },
+    {
+      "name": "several files with one target",
+      "request": {
+        "command": "convert_plan",
+        "formats": [
+          "csv",
+          "tsv"
+        ],
+        "args": {
+          "items": [
+            {
+              "input": "/data/a.csv",
+              "to": "json"
+            },
+            {
+              "input": "/data/b.tsv",
+              "to": "json"
+            }
+          ],
+          "codec": "snappy",
+          "rowGroupSize": 122880,
+          "dialect": {
+            "delimiter": null,
+            "quote": null,
+            "escape": null,
+            "comment": null,
+            "fixedWidths": null,
+            "noHeader": false,
+            "allStrings": false
+          },
+          "image": {
+            "quality": 90,
+            "lossless": false,
+            "stripMetadata": true
+          },
+          "pdf": {
+            "pageSize": "original",
+            "marginMm": 0,
+            "orientation": "auto",
+            "repeatHeader": true,
+            "allFrames": false,
+            "allSheets": false
+          },
+          "audio": {
+            "sampleRate": null,
+            "channels": null,
+            "flacLevel": null,
+            "quality": null,
+            "auEncoding": null
+          }
+        }
+      },
+      "planned": [
+        {
+          "path": "/data/a.json",
+          "replaces": false,
+          "renamed": false
+        },
+        {
+          "path": "/data/b.json",
+          "replaces": false,
+          "renamed": false
+        }
+      ],
+      "args": [
+        "iqleb",
+        "convert",
+        "/data/a.csv",
+        "/data/b.tsv",
+        "--to",
+        "json"
+      ],
+      "expect": {
+        "to": "json",
+        "output": null,
+        "outputDir": null,
+        "sourceRoot": null,
+        "sheet": null,
+        "switches": []
+      }
+    },
+    {
+      "name": "all sheets",
+      "request": {
+        "command": "convert_sheets",
+        "formats": [
+          "xlsx"
+        ],
+        "args": {
+          "input": "/data/report.xlsx",
+          "to": "csv",
+          "codec": "snappy",
+          "rowGroupSize": 122880,
+          "image": {
+            "quality": 90,
+            "lossless": false,
+            "stripMetadata": true
+          },
+          "pdf": {
+            "pageSize": "original",
+            "marginMm": 0,
+            "orientation": "auto",
+            "repeatHeader": true,
+            "allFrames": false,
+            "allSheets": false
+          }
+        }
+      },
+      "planned": [
+        {
+          "path": "/data/report-Sales.csv",
+          "replaces": false,
+          "renamed": false
+        },
+        {
+          "path": "/data/report-Costs.csv",
+          "replaces": false,
+          "renamed": false
+        }
+      ],
+      "args": [
+        "iqleb",
+        "convert",
+        "/data/report.xlsx",
+        "--to",
+        "csv",
+        "--sheet",
+        "all"
+      ],
+      "expect": {
+        "to": "csv",
+        "output": null,
+        "outputDir": null,
+        "sourceRoot": null,
+        "sheet": "all",
+        "switches": []
+      }
+    },
+    {
+      "name": "all frames",
+      "request": {
+        "command": "convert_frames",
+        "formats": [
+          "gif"
+        ],
+        "args": {
+          "input": "/data/anim.gif",
+          "to": "png",
+          "codec": "snappy",
+          "rowGroupSize": 122880,
+          "image": {
+            "quality": 90,
+            "lossless": false,
+            "stripMetadata": true
+          }
+        }
+      },
+      "planned": [
+        {
+          "path": "/data/anim-1.png",
+          "replaces": false,
+          "renamed": false
+        },
+        {
+          "path": "/data/anim-2.png",
+          "replaces": false,
+          "renamed": false
+        }
+      ],
+      "args": [
+        "iqleb",
+        "convert",
+        "/data/anim.gif",
+        "--to",
+        "png",
+        "--page",
+        "all"
+      ],
+      "expect": {
+        "to": "png",
+        "output": null,
+        "outputDir": null,
+        "sourceRoot": null,
+        "sheet": "all",
+        "switches": []
+      }
+    },
+    {
+      "name": "all frames in one PDF",
+      "request": {
+        "command": "convert_file",
+        "args": {
+          "input": "/data/anim.gif",
+          "to": "pdf",
+          "codec": "snappy",
+          "rowGroupSize": 122880,
+          "dialect": {
+            "delimiter": null,
+            "quote": null,
+            "escape": null,
+            "comment": null,
+            "fixedWidths": null,
+            "noHeader": false,
+            "allStrings": false
+          },
+          "image": {
+            "quality": 90,
+            "lossless": false,
+            "stripMetadata": true
+          },
+          "pdf": {
+            "pageSize": "original",
+            "marginMm": 0,
+            "orientation": "auto",
+            "repeatHeader": true,
+            "allFrames": true,
+            "allSheets": false
+          },
+          "audio": {
+            "sampleRate": null,
+            "channels": null,
+            "flacLevel": null,
+            "quality": null,
+            "auEncoding": null
+          }
+        },
+        "formats": [
+          "gif"
+        ]
+      },
+      "planned": [
+        {
+          "path": "/data/anim.pdf",
+          "replaces": false,
+          "renamed": false
+        }
+      ],
+      "args": [
+        "iqleb",
+        "convert",
+        "/data/anim.gif",
+        "--to",
+        "pdf",
+        "--page",
+        "all",
+        "-o",
+        "/data/anim.pdf"
+      ],
+      "expect": {
+        "to": "pdf",
+        "output": "/data/anim.pdf",
+        "outputDir": null,
+        "sourceRoot": null,
+        "sheet": "all",
+        "switches": []
+      }
+    },
+    {
+      "name": "every sheet in one PDF",
+      "request": {
+        "command": "convert_file",
+        "args": {
+          "input": "/data/report.xlsx",
+          "to": "pdf",
+          "codec": "snappy",
+          "rowGroupSize": 122880,
+          "dialect": {
+            "delimiter": null,
+            "quote": null,
+            "escape": null,
+            "comment": null,
+            "fixedWidths": null,
+            "noHeader": false,
+            "allStrings": false
+          },
+          "image": {
+            "quality": 90,
+            "lossless": false,
+            "stripMetadata": true
+          },
+          "pdf": {
+            "pageSize": "original",
+            "marginMm": 0,
+            "orientation": "auto",
+            "repeatHeader": true,
+            "allFrames": false,
+            "allSheets": true
+          },
+          "audio": {
+            "sampleRate": null,
+            "channels": null,
+            "flacLevel": null,
+            "quality": null,
+            "auEncoding": null
+          }
+        },
+        "formats": [
+          "xlsx"
+        ]
+      },
+      "planned": [
+        {
+          "path": "/data/report.pdf",
+          "replaces": false,
+          "renamed": false
+        }
+      ],
+      "args": [
+        "iqleb",
+        "convert",
+        "/data/report.xlsx",
+        "--to",
+        "pdf",
+        "--sheet",
+        "all",
+        "-o",
+        "/data/report.pdf"
+      ],
+      "expect": {
+        "to": "pdf",
+        "output": "/data/report.pdf",
+        "outputDir": null,
+        "sourceRoot": null,
+        "sheet": "all",
+        "switches": []
+      }
+    },
+    {
+      "name": "one PDF per sheet",
+      "request": {
+        "command": "convert_sheets",
+        "formats": [
+          "xlsx"
+        ],
+        "args": {
+          "input": "/data/report.xlsx",
+          "to": "pdf",
+          "codec": "snappy",
+          "rowGroupSize": 122880,
+          "image": {
+            "quality": 90,
+            "lossless": false,
+            "stripMetadata": true
+          },
+          "pdf": {
+            "pageSize": "original",
+            "marginMm": 0,
+            "orientation": "auto",
+            "repeatHeader": true,
+            "allFrames": false,
+            "allSheets": false
+          }
+        }
+      },
+      "planned": [
+        {
+          "path": "/data/report-Sales.pdf",
+          "replaces": false,
+          "renamed": false
+        },
+        {
+          "path": "/data/report-Costs.pdf",
+          "replaces": false,
+          "renamed": false
+        }
+      ],
+      "args": [
+        "iqleb",
+        "convert",
+        "/data/report.xlsx",
+        "--to",
+        "pdf",
+        "--sheet",
+        "all",
+        "--split-sheets"
+      ],
+      "expect": {
+        "to": "pdf",
+        "output": null,
+        "outputDir": null,
+        "sourceRoot": null,
+        "sheet": "all",
+        "switches": [
+          "split-sheets"
+        ]
+      }
+    },
+    {
+      "name": "a combined PDF",
+      "request": {
+        "command": "convert_combined_pdf",
+        "formats": [
+          "png",
+          "jpg"
+        ],
+        "args": {
+          "inputs": [
+            "/data/a.png",
+            "/data/b.jpg"
+          ],
+          "image": {
+            "quality": 90,
+            "lossless": false,
+            "stripMetadata": true
+          },
+          "pdf": {
+            "pageSize": "a4",
+            "marginMm": 0,
+            "orientation": "auto",
+            "repeatHeader": true,
+            "allFrames": false,
+            "allSheets": false
+          }
+        }
+      },
+      "planned": [
+        {
+          "path": "/data/a.pdf",
+          "replaces": false,
+          "renamed": false
+        }
+      ],
+      "args": [
+        "iqleb",
+        "convert",
+        "/data/a.png",
+        "/data/b.jpg",
+        "--to",
+        "pdf",
+        "--page-size",
+        "a4",
+        "--combine",
+        "-o",
+        "/data/a.pdf"
+      ],
+      "expect": {
+        "to": "pdf",
+        "output": "/data/a.pdf",
+        "outputDir": null,
+        "sourceRoot": null,
+        "sheet": null,
+        "switches": [
+          "combine"
+        ]
+      }
+    },
+    {
+      "name": "a combined PDF with every frame",
+      "request": {
+        "command": "convert_combined_pdf",
+        "formats": [
+          "gif",
+          "jpg"
+        ],
+        "args": {
+          "inputs": [
+            "/data/loop.gif",
+            "/data/b.jpg"
+          ],
+          "image": {
+            "quality": 90,
+            "lossless": false,
+            "stripMetadata": true
+          },
+          "pdf": {
+            "pageSize": "a4",
+            "marginMm": 0,
+            "orientation": "auto",
+            "repeatHeader": true,
+            "allFrames": true,
+            "allSheets": false
+          }
+        }
+      },
+      "planned": [
+        {
+          "path": "/data/loop.pdf",
+          "replaces": false,
+          "renamed": false
+        }
+      ],
+      "args": [
+        "iqleb",
+        "convert",
+        "/data/loop.gif",
+        "/data/b.jpg",
+        "--to",
+        "pdf",
+        "--page",
+        "all",
+        "--page-size",
+        "a4",
+        "--combine",
+        "-o",
+        "/data/loop.pdf"
+      ],
+      "expect": {
+        "to": "pdf",
+        "output": "/data/loop.pdf",
+        "outputDir": null,
+        "sourceRoot": null,
+        "sheet": "all",
+        "switches": [
+          "combine"
+        ]
+      }
+    },
+    {
+      "name": "a numbered output",
+      "request": {
+        "command": "convert_file",
+        "args": {
+          "input": "/data/orders.csv",
+          "to": "parquet",
+          "codec": "snappy",
+          "rowGroupSize": 122880,
+          "dialect": {
+            "delimiter": null,
+            "quote": null,
+            "escape": null,
+            "comment": null,
+            "fixedWidths": null,
+            "noHeader": false,
+            "allStrings": false
+          },
+          "image": {
+            "quality": 90,
+            "lossless": false,
+            "stripMetadata": true
+          },
+          "pdf": {
+            "pageSize": "original",
+            "marginMm": 0,
+            "orientation": "auto",
+            "repeatHeader": true,
+            "allFrames": false,
+            "allSheets": false
+          },
+          "audio": {
+            "sampleRate": null,
+            "channels": null,
+            "flacLevel": null,
+            "quality": null,
+            "auEncoding": null
+          },
+          "extras": {
+            "saving": {
+              "onExisting": "number"
+            }
+          }
+        },
+        "formats": [
+          "csv"
+        ]
+      },
+      "planned": [
+        {
+          "path": "/data/orders (2).parquet",
+          "replaces": false,
+          "renamed": true
+        }
+      ],
+      "args": [
+        "iqleb",
+        "convert",
+        "/data/orders.csv",
+        "--to",
+        "parquet",
+        "-o",
+        "/data/orders (2).parquet"
+      ],
+      "expect": {
+        "to": "parquet",
+        "output": "/data/orders (2).parquet",
+        "outputDir": null,
+        "sourceRoot": null,
+        "sheet": null,
+        "switches": []
+      }
+    },
+    {
+      "name": "Replace",
+      "request": {
+        "command": "convert_file",
+        "args": {
+          "input": "/data/orders.csv",
+          "to": "parquet",
+          "codec": "snappy",
+          "rowGroupSize": 122880,
+          "dialect": {
+            "delimiter": null,
+            "quote": null,
+            "escape": null,
+            "comment": null,
+            "fixedWidths": null,
+            "noHeader": false,
+            "allStrings": false
+          },
+          "image": {
+            "quality": 90,
+            "lossless": false,
+            "stripMetadata": true
+          },
+          "pdf": {
+            "pageSize": "original",
+            "marginMm": 0,
+            "orientation": "auto",
+            "repeatHeader": true,
+            "allFrames": false,
+            "allSheets": false
+          },
+          "audio": {
+            "sampleRate": null,
+            "channels": null,
+            "flacLevel": null,
+            "quality": null,
+            "auEncoding": null
+          },
+          "extras": {
+            "saving": {
+              "onExisting": "replace"
+            }
+          }
+        },
+        "formats": [
+          "csv"
+        ]
+      },
+      "planned": [
+        {
+          "path": "/data/orders.parquet",
+          "replaces": true,
+          "renamed": false
+        }
+      ],
+      "args": [
+        "iqleb",
+        "convert",
+        "/data/orders.csv",
+        "--to",
+        "parquet",
+        "-o",
+        "/data/orders.parquet",
+        "--overwrite"
+      ],
+      "expect": {
+        "to": "parquet",
+        "output": "/data/orders.parquet",
+        "outputDir": null,
+        "sourceRoot": null,
+        "sheet": null,
+        "switches": [
+          "overwrite"
+        ]
+      }
+    },
+    {
+      "name": "Save to a folder",
+      "request": {
+        "command": "convert_plan",
+        "formats": [
+          "csv",
+          "csv"
+        ],
+        "args": {
+          "items": [
+            {
+              "input": "/data/a.csv",
+              "to": "parquet"
+            },
+            {
+              "input": "/data/b.csv",
+              "to": "parquet"
+            }
+          ],
+          "codec": "snappy",
+          "rowGroupSize": 122880,
+          "dialect": {
+            "delimiter": null,
+            "quote": null,
+            "escape": null,
+            "comment": null,
+            "fixedWidths": null,
+            "noHeader": false,
+            "allStrings": false
+          },
+          "image": {
+            "quality": 90,
+            "lossless": false,
+            "stripMetadata": true
+          },
+          "pdf": {
+            "pageSize": "original",
+            "marginMm": 0,
+            "orientation": "auto",
+            "repeatHeader": true,
+            "allFrames": false,
+            "allSheets": false
+          },
+          "audio": {
+            "sampleRate": null,
+            "channels": null,
+            "flacLevel": null,
+            "quality": null,
+            "auEncoding": null
+          },
+          "extras": {
+            "saving": {
+              "folder": "/out",
+              "onExisting": "number"
+            }
+          }
+        }
+      },
+      "planned": [
+        {
+          "path": "/out/a.parquet",
+          "replaces": false,
+          "renamed": false
+        },
+        {
+          "path": "/out/b.parquet",
+          "replaces": false,
+          "renamed": false
+        }
+      ],
+      "args": [
+        "iqleb",
+        "convert",
+        "/data/a.csv",
+        "/data/b.csv",
+        "--to",
+        "parquet",
+        "--output-dir",
+        "/out"
+      ],
+      "expect": {
+        "to": "parquet",
+        "output": null,
+        "outputDir": "/out",
+        "sourceRoot": null,
+        "sheet": null,
+        "switches": []
+      }
+    },
+    {
+      "name": "Keep subfolders",
+      "request": {
+        "command": "convert_plan",
+        "formats": [
+          "csv",
+          "csv"
+        ],
+        "args": {
+          "items": [
+            {
+              "input": "/data/x/a.csv",
+              "to": "parquet"
+            },
+            {
+              "input": "/data/y/a.csv",
+              "to": "parquet"
+            }
+          ],
+          "codec": "snappy",
+          "rowGroupSize": 122880,
+          "dialect": {
+            "delimiter": null,
+            "quote": null,
+            "escape": null,
+            "comment": null,
+            "fixedWidths": null,
+            "noHeader": false,
+            "allStrings": false
+          },
+          "image": {
+            "quality": 90,
+            "lossless": false,
+            "stripMetadata": true
+          },
+          "pdf": {
+            "pageSize": "original",
+            "marginMm": 0,
+            "orientation": "auto",
+            "repeatHeader": true,
+            "allFrames": false,
+            "allSheets": false
+          },
+          "audio": {
+            "sampleRate": null,
+            "channels": null,
+            "flacLevel": null,
+            "quality": null,
+            "auEncoding": null
+          },
+          "extras": {
+            "saving": {
+              "folder": "/out",
+              "onExisting": "replace"
+            }
+          },
+          "mirror": {
+            "root": "/data"
+          }
+        }
+      },
+      "planned": [
+        {
+          "path": "/out/x/a.parquet",
+          "replaces": false,
+          "renamed": false
+        },
+        {
+          "path": "/out/y/a.parquet",
+          "replaces": false,
+          "renamed": false
+        }
+      ],
+      "args": [
+        "iqleb",
+        "convert",
+        "/data/x/a.csv",
+        "/data/y/a.csv",
+        "--to",
+        "parquet",
+        "--output-dir",
+        "/out",
+        "--source-root",
+        "/data",
+        "--overwrite"
+      ],
+      "expect": {
+        "to": "parquet",
+        "output": null,
+        "outputDir": "/out",
+        "sourceRoot": "/data",
+        "sheet": null,
+        "switches": [
+          "overwrite"
+        ]
+      }
+    },
+    {
+      "name": "every text and Parquet setting",
+      "request": {
+        "command": "convert_file",
+        "args": {
+          "input": "/data/orders.csv",
+          "to": "parquet",
+          "codec": "zstd:5",
+          "rowGroupSize": 10000,
+          "dialect": {
+            "delimiter": ";",
+            "quote": "'",
+            "escape": "\\",
+            "comment": "#",
+            "fixedWidths": null,
+            "noHeader": true,
+            "allStrings": true,
+            "encoding": "windows-1252"
+          },
+          "image": {
+            "quality": 90,
+            "lossless": false,
+            "stripMetadata": true
+          },
+          "pdf": {
+            "pageSize": "original",
+            "marginMm": 0,
+            "orientation": "auto",
+            "repeatHeader": true,
+            "allFrames": false,
+            "allSheets": false
+          },
+          "audio": {
+            "sampleRate": null,
+            "channels": null,
+            "flacLevel": null,
+            "quality": null,
+            "auEncoding": null
+          },
+          "extras": {
+            "columnTypes": [
+              {
+                "name": "id",
+                "readAs": "int64"
+              },
+              {
+                "name": "-x",
+                "readAs": "text"
+              }
+            ],
+            "failOnLoss": true,
+            "verification": "values"
+          }
+        },
+        "formats": [
+          "csv"
+        ]
+      },
+      "planned": [
+        {
+          "path": "/data/orders.parquet",
+          "replaces": false,
+          "renamed": false
+        }
+      ],
+      "args": [
+        "iqleb",
+        "convert",
+        "/data/orders.csv",
+        "--to",
+        "parquet",
+        "--delimiter",
+        ";",
+        "--input-encoding",
+        "windows-1252",
+        "--no-header",
+        "--quote",
+        "'",
+        "--escape",
+        "\\",
+        "--comment",
+        "#",
+        "--all-strings",
+        "--column-type",
+        "id=int64",
+        "--column-type=-x=text",
+        "--codec",
+        "zstd:5",
+        "--row-group-size",
+        "10000",
+        "-o",
+        "/data/orders.parquet",
+        "--fail-on-loss",
+        "--verify=values"
+      ],
+      "expect": {
+        "to": "parquet",
+        "output": "/data/orders.parquet",
+        "outputDir": null,
+        "sourceRoot": null,
+        "sheet": null,
+        "switches": [
+          "no-header",
+          "all-strings",
+          "fail-on-loss"
+        ],
+        "verify": "values"
+      }
+    },
+    {
+      "name": "fixed widths",
+      "request": {
+        "command": "convert_file",
+        "args": {
+          "input": "/data/people.fwf",
+          "to": "csv",
+          "codec": "snappy",
+          "rowGroupSize": 122880,
+          "dialect": {
+            "delimiter": null,
+            "quote": null,
+            "escape": null,
+            "comment": null,
+            "fixedWidths": "10,5,8",
+            "noHeader": false,
+            "allStrings": false
+          },
+          "image": {
+            "quality": 90,
+            "lossless": false,
+            "stripMetadata": true
+          },
+          "pdf": {
+            "pageSize": "original",
+            "marginMm": 0,
+            "orientation": "auto",
+            "repeatHeader": true,
+            "allFrames": false,
+            "allSheets": false
+          },
+          "audio": {
+            "sampleRate": null,
+            "channels": null,
+            "flacLevel": null,
+            "quality": null,
+            "auEncoding": null
+          },
+          "extras": {
+            "verification": "counts"
+          }
+        },
+        "formats": [
+          "fwf"
+        ]
+      },
+      "planned": [
+        {
+          "path": "/data/people.csv",
+          "replaces": false,
+          "renamed": false
+        }
+      ],
+      "args": [
+        "iqleb",
+        "convert",
+        "/data/people.fwf",
+        "--to",
+        "csv",
+        "--fixed-widths",
+        "10,5,8",
+        "-o",
+        "/data/people.csv",
+        "--verify=counts"
+      ],
+      "expect": {
+        "to": "csv",
+        "output": "/data/people.csv",
+        "outputDir": null,
+        "sourceRoot": null,
+        "sheet": null,
+        "switches": [],
+        "verify": "counts"
+      }
+    },
+    {
+      "name": "one sheet",
+      "request": {
+        "command": "convert_file",
+        "args": {
+          "input": "/data/report.xlsx",
+          "to": "csv",
+          "codec": "snappy",
+          "rowGroupSize": 122880,
+          "dialect": {
+            "delimiter": null,
+            "quote": null,
+            "escape": null,
+            "comment": null,
+            "fixedWidths": null,
+            "noHeader": false,
+            "allStrings": false
+          },
+          "image": {
+            "quality": 90,
+            "lossless": false,
+            "stripMetadata": true
+          },
+          "pdf": {
+            "pageSize": "original",
+            "marginMm": 0,
+            "orientation": "auto",
+            "repeatHeader": true,
+            "allFrames": false,
+            "allSheets": false
+          },
+          "audio": {
+            "sampleRate": null,
+            "channels": null,
+            "flacLevel": null,
+            "quality": null,
+            "auEncoding": null
+          },
+          "sheet": "Sales 2026"
+        },
+        "formats": [
+          "xlsx"
+        ]
+      },
+      "planned": [
+        {
+          "path": "/data/report.csv",
+          "replaces": false,
+          "renamed": false
+        }
+      ],
+      "args": [
+        "iqleb",
+        "convert",
+        "/data/report.xlsx",
+        "--to",
+        "csv",
+        "--sheet",
+        "Sales 2026",
+        "-o",
+        "/data/report.csv"
+      ],
+      "expect": {
+        "to": "csv",
+        "output": "/data/report.csv",
+        "outputDir": null,
+        "sourceRoot": null,
+        "sheet": "Sales 2026",
+        "switches": []
+      }
+    },
+    {
+      "name": "video streams",
+      "request": {
+        "command": "convert_file",
+        "args": {
+          "input": "/data/film.mkv",
+          "to": "mp4",
+          "codec": "snappy",
+          "rowGroupSize": 122880,
+          "dialect": {
+            "delimiter": null,
+            "quote": null,
+            "escape": null,
+            "comment": null,
+            "fixedWidths": null,
+            "noHeader": false,
+            "allStrings": false
+          },
+          "image": {
+            "quality": 90,
+            "lossless": false,
+            "stripMetadata": true
+          },
+          "pdf": {
+            "pageSize": "original",
+            "marginMm": 0,
+            "orientation": "auto",
+            "repeatHeader": true,
+            "allFrames": false,
+            "allSheets": false
+          },
+          "audio": {
+            "sampleRate": null,
+            "channels": null,
+            "flacLevel": null,
+            "quality": null,
+            "auEncoding": null
+          },
+          "video": {
+            "videoStream": 0,
+            "audioStream": 2
+          }
+        },
+        "formats": [
+          "mkv"
+        ]
+      },
+      "planned": [
+        {
+          "path": "/data/film.mp4",
+          "replaces": false,
+          "renamed": false
+        }
+      ],
+      "args": [
+        "iqleb",
+        "convert",
+        "/data/film.mkv",
+        "--to",
+        "mp4",
+        "--video-stream",
+        "0",
+        "--audio-stream",
+        "2",
+        "--strip-metadata",
+        "-o",
+        "/data/film.mp4"
+      ],
+      "expect": {
+        "to": "mp4",
+        "output": "/data/film.mp4",
+        "outputDir": null,
+        "sourceRoot": null,
+        "sheet": null,
+        "switches": ["strip-metadata"]
+      }
+    },
+    {
+      "name": "a 3GP film",
+      "request": {
+        "command": "convert_file",
+        "args": {
+          "input": "/data/clip.3gp",
+          "to": "mp4",
+          "codec": "snappy",
+          "rowGroupSize": 122880,
+          "dialect": {
+            "delimiter": null,
+            "quote": null,
+            "escape": null,
+            "comment": null,
+            "fixedWidths": null,
+            "noHeader": false,
+            "allStrings": false
+          },
+          "image": {
+            "quality": 90,
+            "lossless": false,
+            "stripMetadata": true
+          },
+          "pdf": {
+            "pageSize": "original",
+            "marginMm": 0,
+            "orientation": "auto",
+            "repeatHeader": true,
+            "allFrames": false,
+            "allSheets": false
+          },
+          "audio": {
+            "sampleRate": null,
+            "channels": null,
+            "flacLevel": null,
+            "quality": null,
+            "auEncoding": null
+          },
+          "video": {
+            "videoStream": null,
+            "audioStream": null
+          }
+        },
+        "formats": [
+          "threegp"
+        ]
+      },
+      "planned": [
+        {
+          "path": "/data/clip.mp4",
+          "replaces": false,
+          "renamed": false
+        }
+      ],
+      "args": [
+        "iqleb",
+        "convert",
+        "/data/clip.3gp",
+        "--to",
+        "mp4",
+        "--strip-metadata",
+        "-o",
+        "/data/clip.mp4"
+      ],
+      "expect": {
+        "to": "mp4",
+        "output": "/data/clip.mp4",
+        "outputDir": null,
+        "sourceRoot": null,
+        "sheet": null,
+        "switches": [
+          "strip-metadata"
+        ]
+      }
+    },
+    {
+      "name": "a table PDF page layout",
+      "request": {
+        "command": "convert_file",
+        "args": {
+          "input": "/data/orders.csv",
+          "to": "pdf",
+          "codec": "snappy",
+          "rowGroupSize": 122880,
+          "dialect": {
+            "delimiter": null,
+            "quote": null,
+            "escape": null,
+            "comment": null,
+            "fixedWidths": null,
+            "noHeader": false,
+            "allStrings": false
+          },
+          "image": {
+            "quality": 90,
+            "lossless": false,
+            "stripMetadata": true
+          },
+          "pdf": {
+            "pageSize": "letter",
+            "marginMm": 10,
+            "orientation": "landscape",
+            "repeatHeader": false,
+            "allFrames": false,
+            "allSheets": false
+          },
+          "audio": {
+            "sampleRate": null,
+            "channels": null,
+            "flacLevel": null,
+            "quality": null,
+            "auEncoding": null
+          }
+        },
+        "formats": [
+          "csv"
+        ]
+      },
+      "planned": [
+        {
+          "path": "/data/orders.pdf",
+          "replaces": false,
+          "renamed": false
+        }
+      ],
+      "args": [
+        "iqleb",
+        "convert",
+        "/data/orders.csv",
+        "--to",
+        "pdf",
+        "--page-size",
+        "letter",
+        "--margin",
+        "10",
+        "--orientation",
+        "landscape",
+        "--no-repeat-header",
+        "-o",
+        "/data/orders.pdf"
+      ],
+      "expect": {
+        "to": "pdf",
+        "output": "/data/orders.pdf",
+        "outputDir": null,
+        "sourceRoot": null,
+        "sheet": null,
+        "switches": [
+          "no-repeat-header"
+        ]
+      }
+    },
+    {
+      "name": "JPEG quality",
+      "request": {
+        "command": "convert_file",
+        "args": {
+          "input": "/data/cover.png",
+          "to": "jpg",
+          "codec": "snappy",
+          "rowGroupSize": 122880,
+          "dialect": {
+            "delimiter": null,
+            "quote": null,
+            "escape": null,
+            "comment": null,
+            "fixedWidths": null,
+            "noHeader": false,
+            "allStrings": false
+          },
+          "image": {
+            "quality": 80,
+            "lossless": false,
+            "stripMetadata": true
+          },
+          "pdf": {
+            "pageSize": "original",
+            "marginMm": 0,
+            "orientation": "auto",
+            "repeatHeader": true,
+            "allFrames": false,
+            "allSheets": false
+          },
+          "audio": {
+            "sampleRate": null,
+            "channels": null,
+            "flacLevel": null,
+            "quality": null,
+            "auEncoding": null
+          }
+        },
+        "formats": [
+          "png"
+        ]
+      },
+      "planned": [
+        {
+          "path": "/data/cover.jpg",
+          "replaces": false,
+          "renamed": false
+        }
+      ],
+      "args": [
+        "iqleb",
+        "convert",
+        "/data/cover.png",
+        "--to",
+        "jpg",
+        "--quality",
+        "80",
+        "-o",
+        "/data/cover.jpg"
+      ],
+      "expect": {
+        "to": "jpeg",
+        "output": "/data/cover.jpg",
+        "outputDir": null,
+        "sourceRoot": null,
+        "sheet": null,
+        "switches": []
+      }
+    },
+    {
+      "name": "PNG settings",
+      "request": {
+        "command": "convert_file",
+        "args": {
+          "input": "/data/logo.svg",
+          "to": "png",
+          "codec": "snappy",
+          "rowGroupSize": 122880,
+          "dialect": {
+            "delimiter": null,
+            "quote": null,
+            "escape": null,
+            "comment": null,
+            "fixedWidths": null,
+            "noHeader": false,
+            "allStrings": false
+          },
+          "image": {
+            "quality": 90,
+            "lossless": true,
+            "stripMetadata": true,
+            "pngPreset": "best",
+            "svgSize": "2x"
+          },
+          "pdf": {
+            "pageSize": "original",
+            "marginMm": 0,
+            "orientation": "auto",
+            "repeatHeader": true,
+            "allFrames": false,
+            "allSheets": false
+          },
+          "audio": {
+            "sampleRate": null,
+            "channels": null,
+            "flacLevel": null,
+            "quality": null,
+            "auEncoding": null
+          }
+        },
+        "formats": [
+          "svg"
+        ]
+      },
+      "planned": [
+        {
+          "path": "/data/logo.png",
+          "replaces": false,
+          "renamed": false
+        }
+      ],
+      "args": [
+        "iqleb",
+        "convert",
+        "/data/logo.svg",
+        "--to",
+        "png",
+        "--png-preset",
+        "best",
+        "--svg-size",
+        "2x",
+        "-o",
+        "/data/logo.png",
+        "--lossless"
+      ],
+      "expect": {
+        "to": "png",
+        "output": "/data/logo.png",
+        "outputDir": null,
+        "sourceRoot": null,
+        "sheet": null,
+        "switches": [
+          "lossless"
+        ]
+      }
+    },
+    {
+      "name": "FLAC settings",
+      "request": {
+        "command": "convert_file",
+        "args": {
+          "input": "/data/take.wav",
+          "to": "flac",
+          "codec": "snappy",
+          "rowGroupSize": 122880,
+          "dialect": {
+            "delimiter": null,
+            "quote": null,
+            "escape": null,
+            "comment": null,
+            "fixedWidths": null,
+            "noHeader": false,
+            "allStrings": false
+          },
+          "image": {
+            "quality": 90,
+            "lossless": false,
+            "stripMetadata": true
+          },
+          "pdf": {
+            "pageSize": "original",
+            "marginMm": 0,
+            "orientation": "auto",
+            "repeatHeader": true,
+            "allFrames": false,
+            "allSheets": false
+          },
+          "audio": {
+            "sampleRate": 48000,
+            "channels": 1,
+            "flacLevel": 8,
+            "quality": null,
+            "auEncoding": null
+          }
+        },
+        "formats": [
+          "wav"
+        ]
+      },
+      "planned": [
+        {
+          "path": "/data/take.flac",
+          "replaces": false,
+          "renamed": false
+        }
+      ],
+      "args": [
+        "iqleb",
+        "convert",
+        "/data/take.wav",
+        "--to",
+        "flac",
+        "--sample-rate",
+        "48000",
+        "--channels",
+        "1",
+        "--flac-level",
+        "8",
+        "-o",
+        "/data/take.flac"
+      ],
+      "expect": {
+        "to": "flac",
+        "output": "/data/take.flac",
+        "outputDir": null,
+        "sourceRoot": null,
+        "sheet": null,
+        "switches": []
+      }
+    },
+    {
+      "name": "audio quality",
+      "request": {
+        "command": "convert_file",
+        "args": {
+          "input": "/data/take.wav",
+          "to": "m4a",
+          "codec": "snappy",
+          "rowGroupSize": 122880,
+          "dialect": {
+            "delimiter": null,
+            "quote": null,
+            "escape": null,
+            "comment": null,
+            "fixedWidths": null,
+            "noHeader": false,
+            "allStrings": false
+          },
+          "image": {
+            "quality": 90,
+            "lossless": false,
+            "stripMetadata": true
+          },
+          "pdf": {
+            "pageSize": "original",
+            "marginMm": 0,
+            "orientation": "auto",
+            "repeatHeader": true,
+            "allFrames": false,
+            "allSheets": false
+          },
+          "audio": {
+            "sampleRate": null,
+            "channels": null,
+            "flacLevel": null,
+            "quality": "high",
+            "auEncoding": null
+          }
+        },
+        "formats": [
+          "wav"
+        ]
+      },
+      "planned": [
+        {
+          "path": "/data/take.m4a",
+          "replaces": false,
+          "renamed": false
+        }
+      ],
+      "args": [
+        "iqleb",
+        "convert",
+        "/data/take.wav",
+        "--to",
+        "m4a",
+        "--audio-quality",
+        "high",
+        "-o",
+        "/data/take.m4a"
+      ],
+      "expect": {
+        "to": "m4a",
+        "output": "/data/take.m4a",
+        "outputDir": null,
+        "sourceRoot": null,
+        "sheet": null,
+        "switches": []
+      }
+    },
+    {
+      "name": "AU encoding",
+      "request": {
+        "command": "convert_file",
+        "args": {
+          "input": "/data/take.wav",
+          "to": "au",
+          "codec": "snappy",
+          "rowGroupSize": 122880,
+          "dialect": {
+            "delimiter": null,
+            "quote": null,
+            "escape": null,
+            "comment": null,
+            "fixedWidths": null,
+            "noHeader": false,
+            "allStrings": false
+          },
+          "image": {
+            "quality": 90,
+            "lossless": false,
+            "stripMetadata": true
+          },
+          "pdf": {
+            "pageSize": "original",
+            "marginMm": 0,
+            "orientation": "auto",
+            "repeatHeader": true,
+            "allFrames": false,
+            "allSheets": false
+          },
+          "audio": {
+            "sampleRate": null,
+            "channels": null,
+            "flacLevel": null,
+            "quality": null,
+            "auEncoding": "mulaw"
+          }
+        },
+        "formats": [
+          "wav"
+        ]
+      },
+      "planned": [
+        {
+          "path": "/data/take.au",
+          "replaces": false,
+          "renamed": false
+        }
+      ],
+      "args": [
+        "iqleb",
+        "convert",
+        "/data/take.wav",
+        "--to",
+        "au",
+        "--au-encoding",
+        "mulaw",
+        "-o",
+        "/data/take.au"
+      ],
+      "expect": {
+        "to": "au",
+        "output": "/data/take.au",
+        "outputDir": null,
+        "sourceRoot": null,
+        "sheet": null,
+        "switches": []
+      }
+    },
+    {
+      "name": "delimited output",
+      "request": {
+        "command": "convert_file",
+        "args": {
+          "input": "/data/orders.parquet",
+          "to": "csv",
+          "codec": "snappy",
+          "rowGroupSize": 122880,
+          "dialect": {
+            "delimiter": null,
+            "quote": null,
+            "escape": null,
+            "comment": null,
+            "fixedWidths": null,
+            "noHeader": false,
+            "allStrings": false
+          },
+          "image": {
+            "quality": 90,
+            "lossless": false,
+            "stripMetadata": true
+          },
+          "pdf": {
+            "pageSize": "original",
+            "marginMm": 0,
+            "orientation": "auto",
+            "repeatHeader": true,
+            "allFrames": false,
+            "allSheets": false
+          },
+          "audio": {
+            "sampleRate": null,
+            "channels": null,
+            "flacLevel": null,
+            "quality": null,
+            "auEncoding": null
+          },
+          "delimited": {
+            "delimiter": ";",
+            "header": false,
+            "lineEnding": "crlf"
+          }
+        },
+        "formats": [
+          "parquet"
+        ]
+      },
+      "planned": [
+        {
+          "path": "/data/orders.csv",
+          "replaces": false,
+          "renamed": false
+        }
+      ],
+      "args": [
+        "iqleb",
+        "convert",
+        "/data/orders.parquet",
+        "--to",
+        "csv",
+        "--output-delimiter",
+        ";",
+        "--output-no-header",
+        "--line-ending",
+        "crlf",
+        "-o",
+        "/data/orders.csv"
+      ],
+      "expect": {
+        "to": "csv",
+        "output": "/data/orders.csv",
+        "outputDir": null,
+        "sourceRoot": null,
+        "sheet": null,
+        "switches": [
+          "output-no-header"
+        ]
+      }
+    },
+    {
+      "name": "slides",
+      "request": {
+        "command": "convert_slides",
+        "formats": [
+          "pptx"
+        ],
+        "args": {
+          "input": "/data/deck.pptx",
+          "to": "png",
+          "image": {
+            "quality": 90,
+            "lossless": false,
+            "stripMetadata": true
+          },
+          "keepPartial": true,
+          "extras": {
+            "slideDpi": 150
+          }
+        }
+      },
+      "planned": [
+        {
+          "path": "/data/deck-1.png",
+          "replaces": false,
+          "renamed": false
+        },
+        {
+          "path": "/data/deck-2.png",
+          "replaces": false,
+          "renamed": false
+        }
+      ],
+      "args": [
+        "iqleb",
+        "convert",
+        "/data/deck.pptx",
+        "--to",
+        "png",
+        "--page",
+        "all",
+        "--dpi",
+        "150",
+        "--keep-partial"
+      ],
+      "expect": {
+        "to": "png",
+        "output": null,
+        "outputDir": null,
+        "sourceRoot": null,
+        "sheet": "all",
+        "switches": [
+          "keep-partial"
+        ]
+      }
+    },
+    {
+      "name": "archive level",
+      "request": {
+        "command": "convert_file",
+        "args": {
+          "input": "/data/photos.zip",
+          "to": "tar.gz",
+          "codec": "snappy",
+          "rowGroupSize": 122880,
+          "dialect": {
+            "delimiter": null,
+            "quote": null,
+            "escape": null,
+            "comment": null,
+            "fixedWidths": null,
+            "noHeader": false,
+            "allStrings": false
+          },
+          "image": {
+            "quality": 90,
+            "lossless": false,
+            "stripMetadata": true
+          },
+          "pdf": {
+            "pageSize": "original",
+            "marginMm": 0,
+            "orientation": "auto",
+            "repeatHeader": true,
+            "allFrames": false,
+            "allSheets": false
+          },
+          "audio": {
+            "sampleRate": null,
+            "channels": null,
+            "flacLevel": null,
+            "quality": null,
+            "auEncoding": null
+          },
+          "extras": {
+            "archiveLevel": 9
+          }
+        },
+        "formats": [
+          "zip"
+        ]
+      },
+      "planned": [
+        {
+          "path": "/data/photos.tar.gz",
+          "replaces": false,
+          "renamed": false
+        }
+      ],
+      "args": [
+        "iqleb",
+        "convert",
+        "/data/photos.zip",
+        "--to",
+        "tar.gz",
+        "--archive-level",
+        "9",
+        "-o",
+        "/data/photos.tar.gz"
+      ],
+      "expect": {
+        "to": "tar.gz",
+        "output": "/data/photos.tar.gz",
+        "outputDir": null,
+        "sourceRoot": null,
+        "sheet": null,
+        "switches": []
+      }
+    },
+    {
+      "name": "a document",
+      "request": {
+        "command": "convert_file",
+        "args": {
+          "input": "/data/report.docx",
+          "to": "markdown",
+          "codec": "snappy",
+          "rowGroupSize": 122880,
+          "dialect": {
+            "delimiter": null,
+            "quote": null,
+            "escape": null,
+            "comment": null,
+            "fixedWidths": null,
+            "noHeader": false,
+            "allStrings": false
+          },
+          "image": {
+            "quality": 90,
+            "lossless": false,
+            "stripMetadata": true
+          },
+          "pdf": {
+            "pageSize": "original",
+            "marginMm": 0,
+            "orientation": "auto",
+            "repeatHeader": true,
+            "allFrames": false,
+            "allSheets": false
+          },
+          "audio": {
+            "sampleRate": null,
+            "channels": null,
+            "flacLevel": null,
+            "quality": null,
+            "auEncoding": null
+          }
+        },
+        "formats": [
+          "docx"
+        ]
+      },
+      "planned": [
+        {
+          "path": "/data/report.md",
+          "replaces": false,
+          "renamed": false
+        }
+      ],
+      "args": [
+        "iqleb",
+        "convert",
+        "/data/report.docx",
+        "--to",
+        "markdown",
+        "-o",
+        "/data/report.md"
+      ],
+      "expect": {
+        "to": "markdown",
+        "output": "/data/report.md",
+        "outputDir": null,
+        "sourceRoot": null,
+        "sheet": null,
+        "switches": []
+      }
+    },
+    {
+      "name": "captions in a chosen encoding",
+      "request": {
+        "command": "convert_file",
+        "args": {
+          "input": "/data/film.srt",
+          "to": "vtt",
+          "codec": "snappy",
+          "rowGroupSize": 122880,
+          "dialect": {
+            "delimiter": null,
+            "quote": null,
+            "escape": null,
+            "comment": null,
+            "fixedWidths": null,
+            "noHeader": false,
+            "allStrings": false,
+            "encoding": "windows-1256"
+          },
+          "image": {
+            "quality": 90,
+            "lossless": false,
+            "stripMetadata": true
+          },
+          "pdf": {
+            "pageSize": "original",
+            "marginMm": 0,
+            "orientation": "auto",
+            "repeatHeader": true,
+            "allFrames": false,
+            "allSheets": false
+          },
+          "audio": {
+            "sampleRate": null,
+            "channels": null,
+            "flacLevel": null,
+            "quality": null,
+            "auEncoding": null
+          }
+        },
+        "formats": [
+          "srt"
+        ]
+      },
+      "planned": [
+        {
+          "path": "/data/film.vtt",
+          "replaces": false,
+          "renamed": false
+        }
+      ],
+      "args": [
+        "iqleb",
+        "convert",
+        "/data/film.srt",
+        "--to",
+        "vtt",
+        "--input-encoding",
+        "windows-1256",
+        "-o",
+        "/data/film.vtt"
+      ],
+      "expect": {
+        "to": "vtt",
+        "output": "/data/film.vtt",
+        "outputDir": null,
+        "sourceRoot": null,
+        "sheet": null,
+        "switches": []
+      }
+    },
+    {
+      "name": "a font",
+      "request": {
+        "command": "convert_file",
+        "args": {
+          "input": "/data/brand.ttf",
+          "to": "woff2",
+          "codec": "snappy",
+          "rowGroupSize": 122880,
+          "dialect": {
+            "delimiter": null,
+            "quote": null,
+            "escape": null,
+            "comment": null,
+            "fixedWidths": null,
+            "noHeader": false,
+            "allStrings": false
+          },
+          "image": {
+            "quality": 90,
+            "lossless": false,
+            "stripMetadata": true
+          },
+          "pdf": {
+            "pageSize": "original",
+            "marginMm": 0,
+            "orientation": "auto",
+            "repeatHeader": true,
+            "allFrames": false,
+            "allSheets": false
+          },
+          "audio": {
+            "sampleRate": null,
+            "channels": null,
+            "flacLevel": null,
+            "quality": null,
+            "auEncoding": null
+          }
+        },
+        "formats": [
+          "ttf"
+        ]
+      },
+      "planned": [
+        {
+          "path": "/data/brand.woff2",
+          "replaces": false,
+          "renamed": false
+        }
+      ],
+      "args": [
+        "iqleb",
+        "convert",
+        "/data/brand.ttf",
+        "--to",
+        "woff2",
+        "-o",
+        "/data/brand.woff2"
+      ],
+      "expect": {
+        "to": "woff2",
+        "output": "/data/brand.woff2",
+        "outputDir": null,
+        "sourceRoot": null,
+        "sheet": null,
+        "switches": []
+      }
+    },
+    {
+      "name": "a 3D model",
+      "request": {
+        "command": "convert_file",
+        "args": {
+          "input": "/data/part.stl",
+          "to": "obj",
+          "codec": "snappy",
+          "rowGroupSize": 122880,
+          "dialect": {
+            "delimiter": null,
+            "quote": null,
+            "escape": null,
+            "comment": null,
+            "fixedWidths": null,
+            "noHeader": false,
+            "allStrings": false
+          },
+          "image": {
+            "quality": 90,
+            "lossless": false,
+            "stripMetadata": true
+          },
+          "pdf": {
+            "pageSize": "original",
+            "marginMm": 0,
+            "orientation": "auto",
+            "repeatHeader": true,
+            "allFrames": false,
+            "allSheets": false
+          },
+          "audio": {
+            "sampleRate": null,
+            "channels": null,
+            "flacLevel": null,
+            "quality": null,
+            "auEncoding": null
+          }
+        },
+        "formats": [
+          "stl"
+        ]
+      },
+      "planned": [
+        {
+          "path": "/data/part.obj",
+          "replaces": false,
+          "renamed": false
+        }
+      ],
+      "args": [
+        "iqleb",
+        "convert",
+        "/data/part.stl",
+        "--to",
+        "obj",
+        "-o",
+        "/data/part.obj"
+      ],
+      "expect": {
+        "to": "obj",
+        "output": "/data/part.obj",
+        "outputDir": null,
+        "sourceRoot": null,
+        "sheet": null,
+        "switches": []
+      }
+    },
+    {
+      "name": "a table of an HTML page",
+      "request": {
+        "command": "convert_file",
+        "args": {
+          "input": "/data/page.html",
+          "to": "csv",
+          "codec": "snappy",
+          "rowGroupSize": 122880,
+          "dialect": {
+            "delimiter": null,
+            "quote": null,
+            "escape": null,
+            "comment": null,
+            "fixedWidths": null,
+            "noHeader": false,
+            "allStrings": false
+          },
+          "image": {
+            "quality": 90,
+            "lossless": false,
+            "stripMetadata": true
+          },
+          "pdf": {
+            "pageSize": "original",
+            "marginMm": 0,
+            "orientation": "auto",
+            "repeatHeader": true,
+            "allFrames": false,
+            "allSheets": false
+          },
+          "audio": {
+            "sampleRate": null,
+            "channels": null,
+            "flacLevel": null,
+            "quality": null,
+            "auEncoding": null
+          },
+          "sheet": "table-2"
+        },
+        "formats": [
+          "htmltables"
+        ]
+      },
+      "planned": [
+        {
+          "path": "/data/page.csv",
+          "replaces": false,
+          "renamed": false
+        }
+      ],
+      "args": [
+        "iqleb",
+        "convert",
+        "/data/page.html",
+        "--to",
+        "csv",
+        "--from",
+        "html-tables",
+        "--sheet",
+        "table-2",
+        "-o",
+        "/data/page.csv"
+      ],
+      "expect": {
+        "to": "csv",
+        "output": "/data/page.csv",
+        "outputDir": null,
+        "sourceRoot": null,
+        "sheet": "table-2",
+        "switches": []
+      }
+    },
+    {
+      "name": "every table of an HTML page",
+      "request": {
+        "command": "convert_sheets",
+        "formats": [
+          "htmltables"
+        ],
+        "args": {
+          "input": "/data/page.html",
+          "to": "csv",
+          "codec": "snappy",
+          "rowGroupSize": 122880,
+          "image": {
+            "quality": 90,
+            "lossless": false,
+            "stripMetadata": true
+          },
+          "pdf": {
+            "pageSize": "original",
+            "marginMm": 0,
+            "orientation": "auto",
+            "repeatHeader": true,
+            "allFrames": false,
+            "allSheets": false
+          }
+        }
+      },
+      "planned": [
+        {
+          "path": "/data/page-table-1.csv",
+          "replaces": false,
+          "renamed": false
+        },
+        {
+          "path": "/data/page-table-2.csv",
+          "replaces": false,
+          "renamed": false
+        }
+      ],
+      "args": [
+        "iqleb",
+        "convert",
+        "/data/page.html",
+        "--to",
+        "csv",
+        "--from",
+        "html-tables",
+        "--sheet",
+        "all",
+        "--output-dir",
+        "/data"
+      ],
+      "expect": {
+        "to": "csv",
+        "output": null,
+        "outputDir": "/data",
+        "sourceRoot": null,
+        "sheet": "all",
+        "switches": []
+      }
+    },
+    {
+      "name": "a workbook that continues on another sheet",
+      "request": {
+        "command": "convert_file",
+        "args": {
+          "input": "/data/orders.csv",
+          "to": "xlsx",
+          "codec": "snappy",
+          "rowGroupSize": 122880,
+          "dialect": {
+            "delimiter": null,
+            "quote": null,
+            "escape": null,
+            "comment": null,
+            "fixedWidths": null,
+            "noHeader": false,
+            "allStrings": false
+          },
+          "image": {
+            "quality": 90,
+            "lossless": false,
+            "stripMetadata": true
+          },
+          "pdf": {
+            "pageSize": "original",
+            "marginMm": 0,
+            "orientation": "auto",
+            "repeatHeader": true,
+            "allFrames": false,
+            "allSheets": false
+          },
+          "audio": {
+            "sampleRate": null,
+            "channels": null,
+            "flacLevel": null,
+            "quality": null,
+            "auEncoding": null
+          },
+          "extras": {
+            "split": {
+              "by": "rows"
+            }
+          }
+        },
+        "formats": [
+          "csv"
+        ]
+      },
+      "planned": [
+        {
+          "path": "/data/orders.xlsx",
+          "replaces": false,
+          "renamed": false
+        }
+      ],
+      "args": [
+        "iqleb",
+        "convert",
+        "/data/orders.csv",
+        "--to",
+        "xlsx",
+        "--split-rows",
+        "-o",
+        "/data/orders.xlsx"
+      ],
+      "expect": {
+        "to": "xlsx",
+        "output": "/data/orders.xlsx",
+        "outputDir": null,
+        "sourceRoot": null,
+        "sheet": null,
+        "switches": [],
+        "splitRows": 1048575
+      }
+    },
+    {
+      "name": "a workbook split by a column",
+      "request": {
+        "command": "convert_file",
+        "args": {
+          "input": "/data/orders.csv",
+          "to": "xlsx",
+          "codec": "snappy",
+          "rowGroupSize": 122880,
+          "dialect": {
+            "delimiter": null,
+            "quote": null,
+            "escape": null,
+            "comment": null,
+            "fixedWidths": null,
+            "noHeader": false,
+            "allStrings": false
+          },
+          "image": {
+            "quality": 90,
+            "lossless": false,
+            "stripMetadata": true
+          },
+          "pdf": {
+            "pageSize": "original",
+            "marginMm": 0,
+            "orientation": "auto",
+            "repeatHeader": true,
+            "allFrames": false,
+            "allSheets": false
+          },
+          "audio": {
+            "sampleRate": null,
+            "channels": null,
+            "flacLevel": null,
+            "quality": null,
+            "auEncoding": null
+          },
+          "extras": {
+            "split": {
+              "by": "column",
+              "column": "-net total"
+            }
+          }
+        },
+        "formats": [
+          "csv"
+        ]
+      },
+      "planned": [
+        {
+          "path": "/data/orders.xlsx",
+          "replaces": false,
+          "renamed": false
+        }
+      ],
+      "args": [
+        "iqleb",
+        "convert",
+        "/data/orders.csv",
+        "--to",
+        "xlsx",
+        "--split-by=-net total",
+        "-o",
+        "/data/orders.xlsx"
+      ],
+      "expect": {
+        "to": "xlsx",
+        "output": "/data/orders.xlsx",
+        "outputDir": null,
+        "sourceRoot": null,
+        "sheet": null,
+        "switches": [],
+        "splitBy": "-net total"
+      }
+    }
+  ]
+}

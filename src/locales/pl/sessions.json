@@ -1,0 +1,23 @@
+{
+  "conversions": "Konwersje",
+  "statusWaiting": "Czeka",
+  "statusStoppedFailures": "Zatrzymane, część plików nieudana",
+  "statusPartly": "Skonwertowano {done} z {total}",
+  "dayToday": "Dzisiaj",
+  "dayYesterday": "Wczoraj",
+  "whenToday": "Dzisiaj {time}",
+  "whenYesterday": "Wczoraj {time}",
+  "startPresets": "Presety",
+  "pastMissing": "Wyniku nie ma już w {folder}.",
+  "convertWaitFor": "Poczekaj na koniec: {name}",
+  "clearConversions": "Wyczyść listę konwersji",
+  "conversionsCleared": "Wyczyszczono listę konwersji.",
+  "pastConversionsCleared": "Wyczyszczono wcześniejsze konwersje. Konwersje z tej sesji pozostają na liście.",
+  "conversionsNotCleared": "Niczego nie wyczyszczono: tę listę zapisała nowsza wersja Iqleb.",
+  "pastSource": "Źródło",
+  "pastOutput": "Wynik",
+  "pastOutputsUnavailable": "Ścieżki wynikowe nie są dostępne dla tej wcześniejszej konwersji.",
+  "pastVerification": "Weryfikacja",
+  "pastDuration": "Czas trwania",
+  "pastOptions": "Opcje"
+}

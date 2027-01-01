@@ -1,0 +1,20 @@
+WEBVTT - Feature sampler
+Kind: captions
+
+NOTE This file exercises every WebVTT construct
+
+STYLE
+::cue { color: yellow }
+
+REGION
+id:fred width:40%
+
+intro
+00:01.000 --> 00:02.000 align:start line:0
+<v Roger>Hello &amp; welcome</v>
+
+00:00:02.500 --> 00:00:04.000
+<c.loud>Shout</c> <i.soft>quiet</i> <lang ar>مرحبا</lang>
+
+00:00:04.000 --> 00:00:06.000
+<ruby>漢<rt>kan</rt></ruby> word <00:00:05.000>later &lrm;x&rlm;

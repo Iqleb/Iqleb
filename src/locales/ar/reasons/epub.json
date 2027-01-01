@@ -1,0 +1,21 @@
+{
+  "reasonEpubBlockQuoteFlattened": "اقتباس كتلي: كُتبت الاقتباسات الكتلية كفقرات عادية؛ العدد: {count}.",
+  "reasonEpubEmbeddedObjectOmitted": "كائن مضمّن: تم حذف عناصر الإطارات أو الكائنات المضمّنة ولم تُحمَّل أبدًا؛ العدد: {count}.",
+  "reasonEpubFormOmitted": "نموذج: حُذفت النماذج وعناصر التحكم فيها، مثل خانات الاختيار، وبقي النص المحيط بها؛ العدد: {count}.",
+  "reasonEpubImageFormatOmitted": "صيغة الصورة: تم حذف صور لأن PNG وJPEG فقط مدعومة؛ العدد: {count}.",
+  "reasonEpubImageInCellOmitted": "صورة في خلية جدول: تم حذف صور داخل خلايا الجداول لأن الخلية تحمل نصًا فقط؛ العدد: {count}.",
+  "reasonEpubImageMissing": "صورة مفقودة: توجد إشارات صور إلى ملف غير موجود في الحزمة؛ العدد: {count}.",
+  "reasonEpubImageTooLargeOmitted": "حجم الصورة: تم حذف صور لأن صور الكتاب تتجاوز حد الحجم المحتفظ به؛ العدد: {count}.",
+  "reasonEpubLinkUnsafeOmitted": "هدف الرابط: تم حذف أهداف روابط لأنه يُحتفظ بروابط http وhttps وmailto فقط؛ العدد: {count}.",
+  "reasonEpubMathOmitted": "\u2066mathml\u2069: تم حذف صيغ MathML؛ العدد: {count}.",
+  "reasonEpubMediaOmitted": "صوت أو فيديو: تم حذف عناصر الصوت أو الفيديو؛ العدد: {count}.",
+  "reasonEpubNestedTableFlattened": "جدول متداخل: تم تسطيح جداول متداخلة في نص الخلية المحيطة بها؛ العدد: {count}.",
+  "reasonEpubRemoteImageOmitted": "صورة بعيدة: تم حذف صور غير مخزنة في الحزمة ولم تُجلب أبدًا؛ العدد: {count}.",
+  "reasonEpubRemoteResourceIgnored": "مورد بعيد: تم تجاهل عناصر قائمة محتويات مخزنة خارج الحزمة ولم تُجلب أبدًا؛ العدد: {count}.",
+  "reasonEpubScriptOmitted": "نص برمجي: تم حذف عناصر البرامج النصية ولم تُشغَّل أبدًا؛ العدد: {count}.",
+  "reasonEpubSpineItemSkipped": "عنصر غير نصي في ترتيب القراءة: تم تخطي عناصر ترتيب القراءة (spine) التي ليست مستندات XHTML؛ العدد: {count}.",
+  "reasonEpubStyleOmitted": "أنماط: لم تُطبَّق أوراق الأنماط لأن نموذج المستند لا يحمل CSS؛ العدد: {count}.",
+  "reasonEpubSvgOmitted": "\u2066svg\u2069: تم حذف رسومات SVG لأن النموذج المعتمد يحمل صور PNG وJPEG فقط؛ العدد: {count}.",
+  "reasonEpubTableSpanFlattened": "دمج خلايا الجدول: كُتبت خلايا الجدول المدمجة كخلايا منفصلة؛ العدد: {count}.",
+  "reasonEpubTextFormattingPlain": "تنسيق النص: بقيت أجزاء من النص المشطوب أو المرتفع أو المنخفض كنص عادي؛ العدد: {count}."
+}

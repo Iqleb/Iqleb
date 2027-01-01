@@ -1,0 +1,7 @@
+From: a@example.com
+To: b@example.com
+Subject: seed
+Content-Type: application/pkcs7-mime; smime-type=enveloped-data; name=smime.p7m
+Content-Transfer-Encoding: base64
+
+MIIB

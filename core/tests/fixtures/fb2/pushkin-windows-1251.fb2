@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="windows-1251"?>
+<FictionBook xmlns="http://www.gribuser.ru/xml/fictionbook/2.0" xmlns:l="http://www.w3.org/1999/xlink">
+ <description>
+  <title-info>
+   <genre>poetry</genre>
+   <author><first-name>Александр</first-name><middle-name>Сергеевич</middle-name><last-name>Пушкин</last-name></author>
+   <book-title>К ***</book-title>
+   <lang>ru</lang>
+  </title-info>
+ </description>
+ <body>
+  <section>
+   <title><p>К ***</p></title>
+   <poem>
+    <stanza>
+     <v>Я помню чудное мгновенье:</v>
+     <v>Передо мной явилась ты,</v>
+     <v>Как мимолетное виденье,</v>
+     <v>Как гений чистой красоты.</v>
+    </stanza>
+    <date>1825</date>
+   </poem>
+  </section>
+ </body>
+</FictionBook>

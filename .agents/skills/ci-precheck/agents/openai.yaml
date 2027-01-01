@@ -1,0 +1,5 @@
+# AUTO-GENERATED — do not edit by hand. Run `cargo xtask gen-agent-skills`.
+interface:
+  display_name: "CI Precheck"
+  short_description: "Run the repository CI commands locally"
+  default_prompt: "Use $ci-precheck to verify Rust changes before pushing."

@@ -1,0 +1,22 @@
+{
+  "reasonTitleHtmlAttributeDropped": "Attributi troppo grandi esclusi",
+  "reasonTitleHtmlBlockQuoteFlattened": "Le citazioni diventano paragrafi",
+  "reasonTitleHtmlCodeBlockNormalized": "Il codice diventa un paragrafo",
+  "reasonTitleHtmlDefinitionListFlattened": "Gli elenchi di definizioni diventano paragrafi",
+  "reasonTitleHtmlEmbeddedContentRemoved": "Contenuto incorporato escluso",
+  "reasonTitleHtmlEncodingAssumed": "Codifica del testo presunta",
+  "reasonTitleHtmlEquationLinear": "Le equazioni diventano testo semplice",
+  "reasonTitleHtmlEventAttributeRemoved": "Gestori di eventi esclusi",
+  "reasonTitleHtmlFormFlattened": "I moduli diventano testo",
+  "reasonTitleHtmlFormattingPlain": "Parte della formattazione esclusa",
+  "reasonTitleHtmlImageDropped": "Immagini escluse",
+  "reasonTitleHtmlInvalidBytesReplaced": "Byte illeggibili sostituiti",
+  "reasonTitleHtmlLinkNotInert": "Link non sicuri lasciati come testo",
+  "reasonTitleHtmlListDepthClamped": "Elenchi profondi scritti al livello 9",
+  "reasonTitleHtmlNestedTableFlattened": "Le tabelle nidificate diventano testo",
+  "reasonTitleHtmlScriptRemoved": "Script esclusi",
+  "reasonTitleHtmlStyleRemoved": "Fogli di stile esclusi",
+  "reasonTitleHtmlTableMergedCells": "Celle unite divise",
+  "reasonTitleHtmlTemplateRemoved": "Template esclusi",
+  "reasonTitleHtmlThematicBreakOmitted": "Linee divisorie escluse"
+}

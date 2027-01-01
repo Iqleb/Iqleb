@@ -1,0 +1,13 @@
+{
+  "reasonTitleTextControlRemoved": "Control characters removed",
+  "reasonTitleTextControlRemovedAtLine": "Control characters removed",
+  "reasonTitleTextControlRemovedOnPage": "Control characters removed",
+  "reasonTitleTextControlRemovedOnPages": "Control characters removed",
+  "reasonTitleTextCarriageReturnReplaced": "Carriage returns became line breaks",
+  "reasonTitleTextCarriageReturnReplacedAtLine": "Carriage returns became line breaks",
+  "reasonTitleTextCarriageReturnReplacedOnPage": "Carriage returns became line breaks",
+  "reasonTitleTextCarriageReturnReplacedOnPages": "Carriage returns became line breaks",
+  "reasonTitleTextHeadersFootersOmitted": "Headers and footers left out",
+  "reasonTitleTextDocumentFormattingFlattened": "Formatting becomes plain text",
+  "reasonTitleContentLeftOut": "Unread content left out"
+}

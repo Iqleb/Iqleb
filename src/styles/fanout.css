@@ -1,0 +1,64 @@
+.plan__table.fanout {
+  overflow: clip;
+}
+
+.plan__table.fanout tr > * {
+  display: table-cell;
+  vertical-align: baseline;
+}
+
+.plan__table.fanout thead th:first-child {
+  inline-size: 40%;
+}
+
+.plan__table.fanout thead th:last-child {
+  inline-size: auto;
+}
+
+.fanout__name {
+  display: block;
+  font-weight: 500;
+  unicode-bidi: plaintext;
+  text-align: -webkit-match-parent;
+  text-align: match-parent;
+  overflow-wrap: anywhere;
+}
+
+.fanout__result {
+  display: grid;
+  gap: var(--s-3xs);
+  min-inline-size: 0;
+}
+
+.fanout__result .plan__path,
+.fanout__result .plan__status {
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+.fanout__result .plan__path {
+  text-align: -webkit-match-parent;
+  text-align: match-parent;
+}
+
+.fanout__result .plan__why {
+  overflow-wrap: anywhere;
+}
+
+.fanout__result .npop__list {
+  padding: 0;
+}
+
+.plan__table .fanout__gap > td {
+  padding: 0;
+}
+
+@media (max-width: 480px) {
+  .plan__table.fanout thead th:first-child {
+    inline-size: 48%;
+  }
+
+  .fanout__result button {
+    white-space: normal;
+  }
+}

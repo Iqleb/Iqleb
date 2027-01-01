@@ -1,0 +1,9 @@
+From: a@example.com
+To: b@example.com
+Subject: seed
+Content-Type: text/plain
+
+-----BEGIN PGP MESSAGE-----
+
+abc
+-----END PGP MESSAGE-----

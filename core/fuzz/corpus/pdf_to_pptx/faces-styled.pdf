@@ -1,0 +1,30 @@
+%PDF-1.7
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 << /Type /Font /Subtype /Type1 /BaseFont /ABCDEF+Calibri-Bold /FontDescriptor << /Type /FontDescriptor /FontName /Calibri /Flags 262240 >> >> /F2 << /Type /Font /Subtype /Type1 /BaseFont /TimesNewRomanPS-ItalicMT >> >> /ColorSpace << /CS3 [/ICCBased 5 0 R] /CS4 [/ICCBased 6 0 R] >> >> /Contents 4 0 R >>
+endobj
+4 0 obj
+<< /Length 234 >>
+stream
+BT /F1 18 Tf 1 0 0 rg 72 720 Td (Styled) Tj /F2 18 Tf 0 0 1 rg ( line) Tj ET q 0.5 g BT /F2 12 Tf 72 690 Td (gray) Tj ET Q BT /F1 12 Tf 72 670 Td /CS3 cs 0 1 0 sc (icc rgb) Tj /CS4 cs 0 1 0 0 scn ( icc cmyk) Tj 0 0 0 1 k ( cmyk) Tj ET
+endstream
+endobj
+5 0 obj
+<< /N 3 /Length 0 >>
+stream
+
+endstream
+endobj
+6 0 obj
+<< /N 4 /Length 0 >>
+stream
+
+endstream
+endobj
+trailer << /Root 1 0 R >>
+%%EOF

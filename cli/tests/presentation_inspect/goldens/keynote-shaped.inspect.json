@@ -1,0 +1,75 @@
+{
+  "format": "pptx",
+  "family": "presentation",
+  "columns": [],
+  "rowCount": null,
+  "sample": [],
+  "sheetNames": [],
+  "inspectedSheet": null,
+  "looksNonTabular": false,
+  "suggestedDelimiter": null,
+  "notes": [
+    "Beta, read-only PPTX inspection; convert the deck to PDF to render it (--to pdf on the command line)."
+  ],
+  "statsScope": {
+    "source": "scan",
+    "rows": 0,
+    "complete": true
+  },
+  "image": null,
+  "document": null,
+  "pdf": null,
+  "audio": null,
+  "subtitle": null,
+  "archive": null,
+  "video": null,
+  "font": null,
+  "presentation": {
+    "slides": 2,
+    "slideWidthEmu": 13004800,
+    "slideHeightEmu": 7315200,
+    "hiddenSlides": [],
+    "slidesWithNotes": [],
+    "masters": 1,
+    "layouts": 1,
+    "themes": 1,
+    "shapes": 2,
+    "pictures": 1,
+    "tables": 0,
+    "groups": 0,
+    "paragraphs": 1,
+    "rightToLeftParagraphs": 0,
+    "characters": 19,
+    "fonts": [
+      "Helvetica Neue"
+    ],
+    "unsupported": [
+      {
+        "kind": "media",
+        "count": 1,
+        "slides": [
+          2
+        ]
+      }
+    ],
+    "textPreview": "Designed in Keynote",
+    "diagnostics": [
+      {
+        "code": "unsupported-content",
+        "severity": "warning",
+        "location": {
+          "packagePart": "ppt/slides/slide2.xml",
+          "page": null,
+          "slide": 2,
+          "object": null
+        },
+        "construct": "media",
+        "action": "omitted",
+        "fidelityImpact": "partial-content",
+        "message": "the object is kept as a typed placeholder at its frame"
+      }
+    ]
+  },
+  "encoding": null,
+  "delimiter": null
+}

@@ -1,0 +1,21 @@
+{
+  "reasonEpubBlockQuoteFlattened": "Blockzitat: {count} Blockzitat(e) wurden als normale Absätze geschrieben.",
+  "reasonEpubEmbeddedObjectOmitted": "Eingebettetes Objekt: {count} Frame- oder Objektelement(e) wurden entfernt und nie geladen.",
+  "reasonEpubFormOmitted": "Formular: {count} Formular(e) und Steuerelemente, etwa Kontrollkästchen, wurden entfernt; der Text darum blieb erhalten.",
+  "reasonEpubImageFormatOmitted": "Bildformat: {count} Bild(er) wurden entfernt, weil nur PNG und JPEG übernommen werden.",
+  "reasonEpubImageInCellOmitted": "Bild in Tabellenzelle: {count} Bild(er) in Tabellenzellen wurden entfernt, weil eine Zelle nur Text aufnimmt.",
+  "reasonEpubImageMissing": "Fehlendes Bild: {count} Bildverweis(e) nennen eine Datei, die nicht im Paket ist.",
+  "reasonEpubImageTooLargeOmitted": "Bildgröße: {count} Bild(er) wurden entfernt, weil die Bilder des Buchs die Größengrenze überschreiten.",
+  "reasonEpubLinkUnsafeOmitted": "Linkziel: {count} Linkziel(e) wurden entfernt, weil nur http-, https- und mailto-Links behalten werden.",
+  "reasonEpubMathOmitted": "MathML: {count} MathML-Formel(n) wurden entfernt.",
+  "reasonEpubMediaOmitted": "Audio oder Video: {count} Audio- oder Videoelement(e) wurden entfernt.",
+  "reasonEpubNestedTableFlattened": "Verschachtelte Tabelle: {count} verschachtelte Tabelle(n) wurden in den Text der umgebenden Zelle aufgelöst.",
+  "reasonEpubRemoteImageOmitted": "Externes Bild: {count} Bild(er), die nicht im Paket liegen, wurden entfernt und nie abgerufen.",
+  "reasonEpubRemoteResourceIgnored": "Externe Ressource: {count} Manifest-Eintrag(e) außerhalb des Pakets wurden ignoriert und nie abgerufen.",
+  "reasonEpubScriptOmitted": "Skript: {count} Skriptelement(e) wurden entfernt und nie ausgeführt.",
+  "reasonEpubSpineItemSkipped": "Spine-Element ohne Text: {count} Spine-Element(e), die keine XHTML-Dokumente sind, wurden übersprungen.",
+  "reasonEpubStyleOmitted": "Stile: {count} Stylesheet(s) wurden nicht angewendet, weil das Dokumentmodell kein CSS kennt.",
+  "reasonEpubSvgOmitted": "SVG: {count} SVG-Grafik(en) wurden entfernt, weil das Dokumentmodell nur PNG- und JPEG-Bilder kennt.",
+  "reasonEpubTableSpanFlattened": "Verbundene Tabellenzellen: {count} verbundene Zelle(n) wurden als einzelne Zellen geschrieben.",
+  "reasonEpubTextFormattingPlain": "Textformatierung: {count} durchgestrichene, hoch- oder tiefgestellte Textstelle(n) blieben normaler Text."
+}

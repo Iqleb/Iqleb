@@ -1,0 +1,4 @@
+{"type":"FeatureCollection","features":[
+{"type":"Feature","geometry":{"type":"Point","coordinates":[39.8262,21.4225]},"properties":{"name":"مكة المكرمة","ele":277.0,"time":"2026/10/01 06:00:00+00","desc":"نقطة البداية","pop":2385509}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[39.6142,24.4672]},"properties":{"name":"المدينة المنورة","ele":608.5,"time":"2026/10/01 09:30:00+00","desc":null,"pop":1488782}}
+]}

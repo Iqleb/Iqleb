@@ -1,0 +1,13 @@
+{
+  "reasonTitleRtfHeadersFootersOmitted": "Headers and footers left out",
+  "reasonTitleRtfObjectOmitted": "Embedded objects left out",
+  "reasonTitleRtfFieldFlattened": "Fields kept as their text",
+  "reasonTitleRtfPictureOmitted": "Pictures left out",
+  "reasonTitleRtfFootnoteOmitted": "Footnotes left out",
+  "reasonTitleRtfTextFormattingOmitted": "Fonts and colours left out",
+  "reasonTitleRtfHiddenTextOmitted": "Hidden text left out",
+  "reasonTitleRtfDeletedTextOmitted": "Deleted text left out",
+  "reasonTitleRtfLinkUnsafeOmitted": "Unsafe links kept as text",
+  "reasonTitleRtfSymbolUnmapped": "Symbols left out",
+  "reasonTitleRtfAttachmentOmitted": "Attachments left out"
+}

@@ -1,0 +1,12 @@
+{
+  "reasonMailAttachmentsListed": "załączniki: Załączniki wymieniono z nazwą, typem i rozmiarem i nigdy nie wypakowano: {count}.",
+  "reasonMailCharsetAssumed": "kodowanie tekstu: Nagłówek lub część tekstowa nie jest poprawnym UTF-8 i nie pasuje do żadnego zadeklarowanego zestawu znaków; odczytano jako {encoding}.",
+  "reasonMailCharsetUnsupported": "kodowanie tekstu: Zestaw znaków {encoding} nie jest czytany; zachowano tylko jego znaki ASCII.",
+  "reasonMailEncodingUnknown": "kodowanie transferu: Części tekstowe, które podają nieznane kodowanie transferu, pokazano tak, jak są zapisane: {count}.",
+  "reasonMailEndsEarly": "koniec wiadomości: Brakuje wiersza kończącego wieloczęściową wiadomość, więc może też brakować jej końca: {count}.",
+  "reasonMailHeaderMalformed": "wiersze nagłówka: Pominięte wiersze nagłówka, które nie są poprawnymi polami: {count}.",
+  "reasonMailInlineImagesCounted": "obrazy w treści: Obrazy w treści są liczone; osadzane są tylko małe obrazy PNG i JPEG, do których odwołuje się treść HTML: {count}.",
+  "reasonMailInvalidBytesReplaced": "nieprawidłowe bajty: Bajty niepoprawne w {encoding} zastąpiono znakiem U+FFFD: {count}.",
+  "reasonMailMessageUnreadable": "nieczytelne wiadomości: Wiadomości, których nie udało się odczytać, oznaczono w ich miejscu: {count}.",
+  "reasonMailSignatureNotVerified": "podpis: Pokazywana jest podpisana treść, a podpisy nie są weryfikowane."
+}

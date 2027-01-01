@@ -1,0 +1,5 @@
+# AUTO-GENERATED — do not edit by hand. Run `cargo xtask gen-agent-skills`.
+interface:
+  display_name: "Commit Safely"
+  short_description: "Commit changes through the repository gate"
+  default_prompt: "Use $commit to validate and commit the current repository changes safely."

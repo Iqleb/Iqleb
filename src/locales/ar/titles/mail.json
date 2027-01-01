@@ -1,0 +1,12 @@
+{
+  "reasonTitleMailAttachmentsListed": "أُدرجت المرفقات ولم تُستخرج",
+  "reasonTitleMailCharsetAssumed": "افتُرض ترميز النص",
+  "reasonTitleMailCharsetUnsupported": "لم يُقرأ ترميز النص",
+  "reasonTitleMailEncodingUnknown": "عُرض ترميز بريد غير معروف كما كُتب",
+  "reasonTitleMailEndsEarly": "قد تكون نهاية الرسالة مفقودة",
+  "reasonTitleMailHeaderMalformed": "تُخطّيت أسطر ترويسة تالفة",
+  "reasonTitleMailInlineImagesCounted": "تُركت بعض الصور السطرية",
+  "reasonTitleMailInvalidBytesReplaced": "استُبدلت بايتات غير مقروءة",
+  "reasonTitleMailMessageUnreadable": "عُلّمت الرسائل غير المقروءة",
+  "reasonTitleMailSignatureNotVerified": "لم تُفحص التوقيعات"
+}

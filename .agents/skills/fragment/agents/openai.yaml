@@ -1,0 +1,5 @@
+# AUTO-GENERATED — do not edit by hand. Run `cargo xtask gen-agent-skills`.
+interface:
+  display_name: "Write Change Fragment"
+  short_description: "Create a user-facing release-note fragment"
+  default_prompt: "Use $fragment to create the correct docs/changes fragment for this task."

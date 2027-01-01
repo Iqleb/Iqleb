@@ -1,0 +1,60 @@
+[package]
+name = "iqleb-cli"
+description = "Command-line interface for Iqleb"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+autotests = false
+
+[lib]
+name = "iqleb_cli"
+path = "src/lib.rs"
+
+[[bin]]
+name = "iqleb"
+path = "src/main.rs"
+
+[dependencies]
+iqleb-core = { workspace = true, features = ["addons"] }
+iqleb-addons = { workspace = true }
+clap = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+glob = "0.3"
+indicatif = "0.18"
+ctrlc = { version = "3.5", features = ["termination"] }
+# Stages stdin ('-' input, §4.7) into a temp file so the multi-pass readers
+# (schema inference, then the counted read) can work over a seekable path.
+tempfile = { workspace = true }
+
+[dev-dependencies]
+iqleb-formats = { workspace = true }
+# `--sheet all` end-to-end tests build a small multi-sheet workbook, the same
+# way `core/tests/excel_sheets.rs` does.
+rust_xlsxwriter = { workspace = true }
+# `--table` end-to-end tests build a small multi-table database, the same way
+# `core/tests/common/sqlite.rs` does. Same build of rusqlite as the engine reads with.
+rusqlite = { workspace = true }
+# `--page`/image-flag end-to-end tests synthesise real image files, the same way
+# `core/tests/images/` does. The animated-GIF fixture needs `image` itself —
+# `iqleb-image` writes still images only, so there is no animation encoder in
+# the workspace to build one with.
+iqleb-image = { workspace = true }
+image = { workspace = true }
+
+[[test]]
+name = "integration"
+path = "tests/integration.rs"
+
+[[example]]
+name = "fake-addon"
+path = "tests/fake_addon/main.rs"
+
+[[test]]
+name = "program_starts"
+path = "tests/program_starts.rs"
+
+[target.'cfg(windows)'.dependencies]
+same-file = "1"

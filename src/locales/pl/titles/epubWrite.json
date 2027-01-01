@@ -1,0 +1,13 @@
+{
+  "reasonTitleEpubWriteControlRemoved": "Usunięto znaki sterujące",
+  "reasonTitleEpubWriteFixedPagesOmitted": "Pominięto układ stron",
+  "reasonTitleEpubWriteHeadersFootersOmitted": "Pominięto nagłówki i stopki",
+  "reasonTitleEpubWriteImageEmpty": "Pominięto puste obrazy",
+  "reasonTitleEpubWriteImageMismatched": "Pominięto uszkodzone obrazy",
+  "reasonTitleEpubWriteImageOmitted": "Pominięto obrazy",
+  "reasonTitleEpubWriteImageTransformOmitted": "Pominięto odbicia i obroty obrazów",
+  "reasonTitleEpubWriteInlineImageOmitted": "Obrazy w tekście jako tekst",
+  "reasonTitleEpubWriteLinkInert": "Niebezpieczne linki jako tekst",
+  "reasonTitleEpubWriteTextStyleOmitted": "Pominięto czcionki, rozmiary i kolory",
+  "reasonTitleEpubWriteListMarkerChanged": "Znaczniki listy zamieniono na numery"
+}

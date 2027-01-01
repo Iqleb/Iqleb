@@ -1,0 +1,13 @@
+{
+  "reasonTitleTextControlRemoved": "Caratteri di controllo rimossi",
+  "reasonTitleTextControlRemovedAtLine": "Caratteri di controllo rimossi",
+  "reasonTitleTextControlRemovedOnPage": "Caratteri di controllo rimossi",
+  "reasonTitleTextControlRemovedOnPages": "Caratteri di controllo rimossi",
+  "reasonTitleTextCarriageReturnReplaced": "Ritorni a capo diventati interruzioni di riga",
+  "reasonTitleTextCarriageReturnReplacedAtLine": "Ritorni a capo diventati interruzioni di riga",
+  "reasonTitleTextCarriageReturnReplacedOnPage": "Ritorni a capo diventati interruzioni di riga",
+  "reasonTitleTextCarriageReturnReplacedOnPages": "Ritorni a capo diventati interruzioni di riga",
+  "reasonTitleTextHeadersFootersOmitted": "Intestazioni e piè di pagina esclusi",
+  "reasonTitleTextDocumentFormattingFlattened": "La formattazione diventa testo semplice",
+  "reasonTitleContentLeftOut": "Contenuto non letto omesso"
+}

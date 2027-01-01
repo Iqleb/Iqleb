@@ -1,0 +1,14 @@
+{
+  "reasonTitleHtmlWriteControlRemoved": "Control characters removed",
+  "reasonTitleHtmlWriteFixedPagesOmitted": "Page layout left out",
+  "reasonTitleHtmlWriteHeadersFootersOmitted": "Headers and footers left out",
+  "reasonTitleHtmlWriteImageEmpty": "Empty pictures left out",
+  "reasonTitleHtmlWriteImageMismatched": "Damaged pictures left out",
+  "reasonTitleHtmlWriteImageOmitted": "Pictures left out",
+  "reasonTitleHtmlWriteImageTransformOmitted": "Picture flips and rotations left out",
+  "reasonTitleHtmlWriteInlineImageOmitted": "Inline pictures written as text",
+  "reasonTitleHtmlWriteLinkInert": "Unsafe links written as text",
+  "reasonTitleHtmlWriteMetadataOmitted": "Metadata left out",
+  "reasonTitleHtmlWriteTextStyleOmitted": "Fonts, sizes and colours left out",
+  "reasonTitleHtmlWriteListMarkerChanged": "List markers became numbers"
+}

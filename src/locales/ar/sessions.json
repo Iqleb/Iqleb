@@ -1,0 +1,23 @@
+{
+  "conversions": "التحويلات",
+  "statusWaiting": "في الانتظار",
+  "statusStoppedFailures": "توقّف، وفشل بعض الملفات",
+  "statusPartly": "حُوِّل \u2068{done}\u2069 من \u2068{total}\u2069",
+  "dayToday": "اليوم",
+  "dayYesterday": "أمس",
+  "whenToday": "اليوم {time}",
+  "whenYesterday": "أمس {time}",
+  "startPresets": "الإعدادات المسبقة",
+  "pastMissing": "النتيجة لم تعد موجودة في \u2068{folder}\u2069.",
+  "convertWaitFor": "انتظر حتى ينتهي \u2068{name}\u2069",
+  "clearConversions": "امسح قائمة التحويلات",
+  "conversionsCleared": "مُسحت قائمة التحويلات.",
+  "pastConversionsCleared": "مُسحت التحويلات السابقة. تبقى تحويلات هذه الجلسة في القائمة.",
+  "conversionsNotCleared": "لم يُمسح شيء: كتبَ هذه القائمة إصدار أحدث من Iqleb.",
+  "pastSource": "المصدر",
+  "pastOutput": "المخرجات",
+  "pastOutputsUnavailable": "مسارات المخرجات غير متوفرة لهذا التحويل السابق.",
+  "pastVerification": "التحقق",
+  "pastDuration": "المدة",
+  "pastOptions": "الخيارات"
+}

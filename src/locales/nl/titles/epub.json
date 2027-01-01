@@ -1,0 +1,21 @@
+{
+  "reasonTitleEpubBlockQuoteFlattened": "Blokcitaten worden alinea's",
+  "reasonTitleEpubEmbeddedObjectOmitted": "Ingesloten inhoud weggelaten",
+  "reasonTitleEpubFormOmitted": "Formulieren worden tekst",
+  "reasonTitleEpubImageFormatOmitted": "Afbeeldingen weggelaten",
+  "reasonTitleEpubImageInCellOmitted": "Afbeeldingen in cellen weggelaten",
+  "reasonTitleEpubImageMissing": "Afbeeldingen ontbreken in het boek",
+  "reasonTitleEpubImageTooLargeOmitted": "Grote afbeeldingen weggelaten",
+  "reasonTitleEpubLinkUnsafeOmitted": "Onveilige links als tekst behouden",
+  "reasonTitleEpubMathOmitted": "Formules weggelaten",
+  "reasonTitleEpubMediaOmitted": "Audio en video weggelaten",
+  "reasonTitleEpubNestedTableFlattened": "Geneste tabellen worden tekst",
+  "reasonTitleEpubRemoteImageOmitted": "Externe afbeeldingen weggelaten",
+  "reasonTitleEpubRemoteResourceIgnored": "Externe bestanden weggelaten",
+  "reasonTitleEpubScriptOmitted": "Scripts weggelaten",
+  "reasonTitleEpubSpineItemSkipped": "Niet-tekstdelen overgeslagen",
+  "reasonTitleEpubStyleOmitted": "Stijlbladen weggelaten",
+  "reasonTitleEpubSvgOmitted": "Vectorafbeeldingen weggelaten",
+  "reasonTitleEpubTableSpanFlattened": "Samengevoegde cellen gesplitst",
+  "reasonTitleEpubTextFormattingPlain": "Deel van de tekstopmaak weggelaten"
+}

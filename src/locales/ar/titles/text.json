@@ -1,0 +1,13 @@
+{
+  "reasonTitleTextControlRemoved": "أُزيلت محارف تحكم",
+  "reasonTitleTextControlRemovedAtLine": "أُزيلت محارف تحكم",
+  "reasonTitleTextControlRemovedOnPage": "أُزيلت محارف تحكم",
+  "reasonTitleTextControlRemovedOnPages": "أُزيلت محارف تحكم",
+  "reasonTitleTextCarriageReturnReplaced": "صارت محارف الرجوع فواصل أسطر",
+  "reasonTitleTextCarriageReturnReplacedAtLine": "صارت محارف الرجوع فواصل أسطر",
+  "reasonTitleTextCarriageReturnReplacedOnPage": "صارت محارف الرجوع فواصل أسطر",
+  "reasonTitleTextCarriageReturnReplacedOnPages": "صارت محارف الرجوع فواصل أسطر",
+  "reasonTitleTextHeadersFootersOmitted": "تُركت الرؤوس والتذييلات",
+  "reasonTitleTextDocumentFormattingFlattened": "يتحول التنسيق إلى نص عادي",
+  "reasonTitleContentLeftOut": "حُذف محتوى غير مقروء"
+}

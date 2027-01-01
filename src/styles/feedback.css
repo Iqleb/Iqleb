@@ -1,0 +1,200 @@
+.notices {
+  display: grid;
+  gap: var(--s-xs);
+  justify-items: start;
+}
+
+.notice,
+.error {
+  display: grid;
+  grid-template-columns: var(--icon-sm) minmax(0, 1fr);
+  column-gap: var(--s-2xs);
+  row-gap: 2px;
+  align-items: start;
+  justify-self: stretch;
+  font: var(--type-meta);
+  color: var(--text-secondary);
+}
+
+.notice::before,
+.error::before {
+  content: "";
+  grid-row: 1;
+  grid-column: 1;
+  inline-size: var(--icon-sm);
+  block-size: 1lh;
+  mask-size: var(--icon-sm);
+}
+
+.notice > * {
+  grid-column: 2;
+  justify-self: start;
+}
+
+.notice[data-tone="warning"]::before {
+  color: var(--warning-text);
+}
+
+.notice__title {
+  font-weight: 500;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+
+.notice__body,
+.error__text p {
+  overflow-wrap: anywhere;
+}
+
+.notice__action {
+  margin-block-start: var(--s-3xs);
+}
+
+.notice__details > summary {
+  display: flex;
+  align-items: center;
+  min-block-size: 24px;
+  gap: var(--s-3xs);
+  color: var(--text-tertiary);
+  cursor: pointer;
+  list-style: none;
+}
+
+.notice__details > summary::-webkit-details-marker {
+  display: none;
+}
+
+.notice__details > summary::before {
+  content: "";
+  flex: none;
+  inline-size: 1em;
+  block-size: 1em;
+  transition: rotate var(--dur-2) var(--ease-std);
+}
+
+.notice__details[open] > summary::before {
+  rotate: 90deg;
+}
+
+.notice__details > summary:hover {
+  color: var(--text);
+}
+
+.notice__details ul {
+  margin: 0;
+  margin-block-start: var(--s-3xs);
+  padding-inline-start: 18px;
+  overflow-wrap: anywhere;
+}
+
+.notice__details li + li {
+  margin-block-start: var(--s-3xs);
+}
+
+.facts {
+  display: grid;
+  gap: var(--s-3xs);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font: var(--type-caption);
+  color: var(--text-tertiary);
+}
+
+.facts li {
+  overflow-wrap: anywhere;
+}
+
+.status-line {
+  font: var(--type-meta);
+  overflow-wrap: anywhere;
+}
+
+.error {
+  container: error / inline-size;
+  grid-template-columns: var(--icon-sm) minmax(0, 1fr) auto;
+  padding-block: var(--s-xs);
+  padding-inline: var(--s-sm);
+  background: var(--danger-surface);
+  border: 1px solid var(--danger-border);
+  border-radius: var(--radius-control);
+  color: var(--text);
+}
+
+.error::before {
+  color: var(--danger-text);
+}
+
+.error__text {
+  display: grid;
+  row-gap: 2px;
+}
+
+.error__text strong {
+  font-weight: 600;
+}
+
+.error__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2xs);
+}
+
+.error__dismiss {
+  margin-block: calc(-1 * var(--s-3xs));
+}
+
+@container error (inline-size < 30rem) {
+  .error__text,
+  .error__actions {
+    grid-column: 2 / -1;
+  }
+
+  .error__actions {
+    margin-block-start: var(--s-3xs);
+    margin-inline-start: -13px;
+  }
+}
+
+.progress__track {
+  block-size: var(--progress-h);
+  border-radius: var(--radius-pill);
+  background: var(--border);
+  overflow: hidden;
+}
+
+.progress__fill {
+  block-size: 100%;
+  border-radius: inherit;
+  background: var(--progress-fill);
+  transition: inline-size var(--dur-3) linear;
+}
+
+.progress__fill--indeterminate {
+  inline-size: 35%;
+  animation: slide 1.2s var(--ease-std) infinite;
+}
+
+@media (forced-colors: active) {
+  .progress__track {
+    border: 1px solid CanvasText;
+  }
+
+  .progress__fill {
+    forced-color-adjust: none;
+    background: Highlight;
+  }
+}
+
+.badge {
+  flex: none;
+  padding: 1px 5px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-control);
+  background: var(--v8-fill);
+  font: var(--type-caption);
+  font-weight: 500;
+  color: var(--v8-mut);
+  white-space: nowrap;
+}

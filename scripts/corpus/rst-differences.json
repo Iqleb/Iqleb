@@ -1,0 +1,187 @@
+[
+ {
+  "rule": "csv-table-options",
+  "reason": "The :delim: of a csv-table is not read, and a quoted cell over several lines loses its lines or a comma.",
+  "issue": 6940,
+  "cases": [
+   "test_tables/csv_table[0]",
+   "test_tables/csv_table[17]",
+   "test_tables/csv_table[1]",
+   "test_tables/csv_table[2]"
+  ]
+ },
+ {
+  "rule": "class-arguments",
+  "reason": "The arguments of class and container are written as text.",
+  "issue": 6941,
+  "cases": [
+   "test_class/class[0]",
+   "test_class/class[1]",
+   "test_container/container[1]",
+   "test_container/container[2]"
+  ]
+ },
+ {
+  "rule": "undefined-name",
+  "reason": "A reference, note mark or substitution that nothing defines stays as typed. Docutils stops its parser test before it reports the missing name and writes the source text.",
+  "cases": [
+   "test_inline_markup/citation_reference[0]",
+   "test_inline_markup/citation_reference[1]",
+   "test_inline_markup/footnote_reference[0]",
+   "test_inline_markup/footnote_reference[1]",
+   "test_inline_markup/footnote_reference[2]",
+   "test_inline_markup/footnote_reference[3]",
+   "test_inline_markup/references[0]",
+   "test_inline_markup/references[1]",
+   "test_inline_markup/references[2]",
+   "test_inline_markup/references[3]",
+   "test_inline_markup/references[4]",
+   "test_inline_markup/references[5]",
+   "test_inline_markup/references[6]",
+   "test_inline_markup/substitution_references[0]",
+   "test_inline_markup/substitution_references[1]",
+   "test_inline_markup/substitution_references[2]",
+   "test_inline_markup/substitution_references[3]"
+  ]
+ },
+ {
+  "rule": "malformed-markup",
+  "reason": "Docutils reports a markup error and drops or rebuilds the source; Iqleb keeps the source text.",
+  "cases": [
+   "test_SimpleTableParser/simple_tables[5]",
+   "test_SimpleTableParser/simple_tables[6]",
+   "test_SimpleTableParser/simple_tables[8]",
+   "test_bullet_lists/bullet_lists[8]",
+   "test_character_level_inline_markup/emphasis[0]",
+   "test_citations/citations[5]",
+   "test_citations/citations[6]",
+   "test_east_asian_text/double_width[3]",
+   "test_enumerated_lists/enumerated_lists[10]",
+   "test_enumerated_lists/enumerated_lists[13]",
+   "test_enumerated_lists/enumerated_lists[19]",
+   "test_enumerated_lists/enumerated_lists[3]",
+   "test_enumerated_lists/enumerated_lists[4]",
+   "test_footnotes/auto_numbered_footnotes[2]",
+   "test_footnotes/auto_numbered_footnotes[3]",
+   "test_footnotes/footnotes[4]",
+   "test_footnotes/footnotes[5]",
+   "test_inline_markup/emphasis[4]",
+   "test_inline_markup/phrase_references[10]",
+   "test_inline_markup/phrase_references[11]",
+   "test_inline_markup/phrase_references[12]",
+   "test_inline_markup/phrase_references[13]",
+   "test_interpreted/references[1]",
+   "test_interpreted/references[3]",
+   "test_interpreted/unknown_roles[0]",
+   "test_interpreted/unknown_roles[1]",
+   "test_interpreted/unknown_roles[2]",
+   "test_interpreted/unknown_roles[3]",
+   "test_interpreted/unknown_roles[4]",
+   "test_interpreted_fr/basics[0]",
+   "test_line_blocks/line_blocks[13]",
+   "test_line_blocks/line_blocks[14]",
+   "test_literal_blocks/indented_literal_blocks[4]",
+   "test_role/raw_role[2]",
+   "test_rubrics/rubrics[1]",
+   "test_section_headers/section_headers[18]",
+   "test_section_headers/section_headers[19]",
+   "test_section_headers/section_headers[32]",
+   "test_tables/csv_table[15]",
+   "test_tables/csv_table[7]",
+   "test_tables/csv_table[8]",
+   "test_tables/csv_table[9]",
+   "test_tables/grid_tables[2]",
+   "test_tables/grid_tables[3]",
+   "test_tables/grid_tables[4]",
+   "test_tables/grid_tables[5]",
+   "test_tables/simple_tables[12]",
+   "test_tables/simple_tables[13]",
+   "test_tables/simple_tables[17]",
+   "test_tables/simple_tables[8]",
+   "test_tables/simple_tables[9]"
+  ]
+ },
+ {
+  "rule": "footnote-labels",
+  "reason": "Iqleb writes a footnote or citation label in brackets; Docutils leaves the brackets to the writer.",
+  "cases": [
+   "test_citations/citations[0]",
+   "test_citations/citations[1]",
+   "test_citations/citations[2]",
+   "test_citations/citations[3]",
+   "test_citations/citations[4]",
+   "test_citations/citations[7]",
+   "test_citations/citations[8]",
+   "test_footnotes/auto_numbered_footnotes[0]",
+   "test_footnotes/auto_numbered_footnotes[1]",
+   "test_footnotes/auto_symbol_footnotes[0]",
+   "test_footnotes/footnotes[0]",
+   "test_footnotes/footnotes[1]",
+   "test_footnotes/footnotes[2]",
+   "test_footnotes/footnotes[3]"
+  ]
+ },
+ {
+  "rule": "list-markers",
+  "reason": "Only arabic and # enumerators are lists; other markers stay as text, as the format page says.",
+  "cases": [
+   "test_bullet_lists/bullet_lists[7]",
+   "test_enumerated_lists/enumerated_lists[11]",
+   "test_enumerated_lists/enumerated_lists[16]",
+   "test_enumerated_lists/enumerated_lists[17]",
+   "test_enumerated_lists/enumerated_lists[7]",
+   "test_enumerated_lists/enumerated_lists[9]"
+  ]
+ },
+ {
+  "rule": "option-syntax",
+  "reason": "An option list keeps its = and commas as typed.",
+  "cases": [
+   "test_option_lists/option_lists[11]",
+   "test_option_lists/option_lists[13]",
+   "test_option_lists/option_lists[1]",
+   "test_option_lists/option_lists[3]",
+   "test_option_lists/option_lists[4]",
+   "test_option_lists/option_lists[5]"
+  ]
+ },
+ {
+  "rule": "lost-line-break",
+  "reason": "The pseudo-XML loses a line break before inline markup, so the expected words are joined.",
+  "cases": [
+   "test_inline_markup/inline_targets[3]",
+   "test_inline_markup/literal[6]",
+   "test_inline_markup/markup_recognition_rules[3]",
+   "test_inline_markup/phrase_references[3]",
+   "test_inline_markup/phrase_references[7]",
+   "test_interpreted/basics[14]",
+   "test_interpreted/basics[15]",
+   "test_interpreted/code[0]",
+   "test_line_blocks/line_blocks[2]"
+  ]
+ },
+ {
+  "rule": "other-settings",
+  "reason": "The Docutils case runs with a setting other than the default.",
+  "cases": [
+   "test_character_level_inline_markup/citation_reference[0]",
+   "test_character_level_inline_markup/footnote_reference[0]",
+   "test_character_level_inline_markup/inline_targets[0]",
+   "test_character_level_inline_markup/literal[2]",
+   "test_character_level_inline_markup/markup_recognition_rules[0]",
+   "test_character_level_inline_markup/markup_recognition_rules[1]",
+   "test_character_level_inline_markup/markup_recognition_rules[3]",
+   "test_character_level_inline_markup/references[0]",
+   "test_character_level_inline_markup/strong[0]",
+   "test_character_level_inline_markup/substitution_references[0]",
+   "test_targets/legacy auto-id prefix[0]"
+  ]
+ },
+ {
+  "rule": "empty-rows",
+  "reason": "A table row without any text is left out.",
+  "cases": [
+   "test_tables/simple_tables[19]"
+  ]
+ }
+]

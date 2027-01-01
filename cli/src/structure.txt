@@ -1,0 +1,13 @@
+Iqleb system windows macos linux format writer unknown inspection failed
+Microsoft Excel Word PowerPoint LibreOffice
+columns rows sheets paragraphs tables pictures links pages slides shapes fonts
+frames width height channels tags streams chapters cues entries files directories
+glyphs vertices triangles objects groups materials
+csv tsv psv txt plaintext json jsonl msgpack bson cbor xlsx xls xlsb ods pdf
+docx markdown rtf rtfd textclipping html asciidoc rst epub odt fb2 ipynb eml mbox parquet avro orc
+arrow sqlite vcard icalendar dbf fwf stata xpt xml htmltables geojson gpx kml
+kmz shapefile geopackage png jpeg bmp tiff webp gif tga pnm qoi ico icns wav
+aiff flac mp3 oggvorbis m4a caf au svg psd raw mp4 mov mkv webm threegp threeg2
+m4v mpegts mpegps srt vtt ass ssa lrc ttml sbv microdvd zip tar targz tarzst
+tarxz tarbz2 gzip zstd xz bzip2 lz4 cab iso sevenz cbz cb7 ttf otf woff woff2
+eot ttc otc stl obj ply pptx odp

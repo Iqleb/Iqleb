@@ -1,0 +1,13 @@
+{
+  "reasonTitleEpubWriteControlRemoved": "Stuurtekens verwijderd",
+  "reasonTitleEpubWriteFixedPagesOmitted": "Pagina-indeling weggelaten",
+  "reasonTitleEpubWriteHeadersFootersOmitted": "Kop- en voetteksten weggelaten",
+  "reasonTitleEpubWriteImageEmpty": "Lege afbeeldingen weggelaten",
+  "reasonTitleEpubWriteImageMismatched": "Beschadigde afbeeldingen weggelaten",
+  "reasonTitleEpubWriteImageOmitted": "Afbeeldingen weggelaten",
+  "reasonTitleEpubWriteImageTransformOmitted": "Spiegelen en draaien weggelaten",
+  "reasonTitleEpubWriteInlineImageOmitted": "Inline-afbeeldingen als tekst geschreven",
+  "reasonTitleEpubWriteLinkInert": "Onveilige links als tekst geschreven",
+  "reasonTitleEpubWriteTextStyleOmitted": "Lettertypen, groottes en kleuren weggelaten",
+  "reasonTitleEpubWriteListMarkerChanged": "Lijstmarkeringen werden nummers"
+}

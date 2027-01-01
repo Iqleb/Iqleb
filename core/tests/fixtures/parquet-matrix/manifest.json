@@ -1,0 +1,170 @@
+[
+  {
+    "file": "pyarrow_flat_v1_snappy.parquet",
+    "rows": 150,
+    "columns": 6,
+    "writer": "pyarrow",
+    "note": "v1 pages, snappy, stats on, 2 row groups"
+  },
+  {
+    "file": "pyarrow_flat_v2_snappy.parquet",
+    "rows": 150,
+    "columns": 6,
+    "writer": "pyarrow",
+    "note": "v2 pages, snappy, stats on, 2 row groups"
+  },
+  {
+    "file": "pyarrow_flat_v2_zstd.parquet",
+    "rows": 150,
+    "columns": 6,
+    "writer": "pyarrow",
+    "note": "v2 pages, zstd"
+  },
+  {
+    "file": "pyarrow_flat_v2_none_nostats.parquet",
+    "rows": 150,
+    "columns": 6,
+    "writer": "pyarrow",
+    "note": "v2 pages, no compression, statistics off"
+  },
+  {
+    "file": "pyarrow_dict.parquet",
+    "rows": 150,
+    "columns": 3,
+    "writer": "pyarrow",
+    "note": "dictionary-encoded string column (with two columns of other types)"
+  },
+  {
+    "file": "pyarrow_nested.parquet",
+    "rows": 150,
+    "columns": 4,
+    "writer": "pyarrow",
+    "note": "struct + list + map columns"
+  },
+  {
+    "file": "pyarrow_decimal_ts.parquet",
+    "rows": 150,
+    "columns": 4,
+    "writer": "pyarrow",
+    "note": "decimal(9,2), timestamp[us], date32"
+  },
+  {
+    "file": "pyarrow_empty.parquet",
+    "rows": 0,
+    "columns": 6,
+    "writer": "pyarrow",
+    "note": "zero rows, three columns"
+  },
+  {
+    "file": "pyarrow_single_col.parquet",
+    "rows": 50,
+    "columns": 1,
+    "writer": "pyarrow",
+    "note": "one int64 column only"
+  },
+  {
+    "file": "pyarrow_wide.parquet",
+    "rows": 30,
+    "columns": 24,
+    "writer": "pyarrow",
+    "note": "24 columns; stresses the walk's field loop"
+  },
+  {
+    "file": "pyarrow_evolved.parquet",
+    "rows": 150,
+    "columns": 4,
+    "writer": "pyarrow",
+    "note": "schema-evolution shape: base columns plus an added one"
+  },
+  {
+    "file": "pyarrow_unused_categories.parquet",
+    "rows": 2,
+    "columns": 1,
+    "writer": "pyarrow",
+    "note": "dictionary column using 2 of its 5 categories"
+  },
+  {
+    "file": "pyarrow_small_last_row_group.parquet",
+    "rows": 1002,
+    "columns": 2,
+    "writer": "pyarrow",
+    "note": "5-category dictionary column; the second of 2 row groups holds 2 rows"
+  },
+  {
+    "file": "pandas_categorical.parquet",
+    "rows": 2,
+    "columns": 1,
+    "writer": "pandas",
+    "note": "Categorical column using 2 of its 5 categories, pyarrow engine"
+  },
+  {
+    "file": "duckdb_flat.parquet",
+    "rows": 150,
+    "columns": 6,
+    "writer": "duckdb",
+    "note": "6 columns incl. dictionary-encoded strings, 3 row groups"
+  },
+  {
+    "file": "duckdb_nested.parquet",
+    "rows": 150,
+    "columns": 3,
+    "writer": "duckdb",
+    "note": "struct + list columns"
+  },
+  {
+    "file": "duckdb_decimal_ts.parquet",
+    "rows": 150,
+    "columns": 3,
+    "writer": "duckdb",
+    "note": "decimal + timestamp columns"
+  },
+  {
+    "file": "duckdb_empty.parquet",
+    "rows": 0,
+    "columns": 2,
+    "writer": "duckdb",
+    "note": "zero rows"
+  },
+  {
+    "file": "duckdb_enum.parquet",
+    "rows": 3,
+    "columns": 1,
+    "writer": "duckdb",
+    "note": "ENUM column using 2 of its 4 values"
+  },
+  {
+    "file": "polars_flat.parquet",
+    "rows": 150,
+    "columns": 5,
+    "writer": "polars",
+    "note": "scalars + a categorical (dictionary) column"
+  },
+  {
+    "file": "polars_nested.parquet",
+    "rows": 150,
+    "columns": 3,
+    "writer": "polars",
+    "note": "struct + list columns"
+  },
+  {
+    "file": "polars_enum.parquet",
+    "rows": 2,
+    "columns": 1,
+    "writer": "polars",
+    "note": "Enum column using 2 of its 4 values"
+  },
+  {
+    "file": "fastparquet_flat.parquet",
+    "rows": 150,
+    "columns": 5,
+    "writer": "fastparquet",
+    "note": "plain scalar columns (object/utf8, int, float, bool)"
+  },
+  {
+    "file": "fastparquet_categorical.parquet",
+    "rows": 2,
+    "columns": 1,
+    "writer": "fastparquet",
+    "note": "Categorical column using 2 of its 5 categories"
+  }
+]

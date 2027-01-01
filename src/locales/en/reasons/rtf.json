@@ -1,0 +1,13 @@
+{
+  "reasonRtfHeadersFootersOmitted": "one headers and footers: Header and footer content is not carried into the document; parts omitted: {count}.|other headers and footers: Header and footer content is not carried into the document; parts omitted: {count}.",
+  "reasonRtfObjectOmitted": "one embedded object: Embedded OLE objects are never read or run; objects omitted: {count}.|other embedded object: Embedded OLE objects are never read or run; objects omitted: {count}.",
+  "reasonRtfFieldFlattened": "one field: Fields other than hyperlinks are never evaluated and keep their stored result text; fields flattened: {count}.|other field: Fields other than hyperlinks are never evaluated and keep their stored result text; fields flattened: {count}.",
+  "reasonRtfPictureOmitted": "one picture: Only PNG and JPEG pictures outside tables are carried; pictures omitted: {count}.|other picture: Only PNG and JPEG pictures outside tables are carried; pictures omitted: {count}.",
+  "reasonRtfFootnoteOmitted": "one footnote: Footnote and endnote content is not carried into the document; notes omitted: {count}.|other footnote: Footnote and endnote content is not carried into the document; notes omitted: {count}.",
+  "reasonRtfTextFormattingOmitted": "one text formatting: Fonts, colours and highlight are not carried; text spans affected: {count}.|other text formatting: Fonts, colours and highlight are not carried; text spans affected: {count}.",
+  "reasonRtfHiddenTextOmitted": "one hidden text: Hidden text is dropped; spans omitted: {count}.|other hidden text: Hidden text is dropped; spans omitted: {count}.",
+  "reasonRtfDeletedTextOmitted": "one tracked changes: Text deleted or moved away with tracked changes is omitted; spans omitted: {count}.|other tracked changes: Text deleted or moved away with tracked changes is omitted; spans omitted: {count}.",
+  "reasonRtfLinkUnsafeOmitted": "one unsafe hyperlink target: Only inert http, https, mailto and in-document links are kept and the link text remains; links dropped: {count}.|other unsafe hyperlink target: Only inert http, https, mailto and in-document links are kept and the link text remains; links dropped: {count}.",
+  "reasonRtfSymbolUnmapped": "one symbol: Symbol and Wingdings codes without a Unicode character are omitted; characters omitted: {count}.|other symbol: Symbol and Wingdings codes without a Unicode character are omitted; characters omitted: {count}.",
+  "reasonRtfAttachmentOmitted": "one bundle attachment: Only PNG and JPEG attachments inside an RTFD bundle outside tables are carried; attachments omitted: {count}.|other bundle attachment: Only PNG and JPEG attachments inside an RTFD bundle outside tables are carried; attachments omitted: {count}."
+}

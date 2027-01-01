@@ -1,0 +1,12 @@
+{
+  "reasonTitleMailAttachmentsListed": "Bijlagen vermeld, niet uitgepakt",
+  "reasonTitleMailCharsetAssumed": "Tekstcodering aangenomen",
+  "reasonTitleMailCharsetUnsupported": "Tekstcodering niet gelezen",
+  "reasonTitleMailEncodingUnknown": "Onbekende e-mailcodering ongewijzigd getoond",
+  "reasonTitleMailEndsEarly": "Bericht eindigt mogelijk te vroeg",
+  "reasonTitleMailHeaderMalformed": "Beschadigde kopregels overgeslagen",
+  "reasonTitleMailInlineImagesCounted": "Enkele inline-afbeeldingen weggelaten",
+  "reasonTitleMailInvalidBytesReplaced": "Onleesbare bytes vervangen",
+  "reasonTitleMailMessageUnreadable": "Onleesbare berichten gemarkeerd",
+  "reasonTitleMailSignatureNotVerified": "Handtekeningen niet gecontroleerd"
+}

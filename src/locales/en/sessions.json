@@ -1,0 +1,23 @@
+{
+  "conversions": "Conversions",
+  "statusWaiting": "Waiting",
+  "statusStoppedFailures": "Stopped, some files failed",
+  "statusPartly": "{done} of {total} converted",
+  "dayToday": "Today",
+  "dayYesterday": "Yesterday",
+  "whenToday": "Today {time}",
+  "whenYesterday": "Yesterday {time}",
+  "startPresets": "Presets",
+  "pastMissing": "The result is no longer in {folder}.",
+  "convertWaitFor": "Wait for {name} to finish",
+  "clearConversions": "Clear the conversions list",
+  "conversionsCleared": "Cleared the conversions list.",
+  "pastConversionsCleared": "Cleared past conversions. Conversions from this session stay in the list.",
+  "conversionsNotCleared": "Nothing was cleared: a newer version of Iqleb wrote this list.",
+  "pastSource": "Source",
+  "pastOutput": "Output",
+  "pastOutputsUnavailable": "Output paths are unavailable for this past conversion.",
+  "pastVerification": "Verification",
+  "pastDuration": "Duration",
+  "pastOptions": "Options"
+}

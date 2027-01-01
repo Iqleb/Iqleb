@@ -1,0 +1,23 @@
+BEGIN:VCARD
+VERSION:4.0
+FN:李小龍
+N:李;小龍;;;
+EMAIL;PREF=1:bruce@example.hk
+TEL;VALUE=TEXT;TYPE=cell:+852 5550 0107
+ORG:功夫有限公司
+NOTE:Thunderbird 風格的記事
+UID:7a1b4c1e-5f0a-4f55-8f31-0123456789ab
+END:VCARD
+BEGIN:VCARD
+VERSION:4.0
+FN:أحمد الحداد
+N:الحداد;أحمد;;;
+EMAIL;PREF=1:ahmad@example.org
+TEL;VALUE=TEXT;TYPE=cell:+962 79 555 0108
+END:VCARD
+BEGIN:VCARD
+VERSION:4.0
+FN:דוד כהן
+N:כהן;דוד;;;
+EMAIL:david@example.org
+END:VCARD

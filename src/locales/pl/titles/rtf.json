@@ -1,0 +1,13 @@
+{
+  "reasonTitleRtfHeadersFootersOmitted": "Pominięto nagłówki i stopki",
+  "reasonTitleRtfObjectOmitted": "Pominięto obiekty osadzone",
+  "reasonTitleRtfFieldFlattened": "Pola zachowane jako ich tekst",
+  "reasonTitleRtfPictureOmitted": "Pominięto obrazy",
+  "reasonTitleRtfFootnoteOmitted": "Pominięto przypisy",
+  "reasonTitleRtfTextFormattingOmitted": "Pominięto czcionki i kolory",
+  "reasonTitleRtfHiddenTextOmitted": "Pominięto tekst ukryty",
+  "reasonTitleRtfDeletedTextOmitted": "Pominięto tekst usunięty",
+  "reasonTitleRtfLinkUnsafeOmitted": "Niebezpieczne linki jako tekst",
+  "reasonTitleRtfSymbolUnmapped": "Pominięto symbole",
+  "reasonTitleRtfAttachmentOmitted": "Pominięto załączniki"
+}

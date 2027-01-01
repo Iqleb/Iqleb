@@ -1,0 +1,17 @@
+{
+  "reasonMarkupBlockFlattened": "{construct} : La structure n’est pas représentée ; son texte est conservé dans l’ordre du flux ; trouvés : {count}.",
+  "reasonMarkupCodeBlockNormalized": "bloc de code : Les blocs de code sont conservés sous forme d’un paragraphe de texte au style code, car le modèle canonique ne prend en charge que les extraits de code en ligne ; trouvés : {count}.",
+  "reasonMarkupConditionalDropped": "directive conditionnelle : Les directives conditionnelles ne sont pas évaluées et leurs lignes sont omises, tandis que le contenu qu’elles encadrent est conservé ; omises : {count}.",
+  "reasonMarkupDefinitionDropped": "attribut ou définition : Les entrées d’attributs et les définitions de substitution, de rôle ou de métadonnées ne sont pas évaluées ; omises : {count}.",
+  "reasonMarkupHeadingLevelClamped": "niveau de section : Les niveaux de section inférieurs au niveau six sont écrits au niveau six ; concernés : {count}.",
+  "reasonMarkupImageReferenced": "image : Les images référencées sont comptées et jamais téléchargées ; un espace réservé avec la description est conservé ; référencées : {count}.",
+  "reasonMarkupIncludeDropped": "directive d’inclusion : Les directives d’inclusion ne sont jamais suivies, donc aucun autre fichier n’a été lu ; omises : {count}.",
+  "reasonMarkupLinkUnsafe": "cible de lien non sûre : Seuls les liens http, https et mailto simples et inertes sont conservés ; le texte du lien reste local ; concernés : {count}.",
+  "reasonMarkupMacroDropped": "macro ou directive : Les macros et directives qui exécutent du code, lisent des fichiers ou intègrent des médias ne sont pas évaluées ; omises : {count}.",
+  "reasonMarkupRawDropped": "bloc de sortie brute : La sortie brute et de passage direct n’est jamais transmise ; omis : {count}.",
+  "reasonMarkupReferenceLiteral": "référence d’attribut : Les références d’attributs sont conservées telles qu’écrites et ne sont jamais évaluées ; trouvées : {count}.",
+  "reasonMarkupScriptFormattingPlain": "mise en forme en exposant et en indice : L’exposant et l’indice sont conservés comme texte brut, car le modèle canonique n’a pas de capacité équivalente ; trouvés : {count}.",
+  "reasonMarkupSourceKept": "{construct} : Le texte source est conservé tel qu’écrit car {construct} nécessite un moteur de rendu ; trouvés : {count}.",
+  "reasonMarkupTableSimplified": "tableau : Les fusions de cellules, l’alignement et le contenu imbriqué sont aplatis en cellules simples ; concernés : {count}.",
+  "reasonMarkupThematicBreakOmitted": "séparation thématique : Le modèle canonique n’a pas de séparation thématique ; trouvées : {count}."
+}

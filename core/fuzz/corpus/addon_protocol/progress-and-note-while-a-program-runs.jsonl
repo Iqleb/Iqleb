@@ -1,0 +1,5 @@
+p{"type": "hello", "protocol": 1, "id": "example-photo", "version": "1.0.0", "features": []}
+{"type": "run", "args": ["-i", "/proc/self/fd/3", "out.png"]}
+{"type": "progress", "fraction": 0}
+{"type": "note", "code": "other"}
+{"type": "done"}

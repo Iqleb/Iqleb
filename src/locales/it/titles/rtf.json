@@ -1,0 +1,13 @@
+{
+  "reasonTitleRtfHeadersFootersOmitted": "Intestazioni e piè di pagina esclusi",
+  "reasonTitleRtfObjectOmitted": "Oggetti incorporati esclusi",
+  "reasonTitleRtfFieldFlattened": "Campi lasciati come testo",
+  "reasonTitleRtfPictureOmitted": "Immagini escluse",
+  "reasonTitleRtfFootnoteOmitted": "Note a piè di pagina escluse",
+  "reasonTitleRtfTextFormattingOmitted": "Font e colori esclusi",
+  "reasonTitleRtfHiddenTextOmitted": "Testo nascosto escluso",
+  "reasonTitleRtfDeletedTextOmitted": "Testo eliminato escluso",
+  "reasonTitleRtfLinkUnsafeOmitted": "Link non sicuri lasciati come testo",
+  "reasonTitleRtfSymbolUnmapped": "Simboli esclusi",
+  "reasonTitleRtfAttachmentOmitted": "Allegati esclusi"
+}

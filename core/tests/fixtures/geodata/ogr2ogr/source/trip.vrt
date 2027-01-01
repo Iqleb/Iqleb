@@ -1,0 +1,5 @@
+<OGRVRTDataSource>
+  <OGRVRTLayer name="waypoints"><SrcDataSource relativeToVRT="1">waypoints.geojson</SrcDataSource></OGRVRTLayer>
+  <OGRVRTLayer name="routes"><SrcDataSource relativeToVRT="1">routes.geojson</SrcDataSource></OGRVRTLayer>
+  <OGRVRTLayer name="tracks"><SrcDataSource relativeToVRT="1">tracks.geojson</SrcDataSource></OGRVRTLayer>
+</OGRVRTDataSource>

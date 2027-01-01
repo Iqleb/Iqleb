@@ -1,0 +1,12 @@
+{
+  "reasonTitleMailAttachmentsListed": "附件已列出，未提取",
+  "reasonTitleMailCharsetAssumed": "文本编码为推定值",
+  "reasonTitleMailCharsetUnsupported": "未读取该文本编码",
+  "reasonTitleMailEncodingUnknown": "未知的邮件编码按原样显示",
+  "reasonTitleMailEndsEarly": "邮件可能提前结束",
+  "reasonTitleMailHeaderMalformed": "已跳过损坏的头部行",
+  "reasonTitleMailInlineImagesCounted": "已略去部分内联图片",
+  "reasonTitleMailInvalidBytesReplaced": "已替换无法读取的字节",
+  "reasonTitleMailMessageUnreadable": "已标记无法读取的邮件",
+  "reasonTitleMailSignatureNotVerified": "未检查签名"
+}

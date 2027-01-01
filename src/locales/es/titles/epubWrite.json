@@ -1,0 +1,13 @@
+{
+  "reasonTitleEpubWriteControlRemoved": "Caracteres de control eliminados",
+  "reasonTitleEpubWriteFixedPagesOmitted": "Diseño de página omitido",
+  "reasonTitleEpubWriteHeadersFootersOmitted": "Encabezados y pies de página omitidos",
+  "reasonTitleEpubWriteImageEmpty": "Imágenes vacías omitidas",
+  "reasonTitleEpubWriteImageMismatched": "Imágenes dañadas omitidas",
+  "reasonTitleEpubWriteImageOmitted": "Imágenes omitidas",
+  "reasonTitleEpubWriteImageTransformOmitted": "Volteos y giros de imágenes omitidos",
+  "reasonTitleEpubWriteInlineImageOmitted": "Imágenes insertadas en el texto escritas como texto",
+  "reasonTitleEpubWriteLinkInert": "Enlaces no seguros escritos como texto",
+  "reasonTitleEpubWriteTextStyleOmitted": "Fuentes, tamaños y colores omitidos",
+  "reasonTitleEpubWriteListMarkerChanged": "Los marcadores de la lista pasaron a números"
+}

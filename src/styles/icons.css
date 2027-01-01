@@ -1,0 +1,268 @@
+.icon,
+.error::before,
+.notice::before,
+.notice__details > summary::before,
+.panel > .muted:only-child::before {
+  background-color: currentColor;
+  mask-position: center;
+  mask-size: contain;
+  mask-repeat: no-repeat;
+}
+
+.icon {
+  display: inline-block;
+  inline-size: 1em;
+  block-size: 1em;
+  flex: none;
+}
+
+.icon--settings {
+  mask-image: url("../assets/icons/settings.svg");
+}
+
+.icon--file-upload {
+  mask-image: url("../assets/icons/file-upload.svg");
+}
+
+.icon--x {
+  mask-image: url("../assets/icons/x.svg");
+}
+
+.icon--integer {
+  mask-image: url("../assets/icons/number-123.svg");
+}
+
+.icon--float {
+  mask-image: url("../assets/icons/decimal.svg");
+}
+
+.icon--text {
+  mask-image: url("../assets/icons/abc.svg");
+}
+
+.icon--date {
+  mask-image: url("../assets/icons/calendar.svg");
+}
+
+.icon--timestamp {
+  mask-image: url("../assets/icons/calendar-time.svg");
+}
+
+.icon--boolean {
+  mask-image: url("../assets/icons/toggle-left.svg");
+}
+
+.icon--binary {
+  mask-image: url("../assets/icons/binary.svg");
+}
+
+.icon--nested {
+  mask-image: url("../assets/icons/braces.svg");
+}
+
+.icon--warning,
+.icon--alert-triangle,
+.notice[data-tone="warning"]::before {
+  mask-image: url("../assets/icons/alert-triangle.svg");
+}
+
+.error::before {
+  mask-image: url("../assets/icons/alert-circle.svg");
+}
+
+.icon--info,
+.icon--info-circle {
+  mask-image: url("../assets/icons/info-circle.svg");
+}
+
+.notice__details > summary::before {
+  mask-image: url("../assets/icons/chevron-right.svg");
+}
+
+:root[dir="rtl"] .icon--layout-sidebar,
+:root[dir="rtl"] .icon--help,
+:root[dir="rtl"] .icon--arrow-right,
+:root[dir="rtl"] .icon--arrow-left,
+:root[dir="rtl"] .icon--chevron-right,
+:root[dir="rtl"] .notice__details > summary::before {
+  scale: -1 1;
+}
+
+:root[dir="rtl"] .notice__details[open] > summary::before {
+  rotate: -90deg;
+}
+
+.panel > .muted:only-child::before {
+  mask-image: url("../assets/icons/loader-2.svg");
+}
+
+.icon--layout-sidebar {
+  mask-image: url("../assets/icons/layout-sidebar.svg");
+}
+
+.icon--plus {
+  mask-image: url("../assets/icons/plus.svg");
+}
+
+.icon--search {
+  mask-image: url("../assets/icons/search.svg");
+}
+
+.icon--help {
+  mask-image: url("../assets/icons/help.svg");
+}
+
+.icon--terminal-2 {
+  mask-image: url("../assets/icons/terminal-2.svg");
+}
+
+.icon--device-desktop {
+  mask-image: url("../assets/icons/device-desktop.svg");
+}
+
+.icon--file-import {
+  mask-image: url("../assets/icons/file-import.svg");
+}
+
+.icon--file-import-lg {
+  mask-image: url("../assets/icons/file-import-lg.svg");
+}
+
+.icon--folder {
+  mask-image: url("../assets/icons/folder.svg");
+}
+
+.icon--folder-open {
+  mask-image: url("../assets/icons/folder-open.svg");
+}
+
+.icon--history {
+  mask-image: url("../assets/icons/history.svg");
+}
+
+.icon--adjustments {
+  mask-image: url("../assets/icons/adjustments.svg");
+}
+
+.icon--adjustments-horizontal {
+  mask-image: url("../assets/icons/adjustments-horizontal.svg");
+}
+
+.icon--arrow-right {
+  mask-image: url("../assets/icons/arrow-right.svg");
+}
+
+.icon--arrow-left {
+  mask-image: url("../assets/icons/arrow-left.svg");
+}
+
+.icon--chevron-down {
+  mask-image: url("../assets/icons/chevron-down.svg");
+}
+
+.icon--chevron-right {
+  mask-image: url("../assets/icons/chevron-right.svg");
+}
+
+.icon--check {
+  mask-image: url("../assets/icons/check.svg");
+}
+
+.icon--dots {
+  mask-image: url("../assets/icons/dots.svg");
+}
+
+.icon--copy {
+  mask-image: url("../assets/icons/copy.svg");
+}
+
+.icon--refresh {
+  mask-image: url("../assets/icons/refresh.svg");
+}
+
+.icon--keyboard {
+  mask-image: url("../assets/icons/keyboard.svg");
+}
+
+.icon--typography {
+  mask-image: url("../assets/icons/typography.svg");
+}
+
+.icon--file {
+  mask-image: url("../assets/icons/file.svg");
+}
+
+.icon--file-off {
+  mask-image: url("../assets/icons/file-off.svg");
+}
+
+.icon--file-spreadsheet {
+  mask-image: url("../assets/icons/file-spreadsheet.svg");
+}
+
+.icon--file-text {
+  mask-image: url("../assets/icons/file-text.svg");
+}
+
+.icon--file-zip {
+  mask-image: url("../assets/icons/file-zip.svg");
+}
+
+.icon--presentation {
+  mask-image: url("../assets/icons/presentation.svg");
+}
+
+.icon--music {
+  mask-image: url("../assets/icons/music.svg");
+}
+
+.icon--movie {
+  mask-image: url("../assets/icons/movie.svg");
+}
+
+.icon--badge-cc {
+  mask-image: url("../assets/icons/badge-cc.svg");
+}
+
+.icon--box {
+  mask-image: url("../assets/icons/box.svg");
+}
+
+.icon--photo {
+  mask-image: url("../assets/icons/photo.svg");
+}
+
+.icon--circle-check {
+  mask-image: url("../assets/icons/circle-check.svg");
+}
+
+.icon--circle-x {
+  mask-image: url("../assets/icons/circle-x.svg");
+}
+
+.icon--window-minimize {
+  mask-image: url("../assets/icons/window-minimize.svg");
+}
+
+.icon--window-maximize {
+  mask-image: url("../assets/icons/window-maximize.svg");
+}
+
+.icon--window-restore {
+  mask-image: url("../assets/icons/window-restore.svg");
+}
+
+.icon--window-close {
+  mask-image: url("../assets/icons/window-close.svg");
+}
+
+@media (forced-colors: active) {
+  .icon,
+  .error::before,
+  .notice::before,
+  .notice__details > summary::before,
+  .panel > .muted:only-child::before {
+    forced-color-adjust: none;
+    background-color: CanvasText;
+  }
+}

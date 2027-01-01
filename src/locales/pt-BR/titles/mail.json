@@ -1,0 +1,12 @@
+{
+  "reasonTitleMailAttachmentsListed": "Anexos listados, não extraídos",
+  "reasonTitleMailCharsetAssumed": "Codificação de texto presumida",
+  "reasonTitleMailCharsetUnsupported": "Codificação de texto não lida",
+  "reasonTitleMailEncodingUnknown": "Codificação de e-mail desconhecida, mostrada como está",
+  "reasonTitleMailEndsEarly": "A mensagem pode estar incompleta",
+  "reasonTitleMailHeaderMalformed": "Cabeçalhos danificados ignorados",
+  "reasonTitleMailInlineImagesCounted": "Algumas imagens em linha omitidas",
+  "reasonTitleMailInvalidBytesReplaced": "Bytes ilegíveis substituídos",
+  "reasonTitleMailMessageUnreadable": "Mensagens ilegíveis marcadas",
+  "reasonTitleMailSignatureNotVerified": "Assinaturas não verificadas"
+}

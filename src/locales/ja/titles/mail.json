@@ -1,0 +1,12 @@
+{
+  "reasonTitleMailAttachmentsListed": "添付は一覧のみ、取り出しなし",
+  "reasonTitleMailCharsetAssumed": "文字コードを推定",
+  "reasonTitleMailCharsetUnsupported": "文字コードは読み込めません",
+  "reasonTitleMailEncodingUnknown": "不明なメールのエンコーディングをそのまま表示",
+  "reasonTitleMailEndsEarly": "メッセージが途中で終わっている可能性",
+  "reasonTitleMailHeaderMalformed": "破損したヘッダー行をスキップ",
+  "reasonTitleMailInlineImagesCounted": "一部のインライン画像を除外",
+  "reasonTitleMailInvalidBytesReplaced": "読めないバイトを置換",
+  "reasonTitleMailMessageUnreadable": "読めないメッセージに印",
+  "reasonTitleMailSignatureNotVerified": "署名は未検証"
+}

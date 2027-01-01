@@ -1,0 +1,22 @@
+pub(crate) mod support;
+
+mod au_container;
+mod au_g711;
+pub(crate) mod bounded_work;
+mod caf_codecs;
+mod caf_container;
+mod cancellation;
+mod declared_sizes;
+mod differential;
+mod fixtures;
+mod g711_tables;
+mod hostile;
+mod inputs;
+mod limits;
+mod magic_cookies;
+mod mp3_payload;
+mod packet_tables;
+mod packet_totals;
+mod pinned_seeds;
+mod truncation;
+mod unsupported;

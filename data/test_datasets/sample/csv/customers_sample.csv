@@ -1,0 +1,11 @@
+"customer_id","account_uuid","full_name","email","country","tier","age","balance","visits","active","signup_date","last_seen_at","notes"
+1,"75e211aa-f35e-44fa-9b65-c562bfe4c426","Ursula Gallagher","priya.weber654@example.com","NL","free",56,60.21,1,true,2022-02-28,2025-12-12 13:06:53.018435,"dune cobalt nimbus meadow krill"
+2,"79c1d754-4cfd-4ad6-b601-a45a5a79cb4f","Viktor Petrov","ursula.moreau105@example.org","FR","free",58,32.74,130,true,2024-02-23,2025-07-01 13:39:41.856595,"obsidian lichen quartz"
+3,"20785411-729c-4b55-aa19-d26f54e8b16f","Soren Jensen","ursula.zielinski359@test.invalid","JP","free",36,186.65,3,true,2025-07-24,2025-10-05 02:31:25.701112,"juniper willow lichen lagoon delta lichen indigo"
+4,"87619955-cfee-4158-8ed6-0d7b68ea6009","Carmen Zielinski","yusuf.gallagher364@example.org","GB","free",47,150.64,1,true,2026-03-08,,"harbor cinder isthmus"
+5,"d56d7232-25ff-407a-ac67-15161fe9cbf0","Hiroshi Delacroix","kaori.silva531@test.invalid","NL","pro",25,157.92,1,true,2023-11-28,,
+6,"3fede1d0-3c1f-45b1-8738-24433c7cc6b2","Amina Delacroix","wafa.gallagher251@example.org","DE","free",50,155.48,1,true,2024-12-28,,
+7,"383f9ab8-001d-4c00-8409-3f0f8f0b0938","Soren Silva","carmen.ivanov316@corp.example","DE","free",46,275.29,3,true,2023-08-27,2024-03-27 09:58:41.431413,"kestrel quartz lagoon"
+8,"49a5958d-777a-4b0e-b9f5-2277f53195af","Kaori Vargas","soren.gallagher577@test.invalid","DE","free",44,66.45,2,true,2022-06-05,2026-04-24 16:52:08.357073,"pumice amber willow cobalt cinder"
+9,"7fa73da8-1635-424a-a0d1-963f8a89c13b","Yusuf Silva","tariq.achterberg994@example.org","FR","pro",75,88.67,2,true,2024-07-11,2025-02-16 11:29:58.355351,"tundra quartz prairie zephyr lichen estuary"
+10,"a6173f84-f15a-4acd-9f15-b8faa03b2f25","Zara Weber","soren.haddad786@example.org","NL","pro",34,43.29,2,true,2024-11-18,,"estuary amber estuary pumice krill"

@@ -1,0 +1,8 @@
+{
+  "label": "English",
+  "dir": "ltr",
+  "numberTag": "en-US",
+  "dateTag": "en-GB",
+  "fullStop": ".",
+  "capitalNouns": false
+}

@@ -1,0 +1,5 @@
+# AUTO-GENERATED — do not edit by hand. Run `cargo xtask gen-agent-skills`.
+interface:
+  display_name: "Long Command Watch"
+  short_description: "Run long commands with stall and error reports"
+  default_prompt: "Use $long-command-watch to run a long command through the launcher that reports finish, stall and errors."

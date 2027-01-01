@@ -1,0 +1,14 @@
+{
+  "reasonHtmlWriteControlRemoved": "制御文字: 制御文字を除去しました: {count}。HTMLには含められません。",
+  "reasonHtmlWriteFixedPagesOmitted": "固定ページ: 固定ページの配置情報は、リフロー型のHTML出力の対象外です。",
+  "reasonHtmlWriteHeadersFootersOmitted": "ヘッダーとフッター: HTML出力にはヘッダーやフッターの内容は含まれません。",
+  "reasonHtmlWriteImageEmpty": "空の画像: バイトのない画像: {count}。空の画像パートは表示できません。除外箇所には注記が入ります。",
+  "reasonHtmlWriteImageMismatched": "破損した画像: 内容が宣言された形式と一致しない画像: {count}。HTML出力では除外します。除外箇所には注記が入ります。",
+  "reasonHtmlWriteImageOmitted": "画像: 除外した画像: {count}。HTML出力に埋め込むのは、1枚ごとと合計のサイズ上限内のPNG、JPEG、GIF、WebP、BMP画像だけです。除外箇所には注記が入ります。",
+  "reasonHtmlWriteImageTransformOmitted": "画像の変形: 反転や回転のある画像: {count}。HTML出力では反転も回転もせずに表示します。",
+  "reasonHtmlWriteInlineImageOmitted": "インライン画像: テキストとして書き込んだインライン画像: {count}。文書モデルにはインライン画像のピクセルデータがないため、説明をテキストとして保持します。",
+  "reasonHtmlWriteLinkInert": "リンク先: 通常のテキストとして書き込んだリンク: {count}。保持するのはhttp、https、mailtoリンクだけです。リンクの文字列は残ります。",
+  "reasonHtmlWriteMetadataOmitted": "メタデータ: 文書の件名はHTMLに相当するものがないため、書き込んでいません。",
+  "reasonHtmlWriteTextStyleOmitted": "文字スタイル: フォント、サイズ、色を指定したテキスト: {count}。HTML出力では読みやすい既定値を使います。太字、斜体、下線、コードは保持します。",
+  "reasonHtmlWriteListMarkerChanged": "リスト記号: 別の記号を持つリスト項目: {count}。HTMLのリストで使えるのは数字、英字、ローマ数字です。2.1などのほかの記号は、項目の番号として書き込みます。"
+}

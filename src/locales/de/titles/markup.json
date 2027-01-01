@@ -1,0 +1,17 @@
+{
+  "reasonTitleMarkupBlockFlattened": "Struktur wird zu Absätzen",
+  "reasonTitleMarkupCodeBlockNormalized": "Code wird zu einem Absatz",
+  "reasonTitleMarkupConditionalDropped": "Bedingte Zeilen weggelassen",
+  "reasonTitleMarkupDefinitionDropped": "Definitionen weggelassen",
+  "reasonTitleMarkupHeadingLevelClamped": "Tiefe Überschriften auf Ebene 6",
+  "reasonTitleMarkupImageReferenced": "Bilder weggelassen",
+  "reasonTitleMarkupIncludeDropped": "Eingebundene Dateien weggelassen",
+  "reasonTitleMarkupLinkUnsafe": "Unsichere Links bleiben Text",
+  "reasonTitleMarkupMacroDropped": "Makros weggelassen",
+  "reasonTitleMarkupRawDropped": "Rohausgabe weggelassen",
+  "reasonTitleMarkupReferenceLiteral": "Verweise wie geschrieben behalten",
+  "reasonTitleMarkupScriptFormattingPlain": "Hoch- und Tiefstellung werden Klartext",
+  "reasonTitleMarkupSourceKept": "Quelltext wie geschrieben behalten",
+  "reasonTitleMarkupTableSimplified": "Tabellen vereinfacht",
+  "reasonTitleMarkupThematicBreakOmitted": "Trennlinien weggelassen"
+}

@@ -1,0 +1,79 @@
+{
+  "duplicateColumn": "Die Spalte '{name}' kommt im {format}-Schema zweimal vor — Iqleb braucht eindeutige Spaltennamen. Benennen Sie eine in dem Programm um, das die Datei geschrieben hat.",
+  "englishWords": [],
+  "fixedCount": [
+    "failedSuffix",
+    "cancelledSuffix",
+    "skippedSuffix"
+  ],
+  "leftOutPhrases": [
+    "Medienbrücke",
+    "Add-ons und Updates",
+    "Automatisch aktualisieren",
+    "Konvertiert wirklich",
+    "Alle als ZIP speichern",
+    "Ihre Downloads",
+    "im Browser",
+    "in dieser Ansicht"
+  ],
+  "notConfirmed": "nicht nachweislich",
+  "raggedRow": {
+    "oneField": "hat 1 Feld statt",
+    "twoFields": "hat 2 Felder statt",
+    "shortFix": "ergänzen Sie also die fehlenden Werte",
+    "longFix": "entfernen Sie also die überzähligen Werte"
+  },
+  "readFromOriginal": "(Iqleb )?im Original gelesen|aus dem Original Gelesenen",
+  "recordLimit": "16,0 MiB",
+  "sameAsEnglish": [
+    "outlineCode",
+    "outlineCues",
+    "outlineFrames",
+    "outlinePixels",
+    "outlineStreams",
+    "viewTags"
+  ],
+  "savedNothing": {
+    "retired": "nichts (?:wurde )?geschrieben",
+    "stopped": "Angehalten.",
+    "sentence": "Es wurde keine neue Datei gespeichert; das Original ist unverändert."
+  },
+  "shownValues": "angezeigt",
+  "sideWords": "\\b(?:links|rechts|linke[nmrs]?|rechte[nmrs]?)\\b",
+  "tryAgainThenRestart": "[Vv]ersuchen Sie es erneut[^]*starten Sie Iqleb neu",
+  "wholeFile": "(?:in der (?:ganzen|gesamten) Datei|der (?:ganzen|gesamten) Datei|[Aa]lle[rn]? Zeilen)",
+  "says": {
+    "byDefault": "Standardmäßig ",
+    "checkFolder": "Prüfen Sie, ob der Ordner beschreibbar und der Datenträger nicht voll ist, und versuchen Sie es dann erneut.",
+    "chooseDocument": "Wählen Sie stattdessen Word oder ein anderes Dokumentformat.",
+    "choosePreset": "Wählen Sie eine andere Vorlage.",
+    "comicFiles": [
+      "1 zusätzliche Datei weggelassen",
+      "3 zusätzliche Dateien weggelassen"
+    ],
+    "converted": "41 von 42 konvertiert",
+    "deleteOrSaveNew": "Löschen Sie die Vorlage oder speichern Sie eine neue ",
+    "deleteThenSave": "Löschen Sie die Vorlage und speichern Sie sie dann erneut ",
+    "eachKind": "ein Ziel für jede Dateiart",
+    "encrypted": "Die Datei ist verschlüsselt",
+    "enterScale": "Geben Sie einen Faktor wie 2x",
+    "mapItems": [
+      "3 Kartenelemente weggelassen",
+      "Zeilen ohne Ort"
+    ],
+    "openFile": "Öffnen Sie die Datei oder den Ordner selbst in Ihrem Dateimanager.",
+    "openFolder": "Öffnen Sie den Ordner selbst in Ihrem Dateimanager.",
+    "otherWindow": "Versuchen Sie es in einem Moment erneut oder schließen Sie zuerst das andere Fenster.",
+    "pressAnother": "Drücken Sie ein anderes.",
+    "saveAgain": "Öffnen Sie es in dem Programm, das es erstellt hat, speichern Sie eine neue Kopie und konvertieren Sie diese.",
+    "saveAsUtf8": "Speichern Sie die Datei erneut als UTF-8 und öffnen Sie sie dann.",
+    "savePresetsAgain": "Speichern Sie sie erneut ",
+    "saveWithoutPassword": "Speichern Sie eine Kopie ohne Kennwort und öffnen Sie diese.",
+    "scansInWord": "Word behält gescannte Seiten als Bilder.",
+    "target": "\\bZiel\\b",
+    "tryFolderAgain": "Versuchen Sie es erneut;",
+    "updateIqleb": "Aktualisieren Sie Iqleb, ",
+    "warningColour": "[Bb]ernstein|[Gg]elb|[Oo]range",
+    "warningMark": "Warnzeichen"
+  }
+}

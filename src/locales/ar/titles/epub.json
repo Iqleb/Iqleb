@@ -1,0 +1,21 @@
+{
+  "reasonTitleEpubBlockQuoteFlattened": "تصير الاقتباسات فقرات",
+  "reasonTitleEpubEmbeddedObjectOmitted": "تُرك المحتوى المضمَّن",
+  "reasonTitleEpubFormOmitted": "تصير النماذج نصًا",
+  "reasonTitleEpubImageFormatOmitted": "تُركت الصور",
+  "reasonTitleEpubImageInCellOmitted": "تُركت الصور في الخلايا",
+  "reasonTitleEpubImageMissing": "صور مفقودة من الكتاب",
+  "reasonTitleEpubImageTooLargeOmitted": "تُركت الصور الكبيرة",
+  "reasonTitleEpubLinkUnsafeOmitted": "بقيت الروابط غير الآمنة نصًا",
+  "reasonTitleEpubMathOmitted": "تُركت الصيغ",
+  "reasonTitleEpubMediaOmitted": "تُرك الصوت والفيديو",
+  "reasonTitleEpubNestedTableFlattened": "تصير الجداول المتداخلة نصًا",
+  "reasonTitleEpubRemoteImageOmitted": "تُركت الصور البعيدة",
+  "reasonTitleEpubRemoteResourceIgnored": "تُركت الملفات البعيدة",
+  "reasonTitleEpubScriptOmitted": "تُركت البرامج النصية",
+  "reasonTitleEpubSpineItemSkipped": "تُخطّيت أجزاء غير نصية",
+  "reasonTitleEpubStyleOmitted": "تُركت أوراق الأنماط",
+  "reasonTitleEpubSvgOmitted": "تُركت الصور المتجهة",
+  "reasonTitleEpubTableSpanFlattened": "فُصلت الخلايا المدمجة",
+  "reasonTitleEpubTextFormattingPlain": "تُرك بعض تنسيق النص"
+}

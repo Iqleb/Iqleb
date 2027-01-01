@@ -1,0 +1,25 @@
+From sender1@example.com Mon Oct 26 10:01:00 2026
+From: sender1@example.com
+Subject: Framed 1
+Content-Length: 12
+
+Plain body.
+
+From sender2@example.com Mon Oct 26 10:02:00 2026
+From: sender2@example.com
+Subject: Framed 2
+Content-Length: 132
+
+A body that contains
+
+From the middle of a line is not a separator... 
+From someone Mon Oct 26 00:00:00 2026
+still the same message
+
+From sender3@example.com Mon Oct 26 10:03:00 2026
+From: sender3@example.com
+Subject: Framed 3
+Content-Length: 11
+
+Last body.
+

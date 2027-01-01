@@ -1,0 +1,13 @@
+{
+  "reasonTitleTextControlRemoved": "Steuerzeichen entfernt",
+  "reasonTitleTextControlRemovedAtLine": "Steuerzeichen entfernt",
+  "reasonTitleTextControlRemovedOnPage": "Steuerzeichen entfernt",
+  "reasonTitleTextControlRemovedOnPages": "Steuerzeichen entfernt",
+  "reasonTitleTextCarriageReturnReplaced": "Wagenrückläufe wurden Zeilenumbrüche",
+  "reasonTitleTextCarriageReturnReplacedAtLine": "Wagenrückläufe wurden Zeilenumbrüche",
+  "reasonTitleTextCarriageReturnReplacedOnPage": "Wagenrückläufe wurden Zeilenumbrüche",
+  "reasonTitleTextCarriageReturnReplacedOnPages": "Wagenrückläufe wurden Zeilenumbrüche",
+  "reasonTitleTextHeadersFootersOmitted": "Kopf- und Fußzeilen weggelassen",
+  "reasonTitleTextDocumentFormattingFlattened": "Formatierung wird zu reinem Text",
+  "reasonTitleContentLeftOut": "Nicht gelesener Inhalt ausgelassen"
+}

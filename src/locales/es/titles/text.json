@@ -1,0 +1,13 @@
+{
+  "reasonTitleTextControlRemoved": "Caracteres de control eliminados",
+  "reasonTitleTextControlRemovedAtLine": "Caracteres de control eliminados",
+  "reasonTitleTextControlRemovedOnPage": "Caracteres de control eliminados",
+  "reasonTitleTextControlRemovedOnPages": "Caracteres de control eliminados",
+  "reasonTitleTextCarriageReturnReplaced": "Retornos de carro convertidos en saltos de línea",
+  "reasonTitleTextCarriageReturnReplacedAtLine": "Retornos de carro convertidos en saltos de línea",
+  "reasonTitleTextCarriageReturnReplacedOnPage": "Retornos de carro convertidos en saltos de línea",
+  "reasonTitleTextCarriageReturnReplacedOnPages": "Retornos de carro convertidos en saltos de línea",
+  "reasonTitleTextHeadersFootersOmitted": "Encabezados y pies de página omitidos",
+  "reasonTitleTextDocumentFormattingFlattened": "El formato pasa a texto sin formato",
+  "reasonTitleContentLeftOut": "Contenido no leído omitido"
+}

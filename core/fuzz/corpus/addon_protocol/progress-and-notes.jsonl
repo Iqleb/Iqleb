@@ -1,0 +1,5 @@
+c{"type": "hello", "protocol": 1, "id": "example-photo", "version": "1.0.0", "features": []}
+{"type": "progress", "fraction": 0.5}
+{"type": "note", "code": "metadata-dropped", "text": "GPS"}
+{"type": "note", "code": "other"}
+{"type": "done"}

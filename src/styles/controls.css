@@ -1,0 +1,258 @@
+button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-2xs);
+  min-block-size: var(--control-h);
+  padding-block: 0;
+  padding-inline: var(--s-sm);
+  border-radius: var(--radius-control);
+  border: 1px solid var(--border-control);
+  background: transparent;
+  color: var(--text);
+  font: var(--type-body);
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color var(--dur-1) var(--ease-std),
+    border-color var(--dur-1) var(--ease-std),
+    color var(--dur-1) var(--ease-std);
+}
+
+button:hover:not(:disabled):not([aria-disabled="true"]) {
+  background: var(--fill-hover);
+}
+
+button:active:not(:disabled):not([aria-disabled="true"]) {
+  background: var(--fill-selected);
+}
+
+button:disabled,
+button[aria-disabled="true"] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+button.primary {
+  background: var(--action-bg);
+  border-color: var(--action-bg);
+  color: var(--action-text);
+  font-weight: 600;
+}
+
+button.primary:hover:not(:disabled):not([aria-disabled="true"]) {
+  background: var(--action-bg-hover);
+  border-color: var(--action-bg-hover);
+}
+
+button.primary:active:not(:disabled):not([aria-disabled="true"]) {
+  background: var(--action-bg-pressed);
+  border-color: var(--action-bg-pressed);
+}
+
+button.ghost {
+  border-color: transparent;
+  color: var(--text-secondary);
+}
+
+button.ghost:hover:not(:disabled):not([aria-disabled="true"]) {
+  color: var(--text);
+}
+
+button.small {
+  min-block-size: var(--control-h-sm);
+  padding-inline: var(--s-xs);
+  font: var(--type-meta);
+  font-weight: 500;
+}
+
+.iconbtn {
+  inline-size: var(--icon-button);
+  min-block-size: var(--icon-button);
+  block-size: var(--icon-button);
+  padding: 0;
+  border-color: transparent;
+  color: var(--text-secondary);
+}
+
+.iconbtn:hover:not(:disabled) {
+  color: var(--text);
+}
+
+.iconbtn[aria-expanded="true"] {
+  background: var(--fill-selected);
+  color: var(--text);
+}
+
+.iconbtn > .icon {
+  inline-size: var(--icon-glyph);
+  block-size: var(--icon-glyph);
+}
+
+.field {
+  display: grid;
+  gap: var(--s-3xs);
+  align-content: start;
+}
+
+.field > span {
+  font: var(--type-meta);
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+select,
+input[type="text"],
+input[type="number"] {
+  min-block-size: var(--control-h);
+  min-inline-size: 140px;
+  padding-block: 0;
+  padding-inline: var(--s-xs);
+  border-radius: var(--radius-control);
+  border: 1px solid var(--border-control);
+  background: var(--canvas);
+  color: var(--text);
+  font: var(--type-body);
+  transition: border-color var(--dur-1) var(--ease-std);
+}
+
+select {
+  text-overflow: ellipsis;
+}
+
+.frame[data-platform="linux"] select {
+  appearance: none;
+  overflow: hidden;
+  padding-inline-end: 22px;
+  background-image:
+    linear-gradient(to top right, transparent 41%, currentcolor 41% 59%, transparent 59%),
+    linear-gradient(to top left, transparent 41%, currentcolor 41% 59%, transparent 59%);
+  background-position:
+    right 12px center,
+    right 8px center;
+  background-size: 4px 4px;
+  background-repeat: no-repeat;
+}
+
+:root[dir="rtl"] .frame[data-platform="linux"] select {
+  background-position:
+    left 8px center,
+    left 12px center;
+}
+
+select:hover:not(:disabled),
+input[type="text"]:hover:not(:disabled),
+input[type="number"]:hover:not(:disabled) {
+  border-color: var(--text-secondary);
+}
+
+input::placeholder {
+  color: var(--text-tertiary);
+}
+
+input[type="checkbox"],
+input[type="range"] {
+  accent-color: var(--action-bg);
+}
+
+input[type="range"] {
+  inline-size: 100%;
+  margin: 0;
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2xs);
+  font: var(--type-body);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.check:has(input:disabled) {
+  color: var(--text-secondary);
+  cursor: not-allowed;
+}
+
+.check input[type="checkbox"] {
+  flex: none;
+  inline-size: 16px;
+  block-size: 16px;
+  margin: 0;
+}
+
+.seg {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 2px;
+}
+
+button.seg__item {
+  min-block-size: 0;
+  block-size: 28px;
+  padding-inline: 10px;
+  border: 0;
+  border-radius: var(--s-3xs);
+  background: none;
+  font: var(--type-body);
+  font-weight: 500;
+  color: var(--v8-mut);
+  transition: background-color var(--dur-fill) var(--ease), color var(--dur-fill) var(--ease);
+}
+
+button.seg__item:hover:not(:disabled):not([aria-disabled="true"]) {
+  background: var(--v8-hover);
+  color: var(--v8-tx);
+}
+
+button.seg__item[aria-checked="true"] {
+  box-shadow: inset 0 0 0 1px var(--v8-ctl);
+  color: var(--v8-tx);
+}
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 16px;
+  flex: none;
+  border-block-end: 1px solid var(--v8-line);
+}
+
+button.tabs__tab {
+  min-block-size: 0;
+  block-size: 30px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  font: var(--type-body);
+  font-weight: 500;
+  color: var(--v8-mut);
+  transition: color var(--dur-fill) var(--ease);
+}
+
+button.tabs__tab:hover:not(:disabled):not([aria-disabled="true"]) {
+  background: none;
+  color: var(--v8-tx);
+}
+
+button.tabs__tab[aria-selected="true"] {
+  box-shadow: inset 0 -2px 0 var(--v8-tx);
+  color: var(--v8-tx);
+}
+
+@media (forced-colors: active) {
+  button.seg__item {
+    border: 1px solid ButtonBorder;
+  }
+
+  button.seg__item[aria-checked="true"] {
+    padding-inline: 9px;
+    border: 2px solid Highlight;
+  }
+
+  button.tabs__tab[aria-selected="true"] {
+    border-block-end: 2px solid Highlight;
+  }
+}

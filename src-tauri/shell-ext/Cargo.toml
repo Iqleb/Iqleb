@@ -1,0 +1,42 @@
+# The Windows 11 context-menu handler: an in-process COM DLL implementing
+# IExplorerCommand, declared by the sparse MSIX package's manifest and loaded
+# by every explorer.exe. It must stay tiny: it depends on the dependency-free
+# iqleb-formats matrix and the windows crate — never on iqleb-core (Arrow +
+# Parquet don't belong inside the shell) or tauri. Each menu click just
+# spawns `iqleb-app.exe convert-silent …`, the same command the Win10
+# registry verbs run. Design: docs/platform/windows-context-menu.md.
+[package]
+name = "iqleb-shell-ext"
+description = "IExplorerCommand context-menu handler for Iqleb (Windows 11 sparse-package DLL)"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+
+[lib]
+name = "iqleb_shell_ext"
+# cdylib is the artifact Explorer loads; rlib lets xtask and src-tauri link
+# the identity constants (CLSID, package name) so they can't drift from the
+# DLL that serves them.
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+iqleb-formats = { workspace = true }
+
+[target.'cfg(windows)'.dependencies]
+# The #[implement] macro expands to paths in `windows_core`, so it must be a
+# direct dependency alongside `windows`.
+windows-core = "0.62"
+windows = { version = "0.62", features = [
+    "Win32_Foundation",
+    "Win32_Storage_FileSystem",
+    "Win32_System_Com",
+    "Win32_System_LibraryLoader",
+    "Win32_System_SystemServices",
+    "Win32_System_Threading",
+    "Win32_UI_Shell",
+    "Win32_UI_Shell_Common",
+    "Win32_UI_WindowsAndMessaging",
+] }

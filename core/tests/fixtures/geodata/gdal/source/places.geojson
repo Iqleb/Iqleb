@@ -1,0 +1,5 @@
+{"type":"FeatureCollection","features":[
+{"type":"Feature","properties":{"name":"القاهرة","pop":9540000},"geometry":{"type":"Point","coordinates":[31.2357,30.0444]}},
+{"type":"Feature","properties":{"name":"دمشق","pop":2079000},"geometry":{"type":"Point","coordinates":[36.2765,33.5138]}},
+{"type":"Feature","properties":{"name":"Muscat","pop":1421000},"geometry":{"type":"Point","coordinates":[58.4059,23.588]}}
+]}

@@ -1,0 +1,14 @@
+[source,mermaid]
+----
+graph
+----
+
+```sh
+ls
+```
+
+....
+lit
+....
+
+  literal

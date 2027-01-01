@@ -1,0 +1,22 @@
+{
+  "reasonTitleHtmlAttributeDropped": "Te grote attributen weggelaten",
+  "reasonTitleHtmlBlockQuoteFlattened": "Blokcitaten worden alinea's",
+  "reasonTitleHtmlCodeBlockNormalized": "Code wordt één alinea",
+  "reasonTitleHtmlDefinitionListFlattened": "Definitielijsten worden alinea's",
+  "reasonTitleHtmlEmbeddedContentRemoved": "Ingesloten inhoud weggelaten",
+  "reasonTitleHtmlEncodingAssumed": "Tekstcodering aangenomen",
+  "reasonTitleHtmlEquationLinear": "Vergelijkingen worden platte tekst",
+  "reasonTitleHtmlEventAttributeRemoved": "Event-handlers weggelaten",
+  "reasonTitleHtmlFormFlattened": "Formulieren worden tekst",
+  "reasonTitleHtmlFormattingPlain": "Deel van de tekstopmaak weggelaten",
+  "reasonTitleHtmlImageDropped": "Afbeeldingen weggelaten",
+  "reasonTitleHtmlInvalidBytesReplaced": "Onleesbare bytes vervangen",
+  "reasonTitleHtmlLinkNotInert": "Onveilige links als tekst behouden",
+  "reasonTitleHtmlListDepthClamped": "Diepe lijsten op niveau 9 geschreven",
+  "reasonTitleHtmlNestedTableFlattened": "Geneste tabellen worden tekst",
+  "reasonTitleHtmlScriptRemoved": "Scripts weggelaten",
+  "reasonTitleHtmlStyleRemoved": "Stijlbladen weggelaten",
+  "reasonTitleHtmlTableMergedCells": "Samengevoegde cellen gesplitst",
+  "reasonTitleHtmlTemplateRemoved": "Sjablonen weggelaten",
+  "reasonTitleHtmlThematicBreakOmitted": "Scheidingslijnen weggelaten"
+}

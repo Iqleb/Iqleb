@@ -1,0 +1,29 @@
+name: "Suggest a format or an idea"
+description: "A kind of file that Iqleb cannot convert yet, or something that would make it better. Any language: العربية, Español, Français, 中文."
+labels:
+  - "type:feature"
+  - "status:triage"
+body:
+  - type: "markdown"
+    attributes:
+      value: "**Write in any language.** Only the first question needs an answer. If you don't know the others, leave them empty. A few words are enough for the title.\n\nIqleb converts files on your own computer. It does not edit them and does not go online.\n\n**Everyone can read what you write here. Do not attach private files**, and leave out names and data that are not for everyone.\n\nIf you found a security problem, or a file makes Iqleb crash, freeze or use far too much memory, do not write it here: [report it privately](https://github.com/Iqleb/Iqleb/blob/main/SECURITY.md#reporting-a-vulnerability).\n\n**العربية:** اكتب بأي لغة. السؤال الأول وحده يحتاج إلى إجابة. إذا لم تعرف إجابة الأسئلة الأخرى فاتركها فارغة. تكفي كلمات قليلة للعنوان. يحوّل Iqleb الملفات على جهازك، ولا يعدّلها ولا يتصل بالإنترنت. يستطيع الجميع قراءة ما تكتبه هنا، فلا ترفق ملفات خاصة، ولا تكتب أسماء أو بيانات لا تخص الجميع. إذا وجدت مشكلة أمنية، أو جعل ملفٌ البرنامج يتوقف أو يتجمد أو يستهلك ذاكرة كبيرة جدًا، فلا تكتب ذلك هنا، بل [أبلغنا به بشكل خاص](https://github.com/Iqleb/Iqleb/blob/main/SECURITY.md#reporting-a-vulnerability).\n\n**Español:** Escribe en cualquier idioma. Solo la primera pregunta necesita respuesta; si no sabes las demás, déjalas vacías. Unas pocas palabras bastan para el título. Iqleb convierte archivos en tu propio ordenador; no los edita ni se conecta a internet. Todo el mundo puede leer lo que escribes aquí: no adjuntes archivos privados ni escribas nombres o datos que no sean para todos. Si has encontrado un problema de seguridad, o un archivo bloquea Iqleb, hace que se cierre o que use demasiada memoria, no lo escribas aquí: [avísanos en privado](https://github.com/Iqleb/Iqleb/blob/main/SECURITY.md#reporting-a-vulnerability).\n\n**Français :** Écrivez dans n'importe quelle langue. Seule la première question demande une réponse ; si vous ne savez pas répondre aux autres, laissez-les vides. Quelques mots suffisent pour le titre. Iqleb convertit les fichiers sur votre propre ordinateur ; il ne les modifie pas et ne se connecte pas à Internet. Tout le monde peut lire ce que vous écrivez ici : ne joignez pas de fichiers privés et n'écrivez pas de noms ou de données qui ne sont pas destinés à tous. Si vous avez trouvé un problème de sécurité, ou si un fichier bloque Iqleb, le fait planter ou lui fait utiliser beaucoup trop de mémoire, ne l'écrivez pas ici : [signalez-le en privé](https://github.com/Iqleb/Iqleb/blob/main/SECURITY.md#reporting-a-vulnerability)."
+  - type: "textarea"
+    id: "idea"
+    attributes:
+      label: "What would you like to do?"
+      description: "Tell us what you want to get done, in your own words."
+      placeholder: "My bank sends statements as .ofx files. I would like to open them in Excel."
+    validations:
+      required: true
+  - type: "input"
+    id: "formats"
+    attributes:
+      label: "Which kinds of files?"
+      description: "If you don't know, the end of the file name helps, such as .xlsx or .csv."
+      placeholder: "From OFX to Excel"
+  - type: "textarea"
+    id: "today"
+    attributes:
+      label: "How do you do this today?"
+      description: "Another program, by hand, or not at all."
+      placeholder: "I copy the numbers by hand."

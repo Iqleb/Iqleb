@@ -1,0 +1,5 @@
+{"type":"FeatureCollection","features":[
+{"type":"Feature","id":1,"geometry":{"type":"Point","coordinates":[31.2357116,30.0444196]},"properties":{"name":"القاهرة","population":9539000,"capital":true,"area_km2":3085.12}},
+{"type":"Feature","id":2,"geometry":{"type":"Polygon","coordinates":[[[35.9,31.9],[36.0,31.9],[36.0,32.0],[35.9,31.9]]]},"properties":{"name":"عمّان","population":4007526,"capital":true,"tags":["city","jordan"]}},
+{"type":"Feature","geometry":null,"properties":{"name":"بلا موقع","population":null}}
+]}

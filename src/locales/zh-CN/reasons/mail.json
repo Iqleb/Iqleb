@@ -1,0 +1,12 @@
+{
+  "reasonMailAttachmentsListed": "附件：附件按名称、类型和大小列出，从不提取：{count}。",
+  "reasonMailCharsetAssumed": "文本编码：某个头部或文本部分不是有效的 UTF-8，也不符合任何已声明的字符集；已按 {encoding} 读取。",
+  "reasonMailCharsetUnsupported": "文本编码：不读取 {encoding} 字符集；只保留其中的 ASCII 字符。",
+  "reasonMailEncodingUnknown": "传输编码：指定了未知传输编码的文本部分按原样显示：{count}。",
+  "reasonMailEndsEarly": "邮件结尾：缺少结束多部分邮件的行，因此邮件结尾也可能缺失：{count}。",
+  "reasonMailHeaderMalformed": "头部行：不是有效字段的头部行已跳过：{count}。",
+  "reasonMailInlineImagesCounted": "内联图像：内联图像仅计数；只嵌入 HTML 正文引用的小型 PNG 和 JPEG 图像：{count}。",
+  "reasonMailInvalidBytesReplaced": "无效字节：不是有效 {encoding} 的字节已替换为 U+FFFD：{count}。",
+  "reasonMailMessageUnreadable": "无法读取的邮件：无法读取的邮件在原位置做了标记：{count}。",
+  "reasonMailSignatureNotVerified": "签名：已签名内容照常显示，签名不做验证。"
+}

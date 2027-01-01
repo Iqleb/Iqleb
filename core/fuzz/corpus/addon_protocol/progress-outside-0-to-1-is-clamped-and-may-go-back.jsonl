@@ -1,0 +1,7 @@
+c{"type": "hello", "protocol": 1, "id": "example-photo", "version": "1.0.0", "features": []}
+{"type": "progress", "fraction": 7}
+{"type": "progress", "fraction": -3}
+{"type": "progress", "fraction": 0.2}
+{"type": "progress", "fraction": 0.1}
+{"type": "progress", "fraction": 1e+300}
+{"type": "done"}

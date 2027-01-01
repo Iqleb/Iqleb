@@ -1,0 +1,23 @@
+{
+  "conversions": "转换记录",
+  "statusWaiting": "等待中",
+  "statusStoppedFailures": "已停止，部分文件失败",
+  "statusPartly": "已转换 {done}/{total}",
+  "dayToday": "今天",
+  "dayYesterday": "昨天",
+  "whenToday": "今天 {time}",
+  "whenYesterday": "昨天 {time}",
+  "startPresets": "预设",
+  "pastMissing": "结果已不在 {folder} 中。",
+  "convertWaitFor": "请等待 {name} 完成",
+  "clearConversions": "清空转换记录列表",
+  "conversionsCleared": "已清空转换记录列表。",
+  "pastConversionsCleared": "已清除以往的转换。本次会话的转换仍保留在列表中。",
+  "conversionsNotCleared": "未清除任何内容：此列表由较新版本的 Iqleb 写入。",
+  "pastSource": "源文件",
+  "pastOutput": "输出",
+  "pastOutputsUnavailable": "此历史转换的输出路径不可用。",
+  "pastVerification": "验证",
+  "pastDuration": "用时",
+  "pastOptions": "选项"
+}

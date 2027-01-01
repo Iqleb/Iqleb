@@ -1,0 +1,2613 @@
+{
+ "started_unix": 1798731389,
+ "host": {
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+  "logical_cpus": 4,
+  "memory_bytes": 16868569088,
+  "kernel": "6.18.44-fc-v5796",
+  "system": "Linux-6.18.44-fc-v5796-x86_64-with-glibc2.39"
+ },
+ "commit": "8fafff82e195cfc2ca5645cf2450d2b4b57d86e8",
+ "iterations": 5,
+ "versions": {
+  "iqleb": "iqleb 0.1.0",
+  "duckdb": "v2.0.1 (Cyanoptera) 8d78114e90",
+  "polars": "2.2.0",
+  "pandas": "3.1.2",
+  "pyarrow": "27.0.0",
+  "calamine": "0.12.0",
+  "libreoffice": "LibreOffice 26.8.4.1 5c56e20be6e87f32decd2f2b2a1193561a2fb49b",
+  "ssconvert": "ssconvert version '1.12.56'",
+  "ogr2ogr": "GDAL 3.8.4, released 2024/02/08",
+  "miller": "mlr 6.25.0",
+  "msgpack": "1.2.4",
+  "pyreadstat": "1.3.9",
+  "filee": "filee 2.8.0",
+  "rustyfiles": "v1.3.5 (f64254b), built from source for Linux",
+  "imagemagick": "Version: ImageMagick 6.9.12-98 Q16 x86_64 18038 https://legacy.imagemagick.org",
+  "libvips": "vips-8.15.1",
+  "pillow": "13.0.0"
+ },
+ "cases": [
+  {
+   "id": "csv_to_xlsx",
+   "family": "tabular",
+   "title": "CSV to Excel (200,000 rows x 10 columns)",
+   "note": "",
+   "inputs": [
+    {
+     "name": "orders.csv",
+     "bytes": 18657686,
+     "sha256": "f557215d91dfd39691f60bd9a5d229bb3125e1932e82ed0fcdd1153a3309cb6f"
+    }
+   ],
+   "modes": {
+    "default": {
+     "iqleb": {
+      "status": "ok",
+      "detail": "200000 rows, id sum matches",
+      "command": "/home/user/Iqleb/target/release/iqleb convert $RUN/in/orders.csv -o $RUN/out/result.xlsx",
+      "output_bytes": 12292027,
+      "median_s": 1.494634,
+      "min_s": 1.403857,
+      "max_s": 1.767525,
+      "samples_s": [
+       1.494634,
+       1.767525,
+       1.649416,
+       1.403857,
+       1.477454
+      ],
+      "median_cpu_s": 1.585176,
+      "peak_rss_bytes": 36798464
+     },
+     "duckdb": {
+      "status": "ok",
+      "detail": "200000 rows, id sum matches",
+      "command": "/usr/local/bin/duckdb -no-agent -c SET autoinstall_known_extensions=false; LOAD excel; COPY (FROM read_csv('$RUN/in/orders.csv')) TO '$RUN/out/result.xlsx' (FORMAT xlsx, HEADER true);",
+      "output_bytes": 12316059,
+      "median_s": 2.047272,
+      "min_s": 1.938094,
+      "max_s": 2.697385,
+      "samples_s": [
+       1.970106,
+       2.398578,
+       2.697385,
+       2.047272,
+       1.938094
+      ],
+      "median_cpu_s": 2.096829,
+      "peak_rss_bytes": 70717440
+     },
+     "polars": {
+      "status": "ok",
+      "detail": "200000 rows, id sum matches",
+      "command": "/opt/bench-venv/bin/python3 -I -c import sys\nimport polars; polars.read_csv(sys.argv[1]).write_excel(sys.argv[2]) $RUN/in/orders.csv $RUN/out/result.xlsx",
+      "output_bytes": 12431188,
+      "median_s": 11.924967,
+      "min_s": 11.407352,
+      "max_s": 12.214776,
+      "samples_s": [
+       12.214776,
+       11.992579,
+       11.924967,
+       11.407352,
+       11.810225
+      ],
+      "median_cpu_s": 11.842384,
+      "peak_rss_bytes": 663752704
+     },
+     "pandas": {
+      "status": "ok",
+      "detail": "200000 rows, id sum matches",
+      "command": "/opt/bench-venv/bin/python3 -I -c import sys\nimport pandas; pandas.read_csv(sys.argv[1]).to_excel(sys.argv[2], index=False, engine='xlsxwriter') $RUN/in/orders.csv $RUN/out/result.xlsx",
+      "output_bytes": 12013871,
+      "median_s": 15.926916,
+      "min_s": 15.084685,
+      "max_s": 19.021854,
+      "samples_s": [
+       15.084685,
+       15.395529,
+       15.933685,
+       19.021854,
+       15.926916
+      ],
+      "median_cpu_s": 16.206303,
+      "peak_rss_bytes": 422240256
+     },
+     "gnumeric": {
+      "status": "ok",
+      "detail": "200000 rows, id sum matches",
+      "command": "/usr/bin/ssconvert $RUN/in/orders.csv $RUN/out/result.xlsx",
+      "output_bytes": 13202352,
+      "median_s": 26.096994,
+      "min_s": 22.763681,
+      "max_s": 26.893509,
+      "samples_s": [
+       26.096994,
+       26.34383,
+       26.893509,
+       24.020239,
+       22.763681
+      ],
+      "median_cpu_s": 26.022931,
+      "peak_rss_bytes": 385138688
+     },
+     "libreoffice": {
+      "status": "ok",
+      "detail": "200000 rows, id sum matches",
+      "command": "/opt/bench/lo/opt/libreoffice26.8/program/soffice -env:UserInstallation=file:///home/user/Iqleb/target/compare-bench/runs/csv_to_xlsx/default/lo-profile --headless --convert-to xlsx --outdir $RUN/out $RUN/in/orders.csv",
+      "output_bytes": 12387460,
+      "median_s": 8.136865,
+      "min_s": 6.759214,
+      "max_s": 9.033181,
+      "samples_s": [
+       8.136865,
+       8.433215,
+       9.033181,
+       6.759214,
+       6.882462
+      ],
+      "median_cpu_s": 9.744329,
+      "peak_rss_bytes": 704651264
+     },
+     "filee": {
+      "status": "ok",
+      "detail": "200000 rows, id sum matches",
+      "command": "/opt/bench/filee/filee convert $RUN/in/orders.csv --to xlsx -o $RUN/out --overwrite --quiet",
+      "output_bytes": 12895626,
+      "median_s": 5.452371,
+      "min_s": 4.635966,
+      "max_s": 6.071036,
+      "samples_s": [
+       5.452371,
+       5.473542,
+       6.071036,
+       4.635966,
+       5.154786
+      ],
+      "median_cpu_s": 6.10311,
+      "peak_rss_bytes": 1389649920
+     },
+     "rustyfiles": {
+      "status": "ok",
+      "detail": "200000 rows, id sum matches",
+      "command": "/opt/bench/rustyfiles/rustyfiles convert $RUN/in/orders.csv --to xlsx",
+      "output_bytes": 12571878,
+      "median_s": 2.623563,
+      "min_s": 2.147173,
+      "max_s": 2.75309,
+      "samples_s": [
+       2.623563,
+       2.71099,
+       2.75309,
+       2.147173,
+       2.466324
+      ],
+      "median_cpu_s": 2.612502,
+      "peak_rss_bytes": 445140992
+     }
+    },
+    "single": {
+     "iqleb": {
+      "status": "ok",
+      "detail": "200000 rows, id sum matches",
+      "command": "taskset -c 0 /home/user/Iqleb/target/release/iqleb convert $RUN/in/orders.csv -o $RUN/out/result.xlsx",
+      "output_bytes": 12292027,
+      "median_s": 1.650404,
+      "min_s": 1.550561,
+      "max_s": 1.81195,
+      "samples_s": [
+       1.652469,
+       1.650404,
+       1.550561,
+       1.81195,
+       1.643634
+      ],
+      "median_cpu_s": 1.638906,
+      "peak_rss_bytes": 23060480
+     },
+     "duckdb": {
+      "status": "ok",
+      "detail": "200000 rows, id sum matches",
+      "command": "taskset -c 0 /usr/local/bin/duckdb -no-agent -c SET autoinstall_known_extensions=false; LOAD excel; COPY (FROM read_csv('$RUN/in/orders.csv')) TO '$RUN/out/result.xlsx' (FORMAT xlsx, HEADER true);",
+      "output_bytes": 12316059,
+      "median_s": 2.051156,
+      "min_s": 1.966907,
+      "max_s": 2.974339,
+      "samples_s": [
+       2.007126,
+       2.974339,
+       1.966907,
+       2.378924,
+       2.051156
+      ],
+      "median_cpu_s": 2.042301,
+      "peak_rss_bytes": 70467584
+     },
+     "polars": {
+      "status": "ok",
+      "detail": "200000 rows, id sum matches",
+      "command": "taskset -c 0 /opt/bench-venv/bin/python3 -I -c import sys\nimport polars; polars.read_csv(sys.argv[1]).write_excel(sys.argv[2]) $RUN/in/orders.csv $RUN/out/result.xlsx",
+      "output_bytes": 12431188,
+      "median_s": 12.524746,
+      "min_s": 11.734588,
+      "max_s": 12.946819,
+      "samples_s": [
+       12.946819,
+       12.058555,
+       12.67764,
+       11.734588,
+       12.524746
+      ],
+      "median_cpu_s": 12.444153,
+      "peak_rss_bytes": 661843968
+     },
+     "pandas": {
+      "status": "ok",
+      "detail": "200000 rows, id sum matches",
+      "command": "taskset -c 0 /opt/bench-venv/bin/python3 -I -c import sys\nimport pandas; pandas.read_csv(sys.argv[1]).to_excel(sys.argv[2], index=False, engine='xlsxwriter') $RUN/in/orders.csv $RUN/out/result.xlsx",
+      "output_bytes": 12013871,
+      "median_s": 15.754235,
+      "min_s": 14.801332,
+      "max_s": 16.747348,
+      "samples_s": [
+       15.754235,
+       15.554756,
+       15.867349,
+       16.747348,
+       14.801332
+      ],
+      "median_cpu_s": 15.649329,
+      "peak_rss_bytes": 413233152
+     },
+     "gnumeric": {
+      "status": "ok",
+      "detail": "200000 rows, id sum matches",
+      "command": "taskset -c 0 /usr/bin/ssconvert $RUN/in/orders.csv $RUN/out/result.xlsx",
+      "output_bytes": 13202352,
+      "median_s": 26.589858,
+      "min_s": 23.756063,
+      "max_s": 31.764701,
+      "samples_s": [
+       25.306062,
+       31.764701,
+       23.756063,
+       26.589858,
+       27.721439
+      ],
+      "median_cpu_s": 26.482937,
+      "peak_rss_bytes": 385019904
+     },
+     "libreoffice": {
+      "status": "ok",
+      "detail": "200000 rows, id sum matches",
+      "command": "taskset -c 0 /opt/bench/lo/opt/libreoffice26.8/program/soffice -env:UserInstallation=file:///home/user/Iqleb/target/compare-bench/runs/csv_to_xlsx/single/lo-profile --headless --convert-to xlsx --outdir $RUN/out $RUN/in/orders.csv",
+      "output_bytes": 12387460,
+      "median_s": 9.87625,
+      "min_s": 8.631621,
+      "max_s": 11.247506,
+      "samples_s": [
+       10.224422,
+       8.631621,
+       9.057306,
+       11.247506,
+       9.87625
+      ],
+      "median_cpu_s": 9.833022,
+      "peak_rss_bytes": 704876544
+     },
+     "filee": {
+      "status": "ok",
+      "detail": "200000 rows, id sum matches",
+      "command": "taskset -c 0 /opt/bench/filee/filee convert $RUN/in/orders.csv --to xlsx -o $RUN/out --overwrite --quiet",
+      "output_bytes": 12895626,
+      "median_s": 8.08424,
+      "min_s": 7.080331,
+      "max_s": 9.0645,
+      "samples_s": [
+       8.150255,
+       7.080331,
+       8.08424,
+       9.0645,
+       7.949456
+      ],
+      "median_cpu_s": 8.014342,
+      "peak_rss_bytes": 1333424128
+     },
+     "rustyfiles": {
+      "status": "ok",
+      "detail": "200000 rows, id sum matches",
+      "command": "taskset -c 0 /opt/bench/rustyfiles/rustyfiles convert $RUN/in/orders.csv --to xlsx",
+      "output_bytes": 12571877,
+      "median_s": 2.443025,
+      "min_s": 2.174536,
+      "max_s": 3.336983,
+      "samples_s": [
+       2.471593,
+       2.443025,
+       2.397276,
+       3.336983,
+       2.174536
+      ],
+      "median_cpu_s": 2.436956,
+      "peak_rss_bytes": 445210624
+     }
+    }
+   }
+  },
+  {
+   "id": "parquet_to_xlsx",
+   "family": "tabular",
+   "title": "Parquet to Excel (200,000 rows x 10 columns)",
+   "note": "",
+   "inputs": [
+    {
+     "name": "orders.parquet",
+     "bytes": 6302864,
+     "sha256": "06a039fa7b618bf8cfc3562d1b0af97601671258f28b57bfbc74b602cd743c98"
+    }
+   ],
+   "modes": {
+    "default": {
+     "iqleb": {
+      "status": "ok",
+      "detail": "200000 rows, id sum matches",
+      "command": "/home/user/Iqleb/target/release/iqleb convert $RUN/in/orders.parquet -o $RUN/out/result.xlsx",
+      "output_bytes": 12292027,
+      "median_s": 1.372827,
+      "min_s": 1.3506,
+      "max_s": 1.556646,
+      "samples_s": [
+       1.372827,
+       1.3506,
+       1.355708,
+       1.490849,
+       1.556646
+      ],
+      "median_cpu_s": 1.387791,
+      "peak_rss_bytes": 31412224
+     },
+     "duckdb": {
+      "status": "ok",
+      "detail": "200000 rows, id sum matches",
+      "command": "/usr/local/bin/duckdb -no-agent -c SET autoinstall_known_extensions=false; LOAD excel; COPY (FROM read_parquet('$RUN/in/orders.parquet')) TO '$RUN/out/result.xlsx' (FORMAT xlsx, HEADER true);",
+      "output_bytes": 12316059,
+      "median_s": 1.837508,
+      "min_s": 1.776574,
+      "max_s": 2.038214,
+      "samples_s": [
+       1.796237,
+       1.776574,
+       2.038214,
+       1.837508,
+       1.950651
+      ],
+      "median_cpu_s": 1.872008,
+      "peak_rss_bytes": 61784064
+     },
+     "polars": {
+      "status": "ok",
+      "detail": "200000 rows, id sum matches",
+      "command": "/opt/bench-venv/bin/python3 -I -c import sys\nimport polars; polars.read_parquet(sys.argv[1]).write_excel(sys.argv[2]) $RUN/in/orders.parquet $RUN/out/result.xlsx",
+      "output_bytes": 12591297,
+      "median_s": 10.544305,
+      "min_s": 10.01557,
+      "max_s": 11.66516,
+      "samples_s": [
+       10.544305,
+       10.133992,
+       10.01557,
+       11.66516,
+       11.502471
+      ],
+      "median_cpu_s": 10.481128,
+      "peak_rss_bytes": 662065152
+     },
+     "pandas": {
+      "status": "ok",
+      "detail": "200000 rows, id sum matches",
+      "command": "/opt/bench-venv/bin/python3 -I -c import sys\nimport pandas; pandas.read_parquet(sys.argv[1]).to_excel(sys.argv[2], index=False, engine='xlsxwriter') $RUN/in/orders.parquet $RUN/out/result.xlsx",
+      "output_bytes": 12098979,
+      "median_s": 15.714604,
+      "min_s": 13.756894,
+      "max_s": 16.21627,
+      "samples_s": [
+       16.21627,
+       13.756894,
+       14.315696,
+       15.798611,
+       15.714604
+      ],
+      "median_cpu_s": 16.000279,
+      "peak_rss_bytes": 504246272
+     }
+    },
+    "single": {
+     "iqleb": {
+      "status": "ok",
+      "detail": "200000 rows, id sum matches",
+      "command": "taskset -c 0 /home/user/Iqleb/target/release/iqleb convert $RUN/in/orders.parquet -o $RUN/out/result.xlsx",
+      "output_bytes": 12292027,
+      "median_s": 1.516632,
+      "min_s": 1.398959,
+      "max_s": 1.716355,
+      "samples_s": [
+       1.524071,
+       1.398959,
+       1.516632,
+       1.716355,
+       1.500948
+      ],
+      "median_cpu_s": 1.508984,
+      "peak_rss_bytes": 29052928
+     },
+     "duckdb": {
+      "status": "ok",
+      "detail": "200000 rows, id sum matches",
+      "command": "taskset -c 0 /usr/local/bin/duckdb -no-agent -c SET autoinstall_known_extensions=false; LOAD excel; COPY (FROM read_parquet('$RUN/in/orders.parquet')) TO '$RUN/out/result.xlsx' (FORMAT xlsx, HEADER true);",
+      "output_bytes": 12316059,
+      "median_s": 1.96997,
+      "min_s": 1.867792,
+      "max_s": 2.287925,
+      "samples_s": [
+       1.87608,
+       1.867792,
+       2.10364,
+       2.287925,
+       1.96997
+      ],
+      "median_cpu_s": 1.963409,
+      "peak_rss_bytes": 61378560
+     },
+     "polars": {
+      "status": "ok",
+      "detail": "200000 rows, id sum matches",
+      "command": "taskset -c 0 /opt/bench-venv/bin/python3 -I -c import sys\nimport polars; polars.read_parquet(sys.argv[1]).write_excel(sys.argv[2]) $RUN/in/orders.parquet $RUN/out/result.xlsx",
+      "output_bytes": 12591296,
+      "median_s": 10.851992,
+      "min_s": 10.57685,
+      "max_s": 13.79665,
+      "samples_s": [
+       10.851992,
+       13.79665,
+       10.622558,
+       11.637006,
+       10.57685
+      ],
+      "median_cpu_s": 10.761914,
+      "peak_rss_bytes": 659779584
+     },
+     "pandas": {
+      "status": "ok",
+      "detail": "200000 rows, id sum matches",
+      "command": "taskset -c 0 /opt/bench-venv/bin/python3 -I -c import sys\nimport pandas; pandas.read_parquet(sys.argv[1]).to_excel(sys.argv[2], index=False, engine='xlsxwriter') $RUN/in/orders.parquet $RUN/out/result.xlsx",
+      "output_bytes": 12098979,
+      "median_s": 17.002002,
+      "min_s": 14.765819,
+      "max_s": 18.322667,
+      "samples_s": [
+       14.765819,
+       18.322667,
+       15.448865,
+       17.002002,
+       17.032679
+      ],
+      "median_cpu_s": 16.913746,
+      "peak_rss_bytes": 472793088
+     }
+    }
+   }
+  },
+  {
+   "id": "xlsx_to_csv_apps",
+   "family": "tabular",
+   "title": "Excel to CSV (200,000 rows x 10 columns)",
+   "note": "",
+   "inputs": [
+    {
+     "name": "orders.xlsx",
+     "bytes": 12013871,
+     "sha256": "f2036780674713a21a8408ae2a53088251e982ab7892539da715e6df8f357456"
+    }
+   ],
+   "modes": {
+    "default": {
+     "iqleb": {
+      "status": "ok",
+      "detail": "200000 rows, id sum matches",
+      "command": "/home/user/Iqleb/target/release/iqleb convert $RUN/in/orders.xlsx -o $RUN/out/result.csv",
+      "output_bytes": 18457685,
+      "median_s": 2.365604,
+      "min_s": 2.294235,
+      "max_s": 2.774022,
+      "samples_s": [
+       2.455218,
+       2.294235,
+       2.303229,
+       2.774022,
+       2.365604
+      ],
+      "median_cpu_s": 2.462217,
+      "peak_rss_bytes": 27152384
+     },
+     "duckdb": {
+      "status": "ok",
+      "detail": "200000 rows, id sum matches",
+      "command": "/usr/local/bin/duckdb -no-agent -c SET autoinstall_known_extensions=false; LOAD excel; COPY (FROM read_xlsx('$RUN/in/orders.xlsx')) TO '$RUN/out/result.csv' (FORMAT csv, HEADER);",
+      "output_bytes": 19657685,
+      "median_s": 1.002613,
+      "min_s": 0.961805,
+      "max_s": 1.03266,
+      "samples_s": [
+       1.010489,
+       0.966434,
+       0.961805,
+       1.002613,
+       1.03266
+      ],
+      "median_cpu_s": 1.05611,
+      "peak_rss_bytes": 67457024
+     },
+     "xlsx2csv": {
+      "status": "ok",
+      "detail": "200000 rows, id sum matches",
+      "command": "/opt/bench-venv/bin/xlsx2csv $RUN/in/orders.xlsx $RUN/out/result.csv",
+      "output_bytes": 18459248,
+      "median_s": 5.691937,
+      "min_s": 5.622358,
+      "max_s": 8.088234,
+      "samples_s": [
+       5.691937,
+       5.623502,
+       6.375679,
+       8.088234,
+       5.622358
+      ],
+      "median_cpu_s": 5.682727,
+      "peak_rss_bytes": 36388864
+     },
+     "gnumeric": {
+      "status": "ok",
+      "detail": "200000 rows, id sum matches",
+      "command": "/usr/bin/ssconvert $RUN/in/orders.xlsx $RUN/out/result.csv",
+      "output_bytes": 18853655,
+      "median_s": 4.579219,
+      "min_s": 4.116244,
+      "max_s": 6.747756,
+      "samples_s": [
+       6.747756,
+       4.579219,
+       4.483034,
+       6.541892,
+       4.116244
+      ],
+      "median_cpu_s": 4.571449,
+      "peak_rss_bytes": 327688192
+     },
+     "libreoffice": {
+      "status": "ok",
+      "detail": "200000 rows, id sum matches",
+      "command": "/opt/bench/lo/opt/libreoffice26.8/program/soffice -env:UserInstallation=file:///home/user/Iqleb/target/compare-bench/runs/xlsx_to_csv_apps/default/lo-profile --headless --convert-to csv --outdir $RUN/out $RUN/in/orders.xlsx",
+      "output_bytes": 18453655,
+      "median_s": 4.13336,
+      "min_s": 3.791016,
+      "max_s": 4.246253,
+      "samples_s": [
+       4.13336,
+       3.838781,
+       4.136846,
+       3.791016,
+       4.246253
+      ],
+      "median_cpu_s": 6.252622,
+      "peak_rss_bytes": 349286400
+     },
+     "filee": {
+      "status": "ok",
+      "detail": "200000 rows, id sum matches",
+      "command": "/opt/bench/filee/filee convert $RUN/in/orders.xlsx --to csv -o $RUN/out --overwrite --quiet",
+      "output_bytes": 18653659,
+      "median_s": 6.256707,
+      "min_s": 5.471462,
+      "max_s": 6.650594,
+      "samples_s": [
+       6.295761,
+       5.471462,
+       5.651641,
+       6.256707,
+       6.650594
+      ],
+      "median_cpu_s": 6.933857,
+      "peak_rss_bytes": 1418788864
+     },
+     "rustyfiles": {
+      "status": "ok",
+      "detail": "200000 rows, id sum matches",
+      "command": "/opt/bench/rustyfiles/rustyfiles convert $RUN/in/orders.xlsx --to csv",
+      "output_bytes": 19053659,
+      "median_s": 1.080582,
+      "min_s": 0.86359,
+      "max_s": 1.152555,
+      "samples_s": [
+       1.152555,
+       1.080582,
+       0.882831,
+       1.093201,
+       0.86359
+      ],
+      "median_cpu_s": 1.077425,
+      "peak_rss_bytes": 252112896
+     }
+    },
+    "single": {
+     "iqleb": {
+      "status": "ok",
+      "detail": "200000 rows, id sum matches",
+      "command": "taskset -c 0 /home/user/Iqleb/target/release/iqleb convert $RUN/in/orders.xlsx -o $RUN/out/result.csv",
+      "output_bytes": 18457685,
+      "median_s": 2.376471,
+      "min_s": 2.369039,
+      "max_s": 2.565619,
+      "samples_s": [
+       2.431376,
+       2.369039,
+       2.371143,
+       2.376471,
+       2.565619
+      ],
+      "median_cpu_s": 2.362257,
+      "peak_rss_bytes": 26537984
+     },
+     "duckdb": {
+      "status": "ok",
+      "detail": "200000 rows, id sum matches",
+      "command": "taskset -c 0 /usr/local/bin/duckdb -no-agent -c SET autoinstall_known_extensions=false; LOAD excel; COPY (FROM read_xlsx('$RUN/in/orders.xlsx')) TO '$RUN/out/result.csv' (FORMAT csv, HEADER);",
+      "output_bytes": 19657685,
+      "median_s": 1.007074,
+      "min_s": 0.976752,
+      "max_s": 1.040896,
+      "samples_s": [
+       0.976752,
+       1.008303,
+       0.987666,
+       1.007074,
+       1.040896
+      ],
+      "median_cpu_s": 1.004607,
+      "peak_rss_bytes": 66887680
+     },
+     "xlsx2csv": {
+      "status": "ok",
+      "detail": "200000 rows, id sum matches",
+      "command": "taskset -c 0 /opt/bench-venv/bin/xlsx2csv $RUN/in/orders.xlsx $RUN/out/result.csv",
+      "output_bytes": 18459248,
+      "median_s": 6.064837,
+      "min_s": 5.669808,
+      "max_s": 7.6062,
+      "samples_s": [
+       7.6062,
+       5.669808,
+       7.148983,
+       5.695217,
+       6.064837
+      ],
+      "median_cpu_s": 6.048333,
+      "peak_rss_bytes": 36388864
+     },
+     "gnumeric": {
+      "status": "ok",
+      "detail": "200000 rows, id sum matches",
+      "command": "taskset -c 0 /usr/bin/ssconvert $RUN/in/orders.xlsx $RUN/out/result.csv",
+      "output_bytes": 18853655,
+      "median_s": 4.394301,
+      "min_s": 4.00737,
+      "max_s": 4.605795,
+      "samples_s": [
+       4.591395,
+       4.32691,
+       4.394301,
+       4.00737,
+       4.605795
+      ],
+      "median_cpu_s": 4.381047,
+      "peak_rss_bytes": 327757824
+     },
+     "libreoffice": {
+      "status": "ok",
+      "detail": "200000 rows, id sum matches",
+      "command": "taskset -c 0 /opt/bench/lo/opt/libreoffice26.8/program/soffice -env:UserInstallation=file:///home/user/Iqleb/target/compare-bench/runs/xlsx_to_csv_apps/single/lo-profile --headless --convert-to csv --outdir $RUN/out $RUN/in/orders.xlsx",
+      "output_bytes": 18453655,
+      "median_s": 4.403754,
+      "min_s": 4.129819,
+      "max_s": 5.158903,
+      "samples_s": [
+       4.129819,
+       4.403754,
+       4.859982,
+       5.158903,
+       4.167983
+      ],
+      "median_cpu_s": 4.361251,
+      "peak_rss_bytes": 349429760
+     },
+     "filee": {
+      "status": "ok",
+      "detail": "200000 rows, id sum matches",
+      "command": "taskset -c 0 /opt/bench/filee/filee convert $RUN/in/orders.xlsx --to csv -o $RUN/out --overwrite --quiet",
+      "output_bytes": 18653659,
+      "median_s": 7.46434,
+      "min_s": 6.922923,
+      "max_s": 8.177055,
+      "samples_s": [
+       7.46434,
+       7.941789,
+       6.922923,
+       8.177055,
+       7.126588
+      ],
+      "median_cpu_s": 7.411661,
+      "peak_rss_bytes": 1421639680
+     },
+     "rustyfiles": {
+      "status": "ok",
+      "detail": "200000 rows, id sum matches",
+      "command": "taskset -c 0 /opt/bench/rustyfiles/rustyfiles convert $RUN/in/orders.xlsx --to csv",
+      "output_bytes": 19053659,
+      "median_s": 0.880708,
+      "min_s": 0.858382,
+      "max_s": 1.078809,
+      "samples_s": [
+       0.859241,
+       1.078809,
+       0.858382,
+       0.880708,
+       0.902391
+      ],
+      "median_cpu_s": 0.878184,
+      "peak_rss_bytes": 252018688
+     }
+    }
+   }
+  },
+  {
+   "id": "csv_to_json_apps",
+   "family": "tabular",
+   "title": "CSV to JSON (200,000 rows x 10 columns)",
+   "note": "",
+   "inputs": [
+    {
+     "name": "orders.csv",
+     "bytes": 18657686,
+     "sha256": "f557215d91dfd39691f60bd9a5d229bb3125e1932e82ed0fcdd1153a3309cb6f"
+    }
+   ],
+   "modes": {
+    "default": {
+     "iqleb": {
+      "status": "ok",
+      "detail": "200000 rows, id sum matches",
+      "command": "/home/user/Iqleb/target/release/iqleb convert $RUN/in/orders.csv -o $RUN/out/result.json",
+      "output_bytes": 39057620,
+      "median_s": 0.092159,
+      "min_s": 0.089682,
+      "max_s": 0.104023,
+      "samples_s": [
+       0.090471,
+       0.092159,
+       0.089682,
+       0.09388,
+       0.104023
+      ],
+      "median_cpu_s": 0.188918,
+      "peak_rss_bytes": 31055872
+     },
+     "duckdb": {
+      "status": "ok",
+      "detail": "200000 rows, id sum matches",
+      "command": "/usr/local/bin/duckdb -no-agent -c SET autoinstall_known_extensions=false; COPY (FROM read_csv('$RUN/in/orders.csv')) TO '$RUN/out/result.json' (FORMAT json, ARRAY true);",
+      "output_bytes": 38857620,
+      "median_s": 0.219449,
+      "min_s": 0.204787,
+      "max_s": 0.227973,
+      "samples_s": [
+       0.219449,
+       0.227973,
+       0.219542,
+       0.217024,
+       0.204787
+      ],
+      "median_cpu_s": 0.32821,
+      "peak_rss_bytes": 189272064
+     },
+     "polars": {
+      "status": "ok",
+      "detail": "200000 rows, id sum matches",
+      "command": "/opt/bench-venv/bin/python3 -I -c import sys\nimport polars; polars.read_csv(sys.argv[1]).write_json(sys.argv[2]) $RUN/in/orders.csv $RUN/out/result.json",
+      "output_bytes": 38457618,
+      "median_s": 0.239806,
+      "min_s": 0.227586,
+      "max_s": 0.245089,
+      "samples_s": [
+       0.239806,
+       0.2378,
+       0.245089,
+       0.227586,
+       0.242938
+      ],
+      "median_cpu_s": 0.275239,
+      "peak_rss_bytes": 126091264
+     },
+     "pandas": {
+      "status": "ok",
+      "detail": "200000 rows, id sum matches",
+      "command": "/opt/bench-venv/bin/python3 -I -c import sys\nimport pandas; pandas.read_csv(sys.argv[1]).to_json(sys.argv[2], orient='records') $RUN/in/orders.csv $RUN/out/result.json",
+      "output_bytes": 38457618,
+      "median_s": 0.615083,
+      "min_s": 0.57956,
+      "max_s": 0.642482,
+      "samples_s": [
+       0.597342,
+       0.615083,
+       0.642482,
+       0.57956,
+       0.636348
+      ],
+      "median_cpu_s": 1.001887,
+      "peak_rss_bytes": 262696960
+     },
+     "miller": {
+      "status": "ok",
+      "detail": "200000 rows, id sum matches",
+      "command": "/usr/local/bin/mlr --icsv --ojson cat $RUN/in/orders.csv",
+      "output_bytes": 47257620,
+      "median_s": 0.372043,
+      "min_s": 0.368419,
+      "max_s": 0.400511,
+      "samples_s": [
+       0.368419,
+       0.400511,
+       0.370922,
+       0.375677,
+       0.372043
+      ],
+      "median_cpu_s": 0.924904,
+      "peak_rss_bytes": 204845056
+     },
+     "filee": {
+      "status": "ok",
+      "detail": "200000 rows, id sum matches",
+      "command": "/opt/bench/filee/filee convert $RUN/in/orders.csv --to json -o $RUN/out --overwrite --quiet",
+      "output_bytes": 51657620,
+      "median_s": 2.318475,
+      "min_s": 1.918211,
+      "max_s": 2.544198,
+      "samples_s": [
+       2.544198,
+       2.318475,
+       2.35105,
+       2.100418,
+       1.918211
+      ],
+      "median_cpu_s": 2.608821,
+      "peak_rss_bytes": 1044963328
+     },
+     "rustyfiles": {
+      "status": "ok",
+      "detail": "200000 rows, id sum matches",
+      "command": "/opt/bench/rustyfiles/rustyfiles convert $RUN/in/orders.csv --to json",
+      "output_bytes": 51657620,
+      "median_s": 0.572095,
+      "min_s": 0.427517,
+      "max_s": 0.596534,
+      "samples_s": [
+       0.594673,
+       0.572095,
+       0.435947,
+       0.427517,
+       0.596534
+      ],
+      "median_cpu_s": 0.569721,
+      "peak_rss_bytes": 245633024
+     }
+    },
+    "single": {
+     "iqleb": {
+      "status": "ok",
+      "detail": "200000 rows, id sum matches",
+      "command": "taskset -c 0 /home/user/Iqleb/target/release/iqleb convert $RUN/in/orders.csv -o $RUN/out/result.json",
+      "output_bytes": 39057620,
+      "median_s": 0.150052,
+      "min_s": 0.143789,
+      "max_s": 0.158198,
+      "samples_s": [
+       0.143789,
+       0.150052,
+       0.152389,
+       0.158198,
+       0.149438
+      ],
+      "median_cpu_s": 0.134873,
+      "peak_rss_bytes": 22040576
+     },
+     "duckdb": {
+      "status": "ok",
+      "detail": "200000 rows, id sum matches",
+      "command": "taskset -c 0 /usr/local/bin/duckdb -no-agent -c SET autoinstall_known_extensions=false; COPY (FROM read_csv('$RUN/in/orders.csv')) TO '$RUN/out/result.json' (FORMAT json, ARRAY true);",
+      "output_bytes": 38857620,
+      "median_s": 0.298149,
+      "min_s": 0.278863,
+      "max_s": 0.384022,
+      "samples_s": [
+       0.278863,
+       0.384022,
+       0.29168,
+       0.307308,
+       0.298149
+      ],
+      "median_cpu_s": 0.285197,
+      "peak_rss_bytes": 192348160
+     },
+     "polars": {
+      "status": "ok",
+      "detail": "200000 rows, id sum matches",
+      "command": "taskset -c 0 /opt/bench-venv/bin/python3 -I -c import sys\nimport polars; polars.read_csv(sys.argv[1]).write_json(sys.argv[2]) $RUN/in/orders.csv $RUN/out/result.json",
+      "output_bytes": 38457618,
+      "median_s": 0.251035,
+      "min_s": 0.244547,
+      "max_s": 0.268506,
+      "samples_s": [
+       0.244547,
+       0.24728,
+       0.251035,
+       0.259071,
+       0.268506
+      ],
+      "median_cpu_s": 0.249041,
+      "peak_rss_bytes": 124203008
+     },
+     "pandas": {
+      "status": "ok",
+      "detail": "200000 rows, id sum matches",
+      "command": "taskset -c 0 /opt/bench-venv/bin/python3 -I -c import sys\nimport pandas; pandas.read_csv(sys.argv[1]).to_json(sys.argv[2], orient='records') $RUN/in/orders.csv $RUN/out/result.json",
+      "output_bytes": 38457618,
+      "median_s": 0.596587,
+      "min_s": 0.572337,
+      "max_s": 0.816663,
+      "samples_s": [
+       0.580171,
+       0.572337,
+       0.596587,
+       0.816663,
+       0.654304
+      ],
+      "median_cpu_s": 0.594481,
+      "peak_rss_bytes": 242077696
+     },
+     "miller": {
+      "status": "ok",
+      "detail": "200000 rows, id sum matches",
+      "command": "taskset -c 0 /usr/local/bin/mlr --icsv --ojson cat $RUN/in/orders.csv",
+      "output_bytes": 47257620,
+      "median_s": 0.619866,
+      "min_s": 0.569678,
+      "max_s": 0.846424,
+      "samples_s": [
+       0.569678,
+       0.578787,
+       0.619866,
+       0.846424,
+       0.696832
+      ],
+      "median_cpu_s": 0.613377,
+      "peak_rss_bytes": 190980096
+     },
+     "filee": {
+      "status": "ok",
+      "detail": "200000 rows, id sum matches",
+      "command": "taskset -c 0 /opt/bench/filee/filee convert $RUN/in/orders.csv --to json -o $RUN/out --overwrite --quiet",
+      "output_bytes": 51657620,
+      "median_s": 2.792312,
+      "min_s": 2.154469,
+      "max_s": 3.171536,
+      "samples_s": [
+       2.295267,
+       2.154469,
+       3.171536,
+       2.918902,
+       2.792312
+      ],
+      "median_cpu_s": 2.733922,
+      "peak_rss_bytes": 1117712384
+     },
+     "rustyfiles": {
+      "status": "ok",
+      "detail": "200000 rows, id sum matches",
+      "command": "taskset -c 0 /opt/bench/rustyfiles/rustyfiles convert $RUN/in/orders.csv --to json",
+      "output_bytes": 51657620,
+      "median_s": 0.420841,
+      "min_s": 0.416559,
+      "max_s": 0.461175,
+      "samples_s": [
+       0.416922,
+       0.428274,
+       0.416559,
+       0.461175,
+       0.420841
+      ],
+      "median_cpu_s": 0.419344,
+      "peak_rss_bytes": 245796864
+     }
+    }
+   }
+  },
+  {
+   "id": "ods_to_csv",
+   "family": "tabular",
+   "title": "OpenDocument sheet to CSV (200,000 rows x 10 columns)",
+   "note": "",
+   "inputs": [
+    {
+     "name": "orders.ods",
+     "bytes": 12695909,
+     "sha256": "b11f58117458021f6e08d4843e682d1cbce586b66a6284cc1a3d239c9063174d"
+    }
+   ],
+   "modes": {
+    "default": {
+     "iqleb": {
+      "status": "ok",
+      "detail": "200000 rows, id sum matches",
+      "command": "/home/user/Iqleb/target/release/iqleb convert $RUN/in/orders.ods -o $RUN/out/result.csv",
+      "output_bytes": 18457685,
+      "median_s": 14.887401,
+      "min_s": 12.127309,
+      "max_s": 15.41394,
+      "samples_s": [
+       12.127309,
+       14.887401,
+       15.41394,
+       12.686663,
+       15.120674
+      ],
+      "median_cpu_s": 14.954355,
+      "peak_rss_bytes": 265711616
+     },
+     "pandas": {
+      "status": "ok",
+      "detail": "200000 rows, id sum matches",
+      "command": "/opt/bench-venv/bin/python3 -I -c import sys\nimport pandas; pandas.read_excel(sys.argv[1], engine='calamine').to_csv(sys.argv[2], index=False) $RUN/in/orders.ods $RUN/out/result.csv",
+      "output_bytes": 18457685,
+      "median_s": 2.882147,
+      "min_s": 2.625085,
+      "max_s": 3.013223,
+      "samples_s": [
+       2.800638,
+       2.625085,
+       2.882147,
+       2.900018,
+       3.013223
+      ],
+      "median_cpu_s": 3.219261,
+      "peak_rss_bytes": 550105088
+     },
+     "gnumeric": {
+      "status": "ok",
+      "detail": "200000 rows, id sum matches",
+      "command": "/usr/bin/ssconvert $RUN/in/orders.ods $RUN/out/result.csv",
+      "output_bytes": 18853655,
+      "median_s": 13.876315,
+      "min_s": 11.226537,
+      "max_s": 14.621728,
+      "samples_s": [
+       14.621728,
+       12.573676,
+       14.58392,
+       11.226537,
+       13.876315
+      ],
+      "median_cpu_s": 13.785072,
+      "peak_rss_bytes": 321802240
+     },
+     "libreoffice": {
+      "status": "ok",
+      "detail": "200000 rows, id sum matches",
+      "command": "/opt/bench/lo/opt/libreoffice26.8/program/soffice -env:UserInstallation=file:///home/user/Iqleb/target/compare-bench/runs/ods_to_csv/default/lo-profile --headless --convert-to csv --outdir $RUN/out $RUN/in/orders.ods",
+      "output_bytes": 18453655,
+      "median_s": 5.093417,
+      "min_s": 4.419408,
+      "max_s": 5.18661,
+      "samples_s": [
+       5.093417,
+       4.813559,
+       5.17326,
+       4.419408,
+       5.18661
+      ],
+      "median_cpu_s": 8.592264,
+      "peak_rss_bytes": 269185024
+     },
+     "filee": {
+      "status": "failed",
+      "detail": "exit 1: ",
+      "command": "/opt/bench/filee/filee convert $RUN/in/orders.ods --to csv -o $RUN/out --overwrite --quiet"
+     },
+     "rustyfiles": {
+      "status": "ok",
+      "detail": "200000 rows, id sum matches",
+      "command": "/opt/bench/rustyfiles/rustyfiles convert $RUN/in/orders.ods --to csv",
+      "output_bytes": 18653659,
+      "median_s": 1.31296,
+      "min_s": 1.22101,
+      "max_s": 1.550248,
+      "samples_s": [
+       1.31296,
+       1.22101,
+       1.550248,
+       1.334539,
+       1.240365
+      ],
+      "median_cpu_s": 1.309861,
+      "peak_rss_bytes": 329867264
+     }
+    },
+    "single": {
+     "iqleb": {
+      "status": "ok",
+      "detail": "200000 rows, id sum matches",
+      "command": "taskset -c 0 /home/user/Iqleb/target/release/iqleb convert $RUN/in/orders.ods -o $RUN/out/result.csv",
+      "output_bytes": 18457685,
+      "median_s": 17.080518,
+      "min_s": 14.892073,
+      "max_s": 20.370804,
+      "samples_s": [
+       14.892073,
+       16.661694,
+       20.370804,
+       17.771863,
+       17.080518
+      ],
+      "median_cpu_s": 16.937572,
+      "peak_rss_bytes": 265809920
+     },
+     "pandas": {
+      "status": "ok",
+      "detail": "200000 rows, id sum matches",
+      "command": "taskset -c 0 /opt/bench-venv/bin/python3 -I -c import sys\nimport pandas; pandas.read_excel(sys.argv[1], engine='calamine').to_csv(sys.argv[2], index=False) $RUN/in/orders.ods $RUN/out/result.csv",
+      "output_bytes": 18457685,
+      "median_s": 4.286041,
+      "min_s": 3.506761,
+      "max_s": 5.062678,
+      "samples_s": [
+       3.506761,
+       3.902623,
+       5.062678,
+       4.286041,
+       4.545369
+      ],
+      "median_cpu_s": 4.278002,
+      "peak_rss_bytes": 550318080
+     },
+     "gnumeric": {
+      "status": "ok",
+      "detail": "200000 rows, id sum matches",
+      "command": "taskset -c 0 /usr/bin/ssconvert $RUN/in/orders.ods $RUN/out/result.csv",
+      "output_bytes": 18853655,
+      "median_s": 17.384864,
+      "min_s": 12.756391,
+      "max_s": 17.656197,
+      "samples_s": [
+       12.756391,
+       14.937151,
+       17.656197,
+       17.445397,
+       17.384864
+      ],
+      "median_cpu_s": 17.099859,
+      "peak_rss_bytes": 321990656
+     },
+     "libreoffice": {
+      "status": "ok",
+      "detail": "200000 rows, id sum matches",
+      "command": "taskset -c 0 /opt/bench/lo/opt/libreoffice26.8/program/soffice -env:UserInstallation=file:///home/user/Iqleb/target/compare-bench/runs/ods_to_csv/single/lo-profile --headless --convert-to csv --outdir $RUN/out $RUN/in/orders.ods",
+      "output_bytes": 18453655,
+      "median_s": 9.537576,
+      "min_s": 8.615093,
+      "max_s": 12.503699,
+      "samples_s": [
+       8.615093,
+       9.537576,
+       10.290469,
+       12.503699,
+       9.274698
+      ],
+      "median_cpu_s": 9.438269,
+      "peak_rss_bytes": 269418496
+     },
+     "filee": {
+      "status": "failed",
+      "detail": "exit 1: ",
+      "command": "taskset -c 0 /opt/bench/filee/filee convert $RUN/in/orders.ods --to csv -o $RUN/out --overwrite --quiet"
+     },
+     "rustyfiles": {
+      "status": "ok",
+      "detail": "200000 rows, id sum matches",
+      "command": "taskset -c 0 /opt/bench/rustyfiles/rustyfiles convert $RUN/in/orders.ods --to csv",
+      "output_bytes": 18653659,
+      "median_s": 1.603989,
+      "min_s": 1.518187,
+      "max_s": 1.86038,
+      "samples_s": [
+       1.518187,
+       1.600187,
+       1.603989,
+       1.86038,
+       1.660256
+      ],
+      "median_cpu_s": 1.590564,
+      "peak_rss_bytes": 329969664
+     }
+    }
+   }
+  },
+  {
+   "id": "avro_to_parquet",
+   "family": "tabular",
+   "title": "Avro to Parquet (200,000 rows x 10 columns)",
+   "note": "",
+   "inputs": [
+    {
+     "name": "orders.avro",
+     "bytes": 5776559,
+     "sha256": "ca075a976cd8f27d0bed0236ff06351e4afab12e8decd758ddbc7426176d7b0e"
+    }
+   ],
+   "modes": {
+    "default": {
+     "iqleb": {
+      "status": "ok",
+      "detail": "200000 rows, id sum matches",
+      "command": "/home/user/Iqleb/target/release/iqleb convert $RUN/in/orders.avro -o $RUN/out/result.parquet",
+      "output_bytes": 6296885,
+      "median_s": 0.491387,
+      "min_s": 0.412048,
+      "max_s": 0.496254,
+      "samples_s": [
+       0.496254,
+       0.491387,
+       0.458221,
+       0.412048,
+       0.494188
+      ],
+      "median_cpu_s": 0.535202,
+      "peak_rss_bytes": 64212992
+     },
+     "duckdb": {
+      "status": "ok",
+      "detail": "200000 rows, id sum matches",
+      "command": "/usr/local/bin/duckdb -no-agent -c SET autoinstall_known_extensions=false; LOAD avro; COPY (FROM read_avro('$RUN/in/orders.avro')) TO '$RUN/out/result.parquet' (FORMAT parquet, COMPRESSION snappy);",
+      "output_bytes": 5899090,
+      "median_s": 0.253087,
+      "min_s": 0.228764,
+      "max_s": 0.274452,
+      "samples_s": [
+       0.274452,
+       0.26388,
+       0.253087,
+       0.228764,
+       0.233158
+      ],
+      "median_cpu_s": 0.539963,
+      "peak_rss_bytes": 158461952
+     },
+     "polars": {
+      "status": "ok",
+      "detail": "200000 rows, id sum matches",
+      "command": "/opt/bench-venv/bin/python3 -I -c import sys\nimport polars; polars.read_avro(sys.argv[1]).write_parquet(sys.argv[2], compression='snappy') $RUN/in/orders.avro $RUN/out/result.parquet",
+      "output_bytes": 5974849,
+      "median_s": 0.395144,
+      "min_s": 0.355769,
+      "max_s": 0.443285,
+      "samples_s": [
+       0.443285,
+       0.384549,
+       0.395144,
+       0.355769,
+       0.418721
+      ],
+      "median_cpu_s": 0.453585,
+      "peak_rss_bytes": 152690688
+     }
+    },
+    "single": {
+     "iqleb": {
+      "status": "ok",
+      "detail": "200000 rows, id sum matches",
+      "command": "taskset -c 0 /home/user/Iqleb/target/release/iqleb convert $RUN/in/orders.avro -o $RUN/out/result.parquet",
+      "output_bytes": 6296885,
+      "median_s": 0.469556,
+      "min_s": 0.440179,
+      "max_s": 0.524402,
+      "samples_s": [
+       0.447633,
+       0.497094,
+       0.440179,
+       0.524402,
+       0.469556
+      ],
+      "median_cpu_s": 0.466934,
+      "peak_rss_bytes": 53739520
+     },
+     "duckdb": {
+      "status": "ok",
+      "detail": "200000 rows, id sum matches",
+      "command": "taskset -c 0 /usr/local/bin/duckdb -no-agent -c SET autoinstall_known_extensions=false; LOAD avro; COPY (FROM read_avro('$RUN/in/orders.avro')) TO '$RUN/out/result.parquet' (FORMAT parquet, COMPRESSION snappy);",
+      "output_bytes": 5899090,
+      "median_s": 0.433373,
+      "min_s": 0.373289,
+      "max_s": 0.565535,
+      "samples_s": [
+       0.39166,
+       0.373289,
+       0.522364,
+       0.565535,
+       0.433373
+      ],
+      "median_cpu_s": 0.426627,
+      "peak_rss_bytes": 161312768
+     },
+     "polars": {
+      "status": "ok",
+      "detail": "200000 rows, id sum matches",
+      "command": "taskset -c 0 /opt/bench-venv/bin/python3 -I -c import sys\nimport polars; polars.read_avro(sys.argv[1]).write_parquet(sys.argv[2], compression='snappy') $RUN/in/orders.avro $RUN/out/result.parquet",
+      "output_bytes": 5974849,
+      "median_s": 0.444262,
+      "min_s": 0.390508,
+      "max_s": 0.497792,
+      "samples_s": [
+       0.390508,
+       0.444262,
+       0.497792,
+       0.452375,
+       0.390904
+      ],
+      "median_cpu_s": 0.438094,
+      "peak_rss_bytes": 139100160
+     }
+    }
+   }
+  },
+  {
+   "id": "orc_to_parquet",
+   "family": "tabular",
+   "title": "ORC to Parquet (200,000 rows x 10 columns)",
+   "note": "",
+   "inputs": [
+    {
+     "name": "orders.orc",
+     "bytes": 13085351,
+     "sha256": "0ceec61186376498b61adc79e72be6ccc326fe4798c04c87a272362bf21ddfe8"
+    }
+   ],
+   "modes": {
+    "default": {
+     "iqleb": {
+      "status": "ok",
+      "detail": "200000 rows, id sum matches",
+      "command": "/home/user/Iqleb/target/release/iqleb convert $RUN/in/orders.orc -o $RUN/out/result.parquet",
+      "output_bytes": 6295588,
+      "median_s": 0.079781,
+      "min_s": 0.075711,
+      "max_s": 0.093947,
+      "samples_s": [
+       0.081802,
+       0.077327,
+       0.079781,
+       0.075711,
+       0.093947
+      ],
+      "median_cpu_s": 0.112495,
+      "peak_rss_bytes": 94838784
+     },
+     "pyarrow": {
+      "status": "ok",
+      "detail": "200000 rows, id sum matches",
+      "command": "/opt/bench-venv/bin/python3 -I -c import sys\nimport pyarrow.orc, pyarrow.parquet; pyarrow.parquet.write_table(pyarrow.orc.read_table(sys.argv[1]), sys.argv[2], compression='snappy') $RUN/in/orders.orc $RUN/out/result.parquet",
+      "output_bytes": 6300839,
+      "median_s": 0.280234,
+      "min_s": 0.249875,
+      "max_s": 0.325629,
+      "samples_s": [
+       0.325044,
+       0.26651,
+       0.325629,
+       0.249875,
+       0.280234
+      ],
+      "median_cpu_s": 0.628778,
+      "peak_rss_bytes": 163516416
+     }
+    },
+    "single": {
+     "iqleb": {
+      "status": "ok",
+      "detail": "200000 rows, id sum matches",
+      "command": "taskset -c 0 /home/user/Iqleb/target/release/iqleb convert $RUN/in/orders.orc -o $RUN/out/result.parquet",
+      "output_bytes": 6295588,
+      "median_s": 0.098539,
+      "min_s": 0.096865,
+      "max_s": 0.123856,
+      "samples_s": [
+       0.096865,
+       0.123856,
+       0.098539,
+       0.106881,
+       0.098435
+      ],
+      "median_cpu_s": 0.097825,
+      "peak_rss_bytes": 82182144
+     },
+     "pyarrow": {
+      "status": "ok",
+      "detail": "200000 rows, id sum matches",
+      "command": "taskset -c 0 /opt/bench-venv/bin/python3 -I -c import sys\nimport pyarrow.orc, pyarrow.parquet; pyarrow.parquet.write_table(pyarrow.orc.read_table(sys.argv[1]), sys.argv[2], compression='snappy') $RUN/in/orders.orc $RUN/out/result.parquet",
+      "output_bytes": 6300839,
+      "median_s": 0.259056,
+      "min_s": 0.239431,
+      "max_s": 0.306585,
+      "samples_s": [
+       0.306585,
+       0.239431,
+       0.247593,
+       0.260168,
+       0.259056
+      ],
+      "median_cpu_s": 0.257637,
+      "peak_rss_bytes": 162287616
+     }
+    }
+   }
+  },
+  {
+   "id": "msgpack_to_json",
+   "family": "tabular",
+   "title": "MessagePack to JSON (200,000 rows x 10 columns)",
+   "note": "",
+   "inputs": [
+    {
+     "name": "orders.msgpack",
+     "bytes": 30552860,
+     "sha256": "a0408452b5a88c84065ed09a9057597164103583cae3b49dac9fd4e5f70380af"
+    }
+   ],
+   "modes": {
+    "default": {
+     "iqleb": {
+      "status": "ok",
+      "detail": "200000 rows, id sum matches",
+      "command": "/home/user/Iqleb/target/release/iqleb convert $RUN/in/orders.msgpack -o $RUN/out/result.json",
+      "output_bytes": 39057620,
+      "median_s": 1.128283,
+      "min_s": 1.032574,
+      "max_s": 1.335595,
+      "samples_s": [
+       1.128283,
+       1.335595,
+       1.191372,
+       1.104868,
+       1.032574
+      ],
+      "median_cpu_s": 1.18447,
+      "peak_rss_bytes": 30035968
+     },
+     "msgpack": {
+      "status": "ok",
+      "detail": "200000 rows, id sum matches",
+      "command": "/opt/bench-venv/bin/python3 -I -c import sys\nimport json, msgpack; open(sys.argv[2],'w').write(json.dumps(msgpack.unpackb(open(sys.argv[1],'rb').read()))) $RUN/in/orders.msgpack $RUN/out/result.json",
+      "output_bytes": 42457617,
+      "median_s": 0.581283,
+      "min_s": 0.53503,
+      "max_s": 0.740131,
+      "samples_s": [
+       0.581283,
+       0.649605,
+       0.538059,
+       0.740131,
+       0.53503
+      ],
+      "median_cpu_s": 0.561745,
+      "peak_rss_bytes": 214749184
+     }
+    },
+    "single": {
+     "iqleb": {
+      "status": "ok",
+      "detail": "200000 rows, id sum matches",
+      "command": "taskset -c 0 /home/user/Iqleb/target/release/iqleb convert $RUN/in/orders.msgpack -o $RUN/out/result.json",
+      "output_bytes": 39057620,
+      "median_s": 1.192034,
+      "min_s": 1.13782,
+      "max_s": 1.509131,
+      "samples_s": [
+       1.509131,
+       1.182284,
+       1.192034,
+       1.13782,
+       1.421689
+      ],
+      "median_cpu_s": 1.171816,
+      "peak_rss_bytes": 29528064
+     },
+     "msgpack": {
+      "status": "ok",
+      "detail": "200000 rows, id sum matches",
+      "command": "taskset -c 0 /opt/bench-venv/bin/python3 -I -c import sys\nimport json, msgpack; open(sys.argv[2],'w').write(json.dumps(msgpack.unpackb(open(sys.argv[1],'rb').read()))) $RUN/in/orders.msgpack $RUN/out/result.json",
+      "output_bytes": 42457617,
+      "median_s": 0.579079,
+      "min_s": 0.494403,
+      "max_s": 0.910121,
+      "samples_s": [
+       0.579079,
+       0.567582,
+       0.910121,
+       0.494403,
+       0.714012
+      ],
+      "median_cpu_s": 0.570518,
+      "peak_rss_bytes": 214773760
+     }
+    }
+   }
+  },
+  {
+   "id": "geojson_to_csv",
+   "family": "tabular",
+   "title": "GeoJSON points to CSV (200,000 features)",
+   "note": "",
+   "inputs": [
+    {
+     "name": "orders.geojson",
+     "bytes": 60914301,
+     "sha256": "376f07e031e098e1f84cb87aec1b307fb86f1ffb320caa4b0837c8ec61dffff3"
+    }
+   ],
+   "modes": {
+    "default": {
+     "iqleb": {
+      "status": "ok",
+      "detail": "200000 rows, id sum matches",
+      "command": "/home/user/Iqleb/target/release/iqleb convert $RUN/in/orders.geojson -o $RUN/out/result.csv",
+      "output_bytes": 21514335,
+      "median_s": 1.450588,
+      "min_s": 1.260298,
+      "max_s": 1.68523,
+      "samples_s": [
+       1.670683,
+       1.450588,
+       1.260298,
+       1.385069,
+       1.68523
+      ],
+      "median_cpu_s": 1.580435,
+      "peak_rss_bytes": 701054976
+     },
+     "ogr2ogr": {
+      "status": "ok",
+      "detail": "200000 rows, id sum matches",
+      "command": "/usr/bin/ogr2ogr -f CSV $RUN/out/result.csv $RUN/in/orders.geojson -lco GEOMETRY=AS_WKT",
+      "output_bytes": 21209981,
+      "median_s": 3.97442,
+      "min_s": 3.607686,
+      "max_s": 4.488747,
+      "samples_s": [
+       3.607686,
+       3.759899,
+       3.982451,
+       3.97442,
+       4.488747
+      ],
+      "median_cpu_s": 3.952373,
+      "peak_rss_bytes": 59572224
+     },
+     "duckdb": {
+      "status": "ok",
+      "detail": "200000 rows, id sum matches",
+      "command": "/usr/local/bin/duckdb -no-agent -c SET autoinstall_known_extensions=false; LOAD spatial; COPY (SELECT * REPLACE (ST_AsText(geom) AS geom) FROM st_read('$RUN/in/orders.geojson')) TO '$RUN/out/result.csv' (FORMAT csv, HEADER);",
+      "output_bytes": 21514331,
+      "median_s": 3.962243,
+      "min_s": 3.407897,
+      "max_s": 4.135208,
+      "samples_s": [
+       3.620161,
+       3.407897,
+       4.116889,
+       4.135208,
+       3.962243
+      ],
+      "median_cpu_s": 4.308686,
+      "peak_rss_bytes": 89030656
+     },
+     "filee": {
+      "status": "ok",
+      "detail": "200000 rows, id sum matches",
+      "command": "/opt/bench/filee/filee convert $RUN/in/orders.geojson --to csv -o $RUN/out --overwrite --quiet",
+      "output_bytes": 20110319,
+      "median_s": 3.709307,
+      "min_s": 3.676481,
+      "max_s": 4.189498,
+      "samples_s": [
+       3.676481,
+       3.684376,
+       3.83012,
+       3.709307,
+       4.189498
+      ],
+      "median_cpu_s": 4.189878,
+      "peak_rss_bytes": 1050296320
+     }
+    },
+    "single": {
+     "iqleb": {
+      "status": "ok",
+      "detail": "200000 rows, id sum matches",
+      "command": "taskset -c 0 /home/user/Iqleb/target/release/iqleb convert $RUN/in/orders.geojson -o $RUN/out/result.csv",
+      "output_bytes": 21514335,
+      "median_s": 1.535236,
+      "min_s": 1.371824,
+      "max_s": 1.583452,
+      "samples_s": [
+       1.583452,
+       1.535236,
+       1.558389,
+       1.371824,
+       1.382917
+      ],
+      "median_cpu_s": 1.533791,
+      "peak_rss_bytes": 700653568
+     },
+     "ogr2ogr": {
+      "status": "ok",
+      "detail": "200000 rows, id sum matches",
+      "command": "taskset -c 0 /usr/bin/ogr2ogr -f CSV $RUN/out/result.csv $RUN/in/orders.geojson -lco GEOMETRY=AS_WKT",
+      "output_bytes": 21209981,
+      "median_s": 3.707502,
+      "min_s": 3.138213,
+      "max_s": 4.127411,
+      "samples_s": [
+       4.127411,
+       3.707502,
+       4.037972,
+       3.138213,
+       3.365808
+      ],
+      "median_cpu_s": 3.679522,
+      "peak_rss_bytes": 59629568
+     },
+     "duckdb": {
+      "status": "ok",
+      "detail": "200000 rows, id sum matches",
+      "command": "taskset -c 0 /usr/local/bin/duckdb -no-agent -c SET autoinstall_known_extensions=false; LOAD spatial; COPY (SELECT * REPLACE (ST_AsText(geom) AS geom) FROM st_read('$RUN/in/orders.geojson')) TO '$RUN/out/result.csv' (FORMAT csv, HEADER);",
+      "output_bytes": 21514331,
+      "median_s": 3.942928,
+      "min_s": 3.295449,
+      "max_s": 4.609524,
+      "samples_s": [
+       3.98223,
+       3.625966,
+       4.609524,
+       3.295449,
+       3.942928
+      ],
+      "median_cpu_s": 3.922487,
+      "peak_rss_bytes": 89624576
+     },
+     "filee": {
+      "status": "ok",
+      "detail": "200000 rows, id sum matches",
+      "command": "taskset -c 0 /opt/bench/filee/filee convert $RUN/in/orders.geojson --to csv -o $RUN/out --overwrite --quiet",
+      "output_bytes": 20110319,
+      "median_s": 6.104522,
+      "min_s": 5.689534,
+      "max_s": 6.434128,
+      "samples_s": [
+       5.723851,
+       6.104522,
+       6.294789,
+       6.434128,
+       5.689534
+      ],
+      "median_cpu_s": 6.021168,
+      "peak_rss_bytes": 1051201536
+     }
+    }
+   }
+  },
+  {
+   "id": "xml_to_csv",
+   "family": "tabular",
+   "title": "XML records to CSV (200,000 rows x 10 columns)",
+   "note": "",
+   "inputs": [
+    {
+     "name": "orders.xml",
+     "bytes": 52857675,
+     "sha256": "7c9bf9dcfc45c5d21205a81a663e0d21e55a68b8d6acbb1c5d86cb7299bdbabb"
+    }
+   ],
+   "modes": {
+    "default": {
+     "iqleb": {
+      "status": "ok",
+      "detail": "200000 rows, id sum matches",
+      "command": "/home/user/Iqleb/target/release/iqleb convert $RUN/in/orders.xml -o $RUN/out/result.csv",
+      "output_bytes": 18457685,
+      "median_s": 2.744072,
+      "min_s": 2.612326,
+      "max_s": 3.032955,
+      "samples_s": [
+       2.942338,
+       3.032955,
+       2.703256,
+       2.612326,
+       2.744072
+      ],
+      "median_cpu_s": 2.851025,
+      "peak_rss_bytes": 20676608
+     },
+     "pandas": {
+      "status": "ok",
+      "detail": "200000 rows, id sum matches",
+      "command": "/opt/bench-venv/bin/python3 -I -c import sys\nimport pandas; pandas.read_xml(sys.argv[1]).to_csv(sys.argv[2], index=False) $RUN/in/orders.xml $RUN/out/result.csv",
+      "output_bytes": 18457685,
+      "median_s": 8.079751,
+      "min_s": 7.26333,
+      "max_s": 8.899633,
+      "samples_s": [
+       8.899633,
+       7.802937,
+       7.26333,
+       8.889495,
+       8.079751
+      ],
+      "median_cpu_s": 8.385425,
+      "peak_rss_bytes": 1051144192
+     },
+     "filee": {
+      "status": "ok",
+      "detail": "200000 rows, id sum matches",
+      "command": "/opt/bench/filee/filee convert $RUN/in/orders.xml --to csv -o $RUN/out --overwrite --quiet",
+      "output_bytes": 18657689,
+      "median_s": 5.264476,
+      "min_s": 5.170356,
+      "max_s": 6.384786,
+      "samples_s": [
+       5.185909,
+       5.264476,
+       6.384786,
+       5.575353,
+       5.170356
+      ],
+      "median_cpu_s": 5.629187,
+      "peak_rss_bytes": 936124416
+     }
+    },
+    "single": {
+     "iqleb": {
+      "status": "ok",
+      "detail": "200000 rows, id sum matches",
+      "command": "taskset -c 0 /home/user/Iqleb/target/release/iqleb convert $RUN/in/orders.xml -o $RUN/out/result.csv",
+      "output_bytes": 18457685,
+      "median_s": 2.652549,
+      "min_s": 2.258616,
+      "max_s": 3.23047,
+      "samples_s": [
+       3.23047,
+       2.653185,
+       2.289096,
+       2.258616,
+       2.652549
+      ],
+      "median_cpu_s": 2.630086,
+      "peak_rss_bytes": 19030016
+     },
+     "pandas": {
+      "status": "ok",
+      "detail": "200000 rows, id sum matches",
+      "command": "taskset -c 0 /opt/bench-venv/bin/python3 -I -c import sys\nimport pandas; pandas.read_xml(sys.argv[1]).to_csv(sys.argv[2], index=False) $RUN/in/orders.xml $RUN/out/result.csv",
+      "output_bytes": 18457685,
+      "median_s": 7.785973,
+      "min_s": 6.723609,
+      "max_s": 8.215085,
+      "samples_s": [
+       8.215085,
+       7.785973,
+       7.164206,
+       6.723609,
+       8.061074
+      ],
+      "median_cpu_s": 7.757419,
+      "peak_rss_bytes": 1051275264
+     },
+     "filee": {
+      "status": "ok",
+      "detail": "200000 rows, id sum matches",
+      "command": "taskset -c 0 /opt/bench/filee/filee convert $RUN/in/orders.xml --to csv -o $RUN/out --overwrite --quiet",
+      "output_bytes": 18657689,
+      "median_s": 5.129385,
+      "min_s": 5.066837,
+      "max_s": 5.585846,
+      "samples_s": [
+       5.52946,
+       5.066837,
+       5.127793,
+       5.585846,
+       5.129385
+      ],
+      "median_cpu_s": 5.078723,
+      "peak_rss_bytes": 887758848
+     }
+    }
+   }
+  },
+  {
+   "id": "dbf_to_csv",
+   "family": "tabular",
+   "title": "dBase (DBF) to CSV (200,000 rows x 10 columns)",
+   "note": "",
+   "inputs": [
+    {
+     "name": "orders.dbf",
+     "bytes": 16400354,
+     "sha256": "2930e6f1b59bbd4882812c3af28764fc3ccb7de00844a2cd2a5011aaf0f96f44"
+    }
+   ],
+   "modes": {
+    "default": {
+     "iqleb": {
+      "status": "ok",
+      "detail": "200000 rows, id sum matches",
+      "command": "/home/user/Iqleb/target/release/iqleb convert $RUN/in/orders.dbf -o $RUN/out/result.csv",
+      "output_bytes": 17777557,
+      "median_s": 0.118179,
+      "min_s": 0.097002,
+      "max_s": 0.138554,
+      "samples_s": [
+       0.138554,
+       0.111269,
+       0.118179,
+       0.097002,
+       0.121477
+      ],
+      "median_cpu_s": 0.212229,
+      "peak_rss_bytes": 20832256
+     },
+     "ogr2ogr": {
+      "status": "ok",
+      "detail": "200000 rows, id sum matches",
+      "command": "/usr/bin/ogr2ogr -f CSV $RUN/out/result.csv $RUN/in/orders.dbf",
+      "output_bytes": 17777557,
+      "median_s": 0.864727,
+      "min_s": 0.804538,
+      "max_s": 1.273797,
+      "samples_s": [
+       1.273797,
+       0.864727,
+       0.804538,
+       0.822542,
+       0.957358
+      ],
+      "median_cpu_s": 0.86204,
+      "peak_rss_bytes": 43913216
+     },
+     "csvkit": {
+      "status": "ok",
+      "detail": "200000 rows, id sum matches",
+      "command": "/opt/bench-venv/bin/in2csv $RUN/in/orders.dbf",
+      "output_bytes": 18457685,
+      "median_s": 4.678767,
+      "min_s": 4.376087,
+      "max_s": 5.71999,
+      "samples_s": [
+       5.71999,
+       4.62175,
+       4.376087,
+       4.678767,
+       4.855059
+      ],
+      "median_cpu_s": 5.015099,
+      "peak_rss_bytes": 303013888
+     }
+    },
+    "single": {
+     "iqleb": {
+      "status": "ok",
+      "detail": "200000 rows, id sum matches",
+      "command": "taskset -c 0 /home/user/Iqleb/target/release/iqleb convert $RUN/in/orders.dbf -o $RUN/out/result.csv",
+      "output_bytes": 17777557,
+      "median_s": 0.177608,
+      "min_s": 0.149228,
+      "max_s": 0.257259,
+      "samples_s": [
+       0.17227,
+       0.197727,
+       0.177608,
+       0.257259,
+       0.149228
+      ],
+      "median_cpu_s": 0.171155,
+      "peak_rss_bytes": 18444288
+     },
+     "ogr2ogr": {
+      "status": "ok",
+      "detail": "200000 rows, id sum matches",
+      "command": "taskset -c 0 /usr/bin/ogr2ogr -f CSV $RUN/out/result.csv $RUN/in/orders.dbf",
+      "output_bytes": 17777557,
+      "median_s": 1.203637,
+      "min_s": 0.831623,
+      "max_s": 1.223486,
+      "samples_s": [
+       1.203637,
+       1.202808,
+       1.223486,
+       1.214305,
+       0.831623
+      ],
+      "median_cpu_s": 1.202402,
+      "peak_rss_bytes": 43700224
+     },
+     "csvkit": {
+      "status": "ok",
+      "detail": "200000 rows, id sum matches",
+      "command": "taskset -c 0 /opt/bench-venv/bin/in2csv $RUN/in/orders.dbf",
+      "output_bytes": 18457685,
+      "median_s": 5.935063,
+      "min_s": 4.309894,
+      "max_s": 8.80777,
+      "samples_s": [
+       8.80777,
+       6.3086,
+       5.935063,
+       5.302061,
+       4.309894
+      ],
+      "median_cpu_s": 5.889232,
+      "peak_rss_bytes": 303009792
+     }
+    }
+   }
+  },
+  {
+   "id": "stata_to_csv",
+   "family": "tabular",
+   "title": "Stata to CSV (200,000 rows x 10 columns)",
+   "note": "",
+   "inputs": [
+    {
+     "name": "orders.dta",
+     "bytes": 16606955,
+     "sha256": "3f1f8238f713f22559c009962b18a3836d9515b7890b81686c49ad21154580cf"
+    }
+   ],
+   "modes": {
+    "default": {
+     "iqleb": {
+      "status": "ok",
+      "detail": "200000 rows, id sum matches",
+      "command": "/home/user/Iqleb/target/release/iqleb convert $RUN/in/orders.dta -o $RUN/out/result.csv",
+      "output_bytes": 17757366,
+      "median_s": 0.090169,
+      "min_s": 0.08051,
+      "max_s": 0.096767,
+      "samples_s": [
+       0.08051,
+       0.093381,
+       0.090169,
+       0.096767,
+       0.089697
+      ],
+      "median_cpu_s": 0.190777,
+      "peak_rss_bytes": 22261760
+     },
+     "pandas": {
+      "status": "ok",
+      "detail": "200000 rows, id sum matches",
+      "command": "/opt/bench-venv/bin/python3 -I -c import sys\nimport pandas; pandas.read_stata(sys.argv[1]).to_csv(sys.argv[2], index=False) $RUN/in/orders.dta $RUN/out/result.csv",
+      "output_bytes": 17757366,
+      "median_s": 1.098952,
+      "min_s": 0.915193,
+      "max_s": 1.242761,
+      "samples_s": [
+       0.915193,
+       1.098952,
+       1.009926,
+       1.184891,
+       1.242761
+      ],
+      "median_cpu_s": 1.443407,
+      "peak_rss_bytes": 247975936
+     },
+     "pyreadstat": {
+      "status": "ok",
+      "detail": "200000 rows, id sum matches",
+      "command": "/opt/bench-venv/bin/python3 -I -c import sys\nimport pyreadstat; pyreadstat.read_dta(sys.argv[1])[0].to_csv(sys.argv[2], index=False) $RUN/in/orders.dta $RUN/out/result.csv",
+      "output_bytes": 17757366,
+      "median_s": 1.140574,
+      "min_s": 1.082362,
+      "max_s": 1.288331,
+      "samples_s": [
+       1.084746,
+       1.082362,
+       1.140574,
+       1.178141,
+       1.288331
+      ],
+      "median_cpu_s": 1.479023,
+      "peak_rss_bytes": 232009728
+     }
+    },
+    "single": {
+     "iqleb": {
+      "status": "ok",
+      "detail": "200000 rows, id sum matches",
+      "command": "taskset -c 0 /home/user/Iqleb/target/release/iqleb convert $RUN/in/orders.dta -o $RUN/out/result.csv",
+      "output_bytes": 17757366,
+      "median_s": 0.148463,
+      "min_s": 0.143547,
+      "max_s": 0.236378,
+      "samples_s": [
+       0.186633,
+       0.236378,
+       0.143547,
+       0.148463,
+       0.146772
+      ],
+      "median_cpu_s": 0.147073,
+      "peak_rss_bytes": 19861504
+     },
+     "pandas": {
+      "status": "ok",
+      "detail": "200000 rows, id sum matches",
+      "command": "taskset -c 0 /opt/bench-venv/bin/python3 -I -c import sys\nimport pandas; pandas.read_stata(sys.argv[1]).to_csv(sys.argv[2], index=False) $RUN/in/orders.dta $RUN/out/result.csv",
+      "output_bytes": 17757366,
+      "median_s": 1.074839,
+      "min_s": 0.892832,
+      "max_s": 1.249201,
+      "samples_s": [
+       1.074839,
+       1.221722,
+       0.959707,
+       1.249201,
+       0.892832
+      ],
+      "median_cpu_s": 1.056483,
+      "peak_rss_bytes": 247820288
+     },
+     "pyreadstat": {
+      "status": "ok",
+      "detail": "200000 rows, id sum matches",
+      "command": "taskset -c 0 /opt/bench-venv/bin/python3 -I -c import sys\nimport pyreadstat; pyreadstat.read_dta(sys.argv[1])[0].to_csv(sys.argv[2], index=False) $RUN/in/orders.dta $RUN/out/result.csv",
+      "output_bytes": 17757366,
+      "median_s": 1.140342,
+      "min_s": 1.032436,
+      "max_s": 1.543438,
+      "samples_s": [
+       1.543438,
+       1.140342,
+       1.33506,
+       1.086221,
+       1.032436
+      ],
+      "median_cpu_s": 1.133056,
+      "peak_rss_bytes": 231895040
+     }
+    }
+   }
+  },
+  {
+   "id": "tiny_csv_to_json",
+   "family": "startup",
+   "title": "Start-up cost: 10-row CSV to JSON",
+   "note": "",
+   "inputs": [
+    {
+     "name": "tiny.csv",
+     "bytes": 161,
+     "sha256": "fa07bed67bc1db2c171109b482375402369d2232e8a8d81227c00d4e018a0fbd"
+    }
+   ],
+   "modes": {
+    "default": {
+     "iqleb": {
+      "status": "ok",
+      "detail": "10 records",
+      "command": "/home/user/Iqleb/target/release/iqleb convert $RUN/in/tiny.csv -o $RUN/out/result.json",
+      "output_bytes": 418,
+      "median_s": 0.007757,
+      "min_s": 0.007685,
+      "max_s": 0.008121,
+      "samples_s": [
+       0.007757,
+       0.007861,
+       0.008121,
+       0.007685,
+       0.007742
+      ],
+      "median_cpu_s": 0.008091,
+      "peak_rss_bytes": 19476480
+     },
+     "duckdb": {
+      "status": "ok",
+      "detail": "10 records",
+      "command": "/usr/local/bin/duckdb -no-agent -c COPY (FROM read_csv('$RUN/in/tiny.csv')) TO '$RUN/out/result.json' (FORMAT json, ARRAY true);",
+      "output_bytes": 408,
+      "median_s": 0.038962,
+      "min_s": 0.0379,
+      "max_s": 0.042699,
+      "samples_s": [
+       0.0379,
+       0.041037,
+       0.038962,
+       0.038742,
+       0.042699
+      ],
+      "median_cpu_s": 0.041291,
+      "peak_rss_bytes": 45842432
+     },
+     "polars": {
+      "status": "ok",
+      "detail": "10 records",
+      "command": "/opt/bench-venv/bin/python3 -I -c import sys\nimport polars; polars.read_csv(sys.argv[1]).write_json(sys.argv[2]) $RUN/in/tiny.csv $RUN/out/result.json",
+      "output_bytes": 386,
+      "median_s": 0.165886,
+      "min_s": 0.151218,
+      "max_s": 0.179184,
+      "samples_s": [
+       0.160003,
+       0.179184,
+       0.165886,
+       0.151218,
+       0.168783
+      ],
+      "median_cpu_s": 0.168483,
+      "peak_rss_bytes": 64335872
+     },
+     "pandas": {
+      "status": "ok",
+      "detail": "10 records",
+      "command": "/opt/bench-venv/bin/python3 -I -c import sys\nimport pandas; pandas.read_csv(sys.argv[1]).to_json(sys.argv[2], orient='records') $RUN/in/tiny.csv $RUN/out/result.json",
+      "output_bytes": 386,
+      "median_s": 0.324917,
+      "min_s": 0.32056,
+      "max_s": 0.329198,
+      "samples_s": [
+       0.324314,
+       0.324917,
+       0.32056,
+       0.325599,
+       0.329198
+      ],
+      "median_cpu_s": 0.671894,
+      "peak_rss_bytes": 107835392
+     },
+     "miller": {
+      "status": "ok",
+      "detail": "10 records",
+      "command": "/usr/local/bin/mlr --icsv --ojson cat $RUN/in/tiny.csv",
+      "output_bytes": 528,
+      "median_s": 0.019977,
+      "min_s": 0.017935,
+      "max_s": 0.023833,
+      "samples_s": [
+       0.023833,
+       0.017935,
+       0.019977,
+       0.019609,
+       0.020654
+      ],
+      "median_cpu_s": 0.032744,
+      "peak_rss_bytes": 32309248
+     },
+     "filee": {
+      "status": "ok",
+      "detail": "10 records",
+      "command": "/opt/bench/filee/filee convert $RUN/in/tiny.csv --to json -o $RUN/out --overwrite --quiet",
+      "output_bytes": 628,
+      "median_s": 0.532986,
+      "min_s": 0.522249,
+      "max_s": 0.534845,
+      "samples_s": [
+       0.534845,
+       0.532986,
+       0.528009,
+       0.522249,
+       0.534635
+      ],
+      "median_cpu_s": 0.522155,
+      "peak_rss_bytes": 115077120
+     },
+     "rustyfiles": {
+      "status": "ok",
+      "detail": "10 records",
+      "command": "/opt/bench/rustyfiles/rustyfiles convert $RUN/in/tiny.csv --to json",
+      "output_bytes": 628,
+      "median_s": 0.004255,
+      "min_s": 0.003892,
+      "max_s": 0.005796,
+      "samples_s": [
+       0.005796,
+       0.003892,
+       0.004255,
+       0.005349,
+       0.004053
+      ],
+      "median_cpu_s": 0.00414,
+      "peak_rss_bytes": 13934592
+     }
+    },
+    "single": {
+     "iqleb": {
+      "status": "ok",
+      "detail": "10 records",
+      "command": "taskset -c 0 /home/user/Iqleb/target/release/iqleb convert $RUN/in/tiny.csv -o $RUN/out/result.json",
+      "output_bytes": 418,
+      "median_s": 0.008316,
+      "min_s": 0.00812,
+      "max_s": 0.008879,
+      "samples_s": [
+       0.00859,
+       0.008309,
+       0.008879,
+       0.008316,
+       0.00812
+      ],
+      "median_cpu_s": 0.008172,
+      "peak_rss_bytes": 19415040
+     },
+     "duckdb": {
+      "status": "ok",
+      "detail": "10 records",
+      "command": "taskset -c 0 /usr/local/bin/duckdb -no-agent -c COPY (FROM read_csv('$RUN/in/tiny.csv')) TO '$RUN/out/result.json' (FORMAT json, ARRAY true);",
+      "output_bytes": 408,
+      "median_s": 0.039088,
+      "min_s": 0.037705,
+      "max_s": 0.040848,
+      "samples_s": [
+       0.040848,
+       0.037705,
+       0.039707,
+       0.039088,
+       0.038299
+      ],
+      "median_cpu_s": 0.038877,
+      "peak_rss_bytes": 46055424
+     },
+     "polars": {
+      "status": "ok",
+      "detail": "10 records",
+      "command": "taskset -c 0 /opt/bench-venv/bin/python3 -I -c import sys\nimport polars; polars.read_csv(sys.argv[1]).write_json(sys.argv[2]) $RUN/in/tiny.csv $RUN/out/result.json",
+      "output_bytes": 386,
+      "median_s": 0.155784,
+      "min_s": 0.148992,
+      "max_s": 0.164894,
+      "samples_s": [
+       0.164894,
+       0.153805,
+       0.158346,
+       0.155784,
+       0.148992
+      ],
+      "median_cpu_s": 0.155065,
+      "peak_rss_bytes": 62509056
+     },
+     "pandas": {
+      "status": "ok",
+      "detail": "10 records",
+      "command": "taskset -c 0 /opt/bench-venv/bin/python3 -I -c import sys\nimport pandas; pandas.read_csv(sys.argv[1]).to_json(sys.argv[2], orient='records') $RUN/in/tiny.csv $RUN/out/result.json",
+      "output_bytes": 386,
+      "median_s": 0.317627,
+      "min_s": 0.311266,
+      "max_s": 0.364836,
+      "samples_s": [
+       0.316179,
+       0.317627,
+       0.364836,
+       0.311266,
+       0.329969
+      ],
+      "median_cpu_s": 0.315721,
+      "peak_rss_bytes": 107606016
+     },
+     "miller": {
+      "status": "ok",
+      "detail": "10 records",
+      "command": "taskset -c 0 /usr/local/bin/mlr --icsv --ojson cat $RUN/in/tiny.csv",
+      "output_bytes": 528,
+      "median_s": 0.020251,
+      "min_s": 0.019498,
+      "max_s": 0.022978,
+      "samples_s": [
+       0.020053,
+       0.020251,
+       0.022978,
+       0.022715,
+       0.019498
+      ],
+      "median_cpu_s": 0.019975,
+      "peak_rss_bytes": 31850496
+     },
+     "filee": {
+      "status": "ok",
+      "detail": "10 records",
+      "command": "taskset -c 0 /opt/bench/filee/filee convert $RUN/in/tiny.csv --to json -o $RUN/out --overwrite --quiet",
+      "output_bytes": 628,
+      "median_s": 0.562192,
+      "min_s": 0.533241,
+      "max_s": 0.687537,
+      "samples_s": [
+       0.542667,
+       0.533241,
+       0.640053,
+       0.562192,
+       0.687537
+      ],
+      "median_cpu_s": 0.521439,
+      "peak_rss_bytes": 115326976
+     },
+     "rustyfiles": {
+      "status": "ok",
+      "detail": "10 records",
+      "command": "taskset -c 0 /opt/bench/rustyfiles/rustyfiles convert $RUN/in/tiny.csv --to json",
+      "output_bytes": 628,
+      "median_s": 0.00524,
+      "min_s": 0.005073,
+      "max_s": 0.005512,
+      "samples_s": [
+       0.005073,
+       0.005154,
+       0.00524,
+       0.005404,
+       0.005512
+      ],
+      "median_cpu_s": 0.004998,
+      "peak_rss_bytes": 13942784
+     }
+    }
+   }
+  },
+  {
+   "id": "tiny_png_to_jpg",
+   "family": "startup",
+   "title": "Start-up cost: 64x64 PNG to JPEG",
+   "note": "",
+   "inputs": [
+    {
+     "name": "tiny.png",
+     "bytes": 1772,
+     "sha256": "4607e09821494d92aa1c2e3f9177b01a73dad552e7faf741c122cf8c5cc292e2"
+    }
+   ],
+   "modes": {
+    "default": {
+     "iqleb": {
+      "status": "ok",
+      "detail": "PSNR 51.5 dB",
+      "command": "/home/user/Iqleb/target/release/iqleb convert $RUN/in/tiny.png -o $RUN/out/result.jpg",
+      "output_bytes": 1194,
+      "median_s": 0.004568,
+      "min_s": 0.00417,
+      "max_s": 0.005671,
+      "samples_s": [
+       0.004568,
+       0.00431,
+       0.00417,
+       0.005671,
+       0.004934
+      ],
+      "median_cpu_s": 0.004625,
+      "peak_rss_bytes": 15192064
+     },
+     "imagemagick": {
+      "status": "ok",
+      "detail": "PSNR 51.1 dB",
+      "command": "/usr/bin/convert $RUN/in/tiny.png -quality 90 $RUN/out/result.jpg",
+      "output_bytes": 613,
+      "median_s": 0.00568,
+      "min_s": 0.00512,
+      "max_s": 0.010504,
+      "samples_s": [
+       0.005507,
+       0.00568,
+       0.00512,
+       0.00603,
+       0.010504
+      ],
+      "median_cpu_s": 0.005562,
+      "peak_rss_bytes": 11304960
+     },
+     "libvips": {
+      "status": "ok",
+      "detail": "PSNR 51.7 dB",
+      "command": "/usr/bin/vips copy $RUN/in/tiny.png $RUN/out/result.jpg[Q=90]",
+      "output_bytes": 1388,
+      "median_s": 0.029918,
+      "min_s": 0.02915,
+      "max_s": 0.031879,
+      "samples_s": [
+       0.029335,
+       0.030778,
+       0.02915,
+       0.029918,
+       0.031879
+      ],
+      "median_cpu_s": 0.02991,
+      "peak_rss_bytes": 33091584
+     },
+     "pillow": {
+      "status": "ok",
+      "detail": "PSNR 51.7 dB",
+      "command": "/opt/bench/img-venv/bin/python -I -c import sys; from PIL import Image; Image.open(sys.argv[1]).save(sys.argv[2], quality=90, subsampling=0) $RUN/in/tiny.png $RUN/out/result.jpg",
+      "output_bytes": 1216,
+      "median_s": 0.043714,
+      "min_s": 0.041369,
+      "max_s": 0.070405,
+      "samples_s": [
+       0.042543,
+       0.049172,
+       0.041369,
+       0.043714,
+       0.070405
+      ],
+      "median_cpu_s": 0.043384,
+      "peak_rss_bytes": 19910656
+     },
+     "filee": {
+      "status": "ok",
+      "detail": "PSNR 51.1 dB",
+      "command": "/opt/bench/filee/filee convert $RUN/in/tiny.png --to jpg -o $RUN/out --overwrite --quiet",
+      "output_bytes": 613,
+      "median_s": 0.567151,
+      "min_s": 0.533109,
+      "max_s": 0.589612,
+      "samples_s": [
+       0.581027,
+       0.544147,
+       0.567151,
+       0.533109,
+       0.589612
+      ],
+      "median_cpu_s": 0.557587,
+      "peak_rss_bytes": 117219328
+     },
+     "rustyfiles": {
+      "status": "ok",
+      "detail": "PSNR 51.5 dB",
+      "command": "/opt/bench/rustyfiles/rustyfiles convert $RUN/in/tiny.png --to jpg",
+      "output_bytes": 1194,
+      "median_s": 0.004373,
+      "min_s": 0.004281,
+      "max_s": 0.004819,
+      "samples_s": [
+       0.004373,
+       0.004453,
+       0.004281,
+       0.004819,
+       0.004356
+      ],
+      "median_cpu_s": 0.00426,
+      "peak_rss_bytes": 15273984
+     }
+    },
+    "single": {
+     "iqleb": {
+      "status": "ok",
+      "detail": "PSNR 51.5 dB",
+      "command": "taskset -c 0 /home/user/Iqleb/target/release/iqleb convert $RUN/in/tiny.png -o $RUN/out/result.jpg",
+      "output_bytes": 1194,
+      "median_s": 0.005534,
+      "min_s": 0.005197,
+      "max_s": 0.007857,
+      "samples_s": [
+       0.005417,
+       0.005534,
+       0.006026,
+       0.007857,
+       0.005197
+      ],
+      "median_cpu_s": 0.005369,
+      "peak_rss_bytes": 14905344
+     },
+     "imagemagick": {
+      "status": "ok",
+      "detail": "PSNR 51.1 dB",
+      "command": "taskset -c 0 /usr/bin/convert $RUN/in/tiny.png -quality 90 $RUN/out/result.jpg",
+      "output_bytes": 613,
+      "median_s": 0.006896,
+      "min_s": 0.006075,
+      "max_s": 0.007642,
+      "samples_s": [
+       0.006075,
+       0.007642,
+       0.006812,
+       0.006896,
+       0.00754
+      ],
+      "median_cpu_s": 0.006642,
+      "peak_rss_bytes": 11321344
+     },
+     "libvips": {
+      "status": "ok",
+      "detail": "PSNR 51.7 dB",
+      "command": "taskset -c 0 /usr/bin/vips copy $RUN/in/tiny.png $RUN/out/result.jpg[Q=90]",
+      "output_bytes": 1388,
+      "median_s": 0.031098,
+      "min_s": 0.029263,
+      "max_s": 0.040553,
+      "samples_s": [
+       0.030623,
+       0.040553,
+       0.029263,
+       0.031098,
+       0.036129
+      ],
+      "median_cpu_s": 0.030486,
+      "peak_rss_bytes": 33280000
+     },
+     "pillow": {
+      "status": "ok",
+      "detail": "PSNR 51.7 dB",
+      "command": "taskset -c 0 /opt/bench/img-venv/bin/python -I -c import sys; from PIL import Image; Image.open(sys.argv[1]).save(sys.argv[2], quality=90, subsampling=0) $RUN/in/tiny.png $RUN/out/result.jpg",
+      "output_bytes": 1216,
+      "median_s": 0.044758,
+      "min_s": 0.044571,
+      "max_s": 0.061081,
+      "samples_s": [
+       0.044758,
+       0.061081,
+       0.044571,
+       0.049598,
+       0.044595
+      ],
+      "median_cpu_s": 0.04454,
+      "peak_rss_bytes": 19877888
+     },
+     "filee": {
+      "status": "ok",
+      "detail": "PSNR 51.1 dB",
+      "command": "taskset -c 0 /opt/bench/filee/filee convert $RUN/in/tiny.png --to jpg -o $RUN/out --overwrite --quiet",
+      "output_bytes": 613,
+      "median_s": 0.622433,
+      "min_s": 0.573776,
+      "max_s": 0.80743,
+      "samples_s": [
+       0.573776,
+       0.80743,
+       0.614335,
+       0.638757,
+       0.622433
+      ],
+      "median_cpu_s": 0.58543,
+      "peak_rss_bytes": 117665792
+     },
+     "rustyfiles": {
+      "status": "ok",
+      "detail": "PSNR 51.5 dB",
+      "command": "taskset -c 0 /opt/bench/rustyfiles/rustyfiles convert $RUN/in/tiny.png --to jpg",
+      "output_bytes": 1194,
+      "median_s": 0.006344,
+      "min_s": 0.00575,
+      "max_s": 0.007339,
+      "samples_s": [
+       0.00575,
+       0.006258,
+       0.007109,
+       0.007339,
+       0.006344
+      ],
+      "median_cpu_s": 0.006136,
+      "peak_rss_bytes": 15200256
+     }
+    }
+   }
+  }
+ ]
+}

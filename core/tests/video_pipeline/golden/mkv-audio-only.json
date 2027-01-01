@@ -1,0 +1,26 @@
+{
+  "container": "mkv",
+  "durationSeconds": null,
+  "bitrateBps": null,
+  "streams": [
+    {
+      "index": 0,
+      "kind": "audio",
+      "codec": "FLAC",
+      "selected": false,
+      "bitrateBps": 128000,
+      "width": null,
+      "height": null,
+      "frameRate": null,
+      "rotationDegrees": null,
+      "colorRange": null,
+      "hdr": null,
+      "sampleRate": 48000,
+      "channels": 2,
+      "editListSegments": 0
+    }
+  ],
+  "chapterCount": 0,
+  "metadataCount": 0,
+  "remuxTargets": []
+}

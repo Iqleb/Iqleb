@@ -1,0 +1,22 @@
+{
+  "reasonTitleHtmlAttributeDropped": "تُركت سمات كبيرة جدًا",
+  "reasonTitleHtmlBlockQuoteFlattened": "تصير الاقتباسات فقرات",
+  "reasonTitleHtmlCodeBlockNormalized": "تصير الشيفرة فقرة واحدة",
+  "reasonTitleHtmlDefinitionListFlattened": "تصير قوائم التعريفات فقرات",
+  "reasonTitleHtmlEmbeddedContentRemoved": "تُرك المحتوى المضمَّن",
+  "reasonTitleHtmlEncodingAssumed": "افتُرض ترميز النص",
+  "reasonTitleHtmlEquationLinear": "تصير المعادلات نصًا عاديًا",
+  "reasonTitleHtmlEventAttributeRemoved": "تُركت معالجات الأحداث",
+  "reasonTitleHtmlFormFlattened": "تصير النماذج نصًا",
+  "reasonTitleHtmlFormattingPlain": "تُرك بعض تنسيق النص",
+  "reasonTitleHtmlImageDropped": "تُركت الصور",
+  "reasonTitleHtmlInvalidBytesReplaced": "استُبدلت بايتات غير مقروءة",
+  "reasonTitleHtmlLinkNotInert": "بقيت الروابط غير الآمنة نصًا",
+  "reasonTitleHtmlListDepthClamped": "كُتبت القوائم العميقة في المستوى 9",
+  "reasonTitleHtmlNestedTableFlattened": "تصير الجداول المتداخلة نصًا",
+  "reasonTitleHtmlScriptRemoved": "تُركت البرامج النصية",
+  "reasonTitleHtmlStyleRemoved": "تُركت أوراق الأنماط",
+  "reasonTitleHtmlTableMergedCells": "فُصلت الخلايا المدمجة",
+  "reasonTitleHtmlTemplateRemoved": "تُركت القوالب",
+  "reasonTitleHtmlThematicBreakOmitted": "تُركت الخطوط الفاصلة"
+}

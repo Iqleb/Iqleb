@@ -1,0 +1,3 @@
+i{"type": "hello", "protocol": 1, "id": "example-photo", "version": "1.0.0", "features": []}
+{"type": "inspected", "container": "HEIF", "streams": []}
+{"type": "progress", "fraction": 0}

@@ -1,0 +1,21 @@
+{
+  "reasonEpubBlockQuoteFlattened": "引用块：{count} 个引用块已写为普通段落。",
+  "reasonEpubEmbeddedObjectOmitted": "嵌入对象：{count} 个框架或嵌入对象元素已丢弃，从未加载。",
+  "reasonEpubFormOmitted": "表单：已丢弃 {count} 个表单及其控件（如复选框），周围的文本已保留。",
+  "reasonEpubImageFormatOmitted": "图像格式：只保留 PNG 和 JPEG，因此丢弃了 {count} 张图像。",
+  "reasonEpubImageInCellOmitted": "单元格中的图像：单元格只承载文本，因此丢弃了单元格内的 {count} 张图像。",
+  "reasonEpubImageMissing": "缺失图像：{count} 个图像引用指向软件包中不存在的文件。",
+  "reasonEpubImageTooLargeOmitted": "图像大小：书中图像超出保留大小限制，因此丢弃了 {count} 张图像。",
+  "reasonEpubLinkUnsafeOmitted": "链接目标：只保留 http、https 和 mailto 链接，因此丢弃了 {count} 个链接目标。",
+  "reasonEpubMathOmitted": "mathml：丢弃了 {count} 个 MathML 公式。",
+  "reasonEpubMediaOmitted": "音频或视频：丢弃了 {count} 个音频或视频元素。",
+  "reasonEpubNestedTableFlattened": "嵌套表格：{count} 个嵌套表格已展平为外层单元格的文本。",
+  "reasonEpubRemoteImageOmitted": "远程图像：{count} 张未存储在软件包中的图像已丢弃，从未获取。",
+  "reasonEpubRemoteResourceIgnored": "远程资源：{count} 个存储在软件包外的清单项已忽略，从未获取。",
+  "reasonEpubScriptOmitted": "脚本：{count} 个脚本元素已丢弃，从未运行。",
+  "reasonEpubSpineItemSkipped": "非文本书脊项：跳过了 {count} 个不是 XHTML 文档的书脊项。",
+  "reasonEpubStyleOmitted": "样式：文档模型不承载 CSS，因此未应用 {count} 个样式表。",
+  "reasonEpubSvgOmitted": "svg：文档模型只承载 PNG 和 JPEG 图像，因此丢弃了 {count} 个 SVG 图形。",
+  "reasonEpubTableSpanFlattened": "单元格跨度：{count} 个合并单元格已写为独立单元格。",
+  "reasonEpubTextFormattingPlain": "文本格式：{count} 处删除线、上标或下标文字按纯文本保留。"
+}

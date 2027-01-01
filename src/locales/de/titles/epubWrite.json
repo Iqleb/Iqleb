@@ -1,0 +1,13 @@
+{
+  "reasonTitleEpubWriteControlRemoved": "Steuerzeichen entfernt",
+  "reasonTitleEpubWriteFixedPagesOmitted": "Seitenlayout weggelassen",
+  "reasonTitleEpubWriteHeadersFootersOmitted": "Kopf- und Fußzeilen weggelassen",
+  "reasonTitleEpubWriteImageEmpty": "Leere Bilder weggelassen",
+  "reasonTitleEpubWriteImageMismatched": "Beschädigte Bilder weggelassen",
+  "reasonTitleEpubWriteImageOmitted": "Bilder weggelassen",
+  "reasonTitleEpubWriteImageTransformOmitted": "Spiegelungen und Drehungen entfallen",
+  "reasonTitleEpubWriteInlineImageOmitted": "Inline-Bilder als Text geschrieben",
+  "reasonTitleEpubWriteLinkInert": "Unsichere Links als Text geschrieben",
+  "reasonTitleEpubWriteTextStyleOmitted": "Schriftarten, Größen, Farben entfallen",
+  "reasonTitleEpubWriteListMarkerChanged": "Listenzeichen wurden zu Nummern"
+}

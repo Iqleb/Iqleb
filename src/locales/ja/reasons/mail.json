@@ -1,0 +1,12 @@
+{
+  "reasonMailAttachmentsListed": "添付ファイル: 添付ファイルは名前、種類、サイズを一覧表示し、取り出しません: {count}。",
+  "reasonMailCharsetAssumed": "文字コード: ヘッダーまたはテキスト部分が有効なUTF-8ではなく、宣言された文字セットにも合わないため、{encoding}として読み込みました。",
+  "reasonMailCharsetUnsupported": "文字コード: 文字セット{encoding}は読み込めません。ASCII文字だけを保持します。",
+  "reasonMailEncodingUnknown": "転送エンコーディング: 不明な転送エンコーディングを指定するテキスト部分は、書かれているとおりに表示します: {count}。",
+  "reasonMailEndsEarly": "メッセージの終わり: マルチパートメッセージを終える行がないため、メッセージの終わりも欠けている可能性があります: {count}。",
+  "reasonMailHeaderMalformed": "ヘッダー行: 有効なフィールドでないヘッダー行をスキップしました: {count}。",
+  "reasonMailInlineImagesCounted": "インライン画像: インライン画像は件数を数え、HTML本文が参照する小さいPNGとJPEG画像だけを埋め込みます: {count}。",
+  "reasonMailInvalidBytesReplaced": "無効なバイト: {encoding}として無効なバイトをU+FFFDに置き換えました: {count}。",
+  "reasonMailMessageUnreadable": "読み込めないメッセージ: 読み込めなかったメッセージは、その位置に印を付けます: {count}。",
+  "reasonMailSignatureNotVerified": "署名: 署名付きの内容は表示しますが、署名は検証しません。"
+}

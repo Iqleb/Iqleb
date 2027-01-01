@@ -1,0 +1,12 @@
+{
+  "reasonMailAttachmentsListed": "attachments: Attachments are listed by name, type and size and never extracted: {count}.",
+  "reasonMailCharsetAssumed": "text encoding: A header or a text part is not valid UTF-8 and no declared charset fits it; it was read as {encoding}.",
+  "reasonMailCharsetUnsupported": "text encoding: The {encoding} charset is not read; only its ASCII characters are kept.",
+  "reasonMailEncodingUnknown": "transfer encoding: Text parts that name an unknown transfer encoding are shown as written: {count}.",
+  "reasonMailEndsEarly": "end of message: The line that ends a multipart message is missing, so the end of the message may be missing too: {count}.",
+  "reasonMailHeaderMalformed": "header lines: Header lines that are not valid fields were skipped: {count}.",
+  "reasonMailInlineImagesCounted": "inline images: Inline images are counted; only small PNG and JPEG images referenced by the HTML body are embedded: {count}.",
+  "reasonMailInvalidBytesReplaced": "invalid bytes: Bytes that are not valid {encoding} were replaced with U+FFFD: {count}.",
+  "reasonMailMessageUnreadable": "unreadable messages: Messages that could not be read are marked in place: {count}.",
+  "reasonMailSignatureNotVerified": "signature: Signed content is shown and signatures are not verified."
+}

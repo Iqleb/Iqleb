@@ -1,0 +1,5 @@
+# AUTO-GENERATED — do not edit by hand. Run `cargo xtask gen-agent-skills`.
+interface:
+  display_name: "Run Preflight"
+  short_description: "Run the complete merged-tree verification gate"
+  default_prompt: "Use $preflight to run and report the repository preflight gate."

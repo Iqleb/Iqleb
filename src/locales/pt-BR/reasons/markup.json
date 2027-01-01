@@ -1,0 +1,17 @@
+{
+  "reasonMarkupBlockFlattened": "{construct}: A estrutura não é representada; o texto é mantido na ordem do fluxo; encontrados: {count}.",
+  "reasonMarkupCodeBlockNormalized": "bloco de código: Blocos de código são mantidos como um parágrafo de texto em estilo de código porque o modelo canônico só suporta trechos de código; encontrados: {count}.",
+  "reasonMarkupConditionalDropped": "diretiva condicional: As diretivas condicionais não são avaliadas e suas linhas são descartadas, mas o conteúdo entre elas é mantido; descartadas: {count}.",
+  "reasonMarkupDefinitionDropped": "atributo ou definição: Entradas de atributo e definições de substituição, função ou metadados não são avaliadas; descartadas: {count}.",
+  "reasonMarkupHeadingLevelClamped": "nível de seção: Níveis abaixo do seis são gravados no nível seis; afetados: {count}.",
+  "reasonMarkupImageReferenced": "imagem: Imagens referenciadas são contadas e nunca buscadas; um marcador com a descrição é mantido; referenciadas: {count}.",
+  "reasonMarkupIncludeDropped": "diretiva de inclusão: As diretivas de inclusão nunca são seguidas, então nenhum outro arquivo foi lido; descartadas: {count}.",
+  "reasonMarkupLinkUnsafe": "destino de link inseguro: Só links inertes http, https e mailto simples são mantidos; o texto do link permanece local; afetados: {count}.",
+  "reasonMarkupMacroDropped": "macro ou diretiva: Macros e diretivas que executam código, leem arquivos ou incorporam mídia não são avaliadas; descartadas: {count}.",
+  "reasonMarkupRawDropped": "bloco de saída bruta: Saída bruta e de repasse nunca é levada adiante; descartados: {count}.",
+  "reasonMarkupReferenceLiteral": "referência de atributo: As referências de atributo são mantidas como escritas e nunca avaliadas; encontradas: {count}.",
+  "reasonMarkupScriptFormattingPlain": "formatação sobrescrita e subscrita: Sobrescrito e subscrito são mantidos como texto simples porque o modelo canônico não tem um recurso equivalente; encontrados: {count}.",
+  "reasonMarkupSourceKept": "{construct}: O texto-fonte é mantido como escrito porque {construct} exige um renderizador; encontrados: {count}.",
+  "reasonMarkupTableSimplified": "tabela: Mesclagens, alinhamento e conteúdo aninhado são achatados em células simples; afetadas: {count}.",
+  "reasonMarkupThematicBreakOmitted": "divisor temático: O modelo canônico não tem divisor temático; encontrados: {count}."
+}

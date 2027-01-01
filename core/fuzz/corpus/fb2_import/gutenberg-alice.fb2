@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<FictionBook xmlns="http://www.gribuser.ru/xml/fictionbook/2.0" xmlns:l="http://www.w3.org/1999/xlink">
+ <description>
+  <title-info>
+   <genre>child_tale</genre>
+   <author><first-name>Lewis</first-name><last-name>Carroll</last-name></author>
+   <book-title>Alice's Adventures in Wonderland</book-title>
+   <annotation><p>A girl follows a <emphasis>white rabbit</emphasis>.</p><p>Public domain.</p></annotation>
+   <keywords>fantasy, rabbit</keywords>
+   <date>1865</date>
+   <coverpage><image l:href="#cover.png"/></coverpage>
+   <lang>en</lang>
+  </title-info>
+  <document-info><author><nickname>volunteer</nickname></author><id>alice-test</id><version>1.0</version></document-info>
+ </description>
+ <body>
+  <title><p>Alice's Adventures</p><p>in Wonderland</p></title>
+  <epigraph>
+   <poem><stanza><v>All in the golden afternoon</v><v>Full leisurely we glide;</v></stanza></poem>
+   <text-author>Lewis Carroll</text-author>
+  </epigraph>
+  <section>
+   <title><p>Chapter I</p><p>Down the Rabbit-Hole</p></title>
+   <p>Alice was beginning to get <emphasis>very</emphasis> tired of sitting by her sister on the <strong>bank</strong>.<a l:href="#n1" type="note">[1]</a></p>
+   <empty-line/>
+   <subtitle>* * *</subtitle>
+   <p>Read it at <a l:href="https://www.gutenberg.org/ebooks/11">Project Gutenberg</a>.</p>
+   <image l:href="#rabbit.png"/>
+   <cite><p>"What is the use of a book," thought Alice, "without pictures?"</p></cite>
+   <section>
+    <title><p>The Fall</p></title>
+    <p>Down, down, down.</p>
+    <image l:href="#clock.gif"/>
+   </section>
+  </section>
+  <section>
+   <title><p>Chapter II</p><p>The Pool of Tears</p></title>
+   <table><tr><th>Size</th><th>Cause</th></tr><tr><td>Tall</td><td>Cake</td></tr></table>
+   <p>Curiouser and curiouser!</p>
+  </section>
+ </body>
+ <body name="notes">
+  <title><p>Notes</p></title>
+  <section id="n1"><title><p>1</p></title><p>A riverbank near Oxford.</p></section>
+ </body>
+ <binary id="cover.png" content-type="image/png">iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAf
+FcSJAAAADUlEQVQIHWP4z8AAAAMBAQDJ/pLvAAAA
+AElFTkSuQmCC</binary>
+ <binary id="rabbit.png" content-type="image/png">iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAf
+FcSJAAAADUlEQVQIHWP4z8AAAAMBAQDJ/pLvAAAA
+AElFTkSuQmCC</binary>
+ <binary id="clock.gif" content-type="image/gif">R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==</binary>
+</FictionBook>

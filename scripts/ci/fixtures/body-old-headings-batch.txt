@@ -1,0 +1,112 @@
+Closes #6036
+Closes #6048
+
+## Left undone
+
+none
+
+## Root cause
+
+**#6036:** when the launcher itself is killed, it writes neither a `finish` event nor a done file, and the system does not tell anyone who waits on those files. `--follow`, and every hand-written `tail -f` or `until ...; do sleep` loop, then waits forever. Some of those loops also searched for a summary line that the test reporter in use never prints, so they hung after a normal end too.
+
+**#6048:** the idle, grace and hard-cap limits compared wall-clock times, so host sleep used them up. A landing preflight was killed at 7502 s with the reason `hard-cap` on a host that had slept for about an hour.
+
+## Change
+
+- `scripts/watch-command.mjs`, #6036: the launcher listens on a named pipe (a Unix socket elsewhere) while it lives and writes the address to `<name>.live`. `--follow` holds a connection to it. When the launcher dies, the system closes the connection; `--follow` prints a `died` event and exits 1. No time limit or process id is involved.
+- `--follow` now exits with the command's exit code after `finish`; it used to exit 0 always. `--follow <file> && <next>` therefore runs the next step only after a success.
+- `scripts/watch-command.mjs`, #6048: a gap of at least 120 s plus the sample interval between two checks counts as host sleep. The limits move forward by the gap, a `suspended` event gives its length, and `finish` carries the total. `durationSec` is still wall time.
+- The `long-command-watch` and `hung-command-guard` skills, `AGENTS.md`, `long-command-watch.md` and `verifier-brief.md` name `--follow` as the way to wait and rule out open-ended waits.
+
+## Where else
+
+- `xtask/src/agent_skills/bodies_fragment_pr_ready.rs` is the only Rust file in the diff and holds skill text only; the generated skill files come from it.
+- The landing runner's lease had the same host-sleep defect: #6047.
+
+## Tests (failing before, mutation table)
+
+All in `scripts/watch-command.test.mjs`:
+
+- A follower exits 0 or 3 when its job does.
+- With the launcher killed while two followers wait, both report `died` and exit, so no follower process is left. Before the change the follower was still running 8 s after the kill.
+- A follower started after the launcher was killed reports `died` too.
+- Host sleep does not count towards the hard cap, the idle limit, or the grace period after either; a command that overruns or stalls after the sleep is still killed, and a 60 s delay is not taken as sleep. These tests move an injected clock.
+
+| id | file | change | verdict | failing tests |
+| --- | --- | --- | --- | --- |
+| follow-exit | scripts/watch-command.mjs | `return JSON.parse(line).exit ?? 0;` → `return 0;` | killed | - |
+| no-death | scripts/watch-command.mjs | `dead = ended === true;` → `dead = false;` | killed | - |
+| no-suspend | scripts/watch-command.mjs | `gap >= SUSPEND_GAP_MS + options.sample * 1000` → `false` | killed | - |
+| short-gap | scripts/watch-command.mjs | `const SUSPEND_GAP_MS = 120000;` → `const SUSPEND_GAP_MS = 30000;` | killed | - |
+| cap-counts-sleep | scripts/watch-command.mjs | `runningSince += gap;` → `runningSince += 0;` | killed | - |
+| idle-counts-sleep | scripts/watch-command.mjs | `lastProgress += gap;` → `lastProgress += 0;` | killed | - |
+
+```mutation-sweep-v1
+[{"id":"follow-exit","file":"scripts/watch-command.mjs","from":"return JSON.parse(line).exit ?? 0;","to":"return 0;","command":"node --test --test-name-pattern=\"--follow\" scripts/watch-command.test.mjs","verdict":"killed"},{"id":"no-death","file":"scripts/watch-command.mjs","from":"dead = ended === true;","to":"dead = false;","command":"node --test --test-name-pattern=\"--follow\" scripts/watch-command.test.mjs","verdict":"killed"},{"id":"no-suspend","file":"scripts/watch-command.mjs","from":"gap >= SUSPEND_GAP_MS + options.sample * 1000","to":"false","command":"node --test --test-name-pattern=\"host sleep\" scripts/watch-command.test.mjs","verdict":"killed"},{"id":"short-gap","file":"scripts/watch-command.mjs","from":"const SUSPEND_GAP_MS = 120000;","to":"const SUSPEND_GAP_MS = 30000;","command":"node --test --test-name-pattern=\"host sleep\" scripts/watch-command.test.mjs","verdict":"killed"},{"id":"cap-counts-sleep","file":"scripts/watch-command.mjs","from":"runningSince += gap;","to":"runningSince += 0;","command":"node --test --test-name-pattern=\"host sleep\" scripts/watch-command.test.mjs","verdict":"killed"},{"id":"idle-counts-sleep","file":"scripts/watch-command.mjs","from":"lastProgress += gap;","to":"lastProgress += 0;","command":"node --test --test-name-pattern=\"host sleep\" scripts/watch-command.test.mjs","verdict":"killed"}]
+```
+
+## Claims
+
+- A follower ends when its job succeeds, fails, or its launcher is killed, and no follower is left: `node --test --test-name-pattern="--follow" scripts/watch-command.test.mjs`.
+- Host sleep does not count towards the limits, a real overrun is still killed, and a 60 s delay is not taken as sleep: `node --test --test-name-pattern="host sleep" scripts/watch-command.test.mjs`.
+- The generated skills match their source: `cargo test -p xtask --bin xtask generated_skill_files_are_up_to_date`.
+- The changed docs lint: the `docs-lint` step in the landing preflight log.
+
+## Tests changed
+
+none
+
+## Not exercised
+
+- Real host sleep has no automated test: the tests move an injected clock. It was seen once by chance: the host slept while the new launcher ran with `--hard-cap 18000`. It printed `suspended` with `gapSec` 35775 and did not kill the command, which ended by itself after 38280 s of wall time.
+- Linux and macOS were not run, so the Unix socket path is untested.
+- Host sleep shorter than about two minutes still counts towards the limits. Anything else that blocks the launcher for longer than that is taken as sleep and delays a kill by the same time.
+- The mutation sweep was not run; the landing runner runs it.
+
+## Evidence
+- Batch tip: f666bf97e12d7e46ccdef1faaa159e453461aa52 (one preflight for #6203, #6167, #6092)
+- Base: 19372b2b31ecc295e3b15f3ae0b60274fca35340 (origin/main, merged: yes)
+- Head: f666bf97e12d7e46ccdef1faaa159e453461aa52
+- Tree: e3cc5125ee31ad6e7722e200d2f10ead006a92c9
+- Branch: land/batch
+- Working tree clean: yes
+- Host: MINGW64_NT-10.0-26100 3.6.6.x86_64, 8 CPUs, euid 1000
+- Base lag: 0 commits, 0 overlapping files (.rs or manifest overlap: no; merge-check passed: no)
+
+```text
+ROOT  /checkout
+HEAD  f666bf97e12d7e46ccdef1faaa159e453461aa52
+PASS  third-party-notices  (7.8s)
+PASS  fmt  (6.7s)
+PASS  docs-lint  (0.5s)
+PASS  conflict-markers  (0.3s)
+PASS  test-hygiene  (0.9s)
+SKIP  alloc-lint  — only paths that cannot affect alloc-lint changed vs origin/main [diff-safe]
+SKIP  deny  — no Cargo.toml/Cargo.lock/deny.toml change vs origin/main
+PASS  lock-packages  (0.0s)
+PASS  network-crates  (1.4s)
+PASS  clippy  (45.7s)
+SKIP  clippy-features  — only paths that cannot affect clippy-features changed vs origin/main [diff-safe]
+SKIP  test-workspace  — only paths that cannot affect test-workspace changed vs origin/main [diff-safe]
+PASS  test (threads: 4)  (74.4s: build 6.3s, run 68.1s)
+      slowest: xtask 33.3 s
+      slowest: registry_union_merge 3.4 s
+      slowest: pr_evidence 3.4 s
+      slowest: third_party_notices_committed 3.2 s
+      slowest: preflight_early_checks 2.9 s
+SKIP  closure-copies  — not on a Windows host: its test executables keep their symbol names in a PDB, which the check does not read
+PASS  ipc-contract  (8.8s)
+SKIP  msrv  — opt-in; pass --msrv
+SKIP  fuzzing-build  — only paths that cannot affect fuzzing-build changed vs origin/main [diff-safe]
+SKIP  api-surface  — only paths that cannot affect api-surface changed vs origin/main [diff-safe]
+SKIP  typecheck  — only paths that cannot affect typecheck changed vs origin/main [diff-safe]
+SKIP  frontend  — only paths that cannot affect frontend changed vs origin/main [diff-safe]
+PASS  node-script-tests  (554.9s)
+SKIP  gui-smoke  — only paths that cannot affect gui-smoke changed vs origin/main [diff-safe]
+SKIP  independent-readers  — only paths that cannot affect independent-readers changed vs origin/main [diff-safe]
+PASS  mockdata  (131.1s)
+PASS  pe-imports  (1.9s)
+PASS  other-platform  (4.9s)
+```
+
+PREFLIGHT ON THE FINAL HEAD: yes (diff-safe skips: alloc-lint, clippy-features, test-workspace, fuzzing-build, api-surface, typecheck, frontend, gui-smoke, independent-readers)

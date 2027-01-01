@@ -1,0 +1,14 @@
+{
+  "reasonHtmlWriteControlRemoved": "أحرف التحكم: أحرف التحكم المحذوفة: {count}. لا يستطيع HTML حملها.",
+  "reasonHtmlWriteFixedPagesOmitted": "الصفحات الثابتة: هندسة الصفحات الثابتة خارج نطاق إخراج HTML المرن.",
+  "reasonHtmlWriteHeadersFootersOmitted": "الرؤوس والتذييلات: لا يتضمن إخراج HTML محتوى الرؤوس أو التذييلات.",
+  "reasonHtmlWriteImageEmpty": "صورة فارغة: الصور الخالية من البايتات: {count}. لا يمكن عرض جزء صورة فارغ؛ وتشير ملاحظة إلى كل حذف.",
+  "reasonHtmlWriteImageMismatched": "صورة تالفة: الصور التي لا تطابق بايتاتها نوعها المعلن: {count}. يتركها إخراج HTML؛ وتشير ملاحظة إلى كل حذف.",
+  "reasonHtmlWriteImageOmitted": "صورة: الصور المحذوفة: {count}. يضمّن إخراج HTML صور PNG وJPEG وGIF وWebP وBMP فقط ضمن حدود الحجم لكل صورة وللمجموع؛ وتشير ملاحظة إلى كل حذف.",
+  "reasonHtmlWriteImageTransformOmitted": "تحويل الصورة: الصور المقلوبة أو المدوّرة: {count}. يعرضها إخراج HTML بلا قلب أو تدوير.",
+  "reasonHtmlWriteInlineImageOmitted": "صورة مضمّنة في السطر: الصور المضمّنة المكتوبة كنص: {count}. لا يحمل نموذج المستند بيانات بكسل للصور المضمّنة؛ ويُحتفظ بوصفها كنص.",
+  "reasonHtmlWriteLinkInert": "هدف الرابط التشعبي: الروابط المكتوبة كنص عادي: {count}. تُحفظ روابط http وhttps وmailto فقط؛ ويبقى نص الرابط.",
+  "reasonHtmlWriteMetadataOmitted": "البيانات الوصفية: لا يوجد مكافئ في HTML لموضوع المستند ولم يُكتب.",
+  "reasonHtmlWriteTextStyleOmitted": "نمط النص: المقاطع ذات خط أو حجم أو لون: {count}. يستخدم إخراج HTML قيمه الافتراضية المقروءة؛ ويُحتفظ بالخط العريض والمائل والتسطير والشيفرة.",
+  "reasonHtmlWriteListMarkerChanged": "علامة القائمة: عناصر القائمة ذات علامة أخرى: {count}. تحمل قوائم HTML الأرقام والحروف والأرقام الرومانية؛ وتُكتب أي علامة أخرى، مثل 2.1، برقم العنصر."
+}

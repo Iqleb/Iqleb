@@ -1,0 +1,17 @@
+{
+  "reasonMarkupBlockFlattened": "{construct}: Struktura nie jest odwzorowana; tekst zachowano w kolejności; znaleziono: {count}.",
+  "reasonMarkupCodeBlockNormalized": "blok kodu: Bloki kodu zachowano jako akapit w stylu kodu, bo model kanoniczny obsługuje tylko kod w tekście; znaleziono: {count}.",
+  "reasonMarkupConditionalDropped": "dyrektywa warunkowa: Dyrektywy warunkowe nie są wykonywane, ich wiersze są usuwane, a treść między nimi zachowana; usunięto: {count}.",
+  "reasonMarkupDefinitionDropped": "atrybut lub definicja: Wpisy atrybutów oraz definicje podstawień, ról i metadanych nie są wykonywane; usunięto: {count}.",
+  "reasonMarkupHeadingLevelClamped": "poziom sekcji: Poziomy sekcji poniżej szóstego zapisywane są na szóstym; dotyczy: {count}.",
+  "reasonMarkupImageReferenced": "obraz: Przywoływane obrazy są liczone i nigdy niepobierane; zostaje miejsce zastępcze z opisem; przywołane: {count}.",
+  "reasonMarkupIncludeDropped": "dyrektywa dołączania: Dyrektywy dołączania nigdy nie są wykonywane, więc nie odczytano innego pliku; usunięto: {count}.",
+  "reasonMarkupLinkUnsafe": "niebezpieczny cel linku: Zachowywane są tylko bezpieczne linki http, https i proste mailto; tekst linku pozostaje; dotyczy: {count}.",
+  "reasonMarkupMacroDropped": "makro lub dyrektywa: Makra i dyrektywy uruchamiające kod, czytające pliki lub osadzające multimedia nie są wykonywane; usunięto: {count}.",
+  "reasonMarkupRawDropped": "blok surowego wyjścia: Surowe i przekazywane wyjście nigdy nie jest przenoszone dalej; usunięto: {count}.",
+  "reasonMarkupReferenceLiteral": "odwołanie do atrybutu: Odwołania do atrybutów zachowano jak zapisane i nigdy nie obliczono; znaleziono: {count}.",
+  "reasonMarkupScriptFormattingPlain": "indeks górny i dolny: Indeks górny i dolny są zachowywane jako zwykły tekst, ponieważ model kanoniczny nie ma odpowiedniej funkcji; znaleziono: {count}.",
+  "reasonMarkupSourceKept": "{construct}: Tekst źródłowy zachowano jak zapisany, bo {construct} wymaga renderera; znaleziono: {count}.",
+  "reasonMarkupTableSimplified": "tabela: Scalenia komórek, wyrównanie i zagnieżdżoną treść spłaszczono do zwykłych komórek; dotyczy: {count}.",
+  "reasonMarkupThematicBreakOmitted": "przerwa tematyczna: Model kanoniczny nie ma przerwy tematycznej; znaleziono: {count}."
+}

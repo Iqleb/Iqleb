@@ -1,0 +1,13 @@
+{
+  "reasonTitleEpubWriteControlRemoved": "Control characters removed",
+  "reasonTitleEpubWriteFixedPagesOmitted": "Page layout left out",
+  "reasonTitleEpubWriteHeadersFootersOmitted": "Headers and footers left out",
+  "reasonTitleEpubWriteImageEmpty": "Empty pictures left out",
+  "reasonTitleEpubWriteImageMismatched": "Damaged pictures left out",
+  "reasonTitleEpubWriteImageOmitted": "Pictures left out",
+  "reasonTitleEpubWriteImageTransformOmitted": "Picture flips and rotations left out",
+  "reasonTitleEpubWriteInlineImageOmitted": "Inline pictures written as text",
+  "reasonTitleEpubWriteLinkInert": "Unsafe links written as text",
+  "reasonTitleEpubWriteTextStyleOmitted": "Fonts, sizes and colours left out",
+  "reasonTitleEpubWriteListMarkerChanged": "List markers became numbers"
+}

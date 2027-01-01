@@ -1,0 +1,14 @@
+{
+  "reasonHtmlWriteControlRemoved": "caracteres de control: Caracteres de control eliminados: {count}. HTML no puede contenerlos.",
+  "reasonHtmlWriteFixedPagesOmitted": "páginas fijas: La geometría de páginas fijas queda fuera de la salida HTML adaptable.",
+  "reasonHtmlWriteHeadersFootersOmitted": "encabezados y pies de página: La salida HTML no incluye el contenido de encabezados ni pies de página.",
+  "reasonHtmlWriteImageEmpty": "imagen vacía: Imágenes sin bytes: {count}. Una parte de imagen vacía no se puede mostrar; una nota marca cada omisión.",
+  "reasonHtmlWriteImageMismatched": "imagen dañada: Imágenes cuyos bytes no son de su tipo declarado: {count}. La salida HTML las omite; una nota marca cada omisión.",
+  "reasonHtmlWriteImageOmitted": "imagen: Imágenes omitidas: {count}. La salida HTML incrusta solo imágenes PNG, JPEG, GIF, WebP y BMP dentro de los límites de tamaño por imagen y total; una nota marca cada omisión.",
+  "reasonHtmlWriteImageTransformOmitted": "transformación de imagen: Imágenes con volteo o rotación: {count}. La salida HTML las muestra sin voltear ni rotar.",
+  "reasonHtmlWriteInlineImageOmitted": "imagen en línea: Imágenes en línea escritas como texto: {count}. El modelo del documento no contiene datos de píxeles para imágenes en línea; su descripción se conserva como texto.",
+  "reasonHtmlWriteLinkInert": "destino de hiperenlace: Enlaces escritos como texto sin formato: {count}. Solo se conservan los enlaces http, https y mailto; el texto del enlace permanece.",
+  "reasonHtmlWriteMetadataOmitted": "metadatos: El asunto del documento no tiene equivalente en HTML y no se escribió.",
+  "reasonHtmlWriteTextStyleOmitted": "estilo de texto: Fragmentos con fuente, tamaño o color: {count}. La salida HTML usa sus propios valores legibles; se conservan negrita, cursiva, subrayado y código.",
+  "reasonHtmlWriteListMarkerChanged": "marcador de lista: Elementos de lista con otro marcador: {count}. Las listas HTML admiten cifras, letras y números romanos; cualquier otro marcador, como 2.1, se escribe como el número del elemento."
+}

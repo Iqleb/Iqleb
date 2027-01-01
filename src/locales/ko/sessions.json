@@ -1,0 +1,23 @@
+{
+  "conversions": "변환 목록",
+  "statusWaiting": "대기 중",
+  "statusStoppedFailures": "중지됨, 일부 파일 실패",
+  "statusPartly": "{total}개 중 {done}개 변환됨",
+  "dayToday": "오늘",
+  "dayYesterday": "어제",
+  "whenToday": "오늘 {time}",
+  "whenYesterday": "어제 {time}",
+  "startPresets": "프리셋",
+  "pastMissing": "결과가 {folder}에 더 이상 없습니다.",
+  "convertWaitFor": "{name} 작업이 끝날 때까지 기다리세요",
+  "clearConversions": "변환 목록 비우기",
+  "conversionsCleared": "변환 목록을 비웠습니다.",
+  "pastConversionsCleared": "지난 변환을 지웠습니다. 이번 세션의 변환은 목록에 남아 있습니다.",
+  "conversionsNotCleared": "아무것도 지우지 않았습니다. 더 최신 버전의 Iqleb이 이 목록을 저장했습니다.",
+  "pastSource": "원본",
+  "pastOutput": "출력",
+  "pastOutputsUnavailable": "이 이전 변환의 출력 경로를 사용할 수 없습니다.",
+  "pastVerification": "검증",
+  "pastDuration": "소요 시간",
+  "pastOptions": "옵션"
+}

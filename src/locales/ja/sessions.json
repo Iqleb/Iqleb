@@ -1,0 +1,23 @@
+{
+  "conversions": "変換",
+  "statusWaiting": "待機中",
+  "statusStoppedFailures": "停止、一部失敗",
+  "statusPartly": "{total}件中{done}件を変換",
+  "dayToday": "今日",
+  "dayYesterday": "昨日",
+  "whenToday": "今日 {time}",
+  "whenYesterday": "昨日 {time}",
+  "startPresets": "プリセット",
+  "pastMissing": "結果は{folder}にもうありません。",
+  "convertWaitFor": "{name}の完了を待っています",
+  "clearConversions": "変換一覧を消去",
+  "conversionsCleared": "変換一覧を消去しました。",
+  "pastConversionsCleared": "過去の変換を消去しました。このセッションの変換は一覧に残ります。",
+  "conversionsNotCleared": "何も消去していません。この一覧は新しいバージョンのIqlebが書き込んだものです。",
+  "pastSource": "元ファイル",
+  "pastOutput": "出力",
+  "pastOutputsUnavailable": "この過去の変換の出力パスは利用できません。",
+  "pastVerification": "検証",
+  "pastDuration": "所要時間",
+  "pastOptions": "オプション"
+}

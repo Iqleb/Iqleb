@@ -1,0 +1,13 @@
+{
+  "reasonTitleRtfHeadersFootersOmitted": "تُركت الرؤوس والتذييلات",
+  "reasonTitleRtfObjectOmitted": "تُركت الكائنات المضمَّنة",
+  "reasonTitleRtfFieldFlattened": "بقيت الحقول نصًا",
+  "reasonTitleRtfPictureOmitted": "تُركت الصور",
+  "reasonTitleRtfFootnoteOmitted": "تُركت الحواشي",
+  "reasonTitleRtfTextFormattingOmitted": "تُركت الخطوط والألوان",
+  "reasonTitleRtfHiddenTextOmitted": "تُرك النص المخفي",
+  "reasonTitleRtfDeletedTextOmitted": "تُرك النص المحذوف",
+  "reasonTitleRtfLinkUnsafeOmitted": "بقيت الروابط غير الآمنة نصًا",
+  "reasonTitleRtfSymbolUnmapped": "تُركت الرموز",
+  "reasonTitleRtfAttachmentOmitted": "تُركت المرفقات"
+}

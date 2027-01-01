@@ -1,0 +1,17 @@
+{
+  "reasonMarkupBlockFlattened": "{construct}: 構造は再現されません。テキストは順序どおりに保持します。検出: {count}。",
+  "reasonMarkupCodeBlockNormalized": "コードブロック: 正規モデルはコードスパンのみ対応のため、コードブロックはコード書式の段落として保持します。検出: {count}。",
+  "reasonMarkupConditionalDropped": "条件ディレクティブ: 条件ディレクティブは評価せず、その行は除外して間の内容は保持します。除外: {count}。",
+  "reasonMarkupDefinitionDropped": "属性・定義: 属性の指定や、置換、ロール、メタデータの定義は評価しません。除外: {count}。",
+  "reasonMarkupHeadingLevelClamped": "セクションレベル: 6より深いレベルはレベル6で書き込みます。該当: {count}。",
+  "reasonMarkupImageReferenced": "画像: 参照画像は件数を数え、取得しません。説明を付けた代替表示を残します。参照: {count}。",
+  "reasonMarkupIncludeDropped": "インクルードディレクティブ: たどらないため、ほかのファイルは読み込んでいません。除外: {count}。",
+  "reasonMarkupLinkUnsafe": "安全でないリンク先: 無害なhttp、https、単純なmailtoリンクだけを保持します。リンクの文字列はそのまま残ります。該当: {count}。",
+  "reasonMarkupMacroDropped": "マクロ・ディレクティブ: コードを実行する、ファイルを読み込む、メディアを埋め込むものは評価しません。除外: {count}。",
+  "reasonMarkupRawDropped": "生出力ブロック: 生出力やパススルー出力は引き渡しません。除外: {count}。",
+  "reasonMarkupReferenceLiteral": "属性参照: 属性参照は記述のまま保持し、評価しません。検出: {count}。",
+  "reasonMarkupScriptFormattingPlain": "上付き・下付き書式: 正規モデルに対応する機能がないため、上付き・下付き文字はプレーンテキストとして保持されます。検出: {count}。",
+  "reasonMarkupSourceKept": "{construct}: {construct}の表示には専用のレンダラーが必要なため、ソーステキストを記述のまま保持します。検出: {count}。",
+  "reasonMarkupTableSimplified": "テーブル: セルの結合、配置、入れ子の内容は単純なセルに展開します。該当: {count}。",
+  "reasonMarkupThematicBreakOmitted": "区切り線: 正規モデルに区切り線はありません。検出: {count}。"
+}

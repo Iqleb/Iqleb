@@ -1,0 +1,19 @@
+{
+  "terminal": "Terminal",
+  "terminalShow": "Mostrar la terminal",
+  "terminalHide": "Ocultar la terminal",
+  "terminalHideShort": "Ocultar",
+  "terminalCopy": "Copiar",
+  "terminalOpened": "abierto",
+  "terminalStopped": "detenido",
+  "terminalSummary": "one {done} de {count} archivo convertido|many {done} de {count} de archivos convertidos|other {done} de {count} archivos convertidos",
+  "terminalEmpty": "Aquí solo aparece lo que hace esta ventana.",
+  "copyAsCommand": "Copiar como comando",
+  "copiedCommand": "Comando copiado",
+  "copyCommandFailed": "No se pudo copiar el comando",
+  "commandLineTitle": "La misma conversión como comando",
+  "commandNeedsCli": "Necesita la herramienta de línea de comandos de Iqleb, que no forma parte de esta instalación",
+  "commandNeedsCliMac": "La herramienta de línea de comandos de Iqleb está dentro de Iqleb.app, en Contents/MacOS/iqleb",
+  "commandHintConversion": "Conversión",
+  "commandHintPanel": "Panel"
+}

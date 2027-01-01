@@ -1,0 +1,49 @@
+.app {
+  --column: var(--measure);
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-md);
+  min-block-size: 0;
+  overflow: hidden auto;
+  padding-block: var(--s-md);
+  padding-inline: var(--s-md);
+  scroll-padding-block-start: calc(var(--focus-w) + var(--focus-offset));
+  scroll-padding-block-end: calc(var(--dock-h, 0px) + var(--s-3xs));
+}
+
+.app:has(> .filestage > .bar:is([data-flows], :focus-within)) {
+  scroll-padding-block-end: var(--s-3xs);
+}
+
+.app > * {
+  inline-size: 100%;
+  max-inline-size: var(--column);
+  margin-inline: auto;
+  flex: none;
+}
+
+.app > .visually-hidden {
+  inline-size: 1px;
+  margin: -1px;
+}
+
+.app > .error {
+  inline-size: auto;
+  max-inline-size: none;
+  margin-inline: max(0px, (100% - var(--column)) / 2);
+}
+
+@container stage (inline-size < 400px) {
+  .app {
+    padding-inline: var(--s-sm);
+  }
+}
+
+@media (min-width: 960px) {
+  .app {
+    padding-inline: var(--s-lg);
+  }
+}
+

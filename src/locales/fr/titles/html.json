@@ -1,0 +1,22 @@
+{
+  "reasonTitleHtmlAttributeDropped": "Attributs trop volumineux omis",
+  "reasonTitleHtmlBlockQuoteFlattened": "Les citations deviennent des paragraphes",
+  "reasonTitleHtmlCodeBlockNormalized": "Le code devient un seul paragraphe",
+  "reasonTitleHtmlDefinitionListFlattened": "Les listes de définitions deviennent des paragraphes",
+  "reasonTitleHtmlEmbeddedContentRemoved": "Contenu intégré omis",
+  "reasonTitleHtmlEncodingAssumed": "Encodage du texte supposé",
+  "reasonTitleHtmlEquationLinear": "Les équations deviennent du texte brut",
+  "reasonTitleHtmlEventAttributeRemoved": "Gestionnaires d’événements omis",
+  "reasonTitleHtmlFormFlattened": "Les formulaires deviennent du texte",
+  "reasonTitleHtmlFormattingPlain": "Une partie de la mise en forme omise",
+  "reasonTitleHtmlImageDropped": "Images omises",
+  "reasonTitleHtmlInvalidBytesReplaced": "Octets illisibles remplacés",
+  "reasonTitleHtmlLinkNotInert": "Liens non sûrs conservés comme texte",
+  "reasonTitleHtmlListDepthClamped": "Listes profondes écrites au niveau 9",
+  "reasonTitleHtmlNestedTableFlattened": "Les tableaux imbriqués deviennent du texte",
+  "reasonTitleHtmlScriptRemoved": "Scripts omis",
+  "reasonTitleHtmlStyleRemoved": "Feuilles de style omises",
+  "reasonTitleHtmlTableMergedCells": "Cellules fusionnées séparées",
+  "reasonTitleHtmlTemplateRemoved": "Modèles omis",
+  "reasonTitleHtmlThematicBreakOmitted": "Lignes de séparation omises"
+}

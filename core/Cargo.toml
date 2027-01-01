@@ -1,0 +1,426 @@
+[package]
+name = "iqleb-core"
+description = "Pure conversion engine for Iqleb: CSV/JSON/Excel <-> Parquet through Arrow"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+readme = "README.md"
+keywords = ["conversion", "parquet", "csv", "excel", "arrow"]
+categories = ["encoding", "parser-implementations"]
+include = ["/src/**", "/fonts/**", "/examples/**", "/README.md", "/LICENSE"]
+autotests = false
+
+[features]
+# Exposes `iqleb_core::fuzz`, the byte-oriented shims the `core/fuzz`
+# cargo-fuzz targets drive. Off by default so normal builds/tests are
+# unaffected; enabled only by the fuzz crate.
+fuzzing = ["unstable-api"]
+# Derives `ts_rs::TS` on the DTOs the desktop IPC contract exports (15.1).
+# Off by default; only the dev-time generator (src-tauri/src/bin/
+# gen_ipc_contract.rs) turns it on. Forwards to iqleb-formats because
+# `Inspection` embeds its `InputFormat`/`Family` directly.
+ts-export = ["dep:ts-rs", "iqleb-formats/ts-export"]
+unstable-api = []
+addons = ["unstable-api", "dep:iqleb-addons", "dep:iqleb-addon-runner"]
+
+[dependencies]
+iqleb-formats = { workspace = true, features = ["serde"] }
+ts-rs = { workspace = true, optional = true }
+iqleb-image = { workspace = true }
+iqleb-addons = { workspace = true, optional = true }
+iqleb-addon-runner = { workspace = true, optional = true }
+arrow = { workspace = true }
+parquet = { workspace = true }
+orc-rust = { workspace = true }
+bytes = { workspace = true }
+apache-avro = { workspace = true }
+# `apache-avro` already carries this exact crate. The reader needs the public
+# `BigInt` conversion to render Avro decimals into the taxonomy's text
+# fallback without losing their scale; this direct edge adds no package.
+num-bigint = "0.4"
+calamine = { workspace = true }
+# Direct use for the Excel dimension pre-flight. Matches calamine's
+# own `zip` version and feature set exactly (`deflate`, no defaults), so this
+# adds no second build of `zip` to the graph.
+zip = { workspace = true }
+# Streaming `.xlsx`/`.xlsm` reader and SEC-DOC-1's bounded OOXML XML
+# preflight. The direct edge uses the 0.42 line that calamine and plist
+# (through tauri) resolve, so the graph builds one quick-xml. Chosen over a
+# hand-rolled semantic parser because arbitrary user text, predefined entities
+# and numeric character references must decode without silent corruption. The
+# document preflight disables custom entity expansion and applies its own
+# depth/event/text/relationship ceilings.
+quick-xml = "0.42"
+# GBK and Big5 caption input. The graph already builds this exact
+# version through quick-xml, so the edge adds no package. The double-byte
+# tables are about 43,000 entries, too large to hand-write and verify.
+encoding_rs = "0.8.44"
+# The backend-neutral Markdown adapter reads the CommonMark event stream
+# directly. Keep the HTML renderer, command-line binary, and optional SIMD
+# scanner out of the engine: Iqleb needs only deterministic parsing plus the
+# explicit GFM table extension.
+pulldown-cmark = { version = "0.13.6", default-features = false }
+html5ever = "0.40.1"
+rust_xlsxwriter = { workspace = true }
+# Transparent decode and encode of compressed text inputs and outputs:
+# gzip (`.gz`) via flate2, zstd (`.zst`/`.zstd`) via zstd, bzip2 (`.bz2`) via
+# bzip2, and XZ/LZMA-alone (`.xz`/`.lzma`) via liblzma. `liblzma` intentionally
+# owns both XZ spellings: they are liblzma container variants, not separate
+# format implementations. Default features stay off so the prebuilt bindings
+# are used without bindgen; `parallel`, `static` and `uncheck_liblzma_version`
+# stay off. liblzma-sys links a system liblzma 5.8 or newer found through
+# pkg-config and otherwise compiles its bundled xz 5.8 source, which it
+# always does on MSVC.
+flate2 = { workspace = true }
+brotli = { workspace = true }
+zstd = { workspace = true }
+bzip2 = "0.5"
+liblzma = { version = "0.4.9", default-features = false }
+prost = "0.13"
+# `read::orc::validate_schema_tree` decodes the ORC footer itself, ahead of
+# `orc-rust`, so it needs to decompress the footer's own compression block
+# regardless of which codec the file declares. `flate2`/`zstd` above cover
+# ZLIB/ZSTD; `snap` is already resolved in Cargo.lock as `orc-rust`'s own
+# dependency at this exact version, so it adds a direct edge and zero new
+# crates to the graph — the same justification used for `memchr` and
+# `quick-xml`. `lz4_flex` is the 0.14 line that `orc-rust`, `arrow-ipc`
+# and `parquet` also resolve.
+snap = "1.1"
+lz4_flex = "0.14.2"
+# The intra-file-parallelism boundary scan (core/src/read/text_parallel.rs)
+# needs a fast search for the next `"`/`\n` byte, and this is exactly what
+# `memchr` is for — SIMD-accelerated, so the scan doesn't spend as much of
+# the file's total conversion time on a plain byte loop. Already resolved in
+# Cargo.lock at this exact version via `regex`/`aho-corasick` (through
+# `arrow-csv`), `arrow-json`, `quick-xml`, `serde_json` and `zip`, so this
+# adds a direct edge and zero new crates to the graph — the same
+# justification already used above for `zip` and `quick-xml`.
+memchr = "2"
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+chrono = { workspace = true }
+sysinfo = { workspace = true, features = ["disk", "linux-tmpfs"] }
+# Used unconditionally by the streaming Excel reader, whose
+# shared-strings index decompresses `sharedStrings.xml` to a temp file rather
+# than holding it in memory; also by the `fuzzing` feature's parser shims,
+# which write their input to a real file to drive the path-based readers.
+tempfile = { workspace = true }
+# SQLite input (core/src/read/sqlite.rs). `bundled` compiles the
+# SQLite amalgamation into the binary rather than linking whatever
+# `libsqlite3` the host happens to ship, so a `.sqlite` reads identically on
+# every platform and cross-compiling needs no system package — the same
+# posture `zstd` (also a vendored C library, via zstd-sys) already sets here.
+# `default-features = false` drops the statement cache (`cache` + `hashlink`),
+# which a single sequential `SELECT *` never uses.
+#
+# Previously held at 0.39: 0.40 needs libsqlite3-sys 0.38.x, whose build script
+# uses `cfg_select!`, which was still unstable on the toolchain of the day
+# (1.94.1) and failed with E0658. That macro has since stabilized, and 0.38.2
+# builds on both current stable and the 1.89.0 MSRV job, so the hold is lifted.
+# The reader itself uses nothing version-specific.
+rusqlite = { workspace = true, features = ["limits", "hooks"] }
+# Tabular to PDF: the text stack approved in
+# docs/architecture/decisions/text-layout-shaping-font-policy.md.
+# `icu_segmenter` keeps only the compiled non-complex line breaker and grapheme
+# data. `csv` is already in the graph through `arrow-csv`.
+harfrust = "=0.16.2"
+unicode-bidi = "=0.3.18"
+icu_segmenter = { version = "=2.4.0", default-features = false, features = ["compiled_data"] }
+subsetter = { version = "=0.2.6", default-features = false }
+icu_normalizer = { version = "=2.4.0", default-features = false, features = ["compiled_data"] }
+csv = "1.4"
+# MP3 decode: Layer III frame decoding only, approved in
+# docs/architecture/decisions/media-engine.md. Iqleb reads the
+# ID3 tags, syncs frames and trims gapless padding itself (core/src/audio/mp3),
+# so neither the `symphonia` facade nor `symphonia-metadata` is needed.
+symphonia-bundle-mp3 = { version = "=0.6.1", default-features = false, features = ["mp3"] }
+# Vorbis audio packet decode, see
+# docs/architecture/decisions/media-engine.md. Only the codec crate: the Ogg container and the
+# Vorbis headers are read in-house (core/src/audio/ogg.rs, vorbis.rs).
+symphonia-core = { version = "=0.6.1", default-features = false }
+symphonia-codec-vorbis = "=0.6.1"
+# Slide rendering: the raster back end of the deck renderer. Already in the
+# graph through `resvg`, so this direct edge adds no package (the edge is also
+# recorded in `core/fuzz/Cargo.lock`).
+tiny-skia = { version = "=0.12.0", default-features = false, features = ["std", "simd"] }
+
+[dev-dependencies]
+iqleb-core = { path = ".", features = ["unstable-api"] }
+# Property-based round-trip tests (`roundtrip_props.rs`). Default
+# features are off so that `fork` and `timeout` — process isolation these
+# tests have no use for — don't pull `rusty-fork` and `wait-timeout` into the
+# graph. Net new crates:
+# proptest, rand, rand_core, rand_chacha, rand_xorshift, ppv-lite86, unarray.
+proptest = { version = "1", default-features = false, features = ["std"] }
+# Image-family round-trip and inspect tests (`images/`). The
+# frame tests need `image` itself for the animated-GIF fixture: `iqleb-image`
+# writes still images only, so there is no animation encoder in the workspace
+# to build one with.
+image = { workspace = true }
+
+[[test]]
+name = "audio_caf_au_memory"
+path = "tests/audio_caf_au_memory.rs"
+
+[[test]]
+name = "audio_ogg_vorbis_memory"
+path = "tests/audio_ogg_vorbis_memory.rs"
+
+[[test]]
+name = "orc_length_scan_charge"
+path = "tests/orc_length_scan_charge.rs"
+
+[[test]]
+name = "orc_stripe_stream_charge"
+path = "tests/orc_stripe_stream_charge.rs"
+
+[[test]]
+name = "pdf_extent_memory"
+path = "tests/pdf_extent_memory.rs"
+
+[[test]]
+name = "model_range_memory"
+path = "tests/model_range_memory.rs"
+
+[[test]]
+name = "font_memory"
+path = "tests/font_memory.rs"
+
+[[test]]
+name = "deterministic_outputs"
+path = "tests/deterministic_outputs.rs"
+
+[[test]]
+name = "integration"
+path = "tests/integration.rs"
+
+[[test]]
+name = "integration_archives"
+path = "tests/integration_archives.rs"
+
+[[test]]
+name = "integration_columnar"
+path = "tests/integration_columnar.rs"
+
+[[test]]
+name = "integration_documents"
+path = "tests/integration_documents.rs"
+
+[[test]]
+name = "integration_markup"
+path = "tests/integration_markup.rs"
+
+[[test]]
+name = "independent_readers"
+path = "tests/independent_readers/mod.rs"
+
+[[test]]
+name = "integration_media"
+path = "tests/integration_media.rs"
+
+[[test]]
+name = "integration_spreadsheets"
+path = "tests/integration_spreadsheets.rs"
+
+[[test]]
+name = "integration_text"
+path = "tests/integration_text.rs"
+
+[[test]]
+name = "small_delimited_memory"
+path = "tests/small_delimited_memory.rs"
+
+[[test]]
+name = "webp_fan_out_memory"
+path = "tests/webp_fan_out_memory.rs"
+
+[[test]]
+name = "fuzz_conversions"
+path = "tests/fuzz_conversions.rs"
+required-features = ["fuzzing"]
+
+[[test]]
+name = "arrow_ipc_dictionary_charge"
+path = "tests/arrow_ipc_dictionary_charge.rs"
+
+[[test]]
+name = "arrow_ipc_schema_charge"
+path = "tests/arrow_ipc_schema_charge.rs"
+
+[[test]]
+name = "arrow_ipc_footer_work"
+path = "tests/arrow_ipc_footer_work.rs"
+
+[[test]]
+name = "archive_work"
+path = "tests/archive_work.rs"
+
+[[test]]
+name = "claim_sweep"
+path = "tests/claim_sweep.rs"
+
+[[test]]
+name = "probe_sweep"
+path = "tests/probe_sweep.rs"
+
+[[test]]
+name = "tuning_env_ignored"
+path = "tests/tuning_env_ignored.rs"
+
+[[test]]
+name = "csv_column_types"
+path = "tests/csv_column_types.rs"
+
+[[test]]
+name = "csv_late_recovery_parallel"
+path = "tests/csv_late_recovery_parallel.rs"
+
+[[test]]
+name = "csv_missing_markers"
+path = "tests/csv_missing_markers.rs"
+
+[[test]]
+name = "csv_timestamp_range_parallel"
+path = "tests/csv_timestamp_range_parallel.rs"
+
+[[test]]
+name = "jsonl_crlf_record_limit"
+path = "tests/jsonl_crlf_record_limit.rs"
+
+[[test]]
+name = "jsonl_wide_parallel"
+path = "tests/jsonl_wide_parallel.rs"
+
+[[test]]
+name = "json_nested_list_release"
+path = "tests/json_nested_list_release.rs"
+
+[[test]]
+name = "large_smoke"
+path = "tests/large_smoke.rs"
+
+[[test]]
+name = "xlsx_sparse_wide_memory"
+path = "tests/xlsx_sparse_wide_memory.rs"
+
+[[test]]
+name = "legacy_batch_admission"
+path = "tests/legacy_batch_admission.rs"
+
+[[test]]
+name = "legacy_bytes_held"
+path = "tests/legacy_bytes_held.rs"
+
+[[test]]
+name = "xlsb_reader_peak"
+path = "tests/xlsb_reader_peak.rs"
+
+[[test]]
+name = "ods_repeated_text_memory"
+path = "tests/ods_repeated_text_memory.rs"
+
+[[test]]
+name = "geodata_folder_memory"
+path = "tests/geodata_folder_memory.rs"
+
+[[test]]
+name = "csv_header_columns_budget"
+path = "tests/csv_header_columns_budget.rs"
+
+[[test]]
+name = "csv_header_columns_memory"
+path = "tests/csv_header_columns_memory.rs"
+
+[[test]]
+name = "csv_header_names_memory"
+path = "tests/csv_header_names_memory.rs"
+
+[[test]]
+name = "csv_header_names_writer_copies"
+path = "tests/csv_header_names_writer_copies.rs"
+
+[[test]]
+name = "long_row_memory"
+path = "tests/long_row_memory.rs"
+
+[[test]]
+name = "ods_write_memory"
+path = "tests/ods_write_memory.rs"
+
+[[test]]
+name = "pdf_shared_resources_memory"
+path = "tests/pdf_shared_resources_memory.rs"
+
+[[test]]
+name = "parquet_page_buffers_charge_peak"
+path = "tests/parquet_page_buffers_charge_peak.rs"
+
+[[test]]
+name = "parquet_reader_row_charge_peak"
+path = "tests/parquet_reader_row_charge_peak.rs"
+
+[[test]]
+name = "parquet_streaming_memory"
+path = "tests/parquet_streaming_memory.rs"
+
+[[test]]
+name = "release_warnings"
+path = "tests/release_warnings.rs"
+
+[[test]]
+name = "resource_pools"
+path = "tests/resource_pools.rs"
+
+[[test]]
+name = "roundtrip_props"
+path = "tests/roundtrip_props.rs"
+
+[[test]]
+name = "sqlite_database_files"
+path = "tests/sqlite_database_files.rs"
+
+[[test]]
+name = "diagnostic_reason_serialization"
+path = "tests/diagnostic_reason_serialization.rs"
+
+[[test]]
+name = "wide_csv_early_ceiling"
+path = "tests/wide_csv_early_ceiling.rs"
+
+[target.'cfg(windows)'.dependencies]
+winapi-util = "0.1"
+
+[[test]]
+name = "xlsx_stream_family"
+path = "tests/xlsx_stream_family.rs"
+
+[[test]]
+name = "xlsx_split_peak"
+path = "tests/xlsx_split_peak.rs"
+
+[[test]]
+name = "xlsx_stream_peak"
+path = "tests/xlsx_stream_peak.rs"
+
+[[test]]
+name = "ods_reader_budget"
+path = "tests/ods_reader_budget.rs"
+
+[[test]]
+name = "ods_reader_budget_memory"
+path = "tests/ods_reader_budget_memory.rs"
+
+[[test]]
+name = "cancellation_cleanup"
+path = "tests/cancellation_cleanup.rs"
+
+[[test]]
+name = "library_api_caller"
+path = "tests/library_api_caller.rs"
+
+[[test]]
+name = "inspect_parity"
+path = "tests/inspect_parity.rs"

@@ -1,0 +1,17 @@
+{
+  "reasonTitleMarkupBlockFlattened": "구조가 단락으로 바뀜",
+  "reasonTitleMarkupCodeBlockNormalized": "코드가 단락 하나로 바뀜",
+  "reasonTitleMarkupConditionalDropped": "조건부 줄 제외",
+  "reasonTitleMarkupDefinitionDropped": "정의 제외",
+  "reasonTitleMarkupHeadingLevelClamped": "깊은 제목은 6수준으로 저장",
+  "reasonTitleMarkupImageReferenced": "그림 제외",
+  "reasonTitleMarkupIncludeDropped": "포함 파일 제외",
+  "reasonTitleMarkupLinkUnsafe": "안전하지 않은 링크는 텍스트로 유지",
+  "reasonTitleMarkupMacroDropped": "매크로 제외",
+  "reasonTitleMarkupRawDropped": "원시 출력 제외",
+  "reasonTitleMarkupReferenceLiteral": "참조를 적힌 그대로 유지",
+  "reasonTitleMarkupScriptFormattingPlain": "위 첨자 및 아래 첨자가 일반 텍스트로 변환됨",
+  "reasonTitleMarkupSourceKept": "원본 텍스트를 그대로 유지",
+  "reasonTitleMarkupTableSimplified": "표 단순화",
+  "reasonTitleMarkupThematicBreakOmitted": "구분선 제외"
+}

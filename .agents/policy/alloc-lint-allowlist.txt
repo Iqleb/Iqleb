@@ -1,0 +1,173 @@
+# entries: 163
+# Sites in core/src and iqleb-image/src that size an allocation by something that is not a literal, a const or a charged helper call. Only shrinks: see docs/ci.md#alloc-lint.
+# Entry: path:snippet  # reason. The snippet is the whitespace-collapsed source from the line start to the closing parenthesis.
+# A new entry needs a '# growth: #<issue>' line in the same change.
+# families added after verification (range collect, from_iter, extend, zeroed, repeat-take across braces); six sites added in parquet_guard, each guarded by the 2 MiB page cap or sized by the schema
+# the .ods content.xml reads size their buffers by the memory budget, not a fixed 64 MiB literal; two sites net, until the charged helpers cover them
+# eight sites added by the columnar decoded-size charge, each sized by an array, a batch or the footer schema already in memory
+# four tabular PDF sites, each sized by the table already read under the 16 MiB value-text limit (columns, one cell paragraph, missing trailing cells, row heights of a band)
+# twelve sites of the plain CSV reader and the flat Parquet encoder, each sized by a page, a batch, a cut chunk or the schema already in memory, or by the CPU grant
+# one site for a dictionary column without entries, sized by the array already in memory
+core/src/convert/admission.rs:(0..rows)  # not yet migrated to the charge helpers
+core/src/image.rs:let workers = vec![(); jobs.clamp(1, items.len().max(1))]  # not yet migrated to the charge helpers
+core/src/inspect/sample.rs:let cells = (0..batch.num_columns())  # not yet migrated to the charge helpers
+core/src/nested/empty_struct.rs:(0..array.len())  # not yet migrated to the charge helpers
+core/src/nested/value.rs:(0..values.len())  # not yet migrated to the charge helpers
+core/src/note.rs:let mut counts = vec![0u64; self.columns.len()]  # not yet migrated to the charge helpers
+core/src/read/arrow_ipc/footer.rs:let mut buf = vec![0; len]  # not yet migrated to the charge helpers
+core/src/read/arrow_ipc/footer.rs:file.read_exact(&mut buf)  # not yet migrated to the charge helpers
+core/src/read/csv/columns.rs:let mut declared = vec![None; inferred.fields().len()]  # not yet migrated to the charge helpers
+core/src/read/csv/late.rs:self.skip.resize(schema.fields().len(), false)  # not yet migrated to the charge helpers
+core/src/read/csv/open.rs:vec![UiType::String; inferred.fields().len()]  # not yet migrated to the charge helpers
+core/src/read/csv/padding.rs:self.found.resize(self.column + 1, false)  # not yet migrated to the charge helpers
+core/src/read/csv/sampled.rs:let mut marker_scans = vec![MarkerScan::default(); ui_types.len()]  # not yet migrated to the charge helpers
+core/src/read/csv/sampled.rs:let mut integral = vec![true; ui_types.len()]  # not yet migrated to the charge helpers
+core/src/read/csv/sampled.rs:let mut stamped = vec![true; ui_types.len()]  # not yet migrated to the charge helpers
+core/src/read/csv/sampled.rs:let mut seen = vec![false; ui_types.len()]  # not yet migrated to the charge helpers
+core/src/read/csv/separators.rs:.extend(std::iter::repeat_n(0, self.filled + BLOCK)  # one slot for each field end of a chunk already read, at most 16 MiB of text
+core/src/read/excel.rs:let mut kinds = vec![ColKind::Unknown; width]  # not yet migrated to the charge helpers
+core/src/read/excel.rs:let mut out_of_range = vec![0u64; width]  # not yet migrated to the charge helpers
+core/src/read/excel.rs:let mut truncated = vec![0u64; width]  # not yet migrated to the charge helpers
+core/src/read/excel.rs:let mut temporal_columns = vec![TemporalColumn::new(); width]  # not yet migrated to the charge helpers
+core/src/read/excel.rs:let rows: Vec<&[Data]> = (offset..end)  # not yet migrated to the charge helpers
+core/src/read/excel/ods.rs:let spaces = " ".repeat( attr_value(&tag, "text:c").map_or(1, |count| count.parse().unwrap_or(0)), )  # not yet migrated to the charge helpers
+core/src/read/excel/utf8_parts.rs:let utf16: Vec<bool> = (0..archive.len())  # not yet migrated to the charge helpers
+core/src/read/excel/xls.rs:(0..entries)  # not yet migrated to the charge helpers
+core/src/read/excel/xls.rs:let name: Vec<u16> = (0..units.saturating_sub(1))  # not yet migrated to the charge helpers
+core/src/read/excel/xls.rs:let mut nested = vec![false; entries.len()]  # not yet migrated to the charge helpers
+core/src/read/excel/xls.rs:.read_exact(&mut buffer[done..done + take])  # not yet migrated to the charge helpers
+core/src/read/excel/xls.rs:let mut joins = vec![false; segments.len() - 1]  # not yet migrated to the charge helpers
+core/src/read/excel/xls/guard.rs:(0..entries)  # not yet migrated to the charge helpers
+core/src/read/excel/xls/guard.rs:let mut owned = vec![false; count]  # not yet migrated to the charge helpers
+core/src/read/excel/xls/guard.rs:let mut visited = vec![false; count]  # not yet migrated to the charge helpers
+core/src/read/excel/xlsb.rs:body.resize(len, 0)  # not yet migrated to the charge helpers
+core/src/read/excel/xlsb.rs:.read_exact(&mut body)  # not yet migrated to the charge helpers
+core/src/read/excel/xlsb.rs:body.resize(len, 0)  # not yet migrated to the charge helpers
+core/src/read/excel/xlsb.rs:.read_exact(&mut body)  # not yet migrated to the charge helpers
+core/src/read/excel/xlsb.rs:body.resize(len, 0)  # not yet migrated to the charge helpers
+core/src/read/excel/xlsb.rs:.read_exact(&mut body)  # not yet migrated to the charge helpers
+core/src/read/excel/xlsb.rs:body.resize(len, 0)  # not yet migrated to the charge helpers
+core/src/read/excel/xlsb.rs:.read_exact(&mut body)  # not yet migrated to the charge helpers
+core/src/read/excel/xlsb.rs:(&mut input).take(len as u64).read_to_end(&mut body)  # not yet migrated to the charge helpers
+core/src/read/excel/xlsx_stream.rs:kinds.resize(cells.len(), ColKind::Unknown)  # not yet migrated to the charge helpers
+core/src/read/excel/xlsx_stream.rs:temporal_columns.resize(cells.len(), TemporalColumn::new())  # not yet migrated to the charge helpers
+core/src/read/excel/xlsx_stream.rs:out_of_range.resize(cells.len(), 0)  # not yet migrated to the charge helpers
+core/src/read/excel/xlsx_stream.rs:truncated.resize(cells.len(), 0)  # not yet migrated to the charge helpers
+core/src/read/excel/xlsx_stream.rs:kinds.resize(last + 1, ColKind::Unknown)  # not yet migrated to the charge helpers
+core/src/read/excel/xlsx_stream.rs:temporal_columns.resize(last + 1, TemporalColumn::new())  # not yet migrated to the charge helpers
+core/src/read/excel/xlsx_stream.rs:out_of_range.resize(last + 1, 0)  # not yet migrated to the charge helpers
+core/src/read/excel/xlsx_stream.rs:truncated.resize(last + 1, 0)  # not yet migrated to the charge helpers
+core/src/read/guard/columnar.rs:(0..list.len())  # sized by the length of an array or batch already in memory
+core/src/read/guard/columnar.rs:(0..list.len())  # sized by the length of an array or batch already in memory
+core/src/read/guard/columnar.rs:(0..array.len())  # sized by the length of an array or batch already in memory
+core/src/read/guard/columnar.rs:_ => (0..array.len())  # sized by the length of an array or batch already in memory
+core/src/read/guard/columnar.rs:let mut total = vec![0u64; array.len()]  # sized by the length of an array or batch already in memory
+core/src/read/guard/columnar.rs:return vec![0; array.len()]  # sized by the length of an array or batch already in memory
+core/src/read/guard/columnar.rs:(0..map.len())  # sized by the length of an array or batch already in memory
+core/src/read/guard/columnar.rs:let mut total = vec![0u64; batch.num_rows()]  # sized by the length of an array or batch already in memory
+core/src/read/guard/zip.rs:reader.read_exact(buf)  # not yet migrated to the charge helpers
+core/src/read/json/batch.rs:_ => ColumnScratch::Text(StringBuilder::with_capacity( rows, rows * TEXT_BYTES_PER_ROW, )  # not yet migrated to the charge helpers
+core/src/read/json/batch.rs:let stamp = vec![0; names.len()]  # not yet migrated to the charge helpers
+core/src/read/json/discovery.rs:discovery.stamp.resize(idx + 1, 0)  # not yet migrated to the charge helpers
+core/src/read/json/keys.rs:let mut slots = vec![0; (self.slots.len() / 4 * 5).max(MIN_SLOTS)]  # not yet migrated to the charge helpers
+core/src/read/json/tree.rs:out.resize(out.len() + token.len() - 2, b'0')  # not yet migrated to the charge helpers
+core/src/read/orc/chunks.rs:let mut bytes = vec![0u8; length]  # not yet migrated to the charge helpers
+core/src/read/orc/chunks.rs:file.read_exact(&mut bytes)  # not yet migrated to the charge helpers
+core/src/read/orc/compression.rs:let mut out = vec![0u8; declared_len]  # not yet migrated to the charge helpers
+core/src/read/orc/compression.rs:.read_to_end(&mut out)  # not yet migrated to the charge helpers
+core/src/read/orc/errors.rs:clone.read_to_end(&mut tail)  # not yet migrated to the charge helpers
+core/src/read/orc/schema_tree.rs:let mut section = vec![0u8; len as usize]  # not yet migrated to the charge helpers
+core/src/read/orc/schema_tree.rs:let mut depth = vec![0u8; types.len()]  # not yet migrated to the charge helpers
+core/src/read/orc/tail.rs:clone.read_exact(bytes)  # not yet migrated to the charge helpers
+core/src/read/orc/tail.rs:let mut tail = vec![0u8; probe_len as usize]  # not yet migrated to the charge helpers
+core/src/read/parquet/dictionaries.rs:let mut widths = vec![0u64; metadata.file_metadata().schema_descr().num_columns()]  # sized by the column count of the schema already read from the footer, not by a page value
+core/src/read/parquet/stats.rs:let mut first_leaves = vec![None; input_schema.fields().len()]  # not yet migrated to the charge helpers
+core/src/read/parquet/stats.rs:let mut keep = vec![true; row_groups.len()]  # not yet migrated to the charge helpers
+core/src/read/parquet/stats.rs:let mut unordered = vec![false; roots]  # not yet migrated to the charge helpers
+core/src/read/parquet/unknown_annotation.rs:file.by_ref().take(size).read_to_end(&mut footer)  # not yet migrated to the charge helpers
+core/src/read/parquet_flagged.rs:let mut buffer = vec![0; length]  # not yet migrated to the charge helpers
+core/src/read/parquet_flagged.rs:self.get_read(start)?.read_exact(&mut buffer)  # not yet migrated to the charge helpers
+core/src/read/parquet_guard/footer.rs:let mut metadata = vec![0u8; metadata_len as usize]  # not yet migrated to the charge helpers
+core/src/read/parquet_guard/footer.rs:file.read_exact(&mut metadata)  # not yet migrated to the charge helpers
+core/src/read/parquet_guard/footer.rs:let mut metadata = vec![0u8; metadata_len as usize]  # not yet migrated to the charge helpers
+core/src/read/parquet_guard/footer.rs:file.read_exact(&mut metadata)  # not yet migrated to the charge helpers
+core/src/read/parquet_guard/levels.rs:let mut page = vec![0; size]  # the only caller returns before this when the page or its compressed size exceeds MAX_CHECKED_PAGE_BYTES (2 MiB)
+core/src/read/parquet_guard/levels.rs:.read_to_end(&mut page)  # the only caller returns before this when the page or its compressed size exceeds MAX_CHECKED_PAGE_BYTES (2 MiB)
+core/src/read/parquet_guard/pages.rs:let mut compared = vec![false; metadata.file_metadata().schema_descr().num_columns()]  # sized by the column count of the schema already read from the footer, not by a page value
+core/src/read/parquet_guard/pages.rs:header_buf.resize(filled + read_len, 0)  # not yet migrated to the charge helpers
+core/src/read/parquet_guard/pages.rs:file.read_exact(&mut header_buf[filled..])  # not yet migrated to the charge helpers
+core/src/read/parquet_guard/pages.rs:let mut raw = vec![0; compressed as usize]  # size is the compressed page size, checked against MAX_CHECKED_PAGE_BYTES (2 MiB) just above
+core/src/read/parquet_guard/pages.rs:file.read_exact(&mut raw)  # buffer sized by the compressed page size, checked against MAX_CHECKED_PAGE_BYTES (2 MiB) just above
+core/src/read/parquet_guard/protocol.rs:(0..count)  # not yet migrated to the charge helpers
+core/src/read/sqlite/probe.rs:(1..=chunk.len())  # not yet migrated to the charge helpers
+core/src/read/sqlite/probe.rs:let mut masks = vec![0i64; columns.len()]  # not yet migrated to the charge helpers
+core/src/read/text_parallel/ahead.rs:let workers = (0..workers)  # the CPU count granted to the file
+core/src/read/text_parallel/ordered.rs:let mut workers = Vec::with_capacity(jobs.max(1))  # not yet migrated to the charge helpers
+core/src/read/transcode.rs:self.raw.resize(filled + self.chunk, 0)  # not yet migrated to the charge helpers
+core/src/rich_content/docx/numbering.rs:Some(letter.to_string().repeat(index as usize / 26 + 1)  # not yet migrated to the charge helpers
+core/src/rich_content/docx/package.rs:reader.read_to_end(&mut bytes)  # not yet migrated to the charge helpers
+core/src/rich_content/docx/paragraph.rs:.take(splits.len())  # not yet migrated to the charge helpers
+core/src/rich_content/docx/tables.rs:.splice(0..0, std::iter::repeat_with(empty_cell).take(before)  # not yet migrated to the charge helpers
+core/src/rich_content/docx/tables.rs:row.cells.resize_with(width, empty_cell)  # not yet migrated to the charge helpers
+core/src/rich_content/docx/tables.rs:cells.extend(std::iter::repeat_with(empty_cell).take(properties.span - 1)  # not yet migrated to the charge helpers
+core/src/rich_content/markdown/importer/end.rs:row.cells.resize_with(width, || TableCell { paragraphs: vec![Paragraph::default()], })  # not yet migrated to the charge helpers
+core/src/rich_content/markdown/syntax.rs:let delimiter = "`".repeat(longest + 1)  # not yet migrated to the charge helpers
+core/src/rich_content/markdown/syntax.rs:let fence = "`".repeat((longest + 1).max(3))  # not yet migrated to the charge helpers
+core/src/rich_content/markdown/writer/blocks.rs:let padding = " ".repeat(indent)  # not yet migrated to the charge helpers
+core/src/rich_content/markdown/writer/blocks.rs:let continuation = format!("\n{}", " ".repeat(content_indent)  # not yet migrated to the charge helpers
+core/src/rich_content/pdf/read.rs:bytes.try_reserve_exact(capacity)  # not yet migrated to the charge helpers
+core/src/rich_content/pdf/streams/decode.rs:Err(error) if tolerated_content_error(&error) => vec![None; filters.len()]  # not yet migrated to the charge helpers
+core/src/rich_content/pdf/streams/decode.rs:entries.resize(filters, None)  # not yet migrated to the charge helpers
+core/src/rich_content/pdf/streams/predictor.rs:previous: vec![0; row]  # not yet migrated to the charge helpers
+core/src/rich_content/plain_text.rs:push_limited(output, &" ".repeat(usize::from(item.level))  # not yet migrated to the charge helpers
+core/src/write/header.rs:let colliding: Vec<usize> = (0..names.len())  # not yet migrated to the charge helpers
+core/src/write/header.rs:(0..names.len())  # not yet migrated to the charge helpers
+core/src/write/json.rs:let mut counts = vec![0u64; schema.fields().len()]  # not yet migrated to the charge helpers
+core/src/write/ods.rs:let mut rounded = vec![0u64; fields.len()]  # not yet migrated to the charge helpers
+core/src/write/ods.rs:let mut non_finite = vec![0u64; fields.len()]  # not yet migrated to the charge helpers
+core/src/write/parquet/encoding.rs:columns: (0..columns)  # sized by the columns of the batch in memory
+core/src/write/parquet/encoding.rs:let mut order = (0..columns)  # sized by the columns of the batch in memory
+core/src/write/parquet/flat.rs:entries: (0..columns)  # sized by the columns of the schema
+core/src/write/parquet/flat/chunk.rs:self.levels.levels.resize(self.levels.rows, 1)  # one byte for each row of the open page, which closes at 20,000 rows or one batch
+core/src/write/parquet/flat/chunk.rs:self.levels.levels.resize(start + rows, 0)  # one byte for each row of the open page, which closes at 20,000 rows or one batch
+core/src/write/parquet/flat/chunk.rs:self.levels.levels.resize(start, 1)  # one byte for each row of the open page, which closes at 20,000 rows or one batch
+core/src/write/parquet/flat/compression.rs:self.scratch.resize(bytes, 0)  # the codec's bound for the page already in memory
+core/src/write/parquet/flat/dictionary.rs:self.slots.resize(slots, 0)  # at most four slots for each entry of a dictionary that closes at 1 MiB
+core/src/write/parquet/flat/dictionary.rs:indices.extend(first..first + values.len() as u32)  # one index for each value of the open page
+core/src/write/parquet/flat/dictionary.rs:self.seen.resize(self.entries.len(), false)  # one flag for each entry of a dictionary that closes at 1 MiB
+core/src/write/parquet/pages.rs:self.reserve( bytes .saturating_mul(4) .saturating_add(page_count.saturating_mul(page_bytes)), )  # not yet migrated to the charge helpers
+core/src/write/parquet/pages.rs:self.reserve(576usize.saturating_add(path_bytes.saturating_mul(4)))  # not yet migrated to the charge helpers
+iqleb-image/src/encode/gif_encoder.rs:let mut order: Vec<usize> = (0..points.len())  # points are the distinct colours of a decoded frame: at most BUCKETS (32768) buckets, or fewer than 256 buckets of 512 exact colours each
+iqleb-image/src/frames/gif_decoder.rs:let mut rows = vec![0; stored.len()]  # a copy of one decoded frame; a frame lies inside the canvas, whose RGBA size composition_bytes and total_bytes charge against the decoder Limits before any frame decodes
+iqleb-image/src/frames/gif_decoder.rs:let mut pixels = vec![0; self.reader.buffer_size()]  # one decoded RGBA frame, at most largest_frame * 4 bytes, which composition_bytes charges against the decoder Limits before any frame decodes
+iqleb-image/src/frames/stream.rs:.reserve(estimate)  # Limits::reserve charges the estimated decode against the decoder Limits, no allocation
+iqleb-image/src/guard.rs:.reserve(needed)  # Limits::reserve charges the decoded size against the decoder Limits, no allocation
+iqleb-image/src/guard.rs:.reserve(needed)  # Limits::reserve charges the decoded size against the decoder Limits, no allocation
+iqleb-image/src/guard.rs:.reserve(needed)  # charges the decoded size against the decoder Limits, no allocation; replaces the two reserve sites of check_wide_frame_decode and check_animated_webp_decode
+iqleb-image/src/guard.rs:.reserve(needed)  # charges the decoded size against the decoder Limits, no allocation; replaces the two reserve sites of check_wide_frame_decode and check_animated_webp_decode
+iqleb-image/src/iccp.rs:reader.read_exact(&mut whole[8..])  # the chunk is the 13-byte IHDR or an iCCP of at most MAX_CHUNK_DATA_BYTES
+iqleb-image/src/jpeg_segments.rs:reader.read_exact(&mut data)  # a JPEG segment length is a u16
+iqleb-image/src/pdf_embed.rs:let ids: Vec<u8> = (0..usize::from(components))  # components is a u8, at most 255 entries
+iqleb-image/src/png_exif.rs:return inner.read_exact(buf)  # length is at most MAX_EXIF_BYTES (1 MiB)
+iqleb-image/src/tiff_pages/direct.rs:.reserve(needed)  # Limits::reserve charges working_bytes against the decoder Limits, no allocation
+iqleb-image/src/tiff_pages/direct/pixels.rs:(0..plane)  # interleaves the planes the tiff decoder returned; working_bytes charges this copy (a planar AssociatedRgba page counts its bits twice)
+iqleb-image/src/tiff_pages/direct/pixels.rs:let mut rgb = Vec::with_capacity(width as usize * height as usize * 3)  # the palette page's RGB output, whose 24 bits per pixel working_bytes charges before the decode
+iqleb-image/src/tiff_pages/ifd.rs:inner.read_exact(&mut header[..8])  # reads into a stack array of at most 16 bytes
+iqleb-image/src/tiff_pages/ifd.rs:inner.read_exact(&mut header[8..16])  # reads into a stack array of at most 16 bytes
+iqleb-image/src/tiff_pages/ifd.rs:inner.read_exact(&mut field[..count_bytes])  # reads into a stack array of at most 16 bytes
+iqleb-image/src/tiff_pages/ifd.rs:inner.read_exact(&mut field[..width])  # reads into a stack array of at most 16 bytes
+iqleb-image/src/tiff_pages/ifd.rs:inner.read_exact(&mut field[..count_bytes])  # reads into a stack array of at most 16 bytes
+iqleb-image/src/tiff_pages/ifd.rs:inner.read_exact(&mut field[8 - count_bytes..])  # reads into a stack array of at most 16 bytes
+iqleb-image/src/tiff_pages/ifd.rs:inner.read_exact(&mut head[..value_at as usize])  # reads into a stack array of at most 16 bytes
+iqleb-image/src/tiff_pages/ifd.rs:inner.read_exact(&mut value[..samples as usize * 2])  # reads into a stack array of at most 16 bytes
+iqleb-image/src/tiff_pages/ifd.rs:inner.read_exact(&mut pointer[..field as usize])  # reads into a stack array of at most 16 bytes
+iqleb-image/src/tiff_pages/ifd.rs:inner.read_exact(&mut head[..count_bytes])  # reads into a stack array of at most 16 bytes
+iqleb-image/src/tiff_pages/ifd.rs:let counts: Vec<u8> = (0..strips)  # strips times the offset size is checked against the file length first
+iqleb-image/src/tiff_pages/ifd.rs:overlay.resize(overlay.len() + field, 0)  # field is 4 or 8
+iqleb-image/src/tiff_pages/page_reader.rs:inner.read_exact(&mut header[..8])  # reads into a stack array of at most 16 bytes
+iqleb-image/src/tiff_pages/page_reader.rs:inner.read_exact(&mut header[8..16])  # reads into a stack array of at most 16 bytes
+iqleb-image/src/tiff_pages/page_reader.rs:patches.push((at, vec![0; if bigtiff { 8 } else { 4 }]  # length is the literal 4 or 8
+core/src/table_pdf/layout.rs:let mut columns = vec![MIN_COLUMN_POINTS; table_columns]  # sized by the column count of a table read under the 16 MiB value-text limit
+core/src/table_pdf/shape.rs:let mut by_byte = vec![0.0f32; range.len()]  # one paragraph of a cell already capped at 1,000,000 characters and 16 MiB of table text
+core/src/table_pdf/values.rs:.chain(std::iter::repeat_n(end..end, missing)  # pads a short record to the column count of a table read under the 16 MiB value-text limit
+core/src/table_pdf/layout.rs:let heights: Vec<f32> = (1..rows)  # one height per row of a table read under the 16 MiB value-text limit

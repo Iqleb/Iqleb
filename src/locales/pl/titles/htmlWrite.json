@@ -1,0 +1,14 @@
+{
+  "reasonTitleHtmlWriteControlRemoved": "Usunięto znaki sterujące",
+  "reasonTitleHtmlWriteFixedPagesOmitted": "Pominięto układ stron",
+  "reasonTitleHtmlWriteHeadersFootersOmitted": "Pominięto nagłówki i stopki",
+  "reasonTitleHtmlWriteImageEmpty": "Pominięto puste obrazy",
+  "reasonTitleHtmlWriteImageMismatched": "Pominięto uszkodzone obrazy",
+  "reasonTitleHtmlWriteImageOmitted": "Pominięto obrazy",
+  "reasonTitleHtmlWriteImageTransformOmitted": "Pominięto odbicia i obroty obrazów",
+  "reasonTitleHtmlWriteInlineImageOmitted": "Obrazy w tekście jako tekst",
+  "reasonTitleHtmlWriteLinkInert": "Niebezpieczne linki jako tekst",
+  "reasonTitleHtmlWriteMetadataOmitted": "Pominięto metadane",
+  "reasonTitleHtmlWriteTextStyleOmitted": "Pominięto czcionki, rozmiary i kolory",
+  "reasonTitleHtmlWriteListMarkerChanged": "Znaczniki listy zamieniono na numery"
+}

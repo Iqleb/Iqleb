@@ -1,0 +1,12 @@
+[
+{"case_id":1,"tricky_text":"Ελληνικά","padded_code":"000000000000","mixed":"fjord\t0","empty_or_null":"value","boundary_float":9.223372036854305e+18},
+{"case_id":2,"tricky_text":"leading space","padded_code":"000000000001","mixed":"verdant\t1","empty_or_null":null,"boundary_float":9.223372036854656e+18},
+{"case_id":3,"tricky_text":"-0","padded_code":"000000000002","mixed":"onyx\t2","empty_or_null":"value","boundary_float":9.223372036854385e+18},
+{"case_id":4,"tricky_text":"مرحبا بالعالم","padded_code":"000000000003","mixed":"tundra\t3","empty_or_null":null,"boundary_float":9.223372036854817e+18},
+{"case_id":5,"tricky_text":"   ","padded_code":"000000000004","mixed":"indigo\t4","empty_or_null":"","boundary_float":9.223372036854601e+18},
+{"case_id":6,"tricky_text":"emoji 🧪🚀","padded_code":"000000000005","mixed":"kestrel\t5","empty_or_null":"value","boundary_float":9.223372036854307e+18},
+{"case_id":7,"tricky_text":"-0","padded_code":"000000000006","mixed":"quartz\t6","empty_or_null":"value","boundary_float":9.223372036854628e+18},
+{"case_id":8,"tricky_text":"Ελληνικά","padded_code":"000000000007","mixed":"prairie\t7","empty_or_null":"value","boundary_float":9.22337203685498e+18},
+{"case_id":9,"tricky_text":"+31 20 555 0100","padded_code":"000000000008","mixed":"nimbus\t8","empty_or_null":null,"boundary_float":9.223372036854357e+18},
+{"case_id":10,"tricky_text":"مرحبا بالعالم","padded_code":"000000000009","mixed":"kestrel\t9","empty_or_null":"","boundary_float":9.223372036854742e+18}
+]

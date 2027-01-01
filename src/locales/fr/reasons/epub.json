@@ -1,0 +1,21 @@
+{
+  "reasonEpubBlockQuoteFlattened": "citation en bloc\u202f: les citations en bloc ont été écrites comme paragraphes ordinaires\u202f; nombre\u202f: {count}.",
+  "reasonEpubEmbeddedObjectOmitted": "objet intégré\u202f: des cadres ou objets intégrés ont été supprimés et jamais chargés\u202f; nombre\u202f: {count}.",
+  "reasonEpubFormOmitted": "formulaire\u202f: les formulaires et leurs contrôles, comme les cases à cocher, ont été supprimés et le texte autour a été conservé\u202f; nombre\u202f: {count}.",
+  "reasonEpubImageFormatOmitted": "format d’image\u202f: des images ont été supprimées car seuls PNG et JPEG sont gérés\u202f; nombre\u202f: {count}.",
+  "reasonEpubImageInCellOmitted": "image dans une cellule de tableau\u202f: des images dans des cellules de tableau ont été supprimées car une cellule ne contient que du texte\u202f; nombre\u202f: {count}.",
+  "reasonEpubImageMissing": "image manquante\u202f: des références d’image désignent un fichier absent du paquet\u202f; nombre\u202f: {count}.",
+  "reasonEpubImageTooLargeOmitted": "taille d’image\u202f: des images ont été supprimées car celles du livre dépassent la limite de taille conservée\u202f; nombre\u202f: {count}.",
+  "reasonEpubLinkUnsafeOmitted": "cible du lien\u202f: des cibles de lien ont été supprimées car seuls les liens http, https et mailto sont conservés\u202f; nombre\u202f: {count}.",
+  "reasonEpubMathOmitted": "mathml\u202f: des formules MathML ont été supprimées\u202f; nombre\u202f: {count}.",
+  "reasonEpubMediaOmitted": "audio ou vidéo\u202f: des éléments audio ou vidéo ont été supprimés\u202f; nombre\u202f: {count}.",
+  "reasonEpubNestedTableFlattened": "tableau imbriqué\u202f: des tableaux imbriqués ont été aplatis dans le texte de la cellule qui les contient\u202f; nombre\u202f: {count}.",
+  "reasonEpubRemoteImageOmitted": "image distante\u202f: des images absentes du paquet ont été supprimées et jamais téléchargées\u202f; nombre\u202f: {count}.",
+  "reasonEpubRemoteResourceIgnored": "ressource distante\u202f: des éléments du manifeste stockés hors du paquet ont été ignorés et jamais téléchargés\u202f; nombre\u202f: {count}.",
+  "reasonEpubScriptOmitted": "script\u202f: des éléments script ont été supprimés et jamais exécutés\u202f; nombre\u202f: {count}.",
+  "reasonEpubSpineItemSkipped": "élément de lecture non textuel\u202f: des éléments de lecture qui ne sont pas des documents XHTML ont été ignorés\u202f; nombre\u202f: {count}.",
+  "reasonEpubStyleOmitted": "styles\u202f: les feuilles de style n’ont pas été appliquées car le modèle Document ne gère pas le CSS\u202f; nombre\u202f: {count}.",
+  "reasonEpubSvgOmitted": "svg\u202f: des graphiques SVG ont été supprimés car le modèle Document ne gère que les images PNG et JPEG\u202f; nombre\u202f: {count}.",
+  "reasonEpubTableSpanFlattened": "fusion de cellules\u202f: les cellules fusionnées ont été écrites comme cellules séparées\u202f; nombre\u202f: {count}.",
+  "reasonEpubTextFormattingPlain": "mise en forme du texte\u202f: des passages barrés, en exposant ou en indice ont été conservés en texte brut\u202f; nombre\u202f: {count}."
+}

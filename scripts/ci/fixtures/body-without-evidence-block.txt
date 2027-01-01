@@ -1,0 +1,25 @@
+Closes #3576
+
+## What
+`expanded_bytes` and the total/largest-column check now live once in `core/src/read/guard/view_expansion.rs` (`view_expansion_excess`, `expanded_bytes`). `arrow_ipc/views.rs` and `parquet/views.rs` keep only their limit and their own refusal builder, so both sentences stay byte-identical. No behaviour change. Internal refactor, so no `docs/changes` fragment.
+
+## Per-slot sizing decision
+The shared estimate keeps the uniform ratio `ceil(taken / child_len)` as the child multiplier; it does not size each slot separately. Reason: the issue asks for no behaviour change, and a per-slot size would need the byte size of every selected item of an arbitrary nested child. Pinned by `the_amplification_is_the_ratio_of_taken_items_not_a_per_slot_size`: slots of 1 and 7 items over 8 values cost exactly the same as slots of 4 and 4.
+
+## Tests
+New `guard/view_expansion_tests.rs` (9 tests, exact bytes): 144/143 and 49/48 boundaries, ceil, `max(1)` on an empty child, nested views, struct/list passing the multiplier, total across columns with first-largest tie, `LargeListView`. The existing reader tests (`arrow_ipc/view_expansion_tests.rs`, `parquet/view_expansion_tests.rs`) are untouched and still pass through the wrappers. I did not move them, to keep the diff small on hot files.
+
+## Evidence
+Run on (differential): 8c1b52b6
+Run on (mutation sweep): 8c1b52b6
+Files since (differential): none; merged origin/main changed other code only
+Files since (mutation sweep): none; merged origin/main changed other code only
+Corpus replay: not applicable (not run; no behaviour change, the differential covers the list-view readers)
+
+- Differential: `diff-fixtures.mjs --build --base-ref origin/main --head-ref HEAD --profile-fast --damaged 1 --fail-on-new-refusal` plus 240 generated list_view/large_list_view files (120 Arrow IPC, 120 Parquet, seed 3576, nulls, empty and shared ranges). same 26484, different 0, timeout 0, unexpected 0, new refusals: 0, digest 74ba9940160afd234c87c4eac9247aaad0fd87ab987562f96876cc7d4a3883ca.
+- Mutation sweep: generated `--changed-since origin/main --fail-on-survivor`, 5 mutants, all killed. 18 hand mutants (ceil to floor, `max(1)`, index bytes 4, index not multiplied, child multiplier dropped / forced to 1 for List, own buffers unmultiplied, nulls and null slots, `>` to `>=` on total and on largest, total overwritten, `seen` dropped, `LargeListView` read as i32, struct and map children dropped): 17 killed; `child-multiplier-ignored-for-list` survived, fixed by `a_list_under_a_view_passes_the_multiplier_to_the_views_below_it` and re-run killed.
+- Preflight `cargo xtask preflight --merged` on 8c1b52b6: fmt, clippy, test, ipc-contract, fuzzing-build, node-script-tests, docs-lint, alloc-lint PASS; other-platform SKIP (target not installed). Later merges of origin/main (f96b443e) touched none of this PR's files; `view_expansion` tests (48) re-run green.
+- `cargo xtask alloc-lint`: 293 allowlisted sites, none new, none stale.
+
+## Where else
+Searched `core/src/read/arrow_ipc/views.rs` and `core/src/read/parquet/views.rs`, the only two copies of the estimate; no other reader charges list views.

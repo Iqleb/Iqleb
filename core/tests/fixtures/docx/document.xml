@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"
+            xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"
+            xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"
+            xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing">
+  <w:body>
+    <w:p>
+      <w:pPr><w:pStyle w:val="Heading1"/><w:jc w:val="center"/></w:pPr>
+      <w:r>
+        <w:rPr><w:b/><w:i/><w:u w:val="single"/><w:rFonts w:ascii="Noto Sans"/><w:sz w:val="24"/><w:color w:val="112233"/></w:rPr>
+        <w:t>R&amp;D &#x1F680; مرحبا</w:t>
+      </w:r>
+    </w:p>
+    <w:p>
+      <w:pPr><w:bidi/></w:pPr>
+      <w:r><w:rPr><w:rtl/></w:rPr><w:t>שלום</w:t></w:r>
+    </w:p>
+    <w:p>
+      <w:hyperlink r:id="rHttps" w:tooltip="External example"><w:r><w:t>HTTPS link</w:t></w:r></w:hyperlink>
+      <w:hyperlink r:id="rMail"><w:r><w:t>Mail link</w:t></w:r></w:hyperlink>
+      <w:hyperlink w:anchor="bookmark"><w:r><w:t>Bookmark</w:t></w:r></w:hyperlink>
+    </w:p>
+    <w:p>
+      <w:r>
+        <w:drawing>
+          <wp:inline>
+            <wp:docPr id="1" name="Picture 1" descr="Accessible chart" title="Quarterly chart"/>
+            <a:graphic><a:graphicData><a:blip r:embed="rImage"/></a:graphicData></a:graphic>
+          </wp:inline>
+        </w:drawing>
+      </w:r>
+    </w:p>
+    <w:tbl>
+      <w:tr>
+        <w:tc><w:p><w:r><w:t>A1</w:t></w:r></w:p></w:tc>
+        <w:tc><w:p><w:r><w:t>B1</w:t></w:r></w:p></w:tc>
+      </w:tr>
+      <w:tr>
+        <w:tc><w:p><w:r><w:t>A2</w:t></w:r></w:p></w:tc>
+        <w:tc><w:p><w:r><w:t>B2</w:t></w:r></w:p></w:tc>
+      </w:tr>
+    </w:tbl>
+    <w:del><w:r><w:delText>omitted tracked deletion</w:delText></w:r></w:del>
+    <w:del><w:r><w:delText>also omitted and deduplicated</w:delText></w:r></w:del>
+    <w:p>
+      <w:pPr>
+        <w:sectPr>
+          <w:headerReference w:type="default" r:id="rHeader"/>
+          <w:footerReference w:type="default" r:id="rFooter"/>
+        </w:sectPr>
+      </w:pPr>
+      <w:r><w:t>End of section one</w:t></w:r>
+    </w:p>
+    <w:p><w:r><w:t>Section two inherits furniture</w:t></w:r></w:p>
+    <w:sectPr/>
+  </w:body>
+</w:document>

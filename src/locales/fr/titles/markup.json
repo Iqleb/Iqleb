@@ -1,0 +1,17 @@
+{
+  "reasonTitleMarkupBlockFlattened": "La structure devient des paragraphes",
+  "reasonTitleMarkupCodeBlockNormalized": "Le code devient un seul paragraphe",
+  "reasonTitleMarkupConditionalDropped": "Lignes conditionnelles omises",
+  "reasonTitleMarkupDefinitionDropped": "Définitions omises",
+  "reasonTitleMarkupHeadingLevelClamped": "Titres profonds écrits au niveau 6",
+  "reasonTitleMarkupImageReferenced": "Images omises",
+  "reasonTitleMarkupIncludeDropped": "Fichiers inclus omis",
+  "reasonTitleMarkupLinkUnsafe": "Liens non sûrs conservés comme texte",
+  "reasonTitleMarkupMacroDropped": "Macros omises",
+  "reasonTitleMarkupRawDropped": "Sortie brute omise",
+  "reasonTitleMarkupReferenceLiteral": "Références conservées telles quelles",
+  "reasonTitleMarkupScriptFormattingPlain": "Exposants et indices deviennent du texte brut",
+  "reasonTitleMarkupSourceKept": "Texte source conservé tel quel",
+  "reasonTitleMarkupTableSimplified": "Tableaux simplifiés",
+  "reasonTitleMarkupThematicBreakOmitted": "Lignes de séparation omises"
+}

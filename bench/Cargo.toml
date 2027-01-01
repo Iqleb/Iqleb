@@ -1,0 +1,55 @@
+[package]
+name = "iqleb-bench"
+description = "Criterion benchmark harness for iqleb-core over a generated corpus"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+
+[dependencies]
+iqleb-core = { workspace = true }
+rusqlite = { workspace = true }
+rust_xlsxwriter = { workspace = true }
+arrow = { workspace = true }
+parquet = { workspace = true }
+
+[dev-dependencies]
+criterion = "0.8"
+
+[[bench]]
+name = "convert"
+harness = false
+
+[[bench]]
+name = "resource_pools"
+harness = false
+
+[[bench]]
+name = "baselines"
+harness = false
+
+[[bench]]
+name = "json_adapters"
+harness = false
+
+[[bench]]
+name = "shared_strings"
+harness = false
+
+[[bench]]
+name = "sqlite_discovery"
+harness = false
+
+[[bench]]
+name = "nested_fallback"
+harness = false
+
+[[bench]]
+name = "zstd_default"
+harness = false
+
+[[bench]]
+name = "families"
+harness = false

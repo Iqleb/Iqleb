@@ -1,0 +1,10 @@
+{"order_id":1,"order_uuid":"8d5ab5e1-fc5b-4dc1-a112-b539c6a44a33","shipping":{"city":"tundra","country":"US","postal":9966},"line_items":["SKU-000000","SKU-000001"],"quantities":[5],"total":247.28}
+{"order_id":2,"order_uuid":"556ecbfa-2b8e-4e0a-9f57-006244ea3871","shipping":{"city":"onyx","country":"DE","postal":7685},"line_items":[],"quantities":[],"total":266.0}
+{"order_id":3,"order_uuid":"fbb5aa4c-ff99-4cb7-95d4-26da9dd2e11b","shipping":{"city":"nimbus","country":"FR","postal":4652},"line_items":["SKU-000002","SKU-000003","SKU-000004"],"quantities":[],"total":81.69}
+{"order_id":4,"order_uuid":"f72199fd-2418-40c0-8fec-ec637bdb6069","shipping":{"city":"lichen","country":"DE","postal":5242},"line_items":[],"quantities":[10,3],"total":66.57}
+{"order_id":5,"order_uuid":"fb7bd1a0-7456-4dfe-9da2-3e00d14724fa","shipping":{"city":"meadow","country":"DE","postal":9430},"line_items":["SKU-000005","SKU-000006","SKU-000007","SKU-000008"],"quantities":[],"total":82.09}
+{"order_id":6,"order_uuid":"04b2e54a-db90-4b1f-8a10-1d39a19ee9fc","shipping":{"city":"prairie","country":"NL","postal":4325},"line_items":["SKU-000009","SKU-000010","SKU-000011"],"quantities":[3,17],"total":173.3}
+{"order_id":7,"order_uuid":"febe64a8-cf0a-4747-9ab8-400238230d7a","shipping":{"city":"meadow","country":"US","postal":3874},"line_items":["SKU-000012"],"quantities":[19,1,10],"total":152.25}
+{"order_id":8,"order_uuid":"fd349dce-a33d-4930-9e04-dded15c4af90","shipping":{"city":"tundra","country":"DE","postal":6046},"line_items":["SKU-000013","SKU-000014","SKU-000015"],"quantities":[10,16],"total":233.73}
+{"order_id":9,"order_uuid":"f548ec59-517b-4496-8ad0-7dc15a237eba","shipping":{"city":"delta","country":"FR","postal":4766},"line_items":["SKU-000016","SKU-000017","SKU-000018"],"quantities":[1,14,15],"total":55.21}
+{"order_id":10,"order_uuid":"d4519a43-ee7e-4456-8c52-67dd2558ba0d","shipping":{"city":"hollow","country":"NL","postal":1609},"line_items":["SKU-000019","SKU-000020"],"quantities":[],"total":22.55}

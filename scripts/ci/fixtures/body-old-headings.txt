@@ -1,0 +1,95 @@
+Closes #5951
+
+## Left undone
+
+none
+
+## Root cause
+
+The verifier profile (`.claude/verifier-settings.json`) denies `gh api`, so a dependency PR whose licence or advisory claims are `gh api` reads failed as UNVERIFIABLE. Allowing `gh api` with deny globs on its write flags can be got round (`-iXDELETE`, quoting), so only read-only access is allowed.
+
+## Change
+
+- `scripts/ci/gh-get.mjs`: runs `gh api --method GET` on one `repos/<owner>/<repo>[/<path>][?<query>]` path, passing through only `--jq` (not naming `env`, which would print the token) and `--paginate`; anything else exits 2 and runs nothing.
+- `.claude/verifier-settings.json`: allows `node scripts/ci/gh-get.mjs repos/*`; `gh api` stays denied.
+- `docs/contributing/verifier-brief.md`, `docs/contributing/landing.md`: the verifier reads GitHub through `gh-get.mjs`.
+- New test file registered in `xtask/src/preflight/steps.rs`, `.github/workflows/ci.yml` and `docs/ci/gates.md`.
+
+## Where else
+
+none, because the verifier profile is the only profile that denies `gh api` and needs reads.
+
+## Tests (failing before, mutation table)
+
+- New `scripts/ci/gh-get.test.mjs`: a repos path becomes a GET with `--jq` and `--paginate`; writes, other methods, paths outside `repos/`, dot segments, other flags and `--jq` naming env are refused; a refused call exits 2 and runs nothing. 3 passed.
+- `scripts/land.test.mjs`: the profile allows exactly the `gh-get.mjs` rule and still denies `gh api`.
+
+| id | file | change | verdict | failing tests |
+| --- | --- | --- | --- | --- |
+| env-jq | scripts/ci/gh-get.mjs | `&& !/env/i.test(rest[i + 1])) args` → `) args` | killed | - |
+| dot-segment | scripts/ci/gh-get.mjs | `.some((part) => /^\.+$/.test(part))` → `.some(() => false)` | killed | - |
+| method | scripts/ci/gh-get.mjs | `const args = ["api", "--method", "GET", target];` → `const args = ["api", target];` | killed | - |
+| extra-arg | scripts/ci/gh-get.mjs | `else throw new Error(`unsupported argument: ${rest…` → `else args.push(rest[i]);` | killed | - |
+
+```mutation-sweep-v1
+[{"id":"env-jq","file":"scripts/ci/gh-get.mjs","from":"&& !/env/i.test(rest[i + 1])) args","to":") args","command":"node --test scripts/ci/gh-get.test.mjs","verdict":"killed"},{"id":"dot-segment","file":"scripts/ci/gh-get.mjs","from":".some((part) => /^\\.+$/.test(part))","to":".some(() => false)","command":"node --test scripts/ci/gh-get.test.mjs","verdict":"killed"},{"id":"method","file":"scripts/ci/gh-get.mjs","from":"const args = [\"api\", \"--method\", \"GET\", target];","to":"const args = [\"api\", target];","command":"node --test scripts/ci/gh-get.test.mjs","verdict":"killed"},{"id":"extra-arg","file":"scripts/ci/gh-get.mjs","from":"else throw new Error(`unsupported argument: ${rest[i]}`);","to":"else args.push(rest[i]);","command":"node --test scripts/ci/gh-get.test.mjs","verdict":"killed"}]
+```
+
+## Tests changed
+
+none
+
+## Evidence
+- Base: 183758d5ff6901ffdd074631ce5160c7fd7007d2 (origin/main, merged: yes)
+- Head: 3ae427d9e30b445cda493a762bc3764309d7bd1f
+- Tree: b851dd6a7a970d1232c8d7b847a7e1b110030cbb
+- Branch: land/pr-5962
+- Working tree clean: yes
+- Host: MINGW64_NT-10.0-26100 3.6.6.x86_64, 8 CPUs, euid 1000
+- Base lag: 0 commits, 0 overlapping files (.rs or manifest overlap: no; merge-check passed: no)
+
+```text
+ROOT  /checkout
+HEAD  3ae427d9e30b445cda493a762bc3764309d7bd1f
+PASS  node-modules  (0.0s)
+PASS  third-party-notices  (10.0s)
+PASS  fmt  (6.7s)
+PASS  docs-lint  (2.6s)
+PASS  conflict-markers  (0.3s)
+PASS  test-hygiene  (0.8s)
+SKIP  alloc-lint  — only paths that cannot affect alloc-lint changed vs origin/main [diff-safe]
+SKIP  deny  — no Cargo.toml/Cargo.lock/deny.toml change vs origin/main
+PASS  lock-packages  (0.0s)
+PASS  network-crates  (1.4s)
+PASS  clippy  (56.8s)
+SKIP  clippy-features  — only paths that cannot affect clippy-features changed vs origin/main [diff-safe]
+SKIP  test-workspace  — only paths that cannot affect test-workspace changed vs origin/main [diff-safe]
+PASS  test (threads: 4)  (131.8s: build 23.9s, run 107.9s)
+      slowest: xtask 42.9 s
+      slowest: doc_path_refs 17.4 s
+      slowest: third_party_notices_committed 8.1 s
+      slowest: registry_union_merge 5.0 s
+      slowest: pr_evidence 4.1 s
+PASS  ipc-contract  (35.9s)
+SKIP  msrv  — opt-in; pass --msrv
+SKIP  fuzzing-build  — only paths that cannot affect fuzzing-build changed vs origin/main [diff-safe]
+SKIP  api-surface  — only paths that cannot affect api-surface changed vs origin/main [diff-safe]
+PASS  typecheck  (5.4s)
+PASS  frontend  (89.2s)
+PASS  node-script-tests  (610.7s)
+PASS  gui-smoke  (204.5s)
+SKIP  independent-readers  — only paths that cannot affect independent-readers changed vs origin/main [diff-safe]
+SKIP  mockdata  — no tools/mockdata/** or data/test_datasets/** change vs origin/main
+PASS  pe-imports  (16.2s)
+PASS  other-platform  (19.4s)
+```
+
+PREFLIGHT ON THE FINAL HEAD: yes (diff-safe skips: alloc-lint, clippy-features, test-workspace, fuzzing-build, api-surface, independent-readers)
+## Not exercised
+
+- A live call of `gh-get.mjs` against GitHub: not part of this PR's evidence; it needs live GitHub, which the headless verifier cannot reach. The unit tests cover the argument handling.
+- A verifier run on a dependency PR using `gh-get.mjs`: the profile rule is checked by the test, not by a live verifier.
+
+## Claims
+
+- Only GETs of a repos path pass, with no token leak through `--jq`: mutants `method`, `dot-segment`, `env-jq`, `extra-arg`.

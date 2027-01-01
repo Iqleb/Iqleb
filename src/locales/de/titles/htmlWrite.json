@@ -1,0 +1,14 @@
+{
+  "reasonTitleHtmlWriteControlRemoved": "Steuerzeichen entfernt",
+  "reasonTitleHtmlWriteFixedPagesOmitted": "Seitenlayout weggelassen",
+  "reasonTitleHtmlWriteHeadersFootersOmitted": "Kopf- und Fußzeilen weggelassen",
+  "reasonTitleHtmlWriteImageEmpty": "Leere Bilder weggelassen",
+  "reasonTitleHtmlWriteImageMismatched": "Beschädigte Bilder weggelassen",
+  "reasonTitleHtmlWriteImageOmitted": "Bilder weggelassen",
+  "reasonTitleHtmlWriteImageTransformOmitted": "Spiegelungen und Drehungen entfallen",
+  "reasonTitleHtmlWriteInlineImageOmitted": "Inline-Bilder als Text geschrieben",
+  "reasonTitleHtmlWriteLinkInert": "Unsichere Links als Text geschrieben",
+  "reasonTitleHtmlWriteMetadataOmitted": "Metadaten weggelassen",
+  "reasonTitleHtmlWriteTextStyleOmitted": "Schriftarten, Größen, Farben entfallen",
+  "reasonTitleHtmlWriteListMarkerChanged": "Listenzeichen wurden zu Nummern"
+}

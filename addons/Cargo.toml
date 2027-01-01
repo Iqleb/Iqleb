@@ -1,0 +1,21 @@
+[package]
+name = "iqleb-addons"
+description = "The Iqleb add-on store: the fixed folder, the manifest reader and the pinned hashes"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+autotests = false
+
+[dependencies]
+iqleb-formats = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+
+[dev-dependencies]
+tempfile = { workspace = true }
+
+[[test]]
+name = "integration"
+path = "tests/integration.rs"

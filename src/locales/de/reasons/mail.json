@@ -1,0 +1,12 @@
+{
+  "reasonMailAttachmentsListed": "Anhänge: Anhänge werden mit Name, Typ und Größe aufgelistet und nie extrahiert: {count}.",
+  "reasonMailCharsetAssumed": "Textkodierung: Eine Kopfzeile oder ein Textteil ist kein gültiges UTF-8 und kein angegebener Zeichensatz passt dazu; gelesen wurde als {encoding}.",
+  "reasonMailCharsetUnsupported": "Textkodierung: Der Zeichensatz {encoding} wird nicht gelesen; nur seine ASCII-Zeichen bleiben.",
+  "reasonMailEncodingUnknown": "Transferkodierung: Textteile, die eine unbekannte Transferkodierung angeben, werden so gezeigt, wie sie geschrieben sind: {count}.",
+  "reasonMailEndsEarly": "Ende der Nachricht: Die Zeile, die eine mehrteilige Nachricht abschließt, fehlt, daher fehlt eventuell auch das Ende der Nachricht: {count}.",
+  "reasonMailHeaderMalformed": "Kopfzeilen: Kopfzeilen, die keine gültigen Felder sind, wurden übersprungen: {count}.",
+  "reasonMailInlineImagesCounted": "Inline-Bilder: Inline-Bilder werden gezählt; nur kleine PNG- und JPEG-Bilder, auf die der HTML-Text verweist, werden eingebettet: {count}.",
+  "reasonMailInvalidBytesReplaced": "Ungültige Bytes: Bytes, die kein gültiges {encoding} sind, wurden durch U+FFFD ersetzt: {count}.",
+  "reasonMailMessageUnreadable": "Unlesbare Nachrichten: Nicht lesbare Nachrichten werden an ihrer Stelle markiert: {count}.",
+  "reasonMailSignatureNotVerified": "Signatur: Signierte Inhalte werden angezeigt, Signaturen nicht geprüft."
+}

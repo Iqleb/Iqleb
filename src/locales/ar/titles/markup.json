@@ -1,0 +1,17 @@
+{
+  "reasonTitleMarkupBlockFlattened": "تصير البنية فقرات",
+  "reasonTitleMarkupCodeBlockNormalized": "تصير الشيفرة فقرة واحدة",
+  "reasonTitleMarkupConditionalDropped": "تُركت الأسطر الشرطية",
+  "reasonTitleMarkupDefinitionDropped": "تُركت التعريفات",
+  "reasonTitleMarkupHeadingLevelClamped": "كُتبت العناوين العميقة في المستوى 6",
+  "reasonTitleMarkupImageReferenced": "تُركت الصور",
+  "reasonTitleMarkupIncludeDropped": "تُركت الملفات المضمَّنة",
+  "reasonTitleMarkupLinkUnsafe": "بقيت الروابط غير الآمنة نصًا",
+  "reasonTitleMarkupMacroDropped": "تُركت وحدات الماكرو",
+  "reasonTitleMarkupRawDropped": "تُرك الإخراج الخام",
+  "reasonTitleMarkupReferenceLiteral": "بقيت المراجع كما كُتبت",
+  "reasonTitleMarkupScriptFormattingPlain": "يصير النص المرتفع والمنخفض نصًا عاديًا",
+  "reasonTitleMarkupSourceKept": "بقي النص المصدري كما كُتب",
+  "reasonTitleMarkupTableSimplified": "بُسّطت الجداول",
+  "reasonTitleMarkupThematicBreakOmitted": "تُركت الخطوط الفاصلة"
+}

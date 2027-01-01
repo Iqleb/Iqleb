@@ -1,0 +1,1785 @@
+{
+  "arrow-ipc-damaged": {
+    "required": [
+      "innerMessage"
+    ],
+    "optional": [],
+    "shapes": [
+      {
+        "innerMessage": "the footer or schema of the Arrow IPC file is damaged"
+      }
+    ]
+  },
+  "avro-allocation-limit": {
+    "required": [
+      "limit"
+    ],
+    "optional": [
+      "size"
+    ],
+    "shapes": [
+      {
+        "limit": "64 MiB",
+        "size": "95.8 MiB"
+      },
+      {
+        "limit": "64 MiB"
+      }
+    ]
+  },
+  "avro-data-block-damaged": {
+    "required": [],
+    "optional": [],
+    "shapes": [
+      {}
+    ]
+  },
+  "avro-header-damaged": {
+    "required": [],
+    "optional": [],
+    "shapes": [
+      {}
+    ]
+  },
+  "avro-refused": {
+    "required": [
+      "innerMessage"
+    ],
+    "optional": [],
+    "shapes": [
+      {
+        "innerMessage": "one Avro record expands past the 67108864-byte batch safety limit"
+      }
+    ]
+  },
+  "avro-schema-damaged": {
+    "required": [],
+    "optional": [],
+    "shapes": [
+      {}
+    ]
+  },
+  "avro-value-over-limit": {
+    "required": [
+      "limit",
+      "size"
+    ],
+    "optional": [],
+    "shapes": [
+      {
+        "limit": "64 MiB",
+        "size": "70.0 MiB"
+      }
+    ]
+  },
+  "batch-over-budget": {
+    "required": [
+      "innerMessage"
+    ],
+    "optional": [],
+    "shapes": [
+      {
+        "innerMessage": "a record batch decompresses to 64 MiB, above the 32 MiB that can be decoded at once"
+      }
+    ]
+  },
+  "bmp-variant-unsupported": {
+    "required": [
+      "variant"
+    ],
+    "optional": [],
+    "shapes": [
+      {
+        "variant": "OS/2 v2 header"
+      }
+    ]
+  },
+  "column-text-not-utf8": {
+    "required": [
+      "column"
+    ],
+    "optional": [
+      "number",
+      "unit"
+    ],
+    "shapes": [
+      {
+        "column": "person.name",
+        "unit": "row-group",
+        "number": "2"
+      },
+      {
+        "column": "person.name"
+      }
+    ]
+  },
+  "comic-page-holds-other-format": {
+    "required": [
+      "actual",
+      "entry",
+      "extension"
+    ],
+    "optional": [],
+    "shapes": [
+      {
+        "entry": "art/2.jpg",
+        "actual": "PNG",
+        "extension": "png"
+      }
+    ]
+  },
+  "compressed-data-damaged": {
+    "required": [],
+    "optional": [],
+    "shapes": [
+      {}
+    ]
+  },
+  "csv-option-refused": {
+    "required": [
+      "innerMessage"
+    ],
+    "optional": [],
+    "shapes": [
+      {
+        "innerMessage": "column 'a' is given a declared type more than once"
+      }
+    ]
+  },
+  "csv-parse-refused": {
+    "required": [
+      "innerMessage"
+    ],
+    "optional": [],
+    "shapes": [
+      {
+        "innerMessage": "Cannot parse 'x' as a number at line 10022"
+      }
+    ]
+  },
+  "csv-row-field-count": {
+    "required": [
+      "expected",
+      "found",
+      "line"
+    ],
+    "optional": [],
+    "shapes": [
+      {
+        "line": "3",
+        "expected": "2",
+        "found": "3"
+      }
+    ]
+  },
+  "csv-title-above-header": {
+    "required": [
+      "firstFound",
+      "firstLine",
+      "found",
+      "line"
+    ],
+    "optional": [
+      "keepsOneColumn"
+    ],
+    "shapes": [
+      {
+        "line": "3",
+        "found": "2",
+        "firstLine": "1",
+        "firstFound": "1",
+        "keepsOneColumn": "true"
+      },
+      {
+        "line": "3",
+        "found": "2",
+        "firstLine": "1",
+        "firstFound": "1"
+      }
+    ]
+  },
+  "decoded-pixel-buffer-dimensions": {
+    "required": [],
+    "optional": [],
+    "shapes": [
+      {}
+    ]
+  },
+  "decoder-memory-limit": {
+    "required": [
+      "codec",
+      "limit"
+    ],
+    "optional": [
+      "declared"
+    ],
+    "shapes": [
+      {
+        "codec": "xz",
+        "declared": "128 MiB",
+        "limit": "96 MiB"
+      },
+      {
+        "codec": "xz",
+        "limit": "96 MiB"
+      }
+    ]
+  },
+  "dimension-outside-grid": {
+    "required": [
+      "dim",
+      "gridColumns",
+      "gridRows",
+      "sheet"
+    ],
+    "optional": [],
+    "shapes": [
+      {
+        "sheet": "Sheet1",
+        "dim": "A1:XFE1",
+        "gridColumns": "16,384",
+        "gridRows": "1,048,576"
+      }
+    ]
+  },
+  "dimension-reversed": {
+    "required": [
+      "dim",
+      "sheet"
+    ],
+    "optional": [],
+    "shapes": [
+      {
+        "sheet": "Sheet1",
+        "dim": "C5:A1"
+      }
+    ]
+  },
+  "encoding-conflict": {
+    "required": [
+      "declared",
+      "found"
+    ],
+    "optional": [],
+    "shapes": [
+      {
+        "declared": "UTF-16LE",
+        "found": "UTF-16BE"
+      }
+    ]
+  },
+  "excel-date-time-unparseable": {
+    "required": [
+      "value"
+    ],
+    "optional": [],
+    "shapes": [
+      {
+        "value": "2024-13-45T99:99:99"
+      }
+    ]
+  },
+  "excel-sheet-dimensions-damaged": {
+    "required": [
+      "cellLimit",
+      "cells",
+      "sheet"
+    ],
+    "optional": [],
+    "shapes": [
+      {
+        "sheet": "Sheet1",
+        "cells": "4,294,967,296",
+        "cellLimit": "16,777,216"
+      }
+    ]
+  },
+  "excel-sheet-extent-too-big": {
+    "required": [
+      "cellLimit",
+      "cells",
+      "sheet"
+    ],
+    "optional": [],
+    "shapes": [
+      {
+        "sheet": "Sheet1",
+        "cells": "17,179,869,184",
+        "cellLimit": "1,073,741,824"
+      }
+    ]
+  },
+  "excel-sheet-too-big": {
+    "required": [
+      "cells",
+      "measure",
+      "sheet",
+      "size",
+      "sizeLimit"
+    ],
+    "optional": [],
+    "shapes": [
+      {
+        "sheet": "Sheet1",
+        "measure": "declares",
+        "cells": "100,000,000",
+        "size": "3.0 GiB",
+        "sizeLimit": "2.0 GiB"
+      }
+    ]
+  },
+  "excel-undecodable": {
+    "required": [],
+    "optional": [],
+    "shapes": [
+      {}
+    ]
+  },
+  "excel-writable-spreadsheet": {
+    "required": [],
+    "optional": [],
+    "shapes": [
+      {}
+    ]
+  },
+  "file-ends-early": {
+    "required": [],
+    "optional": [],
+    "shapes": [
+      {}
+    ]
+  },
+  "html-tables-refused": {
+    "required": [
+      "innerMessage"
+    ],
+    "optional": [],
+    "shapes": [
+      {
+        "innerMessage": "it has no <table> element to read"
+      }
+    ]
+  },
+  "image-chunk-checksum": {
+    "required": [
+      "chunk"
+    ],
+    "optional": [],
+    "shapes": [
+      {
+        "chunk": "IDAT"
+      }
+    ]
+  },
+  "image-damaged": {
+    "required": [
+      "innerMessage"
+    ],
+    "optional": [],
+    "shapes": [
+      {
+        "innerMessage": "the PNG data is damaged"
+      }
+    ]
+  },
+  "image-decoder-limits": {
+    "required": [
+      "innerMessage",
+      "maxAlloc",
+      "maxDimension"
+    ],
+    "optional": [],
+    "shapes": [
+      {
+        "maxDimension": "65535",
+        "maxAlloc": "1.0 GiB",
+        "innerMessage": "Image is too large"
+      }
+    ]
+  },
+  "image-header-too-big": {
+    "required": [
+      "height",
+      "size",
+      "sizeLimit",
+      "width"
+    ],
+    "optional": [],
+    "shapes": [
+      {
+        "width": "60000",
+        "height": "60000",
+        "size": "13.4 GiB",
+        "sizeLimit": "2.0 GiB"
+      }
+    ]
+  },
+  "image-holds-other-format": {
+    "required": [
+      "actual",
+      "extension"
+    ],
+    "optional": [],
+    "shapes": [
+      {
+        "actual": "WebP",
+        "extension": "webp"
+      }
+    ]
+  },
+  "image-refused": {
+    "required": [
+      "innerMessage"
+    ],
+    "optional": [],
+    "shapes": [
+      {
+        "innerMessage": "no images to put in the icon"
+      }
+    ]
+  },
+  "image-too-tall": {
+    "required": [
+      "size",
+      "sizeLimit"
+    ],
+    "optional": [],
+    "shapes": [
+      {
+        "size": "40,000",
+        "sizeLimit": "32,768"
+      }
+    ]
+  },
+  "image-too-wide": {
+    "required": [
+      "size",
+      "sizeLimit"
+    ],
+    "optional": [],
+    "shapes": [
+      {
+        "size": "40,000",
+        "sizeLimit": "32,768"
+      }
+    ]
+  },
+  "images-are-not-tabular": {
+    "required": [],
+    "optional": [],
+    "shapes": [
+      {}
+    ]
+  },
+  "input-open-file-limit": {
+    "required": [
+      "innerMessage"
+    ],
+    "optional": [],
+    "shapes": [
+      {
+        "innerMessage": "Too many open files (os error 24)"
+      }
+    ]
+  },
+  "input-variant-unsupported": {
+    "required": [
+      "innerMessage"
+    ],
+    "optional": [],
+    "shapes": [
+      {
+        "innerMessage": "the Avro codec 'xz' isn't supported"
+      }
+    ]
+  },
+  "invalid-encoded-text": {
+    "required": [
+      "encoding",
+      "line",
+      "offset"
+    ],
+    "optional": [
+      "byte"
+    ],
+    "shapes": [
+      {
+        "encoding": "Windows-1252",
+        "line": "2",
+        "offset": "17",
+        "byte": "0x81"
+      },
+      {
+        "encoding": "Windows-1252",
+        "line": "2",
+        "offset": "17"
+      }
+    ]
+  },
+  "jpeg-variant-unsupported": {
+    "required": [
+      "variant"
+    ],
+    "optional": [],
+    "shapes": [
+      {
+        "variant": "arithmetic-coded (SOF9)"
+      }
+    ]
+  },
+  "json-array-has-no-records": {
+    "required": [],
+    "optional": [],
+    "shapes": [
+      {}
+    ]
+  },
+  "json-array-not-closed": {
+    "required": [],
+    "optional": [],
+    "shapes": [
+      {}
+    ]
+  },
+  "json-array-of-objects": {
+    "required": [],
+    "optional": [],
+    "shapes": [
+      {}
+    ]
+  },
+  "json-comment": {
+    "required": [
+      "col",
+      "kind",
+      "line"
+    ],
+    "optional": [],
+    "shapes": [
+      {
+        "kind": "block",
+        "line": "3",
+        "col": "9"
+      }
+    ]
+  },
+  "json-cut-short": {
+    "required": [
+      "col",
+      "line",
+      "open"
+    ],
+    "optional": [],
+    "shapes": [
+      {
+        "open": "string",
+        "line": "3",
+        "col": "9"
+      }
+    ]
+  },
+  "json-damaged": {
+    "required": [
+      "col",
+      "line"
+    ],
+    "optional": [],
+    "shapes": [
+      {
+        "line": "3",
+        "col": "9"
+      }
+    ]
+  },
+  "json-expected-colon": {
+    "required": [
+      "col",
+      "line"
+    ],
+    "optional": [],
+    "shapes": [
+      {
+        "line": "3",
+        "col": "9"
+      }
+    ]
+  },
+  "json-expected-string-key": {
+    "required": [
+      "col",
+      "line"
+    ],
+    "optional": [],
+    "shapes": [
+      {
+        "line": "3",
+        "col": "9"
+      }
+    ]
+  },
+  "json-expected-top-level-object": {
+    "required": [],
+    "optional": [],
+    "shapes": [
+      {}
+    ]
+  },
+  "json-expected-value": {
+    "required": [
+      "col",
+      "line"
+    ],
+    "optional": [],
+    "shapes": [
+      {
+        "line": "3",
+        "col": "9"
+      }
+    ]
+  },
+  "json-invalid-object-key": {
+    "required": [
+      "col",
+      "line"
+    ],
+    "optional": [],
+    "shapes": [
+      {
+        "line": "3",
+        "col": "9"
+      }
+    ]
+  },
+  "json-key-too-large": {
+    "required": [
+      "limit"
+    ],
+    "optional": [],
+    "shapes": [
+      {
+        "limit": "16.0 MiB"
+      }
+    ]
+  },
+  "json-late-key": {
+    "required": [
+      "key"
+    ],
+    "optional": [
+      "atKind",
+      "atNumber"
+    ],
+    "shapes": [
+      {
+        "key": "b",
+        "atKind": "record",
+        "atNumber": "10001"
+      },
+      {
+        "key": "b"
+      }
+    ]
+  },
+  "json-maybe-delimited-text": {
+    "required": [
+      "col",
+      "line",
+      "wrapper"
+    ],
+    "optional": [],
+    "shapes": [
+      {
+        "line": "3",
+        "col": "9",
+        "wrapper": ".gz"
+      }
+    ]
+  },
+  "json-member-too-large": {
+    "required": [
+      "key",
+      "limit"
+    ],
+    "optional": [],
+    "shapes": [
+      {
+        "key": "meta",
+        "limit": "16.0 MiB"
+      }
+    ]
+  },
+  "json-nested-array-not-closed": {
+    "required": [],
+    "optional": [],
+    "shapes": [
+      {}
+    ]
+  },
+  "json-nested-too-deep": {
+    "required": [],
+    "optional": [],
+    "shapes": [
+      {}
+    ]
+  },
+  "json-object-not-closed": {
+    "required": [],
+    "optional": [],
+    "shapes": [
+      {}
+    ]
+  },
+  "json-record-not-object": {
+    "required": [
+      "found",
+      "record"
+    ],
+    "optional": [],
+    "shapes": [
+      {
+        "record": "3",
+        "found": "json-number"
+      }
+    ]
+  },
+  "json-record-too-large": {
+    "required": [
+      "atKind",
+      "atNumber",
+      "limit"
+    ],
+    "optional": [],
+    "shapes": [
+      {
+        "limit": "16.0 MiB",
+        "atKind": "line",
+        "atNumber": "3"
+      }
+    ]
+  },
+  "json-refused": {
+    "required": [
+      "innerMessage"
+    ],
+    "optional": [],
+    "shapes": [
+      {
+        "innerMessage": "the array under key 'results' holds a number at record 2 rather than an object"
+      }
+    ]
+  },
+  "json-schema-too-large": {
+    "required": [
+      "atKind",
+      "atNumber",
+      "limit"
+    ],
+    "optional": [],
+    "shapes": [
+      {
+        "limit": "1.0 MiB",
+        "atKind": "line",
+        "atNumber": "120"
+      }
+    ]
+  },
+  "json-too-many-fields": {
+    "required": [
+      "atKind",
+      "atNumber",
+      "limit"
+    ],
+    "optional": [],
+    "shapes": [
+      {
+        "limit": "4096",
+        "atKind": "record",
+        "atNumber": "4097"
+      }
+    ]
+  },
+  "json-top-level-not-array": {
+    "required": [],
+    "optional": [],
+    "shapes": [
+      {}
+    ]
+  },
+  "json-top-level-object-has-no-array": {
+    "required": [],
+    "optional": [],
+    "shapes": [
+      {}
+    ]
+  },
+  "json-value-wrong-type": {
+    "required": [
+      "atKind",
+      "atNumber",
+      "found",
+      "wanted"
+    ],
+    "optional": [],
+    "shapes": [
+      {
+        "wanted": "integer",
+        "found": "9e99",
+        "atKind": "record",
+        "atNumber": "3"
+      }
+    ]
+  },
+  "json-wrapped-key-not-array": {
+    "required": [],
+    "optional": [],
+    "shapes": [
+      {}
+    ]
+  },
+  "json-wrapped-key-not-found": {
+    "required": [],
+    "optional": [],
+    "shapes": [
+      {}
+    ]
+  },
+  "jsonl-line-not-json": {
+    "required": [
+      "col",
+      "innerMessage",
+      "line"
+    ],
+    "optional": [],
+    "shapes": [
+      {
+        "line": "17",
+        "col": "1",
+        "innerMessage": "expected value"
+      }
+    ]
+  },
+  "jsonl-line-not-object": {
+    "required": [
+      "found",
+      "line"
+    ],
+    "optional": [],
+    "shapes": [
+      {
+        "line": "17",
+        "found": "json-array"
+      }
+    ]
+  },
+  "looks-like-json-lines": {
+    "required": [
+      "col",
+      "line",
+      "wrapper"
+    ],
+    "optional": [],
+    "shapes": [
+      {
+        "line": "2",
+        "col": "1",
+        "wrapper": ".gz"
+      }
+    ]
+  },
+  "lossless-apng-read-at-8-bit": {
+    "required": [
+      "color"
+    ],
+    "optional": [],
+    "shapes": [
+      {
+        "color": "Rgba16"
+      }
+    ]
+  },
+  "lossless-gif-is-quantized": {
+    "required": [],
+    "optional": [],
+    "shapes": [
+      {}
+    ]
+  },
+  "lossless-image-color-unsupported": {
+    "required": [
+      "color"
+    ],
+    "optional": [],
+    "shapes": [
+      {
+        "color": "L16"
+      }
+    ]
+  },
+  "lossless-jpeg-is-lossy": {
+    "required": [],
+    "optional": [],
+    "shapes": [
+      {}
+    ]
+  },
+  "media-refused": {
+    "required": [
+      "innerMessage"
+    ],
+    "optional": [],
+    "shapes": [
+      {
+        "innerMessage": "a comic archive puts every page image in the PDF, so no page can be chosen (--page on the command line)"
+      }
+    ]
+  },
+  "memory-limit-refused": {
+    "required": [
+      "innerMessage"
+    ],
+    "optional": [],
+    "shapes": [
+      {
+        "innerMessage": "pipeline batch requires 300 MiB; the address-space limit (ulimit -v) binds and leaves 100 MiB after 64 MiB of overhead; raising it to 307200 KiB or more would allow it"
+      }
+    ]
+  },
+  "memory-requirement": {
+    "required": [
+      "limitMib",
+      "stage"
+    ],
+    "optional": [
+      "requiredMib",
+      "suggestMib"
+    ],
+    "shapes": [
+      {
+        "stage": "pipeline batch",
+        "requiredMib": "301",
+        "limitMib": "256",
+        "suggestMib": "512"
+      },
+      {
+        "stage": "pipeline batch",
+        "limitMib": "256"
+      },
+      {
+        "stage": "pipeline batch",
+        "requiredMib": "301",
+        "limitMib": "256"
+      },
+      {
+        "stage": "pipeline batch",
+        "limitMib": "256",
+        "suggestMib": "512"
+      }
+    ]
+  },
+  "nested-cell-too-large": {
+    "required": [
+      "column",
+      "limit"
+    ],
+    "optional": [],
+    "shapes": [
+      {
+        "column": "line_items",
+        "limit": "16.0 MiB"
+      }
+    ]
+  },
+  "no-header-row": {
+    "required": [],
+    "optional": [],
+    "shapes": [
+      {}
+    ]
+  },
+  "no-json-lines": {
+    "required": [],
+    "optional": [],
+    "shapes": [
+      {}
+    ]
+  },
+  "no-sheet-holds-cells": {
+    "required": [
+      "sheets"
+    ],
+    "optional": [],
+    "shapes": [
+      {
+        "sheets": "1 chart sheet (Chart1)"
+      }
+    ]
+  },
+  "not-read-as-table": {
+    "required": [
+      "innerMessage"
+    ],
+    "optional": [],
+    "shapes": [
+      {
+        "innerMessage": "audio files convert through the audio path, not as tables"
+      }
+    ]
+  },
+  "not-utf8": {
+    "required": [
+      "encoding",
+      "line"
+    ],
+    "optional": [
+      "byte"
+    ],
+    "shapes": [
+      {
+        "encoding": "other",
+        "line": "2",
+        "byte": "0xEB"
+      },
+      {
+        "encoding": "other",
+        "line": "2"
+      }
+    ]
+  },
+  "not-utf8-delimited": {
+    "required": [
+      "line"
+    ],
+    "optional": [
+      "byte",
+      "legacy"
+    ],
+    "shapes": [
+      {
+        "line": "2",
+        "byte": "0xEB"
+      },
+      {
+        "line": "2"
+      },
+      {
+        "line": "2",
+        "byte": "0xEB",
+        "legacy": "non-latin"
+      },
+      {
+        "line": "2",
+        "byte": "0xEB",
+        "legacy": "double-byte"
+      }
+    ]
+  },
+  "object-or-array-of-objects": {
+    "required": [],
+    "optional": [],
+    "shapes": [
+      {}
+    ]
+  },
+  "ods-cell-outside-grid": {
+    "required": [
+      "gridColumns",
+      "gridRows",
+      "sheet"
+    ],
+    "optional": [],
+    "shapes": [
+      {
+        "sheet": "Sheet1",
+        "gridColumns": "16,384",
+        "gridRows": "1,048,576"
+      }
+    ]
+  },
+  "ods-output-too-large": {
+    "required": [
+      "innerMessage"
+    ],
+    "optional": [],
+    "shapes": [
+      {
+        "innerMessage": "the table's content.xml would be larger than the limit"
+      }
+    ]
+  },
+  "ods-refused": {
+    "required": [
+      "innerMessage"
+    ],
+    "optional": [],
+    "shapes": [
+      {
+        "innerMessage": "column 'a' contains U+000B, a character an XML document such as ODS content can't hold"
+      }
+    ]
+  },
+  "orc-codec-unsupported": {
+    "required": [
+      "codec"
+    ],
+    "optional": [],
+    "shapes": [
+      {
+        "codec": "LZO"
+      }
+    ]
+  },
+  "orc-column-undecodable": {
+    "required": [
+      "column"
+    ],
+    "optional": [],
+    "shapes": [
+      {
+        "column": "event_time"
+      }
+    ]
+  },
+  "orc-top-level-not-struct": {
+    "required": [
+      "root"
+    ],
+    "optional": [],
+    "shapes": [
+      {
+        "root": "bigint"
+      }
+    ]
+  },
+  "orc-undecodable": {
+    "required": [],
+    "optional": [],
+    "shapes": [
+      {}
+    ]
+  },
+  "output-directory-reservation-failed": {
+    "required": [
+      "innerMessage"
+    ],
+    "optional": [],
+    "shapes": [
+      {
+        "innerMessage": "permission denied"
+      }
+    ]
+  },
+  "output-name-rejected": {
+    "required": [
+      "innerMessage"
+    ],
+    "optional": [],
+    "shapes": [
+      {
+        "innerMessage": "File name too long (os error 36)"
+      }
+    ]
+  },
+  "output-not-regular-file": {
+    "required": [],
+    "optional": [],
+    "shapes": [
+      {}
+    ]
+  },
+  "output-open-file-limit": {
+    "required": [
+      "innerMessage"
+    ],
+    "optional": [],
+    "shapes": [
+      {
+        "innerMessage": "Too many open files (os error 24)"
+      }
+    ]
+  },
+  "output-refused": {
+    "required": [
+      "innerMessage"
+    ],
+    "optional": [],
+    "shapes": [
+      {
+        "innerMessage": "verification is not available for PDF output"
+      }
+    ]
+  },
+  "output-replace-refused": {
+    "required": [
+      "innerMessage"
+    ],
+    "optional": [],
+    "shapes": [
+      {
+        "innerMessage": "Operation not permitted (os error 1)"
+      }
+    ]
+  },
+  "parquet-arrow-schema-damaged": {
+    "required": [],
+    "optional": [],
+    "shapes": [
+      {}
+    ]
+  },
+  "parquet-bit-packed-levels": {
+    "required": [],
+    "optional": [],
+    "shapes": [
+      {}
+    ]
+  },
+  "parquet-codec-unsupported": {
+    "required": [
+      "codec"
+    ],
+    "optional": [],
+    "shapes": [
+      {
+        "codec": "LZO"
+      }
+    ]
+  },
+  "parquet-data-page-damaged": {
+    "required": [],
+    "optional": [],
+    "shapes": [
+      {}
+    ]
+  },
+  "parquet-delta-lengths-invalid": {
+    "required": [
+      "column",
+      "rowGroup"
+    ],
+    "optional": [],
+    "shapes": [
+      {
+        "column": "a",
+        "rowGroup": "1"
+      }
+    ]
+  },
+  "parquet-encode-workers-terminated": {
+    "required": [],
+    "optional": [],
+    "shapes": [
+      {}
+    ]
+  },
+  "parquet-encoding-unsupported": {
+    "required": [
+      "encoding"
+    ],
+    "optional": [],
+    "shapes": [
+      {
+        "encoding": "ALP"
+      }
+    ]
+  },
+  "parquet-file-ends-before-footer": {
+    "required": [],
+    "optional": [],
+    "shapes": [
+      {}
+    ]
+  },
+  "parquet-flba-timestamp": {
+    "required": [
+      "column"
+    ],
+    "optional": [],
+    "shapes": [
+      {
+        "column": "a"
+      }
+    ]
+  },
+  "parquet-footer-damaged": {
+    "required": [],
+    "optional": [],
+    "shapes": [
+      {}
+    ]
+  },
+  "parquet-footer-overruns": {
+    "required": [
+      "innerMessage"
+    ],
+    "optional": [],
+    "shapes": [
+      {
+        "innerMessage": "stopped 39 bytes into 608"
+      }
+    ]
+  },
+  "parquet-header-over-budget": {
+    "required": [],
+    "optional": [],
+    "shapes": [
+      {}
+    ]
+  },
+  "parquet-header-overruns": {
+    "required": [
+      "innerMessage"
+    ],
+    "optional": [],
+    "shapes": [
+      {
+        "innerMessage": "end of input"
+      }
+    ]
+  },
+  "parquet-metadata-limit": {
+    "required": [
+      "chunks",
+      "columns",
+      "limitChunks",
+      "rowGroups"
+    ],
+    "optional": [
+      "maxChunks",
+      "suggestMib"
+    ],
+    "shapes": [
+      {
+        "columns": "1000",
+        "rowGroups": "83",
+        "chunks": "83000",
+        "limitChunks": "81000",
+        "suggestMib": "640",
+        "maxChunks": "160000"
+      },
+      {
+        "columns": "1000",
+        "rowGroups": "83",
+        "chunks": "83000",
+        "limitChunks": "81000"
+      }
+    ]
+  },
+  "parquet-page-checksum-mismatch": {
+    "required": [
+      "column",
+      "rowGroup"
+    ],
+    "optional": [],
+    "shapes": [
+      {
+        "column": "a",
+        "rowGroup": "1"
+      }
+    ]
+  },
+  "parquet-panicked": {
+    "required": [
+      "stage"
+    ],
+    "optional": [],
+    "shapes": [
+      {
+        "stage": "footer-decode"
+      }
+    ]
+  },
+  "parquet-wide-integer": {
+    "required": [
+      "bits",
+      "column"
+    ],
+    "optional": [],
+    "shapes": [
+      {
+        "column": "a",
+        "bits": "128"
+      }
+    ]
+  },
+  "pdf-output-too-large": {
+    "required": [],
+    "optional": [],
+    "shapes": [
+      {}
+    ]
+  },
+  "pdf-too-many-pages": {
+    "required": [
+      "pageLimit"
+    ],
+    "optional": [],
+    "shapes": [
+      {
+        "pageLimit": "10,000"
+      }
+    ]
+  },
+  "people-refused": {
+    "required": [
+      "innerMessage"
+    ],
+    "optional": [],
+    "shapes": [
+      {
+        "innerMessage": "a contact file has no BEGIN:VCARD line"
+      }
+    ]
+  },
+  "quality-given": {
+    "required": [
+      "quality"
+    ],
+    "optional": [],
+    "shapes": [
+      {
+        "quality": "0"
+      }
+    ]
+  },
+  "quality-range": {
+    "required": [],
+    "optional": [],
+    "shapes": [
+      {}
+    ]
+  },
+  "quoted-field-not-closed": {
+    "required": [
+      "line"
+    ],
+    "optional": [],
+    "shapes": [
+      {
+        "line": "2"
+      }
+    ]
+  },
+  "read-interrupted": {
+    "required": [
+      "innerMessage"
+    ],
+    "optional": [],
+    "shapes": [
+      {
+        "innerMessage": "the file changed while it was being read"
+      }
+    ]
+  },
+  "read-refused": {
+    "required": [
+      "innerMessage"
+    ],
+    "optional": [],
+    "shapes": [
+      {
+        "innerMessage": "the file has extra bytes after the end of the compressed data, starting at byte 41"
+      }
+    ]
+  },
+  "resources-held": {
+    "required": [
+      "innerMessage"
+    ],
+    "optional": [],
+    "shapes": [
+      {
+        "innerMessage": "process conversion resources are held by an active progress callback; retry this file after the callback returns"
+      }
+    ]
+  },
+  "sheet-is-chart": {
+    "required": [
+      "sheet"
+    ],
+    "optional": [],
+    "shapes": [
+      {
+        "sheet": "Chart1"
+      }
+    ]
+  },
+  "sheet-is-dialog": {
+    "required": [
+      "sheet"
+    ],
+    "optional": [],
+    "shapes": [
+      {
+        "sheet": "Dialog1"
+      }
+    ]
+  },
+  "sheet-is-empty": {
+    "required": [
+      "sheet"
+    ],
+    "optional": [
+      "errorsOnly"
+    ],
+    "shapes": [
+      {
+        "sheet": "Sheet1"
+      },
+      {
+        "sheet": "Sheet1",
+        "errorsOnly": "true"
+      }
+    ]
+  },
+  "sheet-is-macro": {
+    "required": [
+      "sheet"
+    ],
+    "optional": [],
+    "shapes": [
+      {
+        "sheet": "Macro1"
+      }
+    ]
+  },
+  "split-column-not-found": {
+    "required": [
+      "available",
+      "column"
+    ],
+    "optional": [
+      "closest"
+    ],
+    "shapes": [
+      {
+        "column": "Citty",
+        "available": "'id', 'City', 'amount', …",
+        "closest": "City"
+      },
+      {
+        "column": "branch",
+        "available": "'id', 'City'"
+      }
+    ]
+  },
+  "split-pending-rows": {
+    "required": [
+      "limit"
+    ],
+    "optional": [],
+    "shapes": [
+      {
+        "limit": "256.0 MiB"
+      }
+    ]
+  },
+  "split-too-many-sheets": {
+    "required": [
+      "limit"
+    ],
+    "optional": [],
+    "shapes": [
+      {
+        "limit": "200"
+      }
+    ]
+  },
+  "sqlite-database": {
+    "required": [],
+    "optional": [],
+    "shapes": [
+      {}
+    ]
+  },
+  "sqlite-database-damaged": {
+    "required": [],
+    "optional": [],
+    "shapes": [
+      {}
+    ]
+  },
+  "sqlite-file-ends-before-header-size": {
+    "required": [],
+    "optional": [],
+    "shapes": [
+      {}
+    ]
+  },
+  "sqlite-header-missing": {
+    "required": [],
+    "optional": [],
+    "shapes": [
+      {}
+    ]
+  },
+  "sqlite-hot-journal": {
+    "required": [],
+    "optional": [],
+    "shapes": [
+      {}
+    ]
+  },
+  "sqlite-path-aliased": {
+    "required": [],
+    "optional": [],
+    "shapes": [
+      {}
+    ]
+  },
+  "sqlite-path-not-unicode": {
+    "required": [],
+    "optional": [],
+    "shapes": [
+      {}
+    ]
+  },
+  "sqlite-refused": {
+    "required": [
+      "innerMessage"
+    ],
+    "optional": [],
+    "shapes": [
+      {
+        "innerMessage": "table 'a' needs the SQLite module 'm', which this build of Iqleb doesn't include"
+      }
+    ]
+  },
+  "sqlite-schema-too-large": {
+    "required": [
+      "innerMessage"
+    ],
+    "optional": [],
+    "shapes": [
+      {
+        "innerMessage": "its schema counts as 60,001 schema objects, and Iqleb reads at most 60,000"
+      }
+    ]
+  },
+  "sqlite-text-not-utf8": {
+    "required": [
+      "byte",
+      "offset",
+      "table"
+    ],
+    "optional": [
+      "row",
+      "rowId"
+    ],
+    "shapes": [
+      {
+        "table": "customers",
+        "rowId": "500",
+        "offset": "3",
+        "byte": "0xE9"
+      },
+      {
+        "table": "customers",
+        "row": "500",
+        "offset": "3",
+        "byte": "0xE9"
+      }
+    ]
+  },
+  "sqlite-unexpected-class": {
+    "required": [
+      "class"
+    ],
+    "optional": [],
+    "shapes": [
+      {
+        "class": "sqlite-blob"
+      }
+    ]
+  },
+  "sqlite-wal-needs-writable-folder": {
+    "required": [],
+    "optional": [],
+    "shapes": [
+      {}
+    ]
+  },
+  "table-has-no-columns": {
+    "required": [
+      "table"
+    ],
+    "optional": [],
+    "shapes": [
+      {
+        "table": "orders"
+      }
+    ]
+  },
+  "tabular-data": {
+    "required": [],
+    "optional": [],
+    "shapes": [
+      {}
+    ]
+  },
+  "text-after-closing-quote": {
+    "required": [
+      "closingLine",
+      "line"
+    ],
+    "optional": [],
+    "shapes": [
+      {
+        "line": "2",
+        "closingLine": "4"
+      }
+    ]
+  },
+  "tiff-page-unsupported": {
+    "required": [
+      "innerMessage",
+      "page"
+    ],
+    "optional": [],
+    "shapes": [
+      {
+        "page": "3",
+        "innerMessage": "compression method Fax3 is unsupported"
+      }
+    ]
+  },
+  "workbook-damaged": {
+    "required": [
+      "innerMessage"
+    ],
+    "optional": [],
+    "shapes": [
+      {
+        "innerMessage": "its FAT sectors cannot be read"
+      }
+    ]
+  },
+  "workbook-over-limit": {
+    "required": [
+      "innerMessage"
+    ],
+    "optional": [],
+    "shapes": [
+      {
+        "innerMessage": "one sheet cell exceeds the limit of 100 bytes of XML"
+      }
+    ]
+  },
+  "xml-records-refused": {
+    "required": [
+      "innerMessage"
+    ],
+    "optional": [],
+    "shapes": [
+      {
+        "innerMessage": "it has no element below the root to read as a record"
+      }
+    ]
+  },
+  "zip-package-damaged": {
+    "required": [],
+    "optional": [],
+    "shapes": [
+      {}
+    ]
+  }
+}

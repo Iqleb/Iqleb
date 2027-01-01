@@ -1,0 +1,13 @@
+{
+  "reasonTitleTextControlRemoved": "Stuurtekens verwijderd",
+  "reasonTitleTextControlRemovedAtLine": "Stuurtekens verwijderd",
+  "reasonTitleTextControlRemovedOnPage": "Stuurtekens verwijderd",
+  "reasonTitleTextControlRemovedOnPages": "Stuurtekens verwijderd",
+  "reasonTitleTextCarriageReturnReplaced": "Regelterugloop werd regeleinde",
+  "reasonTitleTextCarriageReturnReplacedAtLine": "Regelterugloop werd regeleinde",
+  "reasonTitleTextCarriageReturnReplacedOnPage": "Regelterugloop werd regeleinde",
+  "reasonTitleTextCarriageReturnReplacedOnPages": "Regelterugloop werd regeleinde",
+  "reasonTitleTextHeadersFootersOmitted": "Kop- en voetteksten weggelaten",
+  "reasonTitleTextDocumentFormattingFlattened": "Opmaak wordt platte tekst",
+  "reasonTitleContentLeftOut": "Niet-gelezen inhoud weggelaten"
+}

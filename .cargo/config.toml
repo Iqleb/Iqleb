@@ -1,0 +1,17 @@
+# `cargo xtask …` — repo automation (see xtask/src/main.rs).
+[alias]
+xtask = "run --package xtask --"
+
+[resolver]
+incompatible-rust-versions = "fallback"
+
+[registry]
+global-min-publish-age = "7 days"
+
+[env]
+LIBSQLITE3_FLAGS = "-DSQLITE_ENABLE_MATH_FUNCTIONS"
+IQLEB_CHECKOUT = { value = "", relative = true, force = true }
+
+[target.x86_64-pc-windows-msvc]
+linker = "rust-lld.exe"
+rustflags = ["-C", "target-feature=+crt-static"]

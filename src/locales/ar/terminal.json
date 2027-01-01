@@ -1,0 +1,19 @@
+{
+  "terminal": "الطرفية",
+  "terminalShow": "إظهار الطرفية",
+  "terminalHide": "إخفاء الطرفية",
+  "terminalHideShort": "إخفاء",
+  "terminalCopy": "نسخ",
+  "terminalOpened": "فُتح",
+  "terminalStopped": "أُوقف",
+  "terminalSummary": "zero {done} من {count} ملف حُوّل|one {done} من ملف واحد حُوّل|two {done} من ملفين حُوّل|few {done} من {count} ملفات حُوّل|many {done} من {count} ملفًا حُوّل|other {done} من {count} ملف حُوّل",
+  "terminalEmpty": "لا يظهر هنا إلا ما تفعله هذه النافذة.",
+  "copyAsCommand": "نسخ كأمر",
+  "copiedCommand": "نُسخ الأمر",
+  "copyCommandFailed": "تعذّر نسخ الأمر",
+  "commandLineTitle": "التحويل نفسه كأمر",
+  "commandNeedsCli": "يحتاج إلى أداة سطر الأوامر الخاصة بإقلب، وهي ليست جزءًا من هذا التثبيت",
+  "commandNeedsCliMac": "أداة سطر الأوامر الخاصة بإقلب موجودة داخل ⁦Iqleb.app⁩ في المسار ⁦Contents/MacOS/iqleb⁩",
+  "commandHintConversion": "التحويل",
+  "commandHintPanel": "اللوحة"
+}

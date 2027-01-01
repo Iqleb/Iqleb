@@ -1,0 +1,8 @@
+{
+  "label": "简体中文",
+  "dir": "ltr",
+  "numberTag": "zh-CN",
+  "dateTag": "zh-CN",
+  "fullStop": "。",
+  "capitalNouns": false
+}

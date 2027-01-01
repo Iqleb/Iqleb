@@ -1,0 +1,14 @@
+{
+  "reasonTitleHtmlWriteControlRemoved": "Caracteres de control eliminados",
+  "reasonTitleHtmlWriteFixedPagesOmitted": "Diseño de página omitido",
+  "reasonTitleHtmlWriteHeadersFootersOmitted": "Encabezados y pies de página omitidos",
+  "reasonTitleHtmlWriteImageEmpty": "Imágenes vacías omitidas",
+  "reasonTitleHtmlWriteImageMismatched": "Imágenes dañadas omitidas",
+  "reasonTitleHtmlWriteImageOmitted": "Imágenes omitidas",
+  "reasonTitleHtmlWriteImageTransformOmitted": "Volteos y giros de imágenes omitidos",
+  "reasonTitleHtmlWriteInlineImageOmitted": "Imágenes insertadas en el texto escritas como texto",
+  "reasonTitleHtmlWriteLinkInert": "Enlaces no seguros escritos como texto",
+  "reasonTitleHtmlWriteMetadataOmitted": "Metadatos omitidos",
+  "reasonTitleHtmlWriteTextStyleOmitted": "Fuentes, tamaños y colores omitidos",
+  "reasonTitleHtmlWriteListMarkerChanged": "Los marcadores de la lista pasaron a números"
+}

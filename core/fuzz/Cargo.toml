@@ -1,0 +1,798 @@
+[package]
+name = "iqleb-core-fuzz"
+version = "0.0.0"
+publish = false
+edition = "2021"
+
+[package.metadata]
+cargo-fuzz = true
+
+[dependencies]
+libfuzzer-sys = "0.4"
+
+[dependencies.iqleb-core]
+path = ".."
+features = ["fuzzing", "addons"]
+
+# Keep some debug info in the fuzzing build so crash backtraces are readable.
+[profile.release]
+debug = 1
+
+[[bin]]
+name = "sniff_delimiter"
+path = "fuzz_targets/sniff_delimiter.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "csv_infer"
+path = "fuzz_targets/csv_infer.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "json_read"
+path = "fuzz_targets/json_read.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "sqlite_read"
+path = "fuzz_targets/sqlite_read.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "vcard_read"
+path = "fuzz_targets/vcard_read.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "icalendar_read"
+path = "fuzz_targets/icalendar_read.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "detect_format"
+path = "fuzz_targets/detect_format.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "archive_sevenz"
+path = "fuzz_targets/archive_sevenz.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "comic_pdf"
+path = "fuzz_targets/comic_pdf.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "zip_expansion"
+path = "fuzz_targets/zip_expansion.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "excel_dimensions"
+path = "fuzz_targets/excel_dimensions.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "nested_json"
+path = "fuzz_targets/nested_json.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "arrow_ipc_read"
+path = "fuzz_targets/arrow_ipc_read.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "orc_read"
+path = "fuzz_targets/orc_read.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "parquet_read"
+path = "fuzz_targets/parquet_read.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "parquet_page_header"
+path = "fuzz_targets/parquet_page_header.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "image_header"
+path = "fuzz_targets/image_header.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "document_security"
+path = "fuzz_targets/document_security.rs"
+test = false
+doc = false
+bench = false
+
+# Detach from the parent workspace: the fuzz crate builds with its own
+# sanitizer/instrumentation profile under a nightly toolchain, so it must not
+# be pulled into the root `cargo build --workspace`.
+[workspace]
+
+# The same SVG reader pin as the root `Cargo.toml`.
+[patch.crates-io]
+usvg = { git = "https://github.com/ahed-jneed/resvg.git", rev = "e05315931001103ffe13bb70f566d3a5a55a5c5e" }
+
+[[bin]]
+name = "parquet_walk_diff"
+path = "fuzz_targets/parquet_walk_diff.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "xlsx_read"
+path = "fuzz_targets/xlsx_read.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "xls_read"
+path = "fuzz_targets/xls_read.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "xlsb_read"
+path = "fuzz_targets/xlsb_read.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "ods_read"
+path = "fuzz_targets/ods_read.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "avro_read"
+path = "fuzz_targets/avro_read.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "stata_read"
+path = "fuzz_targets/stata_read.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "xpt_read"
+path = "fuzz_targets/xpt_read.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "html_tables_read"
+path = "fuzz_targets/html_tables_read.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "xml_read"
+path = "fuzz_targets/xml_read.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "geojson_read"
+path = "fuzz_targets/geojson_read.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "gpx_read"
+path = "fuzz_targets/gpx_read.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "kml_read"
+path = "fuzz_targets/kml_read.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "kmz_read"
+path = "fuzz_targets/kmz_read.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "geopackage_read"
+path = "fuzz_targets/geopackage_read.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "shapefile_read"
+path = "fuzz_targets/shapefile_read.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "pdf_to_docx"
+path = "fuzz_targets/pdf_to_docx.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "pdf_to_pptx"
+path = "fuzz_targets/pdf_to_pptx.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "docx_import"
+path = "fuzz_targets/docx_import.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "epub_import"
+path = "fuzz_targets/epub_import.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "fb2_import"
+path = "fuzz_targets/fb2_import.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "odp_import"
+path = "fuzz_targets/odp_import.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "odt_import"
+path = "fuzz_targets/odt_import.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "ipynb_import"
+path = "fuzz_targets/ipynb_import.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "eml_import"
+path = "fuzz_targets/eml_import.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "mbox_import"
+path = "fuzz_targets/mbox_import.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "pptx_inspect"
+path = "fuzz_targets/pptx_inspect.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "markdown_import"
+path = "fuzz_targets/markdown_import.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "html_import"
+path = "fuzz_targets/html_import.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "lrc_read"
+path = "fuzz_targets/lrc_read.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "srt_read"
+path = "fuzz_targets/srt_read.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "vtt_read"
+path = "fuzz_targets/vtt_read.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "asciidoc_import"
+path = "fuzz_targets/asciidoc_import.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "rst_import"
+path = "fuzz_targets/rst_import.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "ass_read"
+path = "fuzz_targets/ass_read.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "ttml_read"
+path = "fuzz_targets/ttml_read.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "sbv_read"
+path = "fuzz_targets/sbv_read.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "microdvd_read"
+path = "fuzz_targets/microdvd_read.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "image_decode"
+path = "fuzz_targets/image_decode.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "msgpack_read"
+path = "fuzz_targets/msgpack_read.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "archive_zstd"
+path = "fuzz_targets/archive_zstd.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "archive_xz"
+path = "fuzz_targets/archive_xz.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "archive_bzip2"
+path = "fuzz_targets/archive_bzip2.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "archive_lz4"
+path = "fuzz_targets/archive_lz4.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "archive_tarzst"
+path = "fuzz_targets/archive_tarzst.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "archive_tarxz"
+path = "fuzz_targets/archive_tarxz.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "archive_tarbz2"
+path = "fuzz_targets/archive_tarbz2.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "bson_read"
+path = "fuzz_targets/bson_read.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "cbor_read"
+path = "fuzz_targets/cbor_read.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "dbf_read"
+path = "fuzz_targets/dbf_read.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "fwf_read"
+path = "fuzz_targets/fwf_read.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "tga_decode"
+path = "fuzz_targets/tga_decode.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "rtf_import"
+path = "fuzz_targets/rtf_import.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "rtfd_import"
+path = "fuzz_targets/rtfd_import.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "text_clipping_import"
+path = "fuzz_targets/text_clipping_import.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "pnm_decode"
+path = "fuzz_targets/pnm_decode.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "qoi_decode"
+path = "fuzz_targets/qoi_decode.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "ico_decode"
+path = "fuzz_targets/ico_decode.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "icns_decode"
+path = "fuzz_targets/icns_decode.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "wav_decode"
+path = "fuzz_targets/wav_decode.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "model_decode"
+path = "fuzz_targets/model_decode.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "font_decode"
+path = "fuzz_targets/font_decode.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "aiff_decode"
+path = "fuzz_targets/aiff_decode.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "flac_decode"
+path = "fuzz_targets/flac_decode.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "mp3_decode"
+path = "fuzz_targets/mp3_decode.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "ogg_vorbis_decode"
+path = "fuzz_targets/ogg_vorbis_decode.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "m4a_decode"
+path = "fuzz_targets/m4a_decode.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "alac_encode"
+path = "fuzz_targets/alac_encode.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "caf_decode"
+path = "fuzz_targets/caf_decode.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "au_decode"
+path = "fuzz_targets/au_decode.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "svg_decode"
+path = "fuzz_targets/svg_decode.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "psd_decode"
+path = "fuzz_targets/psd_decode.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "archive_zip"
+path = "fuzz_targets/archive_zip.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "bmff_remux"
+path = "fuzz_targets/bmff_remux.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "archive_tar"
+path = "fuzz_targets/archive_tar.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "archive_targz"
+path = "fuzz_targets/archive_targz.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "matroska_remux"
+path = "fuzz_targets/matroska_remux.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "cab_read"
+path = "fuzz_targets/cab_read.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "iso_read"
+path = "fuzz_targets/iso_read.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "archive_gzip"
+path = "fuzz_targets/archive_gzip.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "raw_preview_decode"
+path = "fuzz_targets/raw_preview_decode.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "ts_remux"
+path = "fuzz_targets/ts_remux.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "ps_remux"
+path = "fuzz_targets/ps_remux.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "image_pdf"
+path = "fuzz_targets/image_pdf.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "jsonl_read"
+path = "fuzz_targets/jsonl_read.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "text_document"
+path = "fuzz_targets/text_document.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "slide_render"
+path = "fuzz_targets/slide_render.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "pdf_tables"
+path = "fuzz_targets/pdf_tables.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "svg_pdf"
+path = "fuzz_targets/svg_pdf.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "addon_protocol"
+path = "fuzz_targets/addon_protocol.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "addon_manifest"
+path = "fuzz_targets/addon_manifest.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "addon_output"
+path = "fuzz_targets/addon_output.rs"
+test = false
+doc = false
+bench = false

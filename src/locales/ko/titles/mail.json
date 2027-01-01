@@ -1,0 +1,12 @@
+{
+  "reasonTitleMailAttachmentsListed": "첨부 파일은 나열만 하고 추출 안 함",
+  "reasonTitleMailCharsetAssumed": "텍스트 인코딩 추정",
+  "reasonTitleMailCharsetUnsupported": "텍스트 인코딩을 읽지 않음",
+  "reasonTitleMailEncodingUnknown": "알 수 없는 메일 인코딩을 그대로 표시함",
+  "reasonTitleMailEndsEarly": "메시지가 일찍 끝났을 수 있음",
+  "reasonTitleMailHeaderMalformed": "손상된 헤더 줄 건너뜀",
+  "reasonTitleMailInlineImagesCounted": "일부 인라인 그림 제외",
+  "reasonTitleMailInvalidBytesReplaced": "읽을 수 없는 바이트 대체",
+  "reasonTitleMailMessageUnreadable": "읽을 수 없는 메시지 표시",
+  "reasonTitleMailSignatureNotVerified": "서명 확인 안 함"
+}

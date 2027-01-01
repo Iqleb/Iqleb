@@ -1,0 +1,29 @@
+#!/usr/bin/env bash
+set -u
+
+pattern='^[^[:alnum:]]*(co-authored-by:.*(claude|codex|copilot|chatgpt|gemini|anthropic|openai)|claude-session:|generated (with|by) \[?(claude|codex))'
+message="$(sed -e '/^# -* >8 -*$/,$d' -e '/^#/d' "$1")"
+
+if printf '%s\n' "$message" | grep -Eiq "$pattern"; then
+    echo "COMMIT-MSG GATE FAILED — the message carries tool attribution:"
+    printf '%s\n' "$message" | grep -Ei "$pattern"
+    echo "Remove those lines; AGENTS.md forbids tool attribution in Git history."
+    exit 1
+fi
+
+text="$(sed -e '/^# -* >8 -*$/,$d' -e '/^#[[:space:]]/d' -e '/^#$/d' "$1")"
+flag="$(git rev-parse --git-path iqleb-withheld 2>/dev/null)"
+root="$(git rev-parse --show-toplevel 2>/dev/null)"
+if [ -n "$root" ] && [ -f "$root/scripts/ci/withheld-check.mjs" ] && command -v node >/dev/null 2>&1; then
+    options=""
+    [ -n "$flag" ] && [ -f "$flag" ] && options="--withheld"
+    if [ -n "$options" ] || printf '%s\n' "$text" | grep -Eiq 'details withheld'; then
+        report="$(printf '%s\n' "$text" | node "$root/scripts/ci/withheld-check.mjs" --text - $options 2>&1 >/dev/null)"
+        if [ $? -eq 1 ] && printf '%s\n' "$report" | grep -q '^line [0-9]'; then
+            echo "COMMIT-MSG GATE FAILED — the message breaks the withheld-issue policy:"
+            printf '%s\n' "$report"
+            echo "Remove figures, timings and recipes; docs/contributing/withheld-issues.md lists what may be public."
+            exit 1
+        fi
+    fi
+fi

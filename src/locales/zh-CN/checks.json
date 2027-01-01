@@ -1,0 +1,74 @@
+{
+  "duplicateColumn": "列'{name}'在 {format} 架构中出现了两次——Iqleb 要求列名唯一，请在生成此文件的程序中重命名其中一列。",
+  "englishWords": [],
+  "fixedCount": [
+    "failedSuffix",
+    "cancelledSuffix",
+    "skippedSuffix"
+  ],
+  "leftOutPhrases": [
+    "媒体桥接",
+    "附加组件和更新",
+    "自动更新",
+    "真正执行转换",
+    "全部保存为 ZIP",
+    "你的下载内容",
+    "在浏览器中",
+    "在此视图中"
+  ],
+  "notConfirmed": "尚未确认",
+  "raggedRow": {
+    "oneField": "有 1 个字段，应为",
+    "twoFields": "有 2 个字段，应为",
+    "shortFix": "补上缺少的值",
+    "longFix": "删除多余的值"
+  },
+  "readFromOriginal": "从原文件读取的内容",
+  "recordLimit": "16.0 MiB",
+  "sameAsEnglish": [
+    "outlinePixels"
+  ],
+  "savedNothing": {
+    "retired": "未(?:为此文件)?写入任何内容",
+    "stopped": "已停止。",
+    "sentence": "未保存新文件；原文件保持不变。"
+  },
+  "shownValues": "显示的",
+  "sideWords": "左|右",
+  "tryAgainThenRestart": "请重试[^。]*重启 Iqleb",
+  "wholeFile": "整个文件中|整个文件的|全部行|所有行",
+  "says": {
+    "byDefault": "默认情况下，",
+    "checkFolder": "请确认你有权写入其所在文件夹且磁盘未满，然后重试。",
+    "chooseDocument": "请改为选择 Word 或其他文档格式。",
+    "choosePreset": "请选择其他预设。",
+    "comicFiles": [
+      "略去 1 个额外文件",
+      "略去 3 个额外文件"
+    ],
+    "converted": "已转换 41/42",
+    "deleteOrSaveNew": "请删除此预设，或用其他格式保存一个新预设。",
+    "deleteThenSave": "请删除此预设，然后在某次转换的设置中重新保存。",
+    "eachKind": "可为每种文件选择目标格式",
+    "encrypted": "文件已加密",
+    "enterScale": "可输入缩放比例（如 2x",
+    "mapItems": [
+      "略去 3 个地图元素",
+      "没有位置的行"
+    ],
+    "openFile": "请在你的文件管理器中自行打开。",
+    "openFolder": "请在你的文件管理器中自行打开该文件夹。",
+    "otherWindow": "请稍后重试，或先关闭另一个窗口。",
+    "pressAnother": "请按其他快捷键。",
+    "saveAgain": "请在创建它的程序中打开，另存一份新副本，然后转换该副本。",
+    "saveAsUtf8": "请将文件重新保存为 UTF-8，然后再打开。",
+    "savePresetsAgain": "请在某次转换的设置中重新保存。",
+    "saveWithoutPassword": "请另存一份不带密码的副本，然后打开该副本。",
+    "scansInWord": "Word 会将扫描页保留为图片。",
+    "target": "目标格式",
+    "tryFolderAgain": "请重试；",
+    "updateIqleb": "请更新 Iqleb，",
+    "warningColour": "琥珀|黄色|橙色",
+    "warningMark": "警告标记"
+  }
+}

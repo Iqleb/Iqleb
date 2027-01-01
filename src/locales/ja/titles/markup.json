@@ -1,0 +1,17 @@
+{
+  "reasonTitleMarkupBlockFlattened": "構造は段落に",
+  "reasonTitleMarkupCodeBlockNormalized": "コードは1段落に",
+  "reasonTitleMarkupConditionalDropped": "条件の行を除外",
+  "reasonTitleMarkupDefinitionDropped": "定義を除外",
+  "reasonTitleMarkupHeadingLevelClamped": "深い見出しはレベル6で書き込み",
+  "reasonTitleMarkupImageReferenced": "画像を除外",
+  "reasonTitleMarkupIncludeDropped": "インクルード先を除外",
+  "reasonTitleMarkupLinkUnsafe": "安全でないリンクはテキストに",
+  "reasonTitleMarkupMacroDropped": "マクロを除外",
+  "reasonTitleMarkupRawDropped": "生出力を除外",
+  "reasonTitleMarkupReferenceLiteral": "参照は記述のまま",
+  "reasonTitleMarkupScriptFormattingPlain": "上付き・下付き文字はプレーンテキストになります",
+  "reasonTitleMarkupSourceKept": "ソーステキストは記述のまま",
+  "reasonTitleMarkupTableSimplified": "テーブルを簡略化",
+  "reasonTitleMarkupThematicBreakOmitted": "区切り線を除外"
+}

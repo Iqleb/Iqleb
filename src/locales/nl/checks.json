@@ -1,0 +1,81 @@
+{
+  "duplicateColumn": "Kolom '{name}' komt twee keer voor in het {format}-schema — Iqleb heeft unieke kolomnamen nodig, dus hernoem er een in het programma dat het bestand schreef.",
+  "englishWords": [],
+  "fixedCount": [
+    "failedSuffix",
+    "cancelledSuffix",
+    "skippedSuffix"
+  ],
+  "leftOutPhrases": [
+    "Mediabrug",
+    "Add-ons en updates",
+    "Automatisch bijwerken",
+    "Converteert echt",
+    "Alles als ZIP opslaan",
+    "je downloads",
+    "in de browser",
+    "in deze weergave"
+  ],
+  "notConfirmed": "niet is bevestigd",
+  "raggedRow": {
+    "oneField": "heeft 1 veld waar",
+    "twoFields": "heeft 2 velden waar",
+    "shortFix": "vul de ontbrekende waarden aan",
+    "longFix": "verwijder de extra waarden"
+  },
+  "readFromOriginal": "wat (Iqleb )?uit het origineel (las|was gelezen)",
+  "recordLimit": "16,0 MiB",
+  "sameAsEnglish": [
+    "outlineCode",
+    "outlineCues",
+    "outlineFamilies",
+    "outlineFrames",
+    "outlineItems",
+    "outlinePixels",
+    "outlineStreams",
+    "viewTags"
+  ],
+  "savedNothing": {
+    "retired": "niets (?:naar [^.]*)?geschreven",
+    "stopped": "Gestopt.",
+    "sentence": "Er is geen nieuw bestand opgeslagen; het origineel is ongewijzigd."
+  },
+  "shownValues": "getoonde?",
+  "sideWords": "\\b(?:links|rechts|linker\\w*|rechter\\w*)\\b",
+  "tryAgainThenRestart": "[Pp]robeer het opnieuw[^]*start Iqleb dan opnieuw",
+  "wholeFile": "(?:[Ii]n het (?:hele|volledige|gehele) bestand|[Vv]an het (?:hele|volledige|gehele) bestand|[Aa]lle rijen)",
+  "says": {
+    "byDefault": "Standaard ",
+    "checkFolder": "Controleer of je in de map kunt schrijven en of de schijf niet vol is, en probeer het dan opnieuw.",
+    "chooseDocument": "Kies Word of een andere documentindeling.",
+    "choosePreset": "Kies een andere voorinstelling.",
+    "comicFiles": [
+      "1 extra bestand weggelaten",
+      "3 extra bestanden weggelaten"
+    ],
+    "converted": "41 van 42 geconverteerd",
+    "deleteOrSaveNew": "Verwijder de voorinstelling, of sla een nieuwe op ",
+    "deleteThenSave": "Verwijder de voorinstelling en sla die dan opnieuw op ",
+    "eachKind": "een doel voor elke bestandssoort",
+    "encrypted": "Het bestand is versleuteld",
+    "enterScale": "Voer een schaal in zoals 2x",
+    "mapItems": [
+      "3 kaartitems weggelaten",
+      "rijen zonder locatie"
+    ],
+    "openFile": "Open het bestand of de map zelf in je bestandsbeheerder.",
+    "openFolder": "Open de map zelf in je bestandsbeheerder.",
+    "otherWindow": "Probeer het over een ogenblik opnieuw of sluit eerst het andere venster.",
+    "pressAnother": "Druk op een andere.",
+    "saveAgain": "Open het in het programma dat het maakte, sla een nieuwe kopie op en converteer die.",
+    "saveAsUtf8": "Sla het bestand opnieuw op als UTF-8 en open het dan.",
+    "savePresetsAgain": "Sla ze opnieuw op ",
+    "saveWithoutPassword": "Sla een kopie zonder wachtwoord op en open die.",
+    "scansInWord": "Word behoudt gescande pagina's als afbeeldingen.",
+    "target": "\\b[Dd]oel\\b",
+    "tryFolderAgain": "Probeer het opnieuw;",
+    "updateIqleb": "Werk Iqleb bij ",
+    "warningColour": "amber|geel|gele|oranje",
+    "warningMark": "waarschuwingsteken"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "terminal": "ターミナル",
+  "terminalShow": "ターミナルを表示",
+  "terminalHide": "ターミナルを隠す",
+  "terminalHideShort": "隠す",
+  "terminalCopy": "コピー",
+  "terminalOpened": "開きました",
+  "terminalStopped": "停止しました",
+  "terminalSummary": "other {count}ファイル中{done}ファイルを変換",
+  "terminalEmpty": "このウィンドウで行った操作だけが表示されます。",
+  "copyAsCommand": "コマンドとしてコピー",
+  "copiedCommand": "コマンドをコピーしました",
+  "copyCommandFailed": "コマンドをコピーできませんでした",
+  "commandLineTitle": "同じ変換を行うコマンド",
+  "commandNeedsCli": "Iqlebのコマンドラインツールが必要ですが、このインストールには含まれていません",
+  "commandNeedsCliMac": "Iqlebのコマンドラインツールは、Iqleb.app内のContents/MacOS/iqlebにあります",
+  "commandHintConversion": "変換",
+  "commandHintPanel": "パネル"
+}

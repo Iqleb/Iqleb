@@ -1,0 +1,22 @@
+{
+  "reasonHtmlAttributeDropped": "超大属性：超过读取器限制的属性已丢弃：{count}。",
+  "reasonHtmlBlockQuoteFlattened": "引用块：不表现引用块结构；引用文字按阅读顺序保留。",
+  "reasonHtmlCodeBlockNormalized": "预格式化块：由于规范模型只支持行内代码段，预格式化块按一个代码样式文本段落保留。",
+  "reasonHtmlDefinitionListFlattened": "定义列表：不表现定义列表结构；术语以粗体显示，说明按阅读顺序跟随其后。",
+  "reasonHtmlEmbeddedContentRemoved": "嵌入内容：框架、对象、embed、applet、画布、音频、视频和矢量图形已移除，未加载任何内容：{count}。",
+  "reasonHtmlEncodingAssumed": "文本编码：页面未声明编码且不是有效的 UTF-8；已按 {encoding} 读取。",
+  "reasonHtmlEquationLinear": "公式：公式按线性文本读取，例如 a/b、x^2 和 √(x)；不保留其版式：{count}。",
+  "reasonHtmlEventAttributeRemoved": "事件属性：事件处理属性已移除，从未执行：{count}。",
+  "reasonHtmlFormFlattened": "表单：表单和表单控件已移除，其文字予以保留：{count}。",
+  "reasonHtmlFormattingPlain": "文本格式：不表现删除线、下标和上标；文字按纯文本保留。",
+  "reasonHtmlImageDropped": "图像：只读取嵌入的 PNG 和 JPEG data 图像；其他图像已丢弃，未获取任何内容：{count}。",
+  "reasonHtmlInvalidBytesReplaced": "无效字节：不是有效 {encoding} 的字节已替换为 U+FFFD：{count}。",
+  "reasonHtmlLinkNotInert": "不安全的超链接目标：只保留绝对的 http、https 和 mailto 链接以及页内链接；其他目标已丢弃，链接文字仍在：{count}。",
+  "reasonHtmlListDepthClamped": "列表：超过 Word 9 级的列表嵌套按第 9 级写出；项文字和顺序保持不变。",
+  "reasonHtmlNestedTableFlattened": "嵌套表格：单元格内的表格展平为单元格文本：{count}。",
+  "reasonHtmlScriptRemoved": "脚本：脚本元素已移除，从未执行：{count}。",
+  "reasonHtmlStyleRemoved": "样式表：样式元素已移除，CSS 不渲染：{count}。",
+  "reasonHtmlTableMergedCells": "合并单元格：跨行或跨列的单元格写出时，被跨越位置留为空单元格：{count}。",
+  "reasonHtmlTemplateRemoved": "模板：模板元素已移除，未实例化：{count}。",
+  "reasonHtmlThematicBreakOmitted": "水平分隔线：水平分隔线已略去。"
+}

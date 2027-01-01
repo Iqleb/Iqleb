@@ -1,0 +1,21 @@
+{
+  "reasonEpubBlockQuoteFlattened": "cytat blokowy: cytaty blokowe zapisane jako zwykłe akapity: {count}.",
+  "reasonEpubEmbeddedObjectOmitted": "obiekt osadzony: usunięte i nigdy niewczytane ramki lub elementy obiektów osadzonych: {count}.",
+  "reasonEpubFormOmitted": "formularz: pominięte formularze i kontrolki, np. pola wyboru: {count}; tekst wokół nich zachowano.",
+  "reasonEpubImageFormatOmitted": "format obrazu: obrazy usunięte, bo przenoszone są tylko PNG i JPEG: {count}.",
+  "reasonEpubImageInCellOmitted": "obraz w komórce tabeli: obrazy usunięte z komórek, bo komórka mieści tylko tekst: {count}.",
+  "reasonEpubImageMissing": "brakujący obraz: odwołania do plików, których nie ma w pakiecie: {count}.",
+  "reasonEpubImageTooLargeOmitted": "rozmiar obrazów: obrazy usunięte, bo obrazy w książce przekraczają limit przechowywanego rozmiaru: {count}.",
+  "reasonEpubLinkUnsafeOmitted": "cel linku: usunięte cele linków, bo zachowywane są tylko linki http, https i mailto: {count}.",
+  "reasonEpubMathOmitted": "mathml: usunięte formuły MathML: {count}.",
+  "reasonEpubMediaOmitted": "audio lub wideo: usunięte elementy audio lub wideo: {count}.",
+  "reasonEpubNestedTableFlattened": "tabela zagnieżdżona: tabele zagnieżdżone spłaszczone do tekstu otaczającej komórki: {count}.",
+  "reasonEpubRemoteImageOmitted": "obraz zdalny: usunięte i nigdy niepobrane obrazy spoza pakietu: {count}.",
+  "reasonEpubRemoteResourceIgnored": "zasób zdalny: zignorowane i nigdy niepobrane elementy manifestu spoza pakietu: {count}.",
+  "reasonEpubScriptOmitted": "skrypt: usunięte i nigdy nieuruchomione elementy skryptów: {count}.",
+  "reasonEpubSpineItemSkipped": "nietekstowy element spine: pominięte elementy spine, które nie są dokumentami XHTML: {count}.",
+  "reasonEpubStyleOmitted": "style: arkusze stylów niezastosowane, bo model dokumentu nie ma CSS: {count}.",
+  "reasonEpubSvgOmitted": "svg: usunięte grafiki SVG, bo model dokumentu przenosi tylko obrazy PNG i JPEG: {count}.",
+  "reasonEpubTableSpanFlattened": "scalenie komórek: scalone komórki zapisane jako osobne: {count}.",
+  "reasonEpubTextFormattingPlain": "formatowanie tekstu: fragmenty przekreślone, w indeksie górnym lub dolnym zachowane jako zwykły tekst: {count}."
+}

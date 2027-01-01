@@ -1,0 +1,74 @@
+{
+  "duplicateColumn": "{format} 스키마에 '{name}' 열이 두 번 나옵니다 — Iqleb은 열 이름이 고유해야 하므로 파일을 만든 프로그램에서 하나의 이름을 바꾸세요.",
+  "englishWords": [],
+  "fixedCount": [
+    "failedSuffix",
+    "cancelledSuffix",
+    "skippedSuffix"
+  ],
+  "leftOutPhrases": [
+    "미디어 브리지",
+    "추가 기능 및 업데이트",
+    "자동으로 업데이트",
+    "실제로 변환합니다",
+    "모두 ZIP으로 저장",
+    "다운로드 폴더",
+    "브라우저에서",
+    "이 보기에서"
+  ],
+  "notConfirmed": "확인되지 않아",
+  "raggedRow": {
+    "oneField": "필드가 1개 있는데",
+    "twoFields": "필드가 2개 있는데",
+    "shortFix": "빠진 값을 추가",
+    "longFix": "남는 값을 제거"
+  },
+  "readFromOriginal": "원본에서 읽은 내용",
+  "recordLimit": "16.0 MiB",
+  "sameAsEnglish": [
+    "outlinePixels"
+  ],
+  "savedNothing": {
+    "retired": "아무것도 저장(?:하지|되지) 않았",
+    "stopped": "중지했습니다.",
+    "sentence": "새 파일을 저장하지 않았으며 원본은 그대로입니다."
+  },
+  "shownValues": "표시된",
+  "sideWords": "왼|오른|좌측|우측",
+  "tryAgainThenRestart": "다시 시도해 보세요\\..*Iqleb을 다시 시작하세요",
+  "wholeFile": "파일 전체|전체 파일|모든 행",
+  "says": {
+    "byDefault": "기본적으로 ",
+    "checkFolder": "폴더에 쓰기 권한이 있고 디스크가 가득 차지 않았는지 확인한 다음 다시 시도하세요.",
+    "chooseDocument": "대신 Word나 다른 문서 형식을 선택하세요.",
+    "choosePreset": "다른 프리셋을 선택하세요.",
+    "comicFiles": [
+      "페이지가 아닌 파일 1개 제외",
+      "페이지가 아닌 파일 3개 제외"
+    ],
+    "converted": "42개 중 41개 변환됨",
+    "deleteOrSaveNew": "이 프리셋을 삭제하거나 다른 형식으로 새 프리셋을 저장하세요.",
+    "deleteThenSave": "이 프리셋을 삭제한 다음 변환 설정에서 다시 저장하세요.",
+    "eachKind": "파일 종류별로 또는 파일 하나만 따로 대상 형식을 선택하세요.",
+    "encrypted": "파일이 암호화됨",
+    "enterScale": "를 입력하세요.",
+    "mapItems": [
+      "지도 항목 3개 제외",
+      "위치가 없는 행"
+    ],
+    "openFile": "파일 관리자에서 직접 여세요.",
+    "openFolder": "파일 관리자에서 직접 폴더를 여세요.",
+    "otherWindow": "잠시 후 다시 시도하거나 그 창을 먼저 닫으세요.",
+    "pressAnother": "다른 단축키를 누르세요.",
+    "saveAgain": "문서를 만든 프로그램에서 열어 새 사본을 저장한 다음 그 사본을 변환하세요.",
+    "saveAsUtf8": "파일을 UTF-8로 다시 저장한 다음 여세요.",
+    "savePresetsAgain": "변환 설정에서 다시 저장하세요.",
+    "saveWithoutPassword": "암호가 없는 사본을 저장한 다음 그 사본을 여세요.",
+    "scansInWord": "Word로 변환하면 스캔 페이지는 그림으로 남습니다.",
+    "target": "대상 형식|대상에 따라",
+    "tryFolderAgain": "다시 시도해 보세요.",
+    "updateIqleb": "Iqleb을 업데이트하세요.",
+    "warningColour": "호박색|노란|주황",
+    "warningMark": "경고 표시"
+  }
+}

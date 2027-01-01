@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" fill="none">
+  <title>Iqleb — mirror point (monochrome, optical)</title>
+  <polyline points="64,96 192,256 64,416" stroke="currentColor" stroke-width="64" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="448,96 320,256 448,416" stroke="currentColor" stroke-width="64" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,13 @@
+{
+  "reasonTextControlRemoved": "other 制御文字{codePoint}: XML 1.0に含められないため、{codePoint}を{count}件除去しました。",
+  "reasonTextControlRemovedAtLine": "other 制御文字{codePoint}: XML 1.0に含められないため、{codePoint}を{count}件除去しました。最初は{line}行目の{column}列目です。",
+  "reasonTextControlRemovedOnPage": "other 制御文字{codePoint}: XML 1.0に含められないため、このページのテキストから{codePoint}を{count}件除去しました。",
+  "reasonTextControlRemovedOnPages": "other 制御文字{codePoint}: XML 1.0に含められないため、{pages}ページ(最初は{page}ページ)のテキストから{codePoint}を{count}件除去しました。",
+  "reasonTextCarriageReturnReplaced": "other 制御文字{codePoint}: {codePoint}を{count}件、改行に置き換えました。",
+  "reasonTextCarriageReturnReplacedAtLine": "other 制御文字{codePoint}: {codePoint}を{count}件、改行に置き換えました。最初は{line}行目の{column}列目です。",
+  "reasonTextCarriageReturnReplacedOnPage": "other 制御文字{codePoint}: このページのテキストで、{codePoint}を{count}件、改行に置き換えました。",
+  "reasonTextCarriageReturnReplacedOnPages": "other 制御文字{codePoint}: {pages}ページ(最初は{page}ページ)のテキストで、{codePoint}を{count}件、改行に置き換えました。",
+  "reasonTextHeadersFootersOmitted": "ヘッダーとフッター: プレーンテキスト出力にはヘッダーやフッターの内容は含まれません。",
+  "reasonTextDocumentFormattingFlattened": "文書の書式: プレーンテキスト出力は論理的なテキストを保持しますが、見出し、段落のレイアウト、コード書式、テーブル、リンク、方向の情報は平坦化されます。",
+  "reasonContentLeftOut": "{name}: Iqlebが読み取らないコンテンツを省きました: {count}。"
+}

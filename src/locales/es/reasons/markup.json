@@ -1,0 +1,17 @@
+{
+  "reasonMarkupBlockFlattened": "{construct}: No se representa la estructura; su texto se conserva en el orden del flujo; encontrados: {count}.",
+  "reasonMarkupCodeBlockNormalized": "bloque de código: Los bloques de código se conservan como un párrafo de texto con estilo de código porque el modelo canónico solo admite fragmentos de código en línea; encontrados: {count}.",
+  "reasonMarkupConditionalDropped": "directiva condicional: Las directivas condicionales no se evalúan y sus líneas se omiten, mientras que el contenido entre ellas se conserva; omitidas: {count}.",
+  "reasonMarkupDefinitionDropped": "atributo o definición: Las entradas de atributos y las definiciones de sustitución, rol o metadatos no se evalúan; omitidas: {count}.",
+  "reasonMarkupHeadingLevelClamped": "nivel de sección: Los niveles de sección por debajo del nivel seis se escriben en el nivel seis; afectados: {count}.",
+  "reasonMarkupImageReferenced": "imagen: Las imágenes referenciadas se cuentan y nunca se descargan; se conserva un marcador con la descripción; referenciadas: {count}.",
+  "reasonMarkupIncludeDropped": "directiva de inclusión: Las directivas de inclusión nunca se siguen, por lo que no se leyó ningún otro archivo; omitidas: {count}.",
+  "reasonMarkupLinkUnsafe": "destino de enlace no seguro: Solo se conservan los enlaces http, https y mailto simples e inertes; el texto del enlace permanece local; afectados: {count}.",
+  "reasonMarkupMacroDropped": "macro o directiva: No se evalúan las macros y directivas que ejecutan código, leen archivos o incrustan medios; omitidas: {count}.",
+  "reasonMarkupRawDropped": "bloque de salida sin procesar: La salida sin procesar y de paso directo nunca se transmite; omitidos: {count}.",
+  "reasonMarkupReferenceLiteral": "referencia de atributo: Las referencias de atributos se conservan tal como están escritas y nunca se evalúan; encontradas: {count}.",
+  "reasonMarkupScriptFormattingPlain": "formato de superíndice y subíndice: El superíndice y el subíndice se conservan como texto sin formato porque el modelo canónico no tiene una capacidad equivalente; encontrados: {count}.",
+  "reasonMarkupSourceKept": "{construct}: El texto fuente se conserva tal como está escrito porque {construct} necesita un renderizador; encontrados: {count}.",
+  "reasonMarkupTableSimplified": "tabla: Los intervalos de celdas, la alineación y el contenido anidado se aplanan en celdas simples; afectadas: {count}.",
+  "reasonMarkupThematicBreakOmitted": "salto temático: El modelo canónico no tiene salto temático; encontrados: {count}."
+}

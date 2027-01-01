@@ -1,0 +1,99 @@
+= The Little Book of Gadgets
+Ada Example <ada@example.org>; Grace Sample
+v1.2, 2026-03-01
+:doctype: book
+:icons: font
+:source-highlighter: rouge
+:imagesdir: images
+
+include::preface.adoc[]
+
+== Chapter 1: Getting Started
+
+[[intro]]
+Gadgets are *small*, _useful_ and occasionally `surprising`. This chapter
+shows how to build one. See <<assembly,the assembly section>> and
+https://example.org/gadgets[the gadget site].
+
+NOTE: Read the safety notes before you begin.
+
+.Parts list
+[cols="1,3",options="header"]
+|===
+|Part |Purpose
+
+|Frame
+|Holds everything together
+
+|Gear
+|Turns the crank
+|===
+
+=== Assembly
+
+[[assembly]]
+. Lay out the parts.
+. Attach the frame.
+.. Tighten the bolts.
+.. Check the alignment.
+. Test the crank.
+
+[source,python]
+----
+def crank(turns):  # <1>
+    return turns * 2  # <2>
+----
+<1> The function name.
+<2> The result.
+
+[TIP]
+====
+Keep a spare gear in your pocket.
+
+Two spares are better.
+====
+
+.Why gadgets?
+****
+Gadgets save time. They also make good gifts.
+****
+
+[quote, Ada Example, The Gadget Papers]
+____
+A gadget is only as good as its crank.
+____
+
+CPU:: The brain of the gadget.
+Crank:: The part you turn.
+
+[stem]
+++++
+sqrt(4) = 2
+++++
+
+[plantuml]
+----
+Alice -> Bob: Hello
+----
+
+image::gear.png[A brass gear,300]
+
+ifdef::backend-pdf[]
+This line is only for the PDF backend.
+endif::[]
+
+++++
+<div onclick="steal()">raw html</div>
+++++
+
+video::demo.mp4[]
+
+Refer to footnote:[Footnotes become bracketed text.] and the {revnumber} edition.
+
+'''
+
+<<<
+
+== Chapter 2: Going Further
+
+Done.

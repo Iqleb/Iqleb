@@ -1,0 +1,65 @@
+version: 2
+updates:
+  - package-ecosystem: "cargo"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    labels:
+      - "area:dependencies"
+    open-pull-requests-limit: 10
+    cooldown:
+      default-days: 7
+    groups:
+      cargo-minor:
+        update-types:
+          - "minor"
+          - "patch"
+    # Held back while the orc-rust and resvg forks are pinned; see
+    # docs/engineering/dependency-policy.md for the recheck condition.
+    ignore:
+      - dependency-name: "arrow"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "parquet"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "prost"
+        update-types:
+          - "version-update:semver-major"
+          - "version-update:semver-minor"
+      - dependency-name: "usvg"
+      - dependency-name: "resvg"
+      - dependency-name: "zstd"
+        update-types:
+          - "version-update:semver-major"
+          - "version-update:semver-minor"
+
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    labels:
+      - "area:dependencies"
+    open-pull-requests-limit: 10
+    groups:
+      npm-minor:
+        update-types:
+          - "minor"
+          - "patch"
+
+  # "/" covers .github/workflows/ only, so each composite action with a
+  # `uses:` needs its own entry.
+  - package-ecosystem: "github-actions"
+    directories:
+      - "/"
+      - "/.github/actions/setup-rust"
+      - "/.github/actions/setup-node"
+    schedule:
+      interval: "weekly"
+    labels:
+      - "area:dependencies"
+      - "area:devops"
+    open-pull-requests-limit: 5
+    groups:
+      github-actions:
+        update-types:
+          - "minor"
+          - "patch"

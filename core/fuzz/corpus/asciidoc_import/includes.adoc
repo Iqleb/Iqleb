@@ -1,0 +1,10 @@
+include::/etc/passwd[]
+
+ifdef::x[]
+y
+endif::[]
+
+video::a.mp4[]
+
+:a: b
+{a}

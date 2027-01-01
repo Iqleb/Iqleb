@@ -1,0 +1,21 @@
+{
+  "reasonEpubBlockQuoteFlattened": "citazione in blocco: {count} citazioni in blocco scritte come paragrafi normali.",
+  "reasonEpubEmbeddedObjectOmitted": "oggetto incorporato: {count} elementi frame o oggetto incorporato eliminati e mai caricati.",
+  "reasonEpubFormOmitted": "modulo: {count} moduli e controlli, come le caselle di controllo, eliminati; il testo intorno è conservato.",
+  "reasonEpubImageFormatOmitted": "formato immagine: {count} immagini eliminate perché si riportano solo PNG e JPEG.",
+  "reasonEpubImageInCellOmitted": "immagine in cella: {count} immagini nelle celle di tabella eliminate perché una cella contiene solo testo.",
+  "reasonEpubImageMissing": "immagine mancante: {count} riferimenti a immagini indicano un file assente dal pacchetto.",
+  "reasonEpubImageTooLargeOmitted": "dimensione immagini: {count} immagini eliminate perché le immagini del libro superano il limite conservato.",
+  "reasonEpubLinkUnsafeOmitted": "destinazione del link: {count} destinazioni eliminate perché si conservano solo link http, https e mailto.",
+  "reasonEpubMathOmitted": "mathml: {count} formule MathML eliminate.",
+  "reasonEpubMediaOmitted": "audio o video: {count} elementi audio o video eliminati.",
+  "reasonEpubNestedTableFlattened": "tabella nidificata: {count} tabelle nidificate appiattite nel testo della cella che le contiene.",
+  "reasonEpubRemoteImageOmitted": "immagine remota: {count} immagini non presenti nel pacchetto eliminate e mai recuperate.",
+  "reasonEpubRemoteResourceIgnored": "risorsa remota: {count} voci del manifest esterne al pacchetto ignorate e mai recuperate.",
+  "reasonEpubScriptOmitted": "script: {count} elementi script eliminati e mai eseguiti.",
+  "reasonEpubSpineItemSkipped": "elemento spine non testuale: {count} elementi spine che non sono documenti XHTML saltati.",
+  "reasonEpubStyleOmitted": "stili: {count} fogli di stile non applicati perché il modello di documento non ha CSS.",
+  "reasonEpubSvgOmitted": "svg: {count} grafiche SVG eliminate perché il modello di documento riporta solo immagini PNG e JPEG.",
+  "reasonEpubTableSpanFlattened": "unione di celle: {count} celle unite scritte come celle separate.",
+  "reasonEpubTextFormattingPlain": "formattazione del testo: {count} parti di testo barrato, apice o pedice conservate come testo semplice."
+}

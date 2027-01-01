@@ -1,0 +1,70 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Iqleb",
+  "version": "0.1.0",
+  "identifier": "com.iqleb.desktop",
+  "build": {
+    "beforeDevCommand": "pnpm dev",
+    "devUrl": "http://localhost:1420",
+    "beforeBuildCommand": "pnpm build",
+    "frontendDist": "../dist/frontend"
+  },
+  "app": {
+    "windows": [
+      {
+        "title": "Iqleb",
+        "width": 1024,
+        "height": 640,
+        "minWidth": 560,
+        "minHeight": 480,
+        "decorations": false,
+        "dragDropEnabled": true,
+        "visible": false
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; style-src 'self'; connect-src 'self' ipc: http://ipc.localhost"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "copyright": "Copyright (c) 2026 Ahed Jneed",
+    "license": "MIT",
+    "licenseFile": "../LICENSE",
+    "resources": {
+      "../THIRD-PARTY-NOTICES.md": "THIRD-PARTY-NOTICES.md"
+    },
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico",
+      "icons/icon.png"
+    ],
+    "windows": {
+      "webviewInstallMode": {
+        "type": "skip"
+      }
+    },
+    "linux": {
+      "deb": {
+        "desktopTemplate": "linux/iqleb.desktop",
+        "files": {
+          "/usr/bin/iqleb": "../target/release/iqleb",
+          "/usr/share/doc/iqleb/THIRD-PARTY-NOTICES.md": "../THIRD-PARTY-NOTICES.md",
+          "/usr/share/man/man1/iqleb.1": "../man/man1/iqleb.1",
+          "/usr/share/man/man1/iqleb-convert.1": "../man/man1/iqleb-convert.1",
+          "/usr/share/man/man1/iqleb-inspect.1": "../man/man1/iqleb-inspect.1",
+          "/usr/share/man/man1/iqleb-formats.1": "../man/man1/iqleb-formats.1",
+          "/usr/share/man/man1/iqleb-addons.1": "../man/man1/iqleb-addons.1",
+          "/usr/share/man/man1/iqleb-help.1": "../man/man1/iqleb-help.1",
+          "/usr/share/bash-completion/completions/iqleb": "../completions/bash/iqleb.bash",
+          "/usr/share/zsh/vendor-completions/_iqleb": "../completions/zsh/_iqleb",
+          "/usr/share/fish/vendor_completions.d/iqleb.fish": "../completions/fish/iqleb.fish"
+        }
+      }
+    }
+  }
+}

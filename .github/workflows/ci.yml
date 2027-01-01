@@ -1,0 +1,654 @@
+# What runs when, and how to switch it on: docs/ci/public-repository.md.
+
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened, ready_for_review]
+  merge_group:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# Deny by default; each job re-grants exactly what it needs. Without this the
+# workflow token carries whatever the repository default is, on every job,
+# including ones that only compile code.
+permissions: {}
+
+concurrency:
+  # Per PR, not per ref: `github.ref` on a pull_request is refs/pull/N/merge,
+  # which happens to be unique per PR, but naming the PR makes it unambiguous
+  # and keeps push/merge_group runs in their own groups.
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  # Never cancel a main run: its job is to publish the cache and record
+  # whether the merged tree is green.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  changes:
+    name: Plan
+    if: github.event_name == 'workflow_dispatch' || !github.event.repository.private
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    timeout-minutes: 5
+    outputs:
+      rust: ${{ steps.classify.outputs.rust }}
+      frontend: ${{ steps.classify.outputs.frontend }}
+      windows_package: ${{ steps.classify.outputs.windows_package }}
+      workflows: ${{ steps.classify.outputs.workflows }}
+      supply_chain: ${{ steps.classify.outputs.supply_chain }}
+      mockdata: ${{ steps.classify.outputs.mockdata }}
+      msrv: ${{ steps.classify.outputs.msrv }}
+      agent_config: ${{ steps.classify.outputs.agent_config }}
+      docs_only: ${{ steps.classify.outputs.docs_only }}
+      release_fragments: ${{ steps.classify.outputs.release_fragments }}
+      rust_os: ${{ steps.classify.outputs.rust_os }}
+      rust_parts: ${{ steps.classify.outputs.rust_parts }}
+      changed_files: ${{ steps.classify.outputs.changed_files }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - uses: ./.github/actions/setup-node
+        with:
+          # Bare node to run a dependency-free script —
+          # no pnpm install needed just to classify a diff.
+          install: "false"
+
+      - name: Classify the diff
+        id: classify
+        run: |
+          set -eu
+          changed=""
+          present=""
+          case "$GITHUB_EVENT_NAME" in
+            pull_request | merge_group)
+              base=$(git merge-base origin/main HEAD)
+              changed=$(git diff --name-only --no-renames "$base" HEAD)
+              present=$(git diff --name-only --no-renames --diff-filter=d "$base" HEAD)
+              ;;
+          esac
+          echo "Changed files (none: run everything):"
+          printf '%s\n' "$changed"
+          {
+            echo "changed_files<<CHANGED_FILES_EOF"
+            printf '%s\n' "$present"
+            echo "CHANGED_FILES_EOF"
+          } >> "$GITHUB_OUTPUT"
+          printf '%s\n' "$changed" | node scripts/ci/classify-changes.mjs \
+            --summary-file "$GITHUB_STEP_SUMMARY" >> "$GITHUB_OUTPUT"
+          os='["ubuntu-latest", "windows-latest"]'
+          parts='["checks", "affected"]'
+          case "$GITHUB_EVENT_NAME" in
+            pull_request) os='["ubuntu-latest"]' ;;
+            merge_group) ;;
+            *) parts='["checks", "tests-1", "tests-2", "tests-3", "tests-4"]' ;;
+          esac
+          echo "rust_os=$os" >> "$GITHUB_OUTPUT"
+          echo "rust_parts=$parts" >> "$GITHUB_OUTPUT"
+
+  rust:
+    name: Rust ${{ matrix.part }} (${{ matrix.os }})
+    needs: changes
+    if: needs.changes.outputs.rust == 'true'
+    runs-on: ${{ matrix.os }}
+    permissions:
+      contents: read
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        os: ${{ fromJSON(needs.changes.outputs.rust_os) }}
+        part: ${{ fromJSON(needs.changes.outputs.rust_parts) }}
+    defaults:
+      run:
+        shell: bash
+    env:
+      CARGO_INCREMENTAL: "0"
+      RUST_BACKTRACE: "1"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Reclaim disk
+        if: runner.os == 'Linux'
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL
+          df -h .
+
+      - uses: ./.github/actions/setup-node
+        with:
+          install: "false"
+
+      - uses: ./.github/actions/setup-rust
+        with:
+          components: clippy, rustfmt
+          cache-key: ${{ matrix.part == 'checks' && 'checks' || 'tests' }}
+
+      - name: Install strace
+        if: runner.os == 'Linux'
+        run: sudo apt-get install -y strace || { sudo apt-get update && sudo apt-get install -y strace; }
+
+      - name: Pin origin/main to the commit this run is merged onto
+        run: |
+          git update-ref refs/remotes/origin/main "$(git merge-base origin/main HEAD)"
+          cargo fetch --locked
+
+      - name: Lints, builds and static checks
+        if: matrix.part == 'checks'
+        env:
+          ALL_STEPS: ${{ github.event_name != 'pull_request' && github.event_name != 'merge_group' && '--all-steps' || '' }}
+        run: |
+          cargo xtask preflight --merged ${ALL_STEPS:+"$ALL_STEPS"} \
+            --skip test --skip closure-copies --skip other-platform \
+            --skip typecheck --skip frontend --skip gui-smoke \
+            --skip node-script-tests --skip mockdata --skip deny
+
+      - name: Tests the change can affect
+        if: matrix.part == 'affected'
+        run: |
+          cargo xtask preflight --merged --affected \
+            --skip clippy --skip clippy-features --skip api-surface \
+            --skip ipc-contract --skip fuzzing-build --skip pe-imports \
+            --skip independent-readers --skip closure-copies --skip other-platform \
+            --skip typecheck --skip frontend --skip gui-smoke \
+            --skip node-script-tests --skip mockdata --skip deny
+
+      - name: One part of every test
+        if: startsWith(matrix.part, 'tests-')
+        env:
+          PART: ${{ matrix.part }}
+        run: node scripts/ci/test-shards.mjs "${PART#tests-}"
+
+      - name: Free disk at the end
+        if: always()
+        run: df -h .
+
+  frontend:
+    name: Frontend (typecheck, test, build, smoke)
+    needs: changes
+    if: needs.changes.outputs.frontend == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: ./.github/actions/setup-node
+      # The vitest suite (i18n key completeness, batch state
+      # transitions, formatters, and a component render test) is part of the
+      # frontend gate now.
+      - name: Test
+        run: pnpm test
+
+      # `build` is `tsc --noEmit && vite build` (package.json) — a separate
+      # `pnpm typecheck` step here would just run the same `tsc --noEmit`
+      # twice. Every other caller of `pnpm
+      # build` (release.yml, tauri.conf.json's beforeBuildCommand,
+      # xtask preflight, the Windows packaging script) needs the type check
+      # bundled in, so the fix is dropping the redundant step here rather
+      # than stripping tsc out of the shared `build` script.
+      - name: Typecheck and build
+        run: pnpm build
+
+      - name: GUI smoke test
+        run: pnpm gui-smoke
+
+  sparse-package:
+    name: Windows 11 sparse package (manifest, pack, sign)
+    needs: changes
+    if: needs.changes.outputs.windows_package == 'true'
+    runs-on: windows-latest
+    permissions:
+      contents: read
+    timeout-minutes: 30
+    env:
+      CARGO_TERM_COLOR: always
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: ./.github/actions/setup-rust
+        with:
+          # Only xtask and its two dependency crates get built here, not the
+          # workspace, hence its own cache bucket.
+          cache-key: sparse-package
+          # xtask depends on iqleb-formats and iqleb-shell-ext, neither of
+          # which links GTK/WebKit. Nothing to install on a Windows runner
+          # anyway, but stated so the intent survives a copy-paste to Linux.
+          tauri-deps: "false"
+
+      # Generates AppxManifest.xml (ItemType block from iqleb-formats, CLSID
+      # from iqleb-shell-ext) + logo assets into target/sparse-package. The
+      # publisher must byte-match the signing cert's subject below.
+      - name: Generate the sparse-package staging directory
+        run: cargo xtask gen-sparse-package --publisher "CN=Iqleb CI Test" --out-dir target/sparse-package
+
+      - uses: ./.github/actions/windows-sdk
+        id: sdk
+
+      # Packs the sparse package. This is the real smoke test: makeappx
+      # validates the manifest against the appx schema, so a malformed
+      # namespace or element order fails the build here rather than on a
+      # user's machine. /nv skips payload validation (a sparse package
+      # deliberately ships only the manifest + assets; the exe and DLL live
+      # in the external install directory).
+      - name: Pack the sparse package
+        shell: pwsh
+        run: |
+          & "${{ steps.sdk.outputs.makeappx }}" pack /d target/sparse-package /p target/iqleb-sparse.msix /nv
+
+      # Signs with an ephemeral self-signed cert whose subject byte-matches
+      # the manifest's Publisher. signtool rejects the package if they differ
+      # (0x8007000B), so this proves the xtask publisher wiring is correct.
+      # The cert never leaves the runner.
+      - name: Sign with an ephemeral self-signed certificate
+        shell: pwsh
+        run: |
+          $cert = New-SelfSignedCertificate `
+            -Type Custom -Subject "CN=Iqleb CI Test" `
+            -KeyUsage DigitalSignature -FriendlyName "Iqleb CI" `
+            -CertStoreLocation "Cert:\CurrentUser\My" `
+            -TextExtension @("2.5.29.37={text}1.3.6.1.5.5.7.3.3", "2.5.29.19={text}")
+          $pwd = ConvertTo-SecureString -String "ci-only" -Force -AsPlainText
+          Export-PfxCertificate -Cert "Cert:\CurrentUser\My\$($cert.Thumbprint)" `
+            -FilePath target/ci.pfx -Password $pwd | Out-Null
+          & "${{ steps.sdk.outputs.signtool }}" sign /fd SHA256 /f target/ci.pfx /p ci-only target/iqleb-sparse.msix
+
+  workflow-lint:
+    name: Workflow lint
+    needs: changes
+    if: needs.changes.outputs.workflows == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      # `go install` at a pinned tag, resolved through Go's module proxy and
+      # verified against the sum.golang.org transparency log — the same
+      # binary every time, and no new third-party action in the job.
+      - name: Install actionlint
+        run: |
+          go install github.com/rhysd/actionlint/cmd/actionlint@v1.7.12
+          echo "$(go env GOPATH)/bin" >> "$GITHUB_PATH"
+
+      - name: Lint the workflows
+        run: actionlint -color
+
+  # The MSRV floor, compiled on the toolchain it names.
+  #
+  # `rust-version` in Cargo.toml is a declaration: cargo enforces it against
+  # whoever is building, so it only fails for someone who already has an older
+  # compiler — never for us. This job is the other half. It is what notices the
+  # week a routine Dependabot bump raises the real minimum above what we
+  # advertise.
+  msrv:
+    name: MSRV (${{ matrix.os }})
+    needs: changes
+    if: needs.changes.outputs.msrv == 'true'
+    runs-on: ${{ matrix.os }}
+    permissions:
+      contents: read
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        # Two runners, not the usual three. The floor is currently set by
+        # tauri 2.12 (its runtime crates declare 1.90.0) on every platform,
+        # and a Windows-only dependency bump can still move it, so a
+        # Linux-only job is not enough. macOS is left out on cost: its minutes
+        # bill at 10x the Linux rate, and the highest `rust-version` anywhere
+        # in its subgraph equals the floor. Note what that does and does not
+        # buy —
+        # metadata says no macOS crate *declares* more than the floor, not that
+        # macOS *compiles* on it, and a crate can need more than it declares
+        # (this repository once had a macOS-only defect that nothing else caught).
+        # Re-derive with `cargo metadata --filter-platform
+        # aarch64-apple-darwin` before trusting the cost trade still holds.
+        os: [ubuntu-latest, windows-latest]
+    env:
+      CARGO_TERM_COLOR: always
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: ./.github/actions/setup-rust
+        with:
+          # Keep in step with `rust-version` in the root Cargo.toml — this job
+          # proves that number, so a mismatch makes it prove nothing.
+          toolchain: "1.90.0"
+          # Its own bucket. rust-cache keys on the rustc version already, so
+          # this is not strictly required to keep the stable artifacts intact
+          # — it keeps the two jobs' caches separately sized and separately
+          # evictable, which is what `docs/ci.md`'s bucket table describes.
+          cache-key: msrv
+
+      # One of the two drift directions is already loud: a `rust-version`
+      # *above* this job's toolchain makes cargo refuse to build at all
+      # ("rustc 1.90.0 is not supported by the following packages"). The other
+      # is silent — bump `toolchain:` above the declaration and the job still
+      # passes, while proving nothing about the number we actually advertise.
+      # This is that half, in the spirit of `gen-frontend-formats --check`:
+      # enforce the "keep them in step" comment rather than restate it.
+      - name: The toolchain matches the declared floor
+        shell: bash
+        run: |
+          set -eu
+          declared=$(grep -m1 '^rust-version' Cargo.toml | cut -d'"' -f2)
+          active=$(rustc --version | cut -d' ' -f2)
+          echo "declared floor: $declared / active toolchain: $active"
+          if [ "$declared" != "$active" ]; then
+            echo "::error::Cargo.toml declares rust-version $declared but this" \
+                 "job runs $active. Set both to the same version (spelled in" \
+                 "full, e.g. 1.90.0) — otherwise this job checks a compiler" \
+                 "nobody claimed."
+            exit 1
+          fi
+
+      # --locked so a lockfile that only resolves under a newer cargo fails
+      # here rather than being silently re-resolved; --all-targets because a
+      # dev-dependency that raises the floor stops contributors on it just as
+      # surely as a normal one.
+      - name: Check the workspace on the MSRV
+        run: cargo check --workspace --locked --all-targets
+
+  # Verifies deny.toml's policy (security advisories, license policy,
+  # banned/duplicate crates, crate sources) against the actual resolved
+  # workspace graph, instead of only running when a contributor remembers to
+  # (CONTRIBUTING.md). Dependabot opens the version-bump PRs; this is what
+  # checks the result — gated on the `changes` job so it isn't a tax on every
+  # push that doesn't touch a manifest.
+  supply-chain:
+    name: Supply chain (cargo xtask deny)
+    needs: changes
+    if: needs.changes.outputs.supply_chain == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: ./.github/actions/setup-rust
+        with:
+          # `cargo xtask deny` only has to compile the small `xtask` binary
+          # (its own dependencies — iqleb-formats, iqleb-shell-ext,
+          # iqleb-cli and its crates.io deps — never reach src-tauri), so
+          # this job needs no Tauri system deps. It gets its own cache
+          # bucket rather than reusing `sparse-package`'s: both jobs build
+          # the identical `xtask` binary, but Swatinem/rust-cache bakes the
+          # runner's rustc host triple into the real key regardless of
+          # `shared-key`, and `sparse-package` runs on windows-latest where
+          # this job runs on ubuntu-latest — the same `cache-key` string
+          # would never actually collide between them.
+          cache-key: supply-chain
+          tauri-deps: "false"
+
+      - uses: taiki-e/install-action@4fead11d320dd82fe0017341561c0da863a5896b # v2.91.7
+        with:
+          tool: cargo-deny@0.20.2
+
+      - name: cargo xtask deny
+        run: cargo xtask deny
+
+  # tools/mockdata is a standalone Python package (tools/mockdata/pyproject.toml)
+  # that the `rust` job never touches. Before the `changes` job's mockdata case
+  # block existed, a pure tools/mockdata/**.py change fell into the catch-all
+  # and set rust=true — spending a full Rust matrix on a diff it can't actually
+  # validate, while its own 189 pytest cases never ran in CI at all. This job
+  # is what actually exercises them.
+  python-mockdata:
+    name: Python (mockdata)
+    needs: changes
+    if: needs.changes.outputs.mockdata == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      # uv resolves and downloads a `requires-python`-matching interpreter
+      # itself (tools/mockdata/pyproject.toml pins >=3.11), so this needs no
+      # separate actions/setup-python step. Pinned to a full release tag, not
+      # a floating major one: astral-sh/setup-uv stopped publishing those at
+      # v8 specifically because a movable major tag is a supply-chain risk —
+      # the same reasoning this repo already applies to cargo-deny/SBOM/
+      # provenance elsewhere.
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+
+      - name: Test
+        run: uv run --project tools/mockdata --locked pytest
+
+  # The docs fast path: any PR
+  # with changes gets a lint that runs in seconds instead of waiting on the
+  # matrix above. docs-lint.mjs filters the changed files to documentation
+  # itself, so a diff that mixes code and docs still has its docs linted; the
+  # step is skipped only when the diff is empty because the script rejects
+  # empty input. Release-fragment validation stays gated on release_fragments.
+  docs-lint:
+    name: Docs lint
+    needs: changes
+    if: needs.changes.result == 'success'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: ./.github/actions/setup-node
+        with:
+          # docs-lint.mjs is dependency-free by design —
+          # no pnpm install needed to run bare node against it.
+          install: "false"
+
+      - name: Lint changed documentation
+        if: needs.changes.outputs.changed_files != ''
+        env:
+          CHANGED_FILES: ${{ needs.changes.outputs.changed_files }}
+        run: printf '%s\n' "$CHANGED_FILES" | node scripts/ci/docs-lint.mjs
+
+      # Release-fragment validation needs the xtask binary, which needs a
+      # Rust toolchain — kept out of docs-lint.mjs itself (its header
+      # comment explains why) and built only when the diff actually touched
+      # docs/changes/, so a docs-only PR with no fragment never pays for it.
+      - uses: ./.github/actions/setup-rust
+        if: needs.changes.outputs.release_fragments == 'true'
+        with:
+          cache-key: docs-lint
+          tauri-deps: "false"
+
+      - name: Validate release fragments
+        if: needs.changes.outputs.release_fragments == 'true'
+        run: cargo xtask release-notes
+
+  # No `needs`/`if`: classify-changes.mjs does not yet recognize scripts/ci/
+  # or treat its own test files as an input to any category (a change to
+  # scripts/ci/docs-lint.mjs itself matches none of doc, fragment, mockdata,
+  # windows_package, frontend, supply_chain, msrv, agent_config,
+  # core_regression or workflows), so no `if:` gate here
+  # could trigger correctly on exactly the changes this job most needs to
+  # catch without widening that classifier's scope — a separate, better-owned
+  # change.
+  node-script-tests:
+    name: Node script tests
+    if: github.event_name == 'workflow_dispatch' || !github.event.repository.private
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: ./.github/actions/setup-node
+
+      - name: Run Node test suites
+        run: |
+          node --test \
+            scripts/bench-merge.test.mjs \
+            scripts/bench-sweep.test.mjs \
+            scripts/ci/change-impact.test.mjs \
+            scripts/ci/classify-changes.test.mjs \
+            scripts/ci/node-suites.test.mjs \
+            scripts/ci/repository-integrity.test.mjs \
+            scripts/ci/comment-only.test.mjs \
+            scripts/ci/test-shards.test.mjs \
+            scripts/ci/workflow-rules.test.mjs \
+            scripts/ci/staged-guard.test.mjs \
+            scripts/ci/light-commit.test.mjs \
+            scripts/ci/conflict-markers.test.mjs \
+            scripts/ci/test-hygiene.test.mjs \
+            scripts/ci/protected-paths.test.mjs \
+            scripts/ci/locked-tests.test.mjs \
+            scripts/ci/comment-gates.test.mjs \
+            scripts/ci/docs-lint.test.mjs \
+            scripts/ci/pr-body-check.test.mjs \
+            scripts/ci/pr-body-sweep.test.mjs \
+            scripts/ci/pr-body-attribution.test.mjs \
+            scripts/ci/pr-contract.test.mjs \
+            scripts/ci/review-packet.test.mjs \
+            scripts/ci/resolver-selfcheck.test.mjs \
+            scripts/ci/withheld-check.test.mjs \
+            scripts/ci/withheld-hooks.test.mjs \
+            scripts/ci/issue-yield.test.mjs \
+            scripts/ci/issue-forms-check.test.mjs \
+            scripts/ci/auto-label-map.test.mjs \
+            scripts/ci/throughput-numbers.test.mjs \
+            scripts/ci/frontend-audit.test.mjs \
+            scripts/gui-smoke-chrome.test.mjs \
+            scripts/gui-smoke-cleanup.test.mjs \
+            scripts/gui-smoke-matrix.test.mjs \
+            scripts/gui-smoke-parallel.test.mjs \
+            scripts/gui-smoke-wait.test.mjs \
+            scripts/png-diff.test.mjs \
+            scripts/contact-sheet.test.mjs \
+            scripts/prune-target.test.mjs \
+            scripts/e2e/args.test.mjs \
+            scripts/e2e/checks.test.mjs \
+            scripts/e2e/driver.test.mjs \
+            scripts/e2e/launch.test.mjs \
+            scripts/e2e/png.test.mjs \
+            scripts/e2e/samples.test.mjs \
+            scripts/e2e/webdriver.test.mjs \
+            scripts/linux/build-deb.test.mjs \
+            scripts/linux/deb-checks.test.mjs \
+            scripts/linux/e2e-deb.test.mjs \
+            scripts/agent-issue.test.mjs \
+            scripts/agent-worktree.test.mjs \
+            scripts/agent-worktree-clean.test.mjs \
+            scripts/watch-command.test.mjs \
+            scripts/watch-command-names.test.mjs \
+            scripts/watch-command-nested-wait.test.mjs \
+            scripts/watch-command-orphan.test.mjs \
+            scripts/merge-batch.test.mjs \
+            scripts/public-export.test.mjs \
+            website/test/build.test.mjs \
+            website/test/resolve.test.mjs \
+            scripts/merge-lock.test.mjs \
+            scripts/sweep-evidence.test.mjs \
+            scripts/diff-run.test.mjs \
+            scripts/diff-fixtures.test.mjs \
+            scripts/corpus-manifest.test.mjs \
+            scripts/corpus-classify.test.mjs \
+            scripts/corpus-run.test.mjs \
+            scripts/corpus-wpt-webvtt.test.mjs \
+            scripts/corpus-marker-sheets.test.mjs \
+            scripts/locales.test.mjs \
+            scripts/mutation-sweep.test.mjs \
+            scripts/mutation-sweep-output.test.mjs \
+            scripts/mutation-sweep-verify-body.test.mjs \
+            scripts/mutation-sweep-sample.test.mjs \
+            scripts/move-proof.test.mjs \
+            scripts/mutation-sweep-changed.test.mjs \
+            scripts/mutation-sweep-operators.test.mjs \
+            scripts/fork-merge-check.test.mjs \
+            .agents/policy/changed-files.test.mjs \
+            .codex/hooks/session-start.test.mjs \
+            .codex/hooks/smoke.test.mjs \
+            scripts/api-surface.test.mjs \
+            scripts/ci/closure-copies.test.mjs
+
+  # The one check to mark required in branch protection. A skipped job
+  # reports `skipped`, not `success`, so requiring `rust` directly would wedge
+  # every docs-only PR; requiring this job instead distinguishes "did not need
+  # to run" from "ran and failed".
+  ci-ok:
+    name: CI
+    if: always() && (github.event_name == 'workflow_dispatch' || !github.event.repository.private)
+    needs:
+      [
+        changes,
+        rust,
+        frontend,
+        sparse-package,
+        workflow-lint,
+        msrv,
+        supply-chain,
+        python-mockdata,
+        docs-lint,
+        node-script-tests,
+      ]
+    runs-on: ubuntu-latest
+    permissions: {}
+    timeout-minutes: 5
+    steps:
+      - name: Require every job to pass, or to be skipped by the plan
+        env:
+          NEEDS: ${{ toJSON(needs) }}
+        run: |
+          jq -r 'to_entries[] | "\(.key): \(.value.result)"' <<< "$NEEDS"
+          jq -e '
+            .changes.outputs as $plan
+            | {
+                "rust": "rust",
+                "frontend": "frontend",
+                "sparse-package": "windows_package",
+                "workflow-lint": "workflows",
+                "msrv": "msrv",
+                "supply-chain": "supply_chain",
+                "python-mockdata": "mockdata"
+              } as $gates
+            | all(to_entries[];
+                .value.result == "success"
+                or (.value.result == "skipped" and $gates[.key] != null and $plan[$gates[.key]] == "false"))
+          ' <<< "$NEEDS"
+
+  main-red:
+    name: Report main
+    if: always() && github.event_name == 'push' && !github.event.repository.private
+    needs: ci-ok
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+    timeout-minutes: 5
+    steps:
+      - name: Open, extend or close the issue about a red main
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RESULT: ${{ needs.ci-ok.result }}
+          RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          set -eu
+          gh label create main-red --force --color B60205 --description "The full tests on main fail"
+          number=$(gh issue list --state open --label main-red --json number --jq '.[0].number // empty')
+          case "$RESULT" in
+            failure)
+              text="The full run on main failed at $GITHUB_SHA: $RUN. Fix it or revert the change before other work."
+              if [ -n "$number" ]; then
+                gh issue comment "$number" --body "$text"
+              else
+                gh issue create --title "main is red" --label main-red --body "$text"
+              fi
+              ;;
+            success)
+              if [ -n "$number" ]; then gh issue close "$number" --comment "Green again at $GITHUB_SHA: $RUN"; fi
+              ;;
+          esac

@@ -1,0 +1,12 @@
+{
+  "reasonMailAttachmentsListed": "bijlagen: Bijlagen worden met naam, type en grootte vermeld en nooit uitgepakt: {count}.",
+  "reasonMailCharsetAssumed": "tekstcodering: Een kopregel of een tekstdeel is geen geldige UTF-8 en geen opgegeven tekenset past erbij; gelezen als {encoding}.",
+  "reasonMailCharsetUnsupported": "tekstcodering: De tekenset {encoding} wordt niet gelezen; alleen de ASCII-tekens blijven behouden.",
+  "reasonMailEncodingUnknown": "overdrachtscodering: Tekstdelen die een onbekende overdrachtscodering opgeven, worden getoond zoals ze zijn geschreven: {count}.",
+  "reasonMailEndsEarly": "einde van het bericht: De regel die een meerdelig bericht afsluit ontbreekt, dus het einde van het bericht kan ook ontbreken: {count}.",
+  "reasonMailHeaderMalformed": "kopregels: Kopregels die geen geldige velden zijn, zijn overgeslagen: {count}.",
+  "reasonMailInlineImagesCounted": "inline-afbeeldingen: Inline-afbeeldingen worden geteld; alleen kleine PNG- en JPEG-afbeeldingen waarnaar de HTML-tekst verwijst, worden ingesloten: {count}.",
+  "reasonMailInvalidBytesReplaced": "ongeldige bytes: Bytes die geen geldige {encoding} zijn, zijn vervangen door U+FFFD: {count}.",
+  "reasonMailMessageUnreadable": "onleesbare berichten: Berichten die niet konden worden gelezen, zijn op hun plek gemarkeerd: {count}.",
+  "reasonMailSignatureNotVerified": "handtekening: Ondertekende inhoud wordt getoond en handtekeningen worden niet geverifieerd."
+}

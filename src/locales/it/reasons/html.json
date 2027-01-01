@@ -1,0 +1,22 @@
+{
+  "reasonHtmlAttributeDropped": "attributi troppo grandi: attributi oltre il limite del lettore eliminati: {count}.",
+  "reasonHtmlBlockQuoteFlattened": "citazione in blocco: la struttura della citazione non è rappresentata; il testo citato resta in ordine di lettura.",
+  "reasonHtmlCodeBlockNormalized": "blocco preformattato: i blocchi preformattati restano un paragrafo di testo in stile codice perché il modello canonico supporta solo span di codice.",
+  "reasonHtmlDefinitionListFlattened": "elenco di definizioni: la struttura non è rappresentata; i termini sono in grassetto e le descrizioni li seguono in ordine di lettura.",
+  "reasonHtmlEmbeddedContentRemoved": "contenuto incorporato: frame, oggetti, embed, applet, canvas, audio, video e grafica vettoriale rimossi senza caricare nulla: {count}.",
+  "reasonHtmlEncodingAssumed": "codifica del testo: la pagina non dichiara una codifica e non è UTF-8 valida; è stata letta come {encoding}.",
+  "reasonHtmlEquationLinear": "equazione: le equazioni si leggono come testo lineare, per esempio a/b, x^2 e √(x); il loro layout non è rappresentato: {count}.",
+  "reasonHtmlEventAttributeRemoved": "attributi di evento: attributi dei gestori di eventi rimossi e mai eseguiti: {count}.",
+  "reasonHtmlFormFlattened": "moduli: moduli e controlli rimossi, testo conservato: {count}.",
+  "reasonHtmlFormattingPlain": "formattazione del testo: barrato, pedice e apice non sono rappresentati; il testo resta semplice.",
+  "reasonHtmlImageDropped": "immagini: si leggono solo immagini PNG e JPEG incorporate come dati; altre immagini eliminate senza recuperare nulla: {count}.",
+  "reasonHtmlInvalidBytesReplaced": "byte non validi: byte non validi in {encoding} sostituiti con U+FFFD: {count}.",
+  "reasonHtmlLinkNotInert": "destinazione di link non sicura: si conservano solo link assoluti http, https e mailto e link interni alla pagina; altre destinazioni eliminate, il testo del link resta: {count}.",
+  "reasonHtmlListDepthClamped": "elenco: la nidificazione oltre i 9 livelli di Word viene scritta al livello 9; testo e ordine delle voci sono conservati.",
+  "reasonHtmlNestedTableFlattened": "tabelle nidificate: tabelle nelle celle appiattite nel testo della cella: {count}.",
+  "reasonHtmlScriptRemoved": "script: elementi script rimossi e mai eseguiti: {count}.",
+  "reasonHtmlStyleRemoved": "fogli di stile: elementi di stile rimossi, il CSS non viene reso: {count}.",
+  "reasonHtmlTableMergedCells": "celle unite: le celle estese su più righe o colonne sono scritte con celle vuote nelle posizioni coperte: {count}.",
+  "reasonHtmlTemplateRemoved": "template: elementi template rimossi senza istanziarli: {count}.",
+  "reasonHtmlThematicBreakOmitted": "linea orizzontale: le linee orizzontali sono omesse."
+}

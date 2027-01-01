@@ -1,0 +1,34 @@
+personality = "pragmatic"
+
+approval_policy = "on-request"
+web_search = "live"
+
+project_doc_max_bytes = 65536
+
+model_verbosity = "high"
+plan_mode_model = "gpt-6-astra"
+plan_mode_reasoning_effort = "xhigh"
+
+[shell_environment_policy]
+inherit = "all"
+
+[shell_environment_policy.set]
+RUST_BACKTRACE = "1"
+CARGO_TERM_COLOR = "never"
+
+[features]
+goals = true
+hooks = true
+memories = true
+multi_agent = true
+plugins = true
+shell_snapshot = true
+
+[agents]
+enabled = true
+max_concurrent_threads_per_session = 3
+interrupt_message = true
+
+[tui]
+status_line = ["model-with-reasoning", "context-remaining", "git-branch"]
+terminal_title = ["spinner", "project", "git-branch", "task-progress"]

@@ -1,0 +1,17 @@
+{
+  "reasonTitleMarkupBlockFlattened": "Struktura jako akapity",
+  "reasonTitleMarkupCodeBlockNormalized": "Kod jako jeden akapit",
+  "reasonTitleMarkupConditionalDropped": "Pominięto wiersze warunkowe",
+  "reasonTitleMarkupDefinitionDropped": "Pominięto definicje",
+  "reasonTitleMarkupHeadingLevelClamped": "Głębokie nagłówki na poziomie 6",
+  "reasonTitleMarkupImageReferenced": "Pominięto obrazy",
+  "reasonTitleMarkupIncludeDropped": "Pominięto dołączane pliki",
+  "reasonTitleMarkupLinkUnsafe": "Niebezpieczne linki jako tekst",
+  "reasonTitleMarkupMacroDropped": "Pominięto makra",
+  "reasonTitleMarkupRawDropped": "Pominięto surowe wyjście",
+  "reasonTitleMarkupReferenceLiteral": "Odwołania jak zapisane",
+  "reasonTitleMarkupScriptFormattingPlain": "Indeks górny i dolny stają się zwykłym tekstem",
+  "reasonTitleMarkupSourceKept": "Tekst źródłowy jak zapisany",
+  "reasonTitleMarkupTableSimplified": "Tabele uproszczone",
+  "reasonTitleMarkupThematicBreakOmitted": "Pominięto linie podziału"
+}

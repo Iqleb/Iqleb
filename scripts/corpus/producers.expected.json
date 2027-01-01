@@ -1,0 +1,511 @@
+{
+ "seed": 1,
+ "cell_rules": {
+  "libreoffice": [
+   {
+    "rule": "number-by-value",
+    "reason": "Calc stores a typed number, so trailing zeros of the source text are not in the file"
+   }
+  ]
+ },
+ "pairs": {
+  "libreoffice-ods-small": {
+   "producer": "libreoffice",
+   "version": "24.2.7.2",
+   "format": "ods",
+   "size": "small",
+   "to": [
+    "csv"
+   ],
+   "values": true,
+   "expect": "converts"
+  },
+  "libreoffice-ods-large": {
+   "producer": "libreoffice",
+   "version": "24.2.7.2",
+   "format": "ods",
+   "size": "large",
+   "to": [
+    "csv"
+   ],
+   "values": true,
+   "expect": "converts"
+  },
+  "libreoffice-xlsx-small": {
+   "producer": "libreoffice",
+   "version": "24.2.7.2",
+   "format": "xlsx",
+   "size": "small",
+   "to": [
+    "csv"
+   ],
+   "values": true,
+   "expect": "converts"
+  },
+  "libreoffice-xlsx-large": {
+   "producer": "libreoffice",
+   "version": "24.2.7.2",
+   "format": "xlsx",
+   "size": "large",
+   "to": [
+    "csv"
+   ],
+   "values": true,
+   "expect": "converts"
+  },
+  "libreoffice-csv-windows-1252-small": {
+   "producer": "libreoffice",
+   "version": "24.2.7.2",
+   "format": "csv",
+   "size": "small",
+   "to": [
+    "xlsx"
+   ],
+   "expect": "converts"
+  },
+  "libreoffice-csv-windows-1256-small": {
+   "producer": "libreoffice",
+   "version": "24.2.7.2",
+   "format": "csv",
+   "size": "small",
+   "to": [
+    "xlsx"
+   ],
+   "expect": "converts"
+  },
+  "libreoffice-txt-windows-1252-small": {
+   "producer": "libreoffice",
+   "version": "24.2.7.2",
+   "format": "txt",
+   "size": "small",
+   "to": [
+    "markdown"
+   ],
+   "expect": "converts"
+  },
+  "libreoffice-txt-windows-1256-small": {
+   "producer": "libreoffice",
+   "version": "24.2.7.2",
+   "format": "txt",
+   "size": "small",
+   "to": [
+    "markdown"
+   ],
+   "expect": "converts"
+  },
+  "libreoffice-docx-small": {
+   "producer": "libreoffice",
+   "version": "24.2.7.2",
+   "format": "docx",
+   "size": "small",
+   "to": [
+    "markdown"
+   ],
+   "expect": "converts"
+  },
+  "libreoffice-docx-large": {
+   "producer": "libreoffice",
+   "version": "24.2.7.2",
+   "format": "docx",
+   "size": "large",
+   "to": [
+    "markdown"
+   ],
+   "expect": "converts"
+  },
+  "libreoffice-pdf-tagged-small": {
+   "producer": "libreoffice",
+   "version": "24.2.7.2",
+   "format": "pdf",
+   "size": "small",
+   "to": [
+    "docx",
+    "markdown"
+   ],
+   "expect": "converts"
+  },
+  "libreoffice-pdf-tagged-large": {
+   "producer": "libreoffice",
+   "version": "24.2.7.2",
+   "format": "pdf",
+   "size": "large",
+   "to": [
+    "docx",
+    "markdown"
+   ],
+   "expect": "converts"
+  },
+  "libreoffice-pdf-untagged-small": {
+   "producer": "libreoffice",
+   "version": "24.2.7.2",
+   "format": "pdf",
+   "size": "small",
+   "to": [
+    "docx",
+    "markdown"
+   ],
+   "expect": "converts"
+  },
+  "libreoffice-pdf-calc-small": {
+   "producer": "libreoffice",
+   "version": "24.2.7.2",
+   "format": "pdf",
+   "size": "small",
+   "to": [
+    "docx",
+    "markdown"
+   ],
+   "expect": "converts"
+  },
+  "pyarrow-arrow-zstd-small": {
+   "producer": "pyarrow",
+   "version": "26.0.1",
+   "format": "arrow",
+   "size": "small",
+   "to": [
+    "csv",
+    "parquet"
+   ],
+   "expect": "converts"
+  },
+  "pyarrow-arrow-zstd-large": {
+   "producer": "pyarrow",
+   "version": "26.0.1",
+   "format": "arrow",
+   "size": "large",
+   "to": [
+    "parquet"
+   ],
+   "expect": "converts",
+   "max_rss_mb": 1200
+  },
+  "pyarrow-arrow-lz4-small": {
+   "producer": "pyarrow",
+   "version": "26.0.1",
+   "format": "arrow",
+   "size": "small",
+   "to": [
+    "csv",
+    "parquet"
+   ],
+   "expect": "converts"
+  },
+  "pyarrow-arrow-lz4-large": {
+   "producer": "pyarrow",
+   "version": "26.0.1",
+   "format": "arrow",
+   "size": "large",
+   "to": [
+    "parquet"
+   ],
+   "expect": "converts",
+   "max_rss_mb": 1200
+  },
+  "pyarrow-arrow-plain-small": {
+   "producer": "pyarrow",
+   "version": "26.0.1",
+   "format": "arrow",
+   "size": "small",
+   "to": [
+    "csv",
+    "parquet"
+   ],
+   "expect": "converts"
+  },
+  "pyarrow-parquet-snappy-small": {
+   "producer": "pyarrow",
+   "version": "26.0.1",
+   "format": "parquet",
+   "size": "small",
+   "to": [
+    "csv"
+   ],
+   "expect": "converts"
+  },
+  "pyarrow-parquet-snappy-large": {
+   "producer": "pyarrow",
+   "version": "26.0.1",
+   "format": "parquet",
+   "size": "large",
+   "to": [
+    "csv"
+   ],
+   "expect": "converts"
+  },
+  "pyarrow-parquet-zstd-small": {
+   "producer": "pyarrow",
+   "version": "26.0.1",
+   "format": "parquet",
+   "size": "small",
+   "to": [
+    "csv"
+   ],
+   "expect": "converts"
+  },
+  "pyarrow-parquet-zstd-large": {
+   "producer": "pyarrow",
+   "version": "26.0.1",
+   "format": "parquet",
+   "size": "large",
+   "to": [
+    "csv"
+   ],
+   "expect": "converts"
+  },
+  "reportlab-pdf-text-small": {
+   "producer": "reportlab",
+   "version": "5.1.0",
+   "format": "pdf",
+   "size": "small",
+   "to": [
+    "docx",
+    "markdown"
+   ],
+   "expect": "converts"
+  },
+  "reportlab-pdf-text-large": {
+   "producer": "reportlab",
+   "version": "5.1.0",
+   "format": "pdf",
+   "size": "large",
+   "to": [
+    "docx",
+    "markdown"
+   ],
+   "expect": "converts"
+  },
+  "reportlab-pdf-table-small": {
+   "producer": "reportlab",
+   "version": "5.1.0",
+   "format": "pdf",
+   "size": "small",
+   "to": [
+    "docx",
+    "markdown"
+   ],
+   "expect": "converts"
+  },
+  "fpdf2-pdf-text-small": {
+   "producer": "fpdf2",
+   "version": "2.9.0",
+   "format": "pdf",
+   "size": "small",
+   "to": [
+    "docx",
+    "markdown"
+   ],
+   "expect": "converts"
+  },
+  "fpdf2-pdf-text-large": {
+   "producer": "fpdf2",
+   "version": "2.9.0",
+   "format": "pdf",
+   "size": "large",
+   "to": [
+    "docx",
+    "markdown"
+   ],
+   "expect": "converts"
+  },
+  "fpdf2-pdf-table-small": {
+   "producer": "fpdf2",
+   "version": "2.9.0",
+   "format": "pdf",
+   "size": "small",
+   "to": [
+    "docx",
+    "markdown"
+   ],
+   "expect": "converts"
+  },
+  "weasyprint-pdf-text-small": {
+   "producer": "weasyprint",
+   "version": "70.0",
+   "format": "pdf",
+   "size": "small",
+   "to": [
+    "docx",
+    "markdown"
+   ],
+   "expect": "converts"
+  },
+  "weasyprint-pdf-text-large": {
+   "producer": "weasyprint",
+   "version": "70.0",
+   "format": "pdf",
+   "size": "large",
+   "to": [
+    "docx",
+    "markdown"
+   ],
+   "expect": "converts"
+  },
+  "weasyprint-pdf-table-small": {
+   "producer": "weasyprint",
+   "version": "70.0",
+   "format": "pdf",
+   "size": "small",
+   "to": [
+    "docx",
+    "markdown"
+   ],
+   "expect": "converts"
+  },
+  "chromium-pdf-table-small": {
+   "producer": "chromium",
+   "version": "158.0.8127.36",
+   "format": "pdf",
+   "size": "small",
+   "to": [
+    "docx",
+    "markdown"
+   ],
+   "expect": "converts"
+  },
+  "chromium-pdf-table-large": {
+   "producer": "chromium",
+   "version": "158.0.8127.36",
+   "format": "pdf",
+   "size": "large",
+   "to": [
+    "docx",
+    "markdown"
+   ],
+   "expect": "converts"
+  },
+  "pillow-png-small": {
+   "producer": "pillow",
+   "version": "13.0.0",
+   "format": "png",
+   "size": "small",
+   "to": [
+    "jpg"
+   ],
+   "expect": "converts"
+  },
+  "pillow-jpeg-small": {
+   "producer": "pillow",
+   "version": "13.0.0",
+   "format": "jpg",
+   "size": "small",
+   "to": [
+    "png"
+   ],
+   "expect": "converts"
+  },
+  "pillow-gif-small": {
+   "producer": "pillow",
+   "version": "13.0.0",
+   "format": "gif",
+   "size": "small",
+   "to": [
+    "png"
+   ],
+   "expect": "converts"
+  },
+  "pillow-gif-large": {
+   "producer": "pillow",
+   "version": "13.0.0",
+   "format": "gif",
+   "size": "large",
+   "to": [
+    "png"
+   ],
+   "expect": "converts",
+   "max_rss_mb": 800
+  },
+  "pillow-tiff-small": {
+   "producer": "pillow",
+   "version": "13.0.0",
+   "format": "tif",
+   "size": "small",
+   "to": [
+    "png"
+   ],
+   "expect": "converts"
+  },
+  "tifffile-tiff-small": {
+   "producer": "tifffile",
+   "version": "2026.10.15",
+   "format": "tif",
+   "size": "small",
+   "to": [
+    "png"
+   ],
+   "expect": "converts"
+  },
+  "tifffile-tiff-strips-large": {
+   "producer": "tifffile",
+   "version": "2026.10.15",
+   "format": "tif",
+   "size": "large",
+   "to": [
+    "png"
+   ],
+   "expect": "converts",
+   "max_rss_mb": 650
+  },
+  "tifffile-tiff-one-strip-30mp-16bit": {
+   "producer": "tifffile",
+   "version": "2026.10.15",
+   "format": "tif",
+   "size": "large",
+   "to": [
+    "png"
+   ],
+   "expect": "converts",
+   "max_rss_mb": 650
+  },
+  "tifffile-tiff-one-strip-64mp-8bit": {
+   "producer": "tifffile",
+   "version": "2026.10.15",
+   "format": "tif",
+   "size": "large",
+   "to": [
+    "png"
+   ],
+   "expect": "converts",
+   "max_rss_mb": 650
+  },
+  "tifffile-tiff-ljpeg-grey-small": {
+   "producer": "tifffile",
+   "version": "2026.11.16",
+   "format": "tif",
+   "size": "small",
+   "to": [
+    "png"
+   ],
+   "expect": "converts"
+  },
+  "tifffile-tiff-ljpeg-rgb-small": {
+   "producer": "tifffile",
+   "version": "2026.11.16",
+   "format": "tif",
+   "size": "small",
+   "to": [
+    "png"
+   ],
+   "expect": "converts"
+  },
+  "tifffile-tiff-ljpeg-rgb-tiled-small": {
+   "producer": "tifffile",
+   "version": "2026.11.16",
+   "format": "tif",
+   "size": "small",
+   "to": [
+    "png"
+   ],
+   "expect": "converts"
+  },
+  "tifffile-tiff-ljpeg-rgb-12bit-small": {
+   "producer": "tifffile",
+   "version": "2026.11.16",
+   "format": "tif",
+   "size": "small",
+   "to": [
+    "png"
+   ],
+   "expect": "converts"
+  }
+ }
+}

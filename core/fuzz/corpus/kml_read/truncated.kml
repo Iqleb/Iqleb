@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2" xmlns:gx="http://www.google.com/kml/ext/2.2">
+<Document><name>My places</name>
+ <Style id="s1"><IconStyle><scale>1.1</scale></IconStyle></Style>
+ <Folder><name>مدن</name>
+  <Placemark><name>القدس</name><description><![CDATA[<b>Old city</b> &amp; more]]></description><TimeStamp><when>2026-10-03T10:00:00Z</whe

@@ -1,0 +1,16 @@
+Received: from mail.example.com by smtp.example.net
+From: "Billing" <billing@example.com>
+To: customer@example.net
+Subject: Your invoice
+Date: Fri, 23 Oct 2026 08:30:00 +0000
+Thread-Topic: Your invoice
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+MIME-Version: 1.0
+Content-Type: text/html; charset="windows-1252"
+Content-Transfer-Encoding: quoted-printable
+
+<html><head><meta http-equiv=3D"Content-Type" content=3D"text/html; charset=
+=3Dwindows-1252"><style>p.MsoNormal{margin:0}</style></head><body><p class=
+=3D"MsoNormal">Dear customer,</p><p class=3D"MsoNormal">your invoice is rea=
+dy =96 total =80120.</p><script>alert(1)</script></body></html>

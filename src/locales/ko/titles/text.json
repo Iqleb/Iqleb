@@ -1,0 +1,13 @@
+{
+  "reasonTitleTextControlRemoved": "제어 문자 제거",
+  "reasonTitleTextControlRemovedAtLine": "제어 문자 제거",
+  "reasonTitleTextControlRemovedOnPage": "제어 문자 제거",
+  "reasonTitleTextControlRemovedOnPages": "제어 문자 제거",
+  "reasonTitleTextCarriageReturnReplaced": "캐리지 리턴이 줄 바꿈으로 바뀜",
+  "reasonTitleTextCarriageReturnReplacedAtLine": "캐리지 리턴이 줄 바꿈으로 바뀜",
+  "reasonTitleTextCarriageReturnReplacedOnPage": "캐리지 리턴이 줄 바꿈으로 바뀜",
+  "reasonTitleTextCarriageReturnReplacedOnPages": "캐리지 리턴이 줄 바꿈으로 바뀜",
+  "reasonTitleTextHeadersFootersOmitted": "머리글·바닥글 제외",
+  "reasonTitleTextDocumentFormattingFlattened": "서식이 일반 텍스트가 됨",
+  "reasonTitleContentLeftOut": "읽지 않는 내용을 뺐습니다"
+}

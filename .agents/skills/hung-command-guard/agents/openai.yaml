@@ -1,0 +1,5 @@
+# AUTO-GENERATED — do not edit by hand. Run `cargo xtask gen-agent-skills`.
+interface:
+  display_name: "Hung Command Guard"
+  short_description: "Keep a direct shell command from hanging"
+  default_prompt: "Use $hung-command-guard to check a shell command for a hang before running it."

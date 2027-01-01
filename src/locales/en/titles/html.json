@@ -1,0 +1,22 @@
+{
+  "reasonTitleHtmlAttributeDropped": "Oversized attributes left out",
+  "reasonTitleHtmlBlockQuoteFlattened": "Block quotes become paragraphs",
+  "reasonTitleHtmlCodeBlockNormalized": "Code becomes one paragraph",
+  "reasonTitleHtmlDefinitionListFlattened": "Definition lists become paragraphs",
+  "reasonTitleHtmlEmbeddedContentRemoved": "Embedded content left out",
+  "reasonTitleHtmlEncodingAssumed": "Text encoding assumed",
+  "reasonTitleHtmlEquationLinear": "Equations become plain text",
+  "reasonTitleHtmlEventAttributeRemoved": "Event handlers left out",
+  "reasonTitleHtmlFormFlattened": "Forms become text",
+  "reasonTitleHtmlFormattingPlain": "Some text formatting left out",
+  "reasonTitleHtmlImageDropped": "Pictures left out",
+  "reasonTitleHtmlInvalidBytesReplaced": "Unreadable bytes replaced",
+  "reasonTitleHtmlLinkNotInert": "Unsafe links kept as text",
+  "reasonTitleHtmlListDepthClamped": "Deep lists written at level 9",
+  "reasonTitleHtmlNestedTableFlattened": "Nested tables become text",
+  "reasonTitleHtmlScriptRemoved": "Scripts left out",
+  "reasonTitleHtmlStyleRemoved": "Style sheets left out",
+  "reasonTitleHtmlTableMergedCells": "Merged cells split",
+  "reasonTitleHtmlTemplateRemoved": "Templates left out",
+  "reasonTitleHtmlThematicBreakOmitted": "Divider lines left out"
+}

@@ -1,0 +1,14 @@
+{
+  "reasonTitleHtmlWriteControlRemoved": "أُزيلت محارف تحكم",
+  "reasonTitleHtmlWriteFixedPagesOmitted": "تُرك تخطيط الصفحات",
+  "reasonTitleHtmlWriteHeadersFootersOmitted": "تُركت الرؤوس والتذييلات",
+  "reasonTitleHtmlWriteImageEmpty": "تُركت الصور الفارغة",
+  "reasonTitleHtmlWriteImageMismatched": "تُركت الصور التالفة",
+  "reasonTitleHtmlWriteImageOmitted": "تُركت الصور",
+  "reasonTitleHtmlWriteImageTransformOmitted": "تُرك قلب الصور وتدويرها",
+  "reasonTitleHtmlWriteInlineImageOmitted": "كُتبت الصور السطرية نصًا",
+  "reasonTitleHtmlWriteLinkInert": "كُتبت الروابط غير الآمنة نصًا",
+  "reasonTitleHtmlWriteMetadataOmitted": "تُركت البيانات الوصفية",
+  "reasonTitleHtmlWriteTextStyleOmitted": "تُركت الخطوط والأحجام والألوان",
+  "reasonTitleHtmlWriteListMarkerChanged": "تحولت علامات القائمة إلى أرقام"
+}

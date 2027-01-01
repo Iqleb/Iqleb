@@ -1,0 +1,21 @@
+{
+  "reasonEpubBlockQuoteFlattened": "block quote: {count} block quote(s) were written as ordinary paragraphs.",
+  "reasonEpubEmbeddedObjectOmitted": "embedded object: {count} frame or embedded object element(s) were dropped and never loaded.",
+  "reasonEpubFormOmitted": "form: {count} form(s) and form control(s), such as checkboxes, were dropped; the text around them was kept.",
+  "reasonEpubImageFormatOmitted": "image format: {count} image(s) were dropped because only PNG and JPEG are carried.",
+  "reasonEpubImageInCellOmitted": "image in table cell: {count} image(s) inside table cells were dropped because a cell carries text only.",
+  "reasonEpubImageMissing": "missing image: {count} image reference(s) name a file that is not in the package.",
+  "reasonEpubImageTooLargeOmitted": "image size: {count} image(s) were dropped because the book's images exceed the retained size limit.",
+  "reasonEpubLinkUnsafeOmitted": "link target: {count} link target(s) were dropped because only http, https and mailto links are kept.",
+  "reasonEpubMathOmitted": "mathml: {count} MathML formula(s) were dropped.",
+  "reasonEpubMediaOmitted": "audio or video: {count} audio or video element(s) were dropped.",
+  "reasonEpubNestedTableFlattened": "nested table: {count} nested table(s) were flattened into the text of the enclosing cell.",
+  "reasonEpubRemoteImageOmitted": "remote image: {count} image(s) that are not stored in the package were dropped and never fetched.",
+  "reasonEpubRemoteResourceIgnored": "remote resource: {count} manifest item(s) stored outside the package were ignored and never fetched.",
+  "reasonEpubScriptOmitted": "script: {count} script element(s) were dropped and never run.",
+  "reasonEpubSpineItemSkipped": "non-text spine item: {count} spine item(s) that are not XHTML documents were skipped.",
+  "reasonEpubStyleOmitted": "styles: {count} style sheet(s) were not applied because the Document model carries no CSS.",
+  "reasonEpubSvgOmitted": "svg: {count} SVG graphic(s) were dropped because the Document model carries only PNG and JPEG images.",
+  "reasonEpubTableSpanFlattened": "table cell span: {count} merged table cell(s) were written as separate cells.",
+  "reasonEpubTextFormattingPlain": "text formatting: {count} piece(s) of struck-out, superscript or subscript text were kept as plain text."
+}

@@ -1,0 +1,13 @@
+{
+  "reasonEpubWriteControlRemoved": "control characters: Removed control characters: {count}. EPUB cannot carry them.",
+  "reasonEpubWriteFixedPagesOmitted": "fixed pages: Fixed-page geometry is outside the reflowable EPUB output.",
+  "reasonEpubWriteHeadersFootersOmitted": "headers and footers: EPUB output does not include header or footer content.",
+  "reasonEpubWriteImageEmpty": "empty image: Images with no bytes: {count}. An empty image part cannot be shown; a note marks each omission.",
+  "reasonEpubWriteImageMismatched": "damaged image: Images whose bytes are not their declared type: {count}. EPUB output leaves them out; a note marks each omission.",
+  "reasonEpubWriteImageOmitted": "image: Omitted images: {count}. EPUB output embeds only PNG, JPEG, GIF and WebP images within the per-image and total size caps; a note marks each omission.",
+  "reasonEpubWriteImageTransformOmitted": "image transform: Images with a flip or rotation: {count}. EPUB output shows them unflipped and unrotated.",
+  "reasonEpubWriteInlineImageOmitted": "inline image: Inline images written as text: {count}. The document model carries no pixel data for inline images; their description is kept as text.",
+  "reasonEpubWriteLinkInert": "hyperlink target: Links written as plain text: {count}. Only http, https and mailto links are retained; link text remains.",
+  "reasonEpubWriteTextStyleOmitted": "text style: Runs with a font, size or colour: {count}. EPUB output uses its own readable defaults; bold, italic, underline and code are kept.",
+  "reasonEpubWriteListMarkerChanged": "list marker: List items with another marker: {count}. EPUB lists hold digits, letters and roman numbers; any other marker, such as 2.1, is written as the item's number."
+}

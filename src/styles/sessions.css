@@ -1,0 +1,138 @@
+.frame__body {
+  position: relative;
+}
+
+.frame__body > .runlist {
+  flex: none;
+  inline-size: var(--list-w, 240px);
+  padding: 4px 8px 12px;
+  overflow-y: auto;
+}
+
+.runlist,
+.runlist__group,
+.runlist__rows {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.runlist__rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.runlist__day {
+  margin: 0;
+  padding: 12px 8px 4px;
+  font: var(--type-caption);
+  font-weight: 500;
+  color: var(--v8-faint);
+}
+
+button.runlist__row {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: auto auto;
+  align-items: center;
+  gap: 2px 8px;
+  inline-size: 100%;
+  min-block-size: 44px;
+  padding-block: 6px;
+  padding-inline: 8px;
+  border: 0;
+  border-radius: var(--s-3xs);
+  font: var(--type-body);
+  color: var(--v8-mut);
+  text-align: start;
+  transition:
+    background-color 120ms var(--ease),
+    color 120ms var(--ease);
+}
+
+button.runlist__row:hover {
+  background: var(--v8-hover);
+  color: var(--v8-tx);
+}
+
+button.runlist__row:focus-visible {
+  outline: 2px solid var(--v8-tx);
+  outline-offset: -2px;
+}
+
+button.runlist__row[aria-current] {
+  background: var(--v8-sel);
+  color: var(--v8-tx);
+  font-weight: 500;
+}
+
+button.runlist__row[aria-current]::before {
+  content: "";
+  position: absolute;
+  inset-block: 8px;
+  inset-inline-start: 0;
+  inline-size: 3px;
+  border-radius: var(--s-3xs);
+  background: var(--v8-tx);
+}
+
+.runlist__name {
+  grid-column: 1;
+  grid-row: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: -webkit-match-parent;
+  text-align: match-parent;
+}
+
+.runlist__to {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+  text-align: -webkit-match-parent;
+  text-align: match-parent;
+  font: var(--type-caption);
+  color: var(--v8-mut);
+}
+
+.runlist__row[aria-current] > .runlist__to {
+  color: var(--v8-cell);
+}
+
+.runlist__mark {
+  grid-column: 2;
+  grid-row: 1;
+  inline-size: 16px;
+  block-size: 16px;
+  color: var(--v8-err);
+}
+
+.runlist__mark[data-tone="warning"] {
+  color: var(--v8-warn-mark);
+}
+
+.runlist__row[aria-current] > .runlist__mark {
+  color: var(--v8-mut);
+}
+
+@container frame (inline-size <= 560px) {
+  .frame__body > .runlist {
+    position: absolute;
+    inset-block: 0 var(--s-2xs);
+    inset-inline-start: var(--s-2xs);
+    z-index: 4;
+    box-shadow: 0 0 0 1px var(--v8-sel);
+  }
+}
+
+@media (forced-colors: active) {
+  button.runlist__row[aria-current]::before {
+    inset-block: 0;
+    inline-size: 6px;
+    background: Highlight;
+  }
+}

@@ -1,0 +1,28 @@
+use super::reason_ids;
+
+reason_ids!(DocxReason {
+    ListFlattened = "docx-list-flattened",
+    EquationLinear = "docx-equation-linear",
+    ScriptFormatting = "docx-script-formatting",
+    SymbolUnmapped = "docx-symbol-unmapped",
+    SymbolFontLetters = "docx-symbol-font-letters",
+    DrawingLayout = "docx-drawing-layout",
+    DrawingOmitted = "docx-drawing-omitted",
+    HiddenText = "docx-hidden-text",
+    RubyGuide = "docx-ruby-guide",
+    UnsafeHyperlink = "docx-unsafe-hyperlink",
+    HyperlinkFieldNoTarget = "docx-hyperlink-field-no-target",
+    NestedTable = "docx-nested-table",
+    EmptyTable = "docx-empty-table",
+    TableFlattened = "docx-table-flattened",
+    TableCellRichContent = "docx-table-cell-rich-content",
+    EmptyTableCell = "docx-empty-table-cell",
+    FootnoteReferenceMissing = "docx-footnote-reference-missing",
+    EndnoteReferenceMissing = "docx-endnote-reference-missing",
+    NoteRichContent = "docx-note-rich-content",
+    HeaderFooterRichContent = "docx-header-footer-rich-content",
+    HeaderFooterTable = "docx-header-footer-table",
+    BidiOverride = "docx-bidi-override",
+    TrackedChanges = "docx-tracked-changes",
+    ElementUnsupported = "docx-element-unsupported",
+});

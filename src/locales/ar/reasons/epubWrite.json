@@ -1,0 +1,13 @@
+{
+  "reasonEpubWriteControlRemoved": "أحرف التحكم: أحرف التحكم المحذوفة: {count}. لا يستطيع EPUB حملها.",
+  "reasonEpubWriteFixedPagesOmitted": "الصفحات الثابتة: هندسة الصفحات الثابتة خارج نطاق إخراج EPUB المرن.",
+  "reasonEpubWriteHeadersFootersOmitted": "الرؤوس والتذييلات: لا يتضمن إخراج EPUB محتوى الرؤوس أو التذييلات.",
+  "reasonEpubWriteImageEmpty": "صورة فارغة: الصور الخالية من البايتات: {count}. لا يمكن عرض جزء صورة فارغ؛ وتشير ملاحظة إلى كل حذف.",
+  "reasonEpubWriteImageMismatched": "صورة تالفة: الصور التي لا تطابق بايتاتها نوعها المعلن: {count}. يتركها إخراج EPUB؛ وتشير ملاحظة إلى كل حذف.",
+  "reasonEpubWriteImageOmitted": "صورة: الصور المحذوفة: {count}. يضمّن إخراج EPUB صور PNG وJPEG وGIF وWebP فقط ضمن حدود الحجم لكل صورة وللمجموع؛ وتشير ملاحظة إلى كل حذف.",
+  "reasonEpubWriteImageTransformOmitted": "تحويل الصورة: الصور المقلوبة أو المدوّرة: {count}. يعرضها إخراج EPUB بلا قلب أو تدوير.",
+  "reasonEpubWriteInlineImageOmitted": "صورة مضمّنة في السطر: الصور المضمّنة المكتوبة كنص: {count}. لا يحمل نموذج المستند بيانات بكسل للصور المضمّنة؛ ويُحتفظ بوصفها كنص.",
+  "reasonEpubWriteLinkInert": "هدف الرابط التشعبي: الروابط المكتوبة كنص عادي: {count}. تُحفظ روابط http وhttps وmailto فقط؛ ويبقى نص الرابط.",
+  "reasonEpubWriteTextStyleOmitted": "نمط النص: المقاطع ذات خط أو حجم أو لون: {count}. يستخدم إخراج EPUB قيمه الافتراضية المقروءة؛ ويُحتفظ بالخط العريض والمائل والتسطير والشيفرة.",
+  "reasonEpubWriteListMarkerChanged": "علامة القائمة: عناصر القائمة ذات علامة أخرى: {count}. تحمل قوائم EPUB الأرقام والحروف والأرقام الرومانية؛ وتُكتب أي علامة أخرى، مثل 2.1، برقم العنصر."
+}

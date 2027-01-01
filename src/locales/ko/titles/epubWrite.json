@@ -1,0 +1,13 @@
+{
+  "reasonTitleEpubWriteControlRemoved": "제어 문자 제거",
+  "reasonTitleEpubWriteFixedPagesOmitted": "페이지 레이아웃 제외",
+  "reasonTitleEpubWriteHeadersFootersOmitted": "머리글·바닥글 제외",
+  "reasonTitleEpubWriteImageEmpty": "빈 그림 제외",
+  "reasonTitleEpubWriteImageMismatched": "손상된 그림 제외",
+  "reasonTitleEpubWriteImageOmitted": "그림 제외",
+  "reasonTitleEpubWriteImageTransformOmitted": "그림 뒤집기·회전 제외",
+  "reasonTitleEpubWriteInlineImageOmitted": "인라인 그림을 텍스트로 저장",
+  "reasonTitleEpubWriteLinkInert": "안전하지 않은 링크를 텍스트로 저장",
+  "reasonTitleEpubWriteTextStyleOmitted": "글꼴·크기·색상 제외",
+  "reasonTitleEpubWriteListMarkerChanged": "목록 기호를 번호로 변경"
+}

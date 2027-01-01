@@ -1,0 +1,35 @@
+1 | src/binary.rs | text_batch | the text of an Arrow error from RecordBatch::try_new
+1 | src/error/constructors.rs | read | IqlebError::read takes the text of an operating system or library error; the descriptor-limit case is tagged input-open-file-limit; callers that pass a literal sentence are held by the literal scan and callers that pass a typed value by the funnel scan against core/tests/foreign_funnel_sites.txt, whose reason names the types that reach each call
+1 | src/error/constructors.rs | write_foreign | write_foreign takes the text of an operating system or library error; the descriptor-limit case is tagged output-open-file-limit; callers that pass a literal sentence are held by the literal scan and callers that pass a typed value by the funnel scan against core/tests/foreign_funnel_sites.txt, whose reason names the types that reach each call
+1 | src/error/os_failure.rs | input_detail | the operating system's own io::Error text; the descriptor-limit case is tagged input-open-file-limit
+1 | src/fuzz.rs | infer_nested_json | the fuzz entry point reports serde_json's text for malformed input; it is not a product conversion path
+5 | src/image.rs | map_error | each image arm passes text Iqleb does not write: the decoder library's failure text for an operating system read error, the SVG parser, an operating system write error, the encoder library's text, or the PNG preset value the user typed; the sentences Iqleb writes are tagged image-refused
+1 | src/nested/empty_struct.rs | compat_failed | the text of an Arrow error while rebuilding a batch
+1 | src/nested/flatten.rs | flatten_batch | the text of an Arrow error from RecordBatch::try_new
+1 | src/nested/json_text.rs | displayed | the text of an Arrow error from ArrayFormatter
+1 | src/nested/temporal.rs | time_to_text | the text of an Arrow error from a temporal cast
+2 | src/read/arrow_ipc/normalize.rs | normalize_batch | the text of an Arrow error from RecordBatch::try_new
+1 | src/read/avro/errors.rs | invalid_library | carries the Avro library's header-magic and allocation errors and the standard library's integer conversion error; the Avro sentences Iqleb writes use invalid and are tagged avro-refused
+1 | src/read/csv/errors.rs | read_error | the Arrow CSV reader's message with its line number shifted
+1 | src/read/excel/cells.rs | build_batch | the text of an Arrow error from RecordBatch::try_new
+1 | src/read/excel/damaged.rs | xml_error | the operating system's io::Error text carried by a quick_xml read error
+1 | src/read/excel/sax/row.rs | read_row_cells | documented exception: re-wraps an inner detail with the sheet and cell, and keeping an inner Ours tag would route the error through damaged::in_our_words and change its errorKind
+1 | src/read/excel/shared_strings.rs | from_temp_file_bounded | the operating system's io::Error text from the temporary file
+3 | src/read/excel/shared_strings.rs | read_entry | the zip library's or the operating system's text while reading the shared-strings entry
+1 | src/read/excel/utf8_parts.rs | refusal | the detail of a document-security check, which is an operating system io::Error or the XML parser's text after the part name
+1 | src/read/excel/xlsx_stream/parts.rs | memoised_detail | an IqlebError::Io, whose text is the operating system's; every other variant is tagged read-refused
+1 | src/read/excel/xlsx_stream/parts.rs | text_table_unreadable | the operating system's io::Error text from the text-table read
+1 | src/read/geodata/mod.rs | invalid | carries the zip library's text, a KML entry read error and the XML parser's text; the geodata sentences Iqleb writes use refused and are tagged read-refused
+2 | src/read/json/batch.rs | build_nested_column | the text of an Arrow error from RecordBatch::try_new
+1 | src/read/json/batch.rs | finish | the text of an Arrow error from RecordBatch::try_new
+1 | src/read/jsonl/arrow_stream.rs | read_error | the Arrow JSON reader's message for a value that cannot be decoded
+1 | src/read/parquet/errors.rs | footer_error | the Parquet library's own error for kinds Iqleb does not classify
+1 | src/read/parquet/intervals.rs | raw_intervals | the text of an Arrow error from RecordBatch::try_new
+1 | src/read/parquet/legacy_maps.rs | repaired | the text of an Arrow error from RecordBatch::try_new
+1 | src/read/parquet/legacy_maps.rs | with_list_element_maps | the text of an Arrow error from RecordBatch::try_new
+2 | src/read/parquet/normalize.rs | normalize_batch | the text of an Arrow error from RecordBatch::try_new
+1 | src/read/sqlite/errors.rs | table_error | SQLite's own error after table '...' can't be read:
+1 | src/read/sqlite/stream.rs | pump | the text of an Arrow error from RecordBatch::try_new
+1 | src/value_verify.rs | digest_file | the text of the operating system or Parquet or Arrow reader error from re-reading the staged output
+2 | src/verify.rs | verify_read_failed | documented exception: re-wraps the rendered text of whatever error the verification re-read returned, with Iqleb's note for a file past a limit its own reader enforces
+1 | src/write/header.rs | name_colliding_blanks | the text of an Arrow error from RecordBatch::try_new

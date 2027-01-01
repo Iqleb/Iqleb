@@ -1,0 +1,21 @@
+{
+  "reasonEpubBlockQuoteFlattened": "blokcitaat: {count} blokcita(a)t(en) als gewone alinea's geschreven.",
+  "reasonEpubEmbeddedObjectOmitted": "ingesloten object: {count} element(en) voor een frame of ingesloten object weggelaten en nooit geladen.",
+  "reasonEpubFormOmitted": "formulier: {count} formulier(en) en invoerelementen, zoals selectievakjes, zijn weggelaten; de tekst eromheen is behouden.",
+  "reasonEpubImageFormatOmitted": "afbeeldingsindeling: {count} afbeelding(en) weggelaten omdat alleen PNG en JPEG worden meegenomen.",
+  "reasonEpubImageInCellOmitted": "afbeelding in tabelcel: {count} afbeelding(en) in tabelcellen weggelaten omdat een cel alleen tekst bevat.",
+  "reasonEpubImageMissing": "ontbrekende afbeelding: {count} verwijzing(en) naar een afbeeldingsbestand dat niet in het pakket zit.",
+  "reasonEpubImageTooLargeOmitted": "afbeeldingsgrootte: {count} afbeelding(en) weggelaten omdat de afbeeldingen van het boek de groottelimiet overschrijden.",
+  "reasonEpubLinkUnsafeOmitted": "linkdoel: {count} linkdoel(en) weggelaten omdat alleen http-, https- en mailto-links behouden blijven.",
+  "reasonEpubMathOmitted": "mathml: {count} MathML-formule(s) weggelaten.",
+  "reasonEpubMediaOmitted": "audio of video: {count} audio- of video-element(en) weggelaten.",
+  "reasonEpubNestedTableFlattened": "geneste tabel: {count} geneste tabel(len) platgemaakt in de tekst van de omsluitende cel.",
+  "reasonEpubRemoteImageOmitted": "externe afbeelding: {count} afbeelding(en) die niet in het pakket staan, weggelaten en nooit opgehaald.",
+  "reasonEpubRemoteResourceIgnored": "externe bron: {count} manifestitem(s) buiten het pakket genegeerd en nooit opgehaald.",
+  "reasonEpubScriptOmitted": "script: {count} script-element(en) weggelaten en nooit uitgevoerd.",
+  "reasonEpubSpineItemSkipped": "niet-tekstueel spine-item: {count} spine-item(s) die geen XHTML-document zijn, overgeslagen.",
+  "reasonEpubStyleOmitted": "stijlen: {count} stijlblad(en) niet toegepast omdat het Document-model geen CSS bevat.",
+  "reasonEpubSvgOmitted": "svg: {count} SVG-graphic(s) weggelaten omdat het Document-model alleen PNG- en JPEG-afbeeldingen bevat.",
+  "reasonEpubTableSpanFlattened": "celbereik in tabel: {count} samengevoegde tabelcel(len) als losse cellen geschreven.",
+  "reasonEpubTextFormattingPlain": "tekstopmaak: {count} stuk(ken) doorgehaalde, superscript- of subscripttekst als platte tekst behouden."
+}

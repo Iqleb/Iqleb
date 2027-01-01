@@ -1,0 +1,17 @@
+{
+  "reasonTitleMarkupBlockFlattened": "Estrutura vira parágrafos",
+  "reasonTitleMarkupCodeBlockNormalized": "Código vira um parágrafo",
+  "reasonTitleMarkupConditionalDropped": "Linhas condicionais omitidas",
+  "reasonTitleMarkupDefinitionDropped": "Definições omitidas",
+  "reasonTitleMarkupHeadingLevelClamped": "Títulos profundos gravados no nível 6",
+  "reasonTitleMarkupImageReferenced": "Imagens omitidas",
+  "reasonTitleMarkupIncludeDropped": "Arquivos incluídos omitidos",
+  "reasonTitleMarkupLinkUnsafe": "Links inseguros viram texto",
+  "reasonTitleMarkupMacroDropped": "Macros omitidas",
+  "reasonTitleMarkupRawDropped": "Saída bruta omitida",
+  "reasonTitleMarkupReferenceLiteral": "Referências mantidas como escritas",
+  "reasonTitleMarkupScriptFormattingPlain": "Sobrescrito e subscrito viram texto simples",
+  "reasonTitleMarkupSourceKept": "Texto-fonte mantido como escrito",
+  "reasonTitleMarkupTableSimplified": "Tabelas simplificadas",
+  "reasonTitleMarkupThematicBreakOmitted": "Linhas divisórias omitidas"
+}

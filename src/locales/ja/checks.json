@@ -1,0 +1,74 @@
+{
+  "duplicateColumn": "{format}のスキーマに列'{name}'が2回現れます — Iqlebでは列名は一意である必要があります。ファイルを作成したプログラムで片方の名前を変更してください。",
+  "englishWords": [],
+  "fixedCount": [
+    "failedSuffix",
+    "cancelledSuffix",
+    "skippedSuffix"
+  ],
+  "leftOutPhrases": [
+    "メディアブリッジ",
+    "アドオンと更新",
+    "自動的に更新",
+    "実際に変換します",
+    "すべてZIPで保存",
+    "ダウンロードフォルダー",
+    "ブラウザーで",
+    "このビューで"
+  ],
+  "notConfirmed": "確認できていない",
+  "raggedRow": {
+    "oneField": "フィールドが1個ですが",
+    "twoFields": "フィールドが2個ですが",
+    "shortFix": "不足している値を追加",
+    "longFix": "余分な値を削除"
+  },
+  "readFromOriginal": "元のファイルから読み込んだ内容",
+  "recordLimit": "16.0 MiB",
+  "sameAsEnglish": [
+    "outlinePixels"
+  ],
+  "savedNothing": {
+    "retired": "何も書き込んでいません",
+    "stopped": "停止しました。",
+    "sentence": "新しいファイルは保存していません。元のファイルは変更されていません。"
+  },
+  "shownValues": "表示中",
+  "sideWords": "左|右",
+  "tryAgainThenRestart": "もう一度お試しください。.*Iqlebを再起動してください",
+  "wholeFile": "ファイル全体|全行|すべての行",
+  "says": {
+    "byDefault": "既定で",
+    "checkFolder": "フォルダーに書き込み可能か、ディスクに空きがあるかを確認してから、もう一度お試しください。",
+    "chooseDocument": "代わりにWordなどの文書形式を選んでください。",
+    "choosePreset": "別のプリセットを選んでください。",
+    "comicFiles": [
+      "ページ以外のファイル1件を除外",
+      "ページ以外のファイル3件を除外"
+    ],
+    "converted": "42件中41件を変換",
+    "deleteOrSaveNew": "このプリセットを削除するか、別の形式で新しく保存してください。",
+    "deleteThenSave": "いったん削除し、変換の設定から保存し直してください。",
+    "eachKind": "変換先は、ファイルの種類ごとにも",
+    "encrypted": "ファイルが暗号化されています",
+    "enterScale": "を入力できます。",
+    "mapItems": [
+      "地図の項目3件を除外",
+      "位置のない行"
+    ],
+    "openFile": "お使いのファイルマネージャーから開いてください。",
+    "openFolder": "お使いのファイルマネージャーからフォルダーを開いてください。",
+    "otherWindow": "少し待ってから再試行するか、先にそのウィンドウを閉じてください。",
+    "pressAnother": "別のショートカットを押してください。",
+    "saveAgain": "作成したプログラムで開いて新しいコピーを保存し、そのコピーを変換してください。",
+    "saveAsUtf8": "UTF-8で保存し直してから開いてください。",
+    "savePresetsAgain": "変換の設定から保存し直してください。",
+    "saveWithoutPassword": "パスワードなしのコピーを保存し、そのコピーを開いてください。",
+    "scansInWord": "Wordに変換すると、スキャンページは画像のまま残ります。",
+    "target": "変換先",
+    "tryFolderAgain": "もう一度お試しください。",
+    "updateIqleb": "Iqlebを更新してください。",
+    "warningColour": "琥珀|黄色|オレンジ",
+    "warningMark": "警告マーク"
+  }
+}

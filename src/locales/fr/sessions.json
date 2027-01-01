@@ -1,0 +1,23 @@
+{
+  "conversions": "Conversions",
+  "statusWaiting": "En attente",
+  "statusStoppedFailures": "Arrêté, certains fichiers ont échoué",
+  "statusPartly": "{done} sur {total} convertis",
+  "dayToday": "Aujourd’hui",
+  "dayYesterday": "Hier",
+  "whenToday": "Aujourd’hui {time}",
+  "whenYesterday": "Hier {time}",
+  "startPresets": "Préréglages",
+  "pastMissing": "Le résultat n’est plus dans {folder}.",
+  "convertWaitFor": "Attendez la fin de {name}",
+  "clearConversions": "Effacer la liste des conversions",
+  "conversionsCleared": "La liste des conversions a été effacée.",
+  "pastConversionsCleared": "Les conversions passées ont été effacées. Celles de cette session restent dans la liste.",
+  "conversionsNotCleared": "Rien n’a été effacé\u202f: une version plus récente d’Iqleb a écrit cette liste.",
+  "pastSource": "Source",
+  "pastOutput": "Sortie",
+  "pastOutputsUnavailable": "Les chemins de sortie ne sont pas disponibles pour cette conversion passée.",
+  "pastVerification": "Vérification",
+  "pastDuration": "Durée",
+  "pastOptions": "Options"
+}

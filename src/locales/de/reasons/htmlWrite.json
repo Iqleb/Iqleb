@@ -1,0 +1,14 @@
+{
+  "reasonHtmlWriteControlRemoved": "Steuerzeichen: Entfernte Steuerzeichen: {count}. HTML kann sie nicht speichern.",
+  "reasonHtmlWriteFixedPagesOmitted": "Feste Seiten: Die feste Seitengeometrie ist nicht Teil der umbrechbaren HTML-Ausgabe.",
+  "reasonHtmlWriteHeadersFootersOmitted": "Kopf- und Fußzeilen: Die HTML-Ausgabe enthält keine Kopf- oder Fußzeilen.",
+  "reasonHtmlWriteImageEmpty": "leeres Bild: Bilder ohne Bytes: {count}. Ein leerer Bildteil kann nicht angezeigt werden; jede Auslassung wird vermerkt.",
+  "reasonHtmlWriteImageMismatched": "beschädigtes Bild: Bilder, deren Bytes nicht dem angegebenen Typ entsprechen: {count}. Die HTML-Ausgabe lässt sie weg; jede Auslassung wird vermerkt.",
+  "reasonHtmlWriteImageOmitted": "Bild: Ausgelassene Bilder: {count}. Die HTML-Ausgabe bettet nur PNG-, JPEG-, GIF-, WebP- und BMP-Bilder innerhalb der Größengrenzen je Bild und insgesamt ein; jede Auslassung wird vermerkt.",
+  "reasonHtmlWriteImageTransformOmitted": "Bildtransformation: Gespiegelte oder gedrehte Bilder: {count}. Die HTML-Ausgabe zeigt sie ungespiegelt und ungedreht.",
+  "reasonHtmlWriteInlineImageOmitted": "Inline-Bild: Als Text geschriebene Inline-Bilder: {count}. Das Dokumentmodell enthält für Inline-Bilder keine Pixeldaten; ihre Beschreibung bleibt als Text.",
+  "reasonHtmlWriteLinkInert": "Linkziel: Als reiner Text geschriebene Links: {count}. Nur http-, https- und mailto-Links bleiben; der Linktext bleibt.",
+  "reasonHtmlWriteMetadataOmitted": "Metadaten: Der Betreff des Dokuments hat keine HTML-Entsprechung und wurde nicht geschrieben.",
+  "reasonHtmlWriteTextStyleOmitted": "Textstil: Textläufe mit Schriftart, Größe oder Farbe: {count}. Die HTML-Ausgabe nutzt eigene lesbare Standards; Fett, Kursiv, Unterstrichen und Code bleiben.",
+  "reasonHtmlWriteListMarkerChanged": "Listenzeichen: Listenpunkte mit anderem Zeichen: {count}. HTML-Listen kennen Ziffern, Buchstaben und römische Zahlen; jedes andere Zeichen, etwa 2.1, wird als Nummer des Punkts geschrieben."
+}

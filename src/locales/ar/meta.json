@@ -1,0 +1,8 @@
+{
+  "label": "العربية",
+  "dir": "rtl",
+  "numberTag": "ar-u-nu-latn",
+  "dateTag": "ar-u-nu-latn",
+  "fullStop": ".",
+  "capitalNouns": false
+}

@@ -1,0 +1,14 @@
+{
+  "reasonTitleHtmlWriteControlRemoved": "已移除控制字符",
+  "reasonTitleHtmlWriteFixedPagesOmitted": "已略去页面布局",
+  "reasonTitleHtmlWriteHeadersFootersOmitted": "已略去页眉和页脚",
+  "reasonTitleHtmlWriteImageEmpty": "已略去空图片",
+  "reasonTitleHtmlWriteImageMismatched": "已略去损坏的图片",
+  "reasonTitleHtmlWriteImageOmitted": "已略去图片",
+  "reasonTitleHtmlWriteImageTransformOmitted": "已略去图片翻转和旋转",
+  "reasonTitleHtmlWriteInlineImageOmitted": "内联图片写为文本",
+  "reasonTitleHtmlWriteLinkInert": "不安全链接写为文本",
+  "reasonTitleHtmlWriteMetadataOmitted": "已略去元数据",
+  "reasonTitleHtmlWriteTextStyleOmitted": "已略去字体、字号和颜色",
+  "reasonTitleHtmlWriteListMarkerChanged": "列表标记已变为编号"
+}

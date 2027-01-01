@@ -1,0 +1,22 @@
+{
+  "reasonTitleHtmlAttributeDropped": "과대 속성 제외",
+  "reasonTitleHtmlBlockQuoteFlattened": "인용문이 단락으로 바뀜",
+  "reasonTitleHtmlCodeBlockNormalized": "코드가 단락 하나로 바뀜",
+  "reasonTitleHtmlDefinitionListFlattened": "정의 목록이 단락으로 바뀜",
+  "reasonTitleHtmlEmbeddedContentRemoved": "포함 콘텐츠 제외",
+  "reasonTitleHtmlEncodingAssumed": "텍스트 인코딩 추정",
+  "reasonTitleHtmlEquationLinear": "수식이 일반 텍스트로 바뀜",
+  "reasonTitleHtmlEventAttributeRemoved": "이벤트 처리기 제외",
+  "reasonTitleHtmlFormFlattened": "양식이 텍스트로 바뀜",
+  "reasonTitleHtmlFormattingPlain": "일부 텍스트 서식 제외",
+  "reasonTitleHtmlImageDropped": "그림 제외",
+  "reasonTitleHtmlInvalidBytesReplaced": "읽을 수 없는 바이트 대체",
+  "reasonTitleHtmlLinkNotInert": "안전하지 않은 링크는 텍스트로 유지",
+  "reasonTitleHtmlListDepthClamped": "깊은 목록은 9수준으로 저장",
+  "reasonTitleHtmlNestedTableFlattened": "중첩 표가 텍스트로 바뀜",
+  "reasonTitleHtmlScriptRemoved": "스크립트 제외",
+  "reasonTitleHtmlStyleRemoved": "스타일 시트 제외",
+  "reasonTitleHtmlTableMergedCells": "병합된 셀 분할",
+  "reasonTitleHtmlTemplateRemoved": "템플릿 제외",
+  "reasonTitleHtmlThematicBreakOmitted": "구분선 제외"
+}

@@ -1,0 +1,13 @@
+{
+  "reasonTitleEpubWriteControlRemoved": "制御文字を除去",
+  "reasonTitleEpubWriteFixedPagesOmitted": "ページレイアウトを除外",
+  "reasonTitleEpubWriteHeadersFootersOmitted": "ヘッダーとフッターを除外",
+  "reasonTitleEpubWriteImageEmpty": "空の画像を除外",
+  "reasonTitleEpubWriteImageMismatched": "破損した画像を除外",
+  "reasonTitleEpubWriteImageOmitted": "画像を除外",
+  "reasonTitleEpubWriteImageTransformOmitted": "画像の反転と回転を除外",
+  "reasonTitleEpubWriteInlineImageOmitted": "インライン画像はテキストに",
+  "reasonTitleEpubWriteLinkInert": "安全でないリンクはテキストに",
+  "reasonTitleEpubWriteTextStyleOmitted": "フォント、サイズ、色を除外",
+  "reasonTitleEpubWriteListMarkerChanged": "リスト記号を番号に変更"
+}

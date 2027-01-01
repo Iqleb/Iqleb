@@ -1,0 +1,12 @@
+BEGIN:VCARD
+VERSION:3.0
+FN:Ahmad Al-Haddad
+N:Al-Haddad;Ahmad;;;
+EMAIL;TYPE=work:a@x.org
+TEL;TYPE=cell:+1 555 0100
+ORG:Acme;Sales
+NOTE:folded
+  note
+PHOTO;ENCODING=b:/9j/4AAQ
+ AAAQ
+END:VCARD

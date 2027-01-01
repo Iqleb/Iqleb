@@ -1,0 +1,126 @@
+.ie \n(.g .ds Aq \(aq
+.el .ds Aq '
+.TH iqleb-inspect 1  "iqleb-inspect "
+.SH NAME
+iqleb\-inspect \- Print a file\*(Aqs schema, row count, per\-column statistics and a small sample — or a bounded semantic PDF/DOCX/Markdown report — without modifying it
+.SH SYNOPSIS
+\fBiqleb inspect\fR [\fB\-\-structure\fR] [\fB\-\-sheet\fR] [\fB\-\-list\-sheets\fR] [\fB\-\-json\fR] [\fB\-\-delimiter\fR] [\fB\-\-quote\fR] [\fB\-\-escape\fR] [\fB\-\-comment\fR] [\fB\-\-no\-header\fR] [\fB\-\-all\-strings\fR] [\fB\-\-column\-type\fR] [\fB\-\-schema\-file\fR] [\fB\-\-fixed\-widths\fR] [\fB\-\-input\-encoding\fR] [\fB\-\-split\-rows\fR] [\fB\-\-split\-by\fR] [\fB\-h\fR|\fB\-\-help\fR] <\fIINPUT\fR>
+.SH DESCRIPTION
+Print a file\*(Aqs schema, row count, per\-column statistics and a small sample — or a bounded semantic PDF/DOCX/Markdown report — without modifying it
+.SH OPTIONS
+.TP
+\fB\-\-structure\fR
+Print only fixed words and counts for a problem report. Use with the input path alone
+.TP
+\fB\-\-sheet\fR \fI<SHEET>\fR
+Excel sheet — or SQLite table, as \-\-table — to read, by name or zero\-based index. \*(Aqall\*(Aq is reserved in any letter case unless a sheet or table has exactly that name (ALL, All), which then wins; a sheet literally named \*(Aqall\*(Aq is reached by index; a value made of digits is matched against the names first and otherwise used as a zero\-based index. An image takes a frame number within range; any other input without sheets or tables (CSV, Parquet, PDF, DOCX, Markdown, ...) refuses it
+.TP
+\fB\-\-list\-sheets\fR
+List sheet names (or SQLite table names) with zero\-based indices without sampling rows or statistics
+.TP
+\fB\-\-json\fR
+Emit the inspection as a single JSON object on stdout (for scripts)
+.TP
+\fB\-\-delimiter\fR \fI<DELIMITER>\fR
+CSV/TSV/PSV/TXT: field delimiter to use instead of the extension\*(Aqs comma, tab or pipe, or the .txt sniff (e.g. \*(Aq;\*(Aq or \*(Aq\\t\*(Aq)
+.TP
+\fB\-\-quote\fR \fI<QUOTE>\fR
+CSV/TSV/PSV/TXT: quote character to use instead of double quote (for example, a single quote)
+.TP
+\fB\-\-escape\fR \fI<ESCAPE>\fR
+CSV/TSV/PSV/TXT: escape character, used only inside quoted fields, where it is dropped and the next character kept as is (for example, a backslash: "C:\\temp\\new" reads as C:tempnew)
+.TP
+\fB\-\-comment\fR \fI<COMMENT>\fR
+CSV/TSV/PSV/TXT: ignore records that begin with this comment marker (e.g. \*(Aq#\*(Aq)
+.TP
+\fB\-\-no\-header\fR
+CSV/TSV/PSV/TXT: treat the first row as data, not a header
+.TP
+\fB\-\-all\-strings\fR
+CSV/TSV/PSV/TXT: skip type inference and report every column as text
+.TP
+\fB\-\-column\-type\fR \fI<NAME=TYPE>\fR
+CSV/TSV/PSV/TXT: read column NAME as TYPE (text, int64, float64, boolean, date32 or timestamp; any letter case) instead of inferring it. Repeatable. NAME is everything before the last \*(Aq=\*(Aq; overrides \-\-schema\-file and \-\-all\-strings for that column. A value that does not fit keeps the whole column as the original text, with a note
+.TP
+\fB\-\-schema\-file\fR \fI<PATH>\fR
+CSV/TSV/PSV/TXT: read column types from a local UTF\-8 JSON file of at most 1 MiB, {"version": 1, "columns": {"id": "text"}}; \-\-column\-type overrides it
+.TP
+\fB\-\-fixed\-widths\fR \fI<LAYOUT>\fR
+TXT, DAT and FWF: read the file as fixed\-width text with this column layout — widths such as 10,5,8, or 1\-based inclusive start\-end pairs such as 1\-10,11\-15,16\-23. Nothing is guessed. Widths count characters, padding spaces are trimmed from each field, and the first line is the header unless \-\-no\-header is given. Cells are text; \-\-column\-type declares types
+.TP
+\fB\-\-input\-encoding\fR \fI<INPUT_ENCODING>\fR
+CSV/TSV/PSV/TXT/FWF, DBF, Shapefile, SAS transport, and captions (SRT, WebVTT, LRC, ASS, SSA, SBV, MicroDVD, TTML): text encoding of the input — utf\-8, utf\-16le, utf\-16be, windows\-1252, gbk and big5 (not for DBF, Shapefile or SAS transport) or a single\-byte code page (cp437, cp720, cp737, cp850, cp852, cp857, cp860\-cp866, windows\-874, windows\-1250, windows\-1251, windows\-1253 to windows\-1257, iso\-8859\-6). Without it, UTF\-8 is read and a UTF\-16 byte order mark is recognised; a byte order mark that contradicts the setting is refused. An uncompressed delimited, fixed\-width, plain\-text or caption file (not TTML) that is not UTF\-8 is read as windows\-1252 or windows\-1256 when its bytes show which. A DBF table takes its code page from the language driver byte, and a Shapefile from its .cpg file first; one that Iqleb does not map is refused unless this is given. SAS transport text outside ASCII is refused unless this is given. UTF\-16 never applies to DBF, Shapefile or SAS transport
+.br
+
+.br
+\fIPossible values:\fR
+.RS 14
+.IP \(bu 2
+utf\-8
+.IP \(bu 2
+utf\-16le
+.IP \(bu 2
+utf\-16be
+.IP \(bu 2
+windows\-1252
+.IP \(bu 2
+gbk
+.IP \(bu 2
+big5
+.IP \(bu 2
+cp437
+.IP \(bu 2
+cp720
+.IP \(bu 2
+cp737
+.IP \(bu 2
+cp850
+.IP \(bu 2
+cp852
+.IP \(bu 2
+cp857
+.IP \(bu 2
+cp860
+.IP \(bu 2
+cp861
+.IP \(bu 2
+cp862
+.IP \(bu 2
+cp863
+.IP \(bu 2
+cp864
+.IP \(bu 2
+cp865
+.IP \(bu 2
+cp866
+.IP \(bu 2
+windows\-874
+.IP \(bu 2
+windows\-1250
+.IP \(bu 2
+windows\-1251
+.IP \(bu 2
+windows\-1253
+.IP \(bu 2
+windows\-1254
+.IP \(bu 2
+windows\-1255
+.IP \(bu 2
+windows\-1256
+.IP \(bu 2
+windows\-1257
+.IP \(bu 2
+iso\-8859\-6
+.RE
+.TP
+\fB\-\-split\-rows\fR[=\fI<N>\fR]
+Also read the whole table and list the sheets that \*(Aqconvert \-\-to xlsx\*(Aq with the same option would write, with their names and row counts
+.TP
+\fB\-\-split\-by\fR \fI<COLUMN>\fR
+Also read the whole table and list the sheets that \*(Aqconvert \-\-to xlsx \-\-split\-by\*(Aq would write for this column, with their names and row counts
+.TP
+\fB\-h\fR, \fB\-\-help\fR
+Print help
+.TP
+<\fIINPUT\fR>
+Input file

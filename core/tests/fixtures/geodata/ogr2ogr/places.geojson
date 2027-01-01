@@ -1,0 +1,10 @@
+{
+"type": "FeatureCollection",
+"name": "places",
+"features": [
+{ "type": "Feature", "properties": { "name": "القدس", "pop": 971800, "area": 125.156, "capital": true }, "geometry": { "type": "Point", "coordinates": [ 35.2332, 31.7767, 754.0 ] } },
+{ "type": "Feature", "properties": { "name": "طريق المطار", "pop": null, "area": null, "capital": false }, "geometry": { "type": "LineString", "coordinates": [ [ 35.9106, 31.9539 ], [ 35.9304, 31.9632 ], [ 35.95, 31.97 ] ] } },
+{ "type": "Feature", "properties": { "name": "الرياض", "pop": 7676654, "area": 1973.0, "capital": true }, "geometry": { "type": "Polygon", "coordinates": [ [ [ 46.6, 24.6 ], [ 46.8, 24.6 ], [ 46.8, 24.8 ], [ 46.6, 24.8 ], [ 46.6, 24.6 ] ], [ [ 46.65, 24.65 ], [ 46.7, 24.65 ], [ 46.7, 24.7 ], [ 46.65, 24.7 ], [ 46.65, 24.65 ] ] ] } },
+{ "type": "Feature", "properties": { "name": "بلا موقع", "pop": 0, "area": 0.5, "capital": false }, "geometry": null }
+]
+}

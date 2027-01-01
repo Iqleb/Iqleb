@@ -1,0 +1,3 @@
+c{"type": "hello", "protocol": 1, "id": "example-photo", "version": "1.0.0", "features": []}
+{"type": "note", "code": "tags-dropped"}
+{"type": "done"}

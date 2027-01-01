@@ -1,0 +1,13 @@
+{
+  "reasonTitleTextControlRemoved": "制御文字を除去",
+  "reasonTitleTextControlRemovedAtLine": "制御文字を除去",
+  "reasonTitleTextControlRemovedOnPage": "制御文字を除去",
+  "reasonTitleTextControlRemovedOnPages": "制御文字を除去",
+  "reasonTitleTextCarriageReturnReplaced": "復帰文字を改行に置換",
+  "reasonTitleTextCarriageReturnReplacedAtLine": "復帰文字を改行に置換",
+  "reasonTitleTextCarriageReturnReplacedOnPage": "復帰文字を改行に置換",
+  "reasonTitleTextCarriageReturnReplacedOnPages": "復帰文字を改行に置換",
+  "reasonTitleTextHeadersFootersOmitted": "ヘッダーとフッターを除外",
+  "reasonTitleTextDocumentFormattingFlattened": "書式はプレーンテキストに",
+  "reasonTitleContentLeftOut": "読み取らないコンテンツを省きました"
+}

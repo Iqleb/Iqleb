@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <channel>
+    <title>Example feed</title>
+    <link>https://example.org/</link>
+    <item>
+      <title>First &amp; foremost</title>
+      <link>https://example.org/1</link>
+      <guid isPermaLink="false">post-1</guid>
+      <dc:creator>Sam</dc:creator>
+      <category>news</category>
+      <category>tech</category>
+    </item>
+    <item>
+      <title><![CDATA[Second <post>]]></title>
+      <link>https://example.org/2</link>
+      <guid isPermaLink="true">https://example.org/2</guid>
+      <dc:creator>Alex</dc:creator>
+    </item>
+  </channel>
+</rss>

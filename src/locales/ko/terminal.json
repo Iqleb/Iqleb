@@ -1,0 +1,19 @@
+{
+  "terminal": "터미널",
+  "terminalShow": "터미널 표시",
+  "terminalHide": "터미널 숨기기",
+  "terminalHideShort": "숨기기",
+  "terminalCopy": "복사",
+  "terminalOpened": "열림",
+  "terminalStopped": "중지됨",
+  "terminalSummary": "other 파일 {count}개 중 {done}개 변환됨",
+  "terminalEmpty": "이 창에서 한 작업만 여기에 표시됩니다.",
+  "copyAsCommand": "명령으로 복사",
+  "copiedCommand": "명령을 복사했습니다",
+  "copyCommandFailed": "명령을 복사하지 못했습니다",
+  "commandLineTitle": "같은 변환을 수행하는 명령",
+  "commandNeedsCli": "이 설치에 포함되지 않은 Iqleb 명령줄 도구가 필요합니다",
+  "commandNeedsCliMac": "Iqleb 명령줄 도구는 Iqleb.app 안의 Contents/MacOS/iqleb에 있습니다",
+  "commandHintConversion": "변환",
+  "commandHintPanel": "패널"
+}

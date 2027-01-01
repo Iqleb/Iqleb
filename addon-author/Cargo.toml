@@ -1,0 +1,30 @@
+[package]
+name = "iqleb-addon-author"
+description = "Write an add-on for Iqleb: the messages of protocol 1 and the loop that answers them"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+readme = "README.md"
+autotests = false
+publish = false
+
+[dependencies]
+serde = { workspace = true }
+serde_json = { workspace = true }
+
+[dev-dependencies]
+iqleb-addon-runner = { workspace = true }
+iqleb-core = { workspace = true, features = ["addons"] }
+iqleb-formats = { workspace = true }
+tempfile = { workspace = true }
+
+[[bin]]
+name = "iqleb-well-behaved-addon"
+path = "tests/fake/main.rs"
+test = false
+
+[[test]]
+name = "integration"
+path = "tests/integration.rs"

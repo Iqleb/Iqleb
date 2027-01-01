@@ -1,0 +1,21 @@
+{
+  "reasonTitleEpubBlockQuoteFlattened": "인용문이 단락으로 바뀜",
+  "reasonTitleEpubEmbeddedObjectOmitted": "포함 콘텐츠 제외",
+  "reasonTitleEpubFormOmitted": "양식이 텍스트로 바뀜",
+  "reasonTitleEpubImageFormatOmitted": "그림 제외",
+  "reasonTitleEpubImageInCellOmitted": "셀의 그림 제외",
+  "reasonTitleEpubImageMissing": "책에 없는 그림",
+  "reasonTitleEpubImageTooLargeOmitted": "큰 그림 제외",
+  "reasonTitleEpubLinkUnsafeOmitted": "안전하지 않은 링크는 텍스트로 유지",
+  "reasonTitleEpubMathOmitted": "수식 제외",
+  "reasonTitleEpubMediaOmitted": "오디오·비디오 제외",
+  "reasonTitleEpubNestedTableFlattened": "중첩 표가 텍스트로 바뀜",
+  "reasonTitleEpubRemoteImageOmitted": "원격 그림 제외",
+  "reasonTitleEpubRemoteResourceIgnored": "원격 파일 제외",
+  "reasonTitleEpubScriptOmitted": "스크립트 제외",
+  "reasonTitleEpubSpineItemSkipped": "텍스트가 아닌 부분 건너뜀",
+  "reasonTitleEpubStyleOmitted": "스타일 시트 제외",
+  "reasonTitleEpubSvgOmitted": "벡터 그림 제외",
+  "reasonTitleEpubTableSpanFlattened": "병합된 셀 분할",
+  "reasonTitleEpubTextFormattingPlain": "일부 텍스트 서식 제외"
+}

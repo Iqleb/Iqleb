@@ -1,0 +1,54 @@
+{
+  "format": "pptx",
+  "family": "presentation",
+  "columns": [],
+  "rowCount": null,
+  "sample": [],
+  "sheetNames": [],
+  "inspectedSheet": null,
+  "looksNonTabular": false,
+  "suggestedDelimiter": null,
+  "notes": [
+    "Beta, read-only PPTX inspection; convert the deck to PDF to render it (--to pdf on the command line)."
+  ],
+  "statsScope": {
+    "source": "scan",
+    "rows": 0,
+    "complete": true
+  },
+  "image": null,
+  "document": null,
+  "pdf": null,
+  "audio": null,
+  "subtitle": null,
+  "archive": null,
+  "video": null,
+  "font": null,
+  "presentation": {
+    "slides": 1,
+    "slideWidthEmu": 12192000,
+    "slideHeightEmu": 6858000,
+    "hiddenSlides": [],
+    "slidesWithNotes": [],
+    "masters": 1,
+    "layouts": 1,
+    "themes": 1,
+    "shapes": 1,
+    "pictures": 0,
+    "tables": 0,
+    "groups": 0,
+    "paragraphs": 3,
+    "rightToLeftParagraphs": 2,
+    "characters": 54,
+    "fonts": [
+      "Arial",
+      "Calibri",
+      "David"
+    ],
+    "unsupported": [],
+    "textPreview": "مرحبا بالعالم 2026 Iqleb שלום עולם 42 Mixed English line",
+    "diagnostics": []
+  },
+  "encoding": null,
+  "delimiter": null
+}

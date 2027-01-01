@@ -1,0 +1,22 @@
+{
+  "reasonHtmlAttributeDropped": "attributs trop volumineux\u202f: Les attributs dépassant la limite du lecteur ont été abandonnés\u202f: {count}.",
+  "reasonHtmlBlockQuoteFlattened": "citation en bloc\u202f: La structure de citation en bloc n’est pas représentée\u202f; le texte cité est conservé dans l’ordre de lecture.",
+  "reasonHtmlCodeBlockNormalized": "bloc préformaté\u202f: Les blocs préformatés sont conservés comme un paragraphe de texte en style code, car le modèle canonique ne prend en charge que les segments de code en ligne.",
+  "reasonHtmlDefinitionListFlattened": "liste de définitions\u202f: La structure de liste de définitions n’est pas représentée\u202f; les termes sont en gras et les descriptions les suivent dans l’ordre de lecture.",
+  "reasonHtmlEmbeddedContentRemoved": "contenu intégré\u202f: Les cadres, objets, incorporations, applets, canevas, audio, vidéo et graphiques vectoriels ont été supprimés sans rien charger\u202f: {count}.",
+  "reasonHtmlEncodingAssumed": "encodage du texte\u202f: La page ne déclare aucun encodage et n’est pas de l’UTF-8 valide\u202f; elle a été lue comme {encoding}.",
+  "reasonHtmlEquationLinear": "équation\u202f: Les équations sont lues comme du texte linéaire, par exemple a/b, x^2 et √(x)\u202f; leur mise en page n’est pas représentée\u202f: {count}.",
+  "reasonHtmlEventAttributeRemoved": "attributs d’événement\u202f: Les attributs de gestionnaire d’événements ont été supprimés et jamais exécutés\u202f: {count}.",
+  "reasonHtmlFormFlattened": "formulaires\u202f: Les formulaires et leurs contrôles ont été supprimés et leur texte a été conservé\u202f: {count}.",
+  "reasonHtmlFormattingPlain": "mise en forme du texte\u202f: Le barré, l’indice et l’exposant ne sont pas représentés\u202f; le texte est conservé sans mise en forme.",
+  "reasonHtmlImageDropped": "images\u202f: Seules les images PNG et JPEG intégrées en data sont lues\u202f; les autres ont été abandonnées et rien n’a été téléchargé\u202f: {count}.",
+  "reasonHtmlInvalidBytesReplaced": "octets non valides\u202f: Les octets qui ne sont pas valides en {encoding} ont été remplacés par U+FFFD\u202f: {count}.",
+  "reasonHtmlLinkNotInert": "cible de lien non sûre\u202f: Seuls les liens absolus http, https et mailto et les liens internes à la page sont conservés\u202f; les autres cibles ont été abandonnées et le texte du lien reste\u202f: {count}.",
+  "reasonHtmlListDepthClamped": "liste\u202f: L’imbrication de listes au-delà des 9 niveaux de Word est écrite au niveau 9\u202f; le texte et l’ordre des éléments sont conservés.",
+  "reasonHtmlNestedTableFlattened": "tableaux imbriqués\u202f: Les tableaux à l’intérieur des cellules sont aplatis dans le texte de la cellule\u202f: {count}.",
+  "reasonHtmlScriptRemoved": "scripts\u202f: Les éléments de script ont été supprimés et jamais exécutés\u202f: {count}.",
+  "reasonHtmlStyleRemoved": "feuilles de style\u202f: Les éléments de style ont été supprimés et le CSS n’est pas appliqué\u202f: {count}.",
+  "reasonHtmlTableMergedCells": "cellules de tableau fusionnées\u202f: Les cellules qui s’étendent sur des lignes ou des colonnes sont écrites avec des cellules vides aux positions couvertes\u202f: {count}.",
+  "reasonHtmlTemplateRemoved": "modèles\u202f: Les éléments de modèle ont été supprimés sans être instanciés\u202f: {count}.",
+  "reasonHtmlThematicBreakOmitted": "ligne horizontale\u202f: Les lignes horizontales sont omises."
+}

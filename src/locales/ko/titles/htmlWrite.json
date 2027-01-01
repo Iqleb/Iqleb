@@ -1,0 +1,14 @@
+{
+  "reasonTitleHtmlWriteControlRemoved": "제어 문자 제거",
+  "reasonTitleHtmlWriteFixedPagesOmitted": "페이지 레이아웃 제외",
+  "reasonTitleHtmlWriteHeadersFootersOmitted": "머리글·바닥글 제외",
+  "reasonTitleHtmlWriteImageEmpty": "빈 그림 제외",
+  "reasonTitleHtmlWriteImageMismatched": "손상된 그림 제외",
+  "reasonTitleHtmlWriteImageOmitted": "그림 제외",
+  "reasonTitleHtmlWriteImageTransformOmitted": "그림 뒤집기·회전 제외",
+  "reasonTitleHtmlWriteInlineImageOmitted": "인라인 그림을 텍스트로 저장",
+  "reasonTitleHtmlWriteLinkInert": "안전하지 않은 링크를 텍스트로 저장",
+  "reasonTitleHtmlWriteMetadataOmitted": "메타데이터 제외",
+  "reasonTitleHtmlWriteTextStyleOmitted": "글꼴·크기·색상 제외",
+  "reasonTitleHtmlWriteListMarkerChanged": "목록 기호를 번호로 변경"
+}

@@ -1,0 +1,89 @@
+{
+  "format": "pptx",
+  "family": "presentation",
+  "columns": [],
+  "rowCount": null,
+  "sample": [],
+  "sheetNames": [],
+  "inspectedSheet": null,
+  "looksNonTabular": false,
+  "suggestedDelimiter": null,
+  "notes": [
+    "Beta, read-only PPTX inspection; convert the deck to PDF to render it (--to pdf on the command line)."
+  ],
+  "statsScope": {
+    "source": "scan",
+    "rows": 0,
+    "complete": true
+  },
+  "image": null,
+  "document": null,
+  "pdf": null,
+  "audio": null,
+  "subtitle": null,
+  "archive": null,
+  "video": null,
+  "font": null,
+  "presentation": {
+    "slides": 2,
+    "slideWidthEmu": 9144000,
+    "slideHeightEmu": 5143500,
+    "hiddenSlides": [],
+    "slidesWithNotes": [],
+    "masters": 1,
+    "layouts": 1,
+    "themes": 1,
+    "shapes": 4,
+    "pictures": 0,
+    "tables": 0,
+    "groups": 0,
+    "paragraphs": 3,
+    "rightToLeftParagraphs": 0,
+    "characters": 37,
+    "fonts": [
+      "Arial"
+    ],
+    "unsupported": [
+      {
+        "kind": "metafile",
+        "count": 1,
+        "slides": [
+          1
+        ]
+      }
+    ],
+    "textPreview": "Team update Launch checklist Docs ready",
+    "diagnostics": [
+      {
+        "code": "unsupported-content",
+        "severity": "warning",
+        "location": {
+          "packagePart": "ppt/slides/slide1.xml",
+          "page": null,
+          "slide": 1,
+          "object": null
+        },
+        "construct": "metafile",
+        "action": "omitted",
+        "fidelityImpact": "partial-content",
+        "message": "the object is kept as a typed placeholder at its frame"
+      },
+      {
+        "code": "unsupported-content",
+        "severity": "warning",
+        "location": {
+          "packagePart": "ppt/slides/slide2.xml",
+          "page": null,
+          "slide": 2,
+          "object": null
+        },
+        "construct": "preset geometry",
+        "action": "substituted",
+        "fidelityImpact": "minor",
+        "message": "preset geometry outside the supported subset is recorded by name only"
+      }
+    ]
+  },
+  "encoding": null,
+  "delimiter": null
+}

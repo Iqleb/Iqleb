@@ -1,0 +1,21 @@
+{
+  "reasonEpubBlockQuoteFlattened": "cita en bloque: las citas en bloque se escribieron como párrafos normales; cantidad: {count}.",
+  "reasonEpubEmbeddedObjectOmitted": "objeto incrustado: se descartaron marcos u objetos incrustados y nunca se cargaron; cantidad: {count}.",
+  "reasonEpubFormOmitted": "formulario: se descartaron los formularios y sus controles, como las casillas, y se conservó el texto que los rodea; cantidad: {count}.",
+  "reasonEpubImageFormatOmitted": "formato de imagen: se descartaron imágenes porque solo se admiten PNG y JPEG; cantidad: {count}.",
+  "reasonEpubImageInCellOmitted": "imagen en celda de tabla: se descartaron imágenes dentro de celdas de tabla porque una celda solo contiene texto; cantidad: {count}.",
+  "reasonEpubImageMissing": "imagen ausente: hay referencias de imagen que nombran un archivo que no está en el paquete; cantidad: {count}.",
+  "reasonEpubImageTooLargeOmitted": "tamaño de imagen: se descartaron imágenes porque las del libro superan el límite de tamaño que se conserva; cantidad: {count}.",
+  "reasonEpubLinkUnsafeOmitted": "destino del enlace: se descartaron destinos de enlace porque solo se conservan enlaces http, https y mailto; cantidad: {count}.",
+  "reasonEpubMathOmitted": "mathml: se descartaron fórmulas MathML; cantidad: {count}.",
+  "reasonEpubMediaOmitted": "audio o vídeo: se descartaron elementos de audio o vídeo; cantidad: {count}.",
+  "reasonEpubNestedTableFlattened": "tabla anidada: se aplanaron tablas anidadas en el texto de la celda que las contiene; cantidad: {count}.",
+  "reasonEpubRemoteImageOmitted": "imagen remota: se descartaron imágenes que no están en el paquete y nunca se descargaron; cantidad: {count}.",
+  "reasonEpubRemoteResourceIgnored": "recurso remoto: se ignoraron elementos del manifiesto almacenados fuera del paquete y nunca se descargaron; cantidad: {count}.",
+  "reasonEpubScriptOmitted": "script: se descartaron elementos script y nunca se ejecutaron; cantidad: {count}.",
+  "reasonEpubSpineItemSkipped": "elemento de lectura no textual: se omitieron elementos de lectura que no son documentos XHTML; cantidad: {count}.",
+  "reasonEpubStyleOmitted": "estilos: no se aplicaron hojas de estilo porque el modelo Document no incluye CSS; cantidad: {count}.",
+  "reasonEpubSvgOmitted": "svg: se descartaron gráficos SVG porque el modelo Document solo admite imágenes PNG y JPEG; cantidad: {count}.",
+  "reasonEpubTableSpanFlattened": "combinación de celdas: las celdas combinadas se escribieron como celdas separadas; cantidad: {count}.",
+  "reasonEpubTextFormattingPlain": "formato de texto: se conservaron como texto sin formato fragmentos tachados, en superíndice o en subíndice; cantidad: {count}."
+}

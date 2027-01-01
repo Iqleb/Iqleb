@@ -1,0 +1,35 @@
+[
+ {
+  "rule": "anonymous-target",
+  "reason": "The `__ url` form of an anonymous target is written as text.",
+  "issue": 6944,
+  "cases": [
+   "test_targets/anonymous_targets[1]"
+  ]
+ },
+ {
+  "rule": "malformed-markup",
+  "reason": "Docutils reports a markup error and drops or rebuilds the source; Iqleb keeps the text.",
+  "cases": [
+   "test_tables/csv_table[16]",
+   "test_tables/csv_table[18]",
+   "test_tables/csv_table[19]",
+   "test_tables/csv_table[20]"
+  ]
+ },
+ {
+  "rule": "line-length-limit",
+  "reason": "Docutils refuses a line over its own length limit; Iqleb reads it.",
+  "cases": [
+   "test_line_length_limit_default/default[1]"
+  ]
+ },
+ {
+  "rule": "empty-table",
+  "reason": "A table whose cells are all empty holds no text: a grid table is left out, and a simple table without rows is written as its border lines.",
+  "cases": [
+   "test_SimpleTableParser/simple_tables[9]",
+   "test_TableParser/grid_tables[11]"
+  ]
+ }
+]

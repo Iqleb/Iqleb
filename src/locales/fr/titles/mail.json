@@ -1,0 +1,12 @@
+{
+  "reasonTitleMailAttachmentsListed": "Pièces jointes listées, non extraites",
+  "reasonTitleMailCharsetAssumed": "Encodage du texte supposé",
+  "reasonTitleMailCharsetUnsupported": "Encodage du texte non lu",
+  "reasonTitleMailEncodingUnknown": "Encodage de courriel inconnu, affiché tel quel",
+  "reasonTitleMailEndsEarly": "Le message est peut-être incomplet",
+  "reasonTitleMailHeaderMalformed": "Lignes d’en-tête endommagées ignorées",
+  "reasonTitleMailInlineImagesCounted": "Certaines images insérées dans le texte omises",
+  "reasonTitleMailInvalidBytesReplaced": "Octets illisibles remplacés",
+  "reasonTitleMailMessageUnreadable": "Messages illisibles signalés",
+  "reasonTitleMailSignatureNotVerified": "Signatures non vérifiées"
+}

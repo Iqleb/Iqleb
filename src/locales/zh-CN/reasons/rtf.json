@@ -1,0 +1,13 @@
+{
+  "reasonRtfHeadersFootersOmitted": "other 页眉和页脚：页眉和页脚内容不带入文档；略去的部分：{count}。",
+  "reasonRtfObjectOmitted": "other 嵌入对象：嵌入的 OLE 对象从不读取或运行；略去的对象：{count}。",
+  "reasonRtfFieldFlattened": "other 域：超链接以外的域从不计算，保留其存储的结果文字；展平的域：{count}。",
+  "reasonRtfPictureOmitted": "other 图片：只带入表格外的 PNG 和 JPEG 图片；略去的图片：{count}。",
+  "reasonRtfFootnoteOmitted": "other 脚注：脚注和尾注内容不带入文档；略去的注释：{count}。",
+  "reasonRtfTextFormattingOmitted": "other 文本格式：不带入字体、颜色和突出显示；受影响的文本段：{count}。",
+  "reasonRtfHiddenTextOmitted": "other 隐藏文字：隐藏文字会丢弃；略去的文本段：{count}。",
+  "reasonRtfDeletedTextOmitted": "other 修订：修订中删除或移走的文字已略去；略去的文本段：{count}。",
+  "reasonRtfLinkUnsafeOmitted": "other 不安全的超链接目标：只保留无害的 http、https、mailto 和文档内链接，链接文字仍在；丢弃的链接：{count}。",
+  "reasonRtfSymbolUnmapped": "other 符号：没有对应 Unicode 字符的 Symbol 和 Wingdings 代码会被略去；略去的字符：{count}。",
+  "reasonRtfAttachmentOmitted": "other 包内附件：只带入 RTFD 包中表格外的 PNG 和 JPEG 附件；略去的附件：{count}。"
+}

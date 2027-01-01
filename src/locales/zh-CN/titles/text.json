@@ -1,0 +1,13 @@
+{
+  "reasonTitleTextControlRemoved": "已移除控制字符",
+  "reasonTitleTextControlRemovedAtLine": "已移除控制字符",
+  "reasonTitleTextControlRemovedOnPage": "已移除控制字符",
+  "reasonTitleTextControlRemovedOnPages": "已移除控制字符",
+  "reasonTitleTextCarriageReturnReplaced": "回车符变为换行符",
+  "reasonTitleTextCarriageReturnReplacedAtLine": "回车符变为换行符",
+  "reasonTitleTextCarriageReturnReplacedOnPage": "回车符变为换行符",
+  "reasonTitleTextCarriageReturnReplacedOnPages": "回车符变为换行符",
+  "reasonTitleTextHeadersFootersOmitted": "已略去页眉和页脚",
+  "reasonTitleTextDocumentFormattingFlattened": "格式变为纯文本",
+  "reasonTitleContentLeftOut": "已省略未读取的内容"
+}

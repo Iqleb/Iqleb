@@ -1,0 +1,2548 @@
+{
+  "version": 1,
+  "updated_at": "2026-10-13T18:44:37Z",
+  "schemas": [
+    {
+      "name": "customers",
+      "description": "One row per customer account. Mixed types with a skewed country distribution and two nullable columns — the default fixture for exercising type inference across every format.",
+      "columns": [
+        {
+          "name": "customer_id",
+          "logical_type": "sequential",
+          "arrow_type": "int64",
+          "null_pct": 0.0,
+          "detail": "Dense row counter, 1-based."
+        },
+        {
+          "name": "account_uuid",
+          "logical_type": "uuid",
+          "arrow_type": "string",
+          "null_pct": 0.0,
+          "detail": "uuid"
+        },
+        {
+          "name": "full_name",
+          "logical_type": "string",
+          "arrow_type": "string",
+          "null_pct": 0.0,
+          "detail": "string (mode=name)"
+        },
+        {
+          "name": "email",
+          "logical_type": "string",
+          "arrow_type": "string",
+          "null_pct": 0.0,
+          "detail": "string (mode=email)"
+        },
+        {
+          "name": "country",
+          "logical_type": "categorical",
+          "arrow_type": "string",
+          "null_pct": 0.0,
+          "detail": "ISO country code, deliberately skewed toward NL/DE."
+        },
+        {
+          "name": "tier",
+          "logical_type": "categorical",
+          "arrow_type": "string",
+          "null_pct": 0.0,
+          "detail": "categorical (categories=('free', 'pro', 'enterprise'), weights=(70, 25, 5))"
+        },
+        {
+          "name": "age",
+          "logical_type": "integer",
+          "arrow_type": "int64",
+          "null_pct": 0.0,
+          "detail": "integer (low=18, high=90, distribution=normal, dist_params={'mean': 41, 'std': 13})"
+        },
+        {
+          "name": "balance",
+          "logical_type": "float",
+          "arrow_type": "double",
+          "null_pct": 0.0,
+          "detail": "Account balance; lognormal, so the tail is long."
+        },
+        {
+          "name": "visits",
+          "logical_type": "integer",
+          "arrow_type": "int64",
+          "null_pct": 0.0,
+          "detail": "integer (low=1, high=5000, distribution=zipf, dist_params={'a': 1.8})"
+        },
+        {
+          "name": "active",
+          "logical_type": "boolean",
+          "arrow_type": "bool",
+          "null_pct": 0.0,
+          "detail": "boolean (true_pct=0.82)"
+        },
+        {
+          "name": "signup_date",
+          "logical_type": "date",
+          "arrow_type": "date32[day]",
+          "null_pct": 0.0,
+          "detail": "date"
+        },
+        {
+          "name": "last_seen_at",
+          "logical_type": "timestamp",
+          "arrow_type": "timestamp[us]",
+          "null_pct": 0.12,
+          "detail": "timestamp"
+        },
+        {
+          "name": "notes",
+          "logical_type": "string",
+          "arrow_type": "string",
+          "null_pct": 0.3,
+          "detail": "string (mode=sentence, max_words=10)"
+        }
+      ]
+    },
+    {
+      "name": "events",
+      "description": "Append-only event log, one row per event, timestamps strictly increasing across the whole file. Narrow by design: the large-scale fixture.",
+      "columns": [
+        {
+          "name": "event_seq",
+          "logical_type": "sequential",
+          "arrow_type": "int64",
+          "null_pct": 0.0,
+          "detail": "sequential (start=1)"
+        },
+        {
+          "name": "event_id",
+          "logical_type": "uuid",
+          "arrow_type": "string",
+          "null_pct": 0.0,
+          "detail": "uuid"
+        },
+        {
+          "name": "occurred_at",
+          "logical_type": "timestamp",
+          "arrow_type": "timestamp[us]",
+          "null_pct": 0.0,
+          "detail": "Monotonic: start + row_index * 0.25s + jitter."
+        },
+        {
+          "name": "event_type",
+          "logical_type": "categorical",
+          "arrow_type": "dictionary<values=string, indices=int32, ordered=0>",
+          "null_pct": 0.0,
+          "detail": "Dictionary-encoded, to exercise Parquet dictionary pages."
+        },
+        {
+          "name": "platform",
+          "logical_type": "categorical",
+          "arrow_type": "string",
+          "null_pct": 0.0,
+          "detail": "categorical (categories=('web', 'ios', 'android', 'cli'))"
+        },
+        {
+          "name": "duration_ms",
+          "logical_type": "float",
+          "arrow_type": "double",
+          "null_pct": 0.0,
+          "detail": "float (distribution=exponential, dist_params={'scale': 250.0}, decimals=3)"
+        },
+        {
+          "name": "status_code",
+          "logical_type": "integer",
+          "arrow_type": "int32",
+          "null_pct": 0.0,
+          "detail": "integer (low=200, high=599, bits=32)"
+        },
+        {
+          "name": "is_error",
+          "logical_type": "boolean",
+          "arrow_type": "bool",
+          "null_pct": 0.0,
+          "detail": "boolean (true_pct=0.04)"
+        }
+      ]
+    },
+    {
+      "name": "financials",
+      "description": "One row per ledger entry. Four decimal128 columns at three precisions and three scales, which is also three different Parquet physical encodings: precision 5 stores as INT32, 18 as INT64 and 38 as a fixed-length byte array. The fixture for values that survive a format only if it stores them exactly.",
+      "columns": [
+        {
+          "name": "entry_id",
+          "logical_type": "sequential",
+          "arrow_type": "int64",
+          "null_pct": 0.0,
+          "detail": "Dense row counter, 1-based."
+        },
+        {
+          "name": "booked_on",
+          "logical_type": "date",
+          "arrow_type": "date32[day]",
+          "null_pct": 0.0,
+          "detail": "date (start=2024-01-01)"
+        },
+        {
+          "name": "currency",
+          "logical_type": "categorical",
+          "arrow_type": "string",
+          "null_pct": 0.0,
+          "detail": "categorical (categories=('EUR', 'USD', 'GBP', 'JPY', 'BRL'), weights=(40, 30, 15, 10, 5))"
+        },
+        {
+          "name": "amount",
+          "logical_type": "decimal128",
+          "arrow_type": "decimal128(18, 2)",
+          "null_pct": 0.0,
+          "detail": "Invoice amount in major units, two decimal places. Lognormal, so the tail is long. Parquet stores this as INT64."
+        },
+        {
+          "name": "unit_price",
+          "logical_type": "decimal128",
+          "arrow_type": "decimal128(38, 6)",
+          "null_pct": 0.0,
+          "detail": "Six decimal places at a precision no int64 can hold, so Parquet stores it as a 16-byte fixed-length byte array. A float64 holds these magnitudes but not their declared scale: 0.250000 comes back 0.25."
+        },
+        {
+          "name": "tax_rate",
+          "logical_type": "decimal128",
+          "arrow_type": "decimal128(5, 4)",
+          "null_pct": 0.0,
+          "detail": "Rate in 0..0.25 at four decimal places; Parquet stores it as INT32."
+        },
+        {
+          "name": "adjustment",
+          "logical_type": "decimal128",
+          "arrow_type": "decimal128(18, 2)",
+          "null_pct": 0.2,
+          "detail": "Signed and nullable: negatives and nulls in one exact column."
+        },
+        {
+          "name": "reference",
+          "logical_type": "string",
+          "arrow_type": "string",
+          "null_pct": 0.0,
+          "detail": "string (mode=pattern, pattern=INV-{index:08d})"
+        }
+      ]
+    },
+    {
+      "name": "nested",
+      "description": "Struct and list columns alongside scalars. Emitted only for JSON, JSONL and Parquet — the flat formats cannot represent it without changing its shape.",
+      "columns": [
+        {
+          "name": "order_id",
+          "logical_type": "sequential",
+          "arrow_type": "int64",
+          "null_pct": 0.0,
+          "detail": "sequential (start=1)"
+        },
+        {
+          "name": "order_uuid",
+          "logical_type": "uuid",
+          "arrow_type": "string",
+          "null_pct": 0.0,
+          "detail": "uuid"
+        },
+        {
+          "name": "shipping",
+          "logical_type": "struct",
+          "arrow_type": "struct<city: string, country: string, postal: int32>",
+          "null_pct": 0.0,
+          "detail": "struct (fields=city/country/postal)"
+        },
+        {
+          "name": "line_items",
+          "logical_type": "list",
+          "arrow_type": "list<item: string>",
+          "null_pct": 0.0,
+          "detail": "list (item=string, max_len=4)"
+        },
+        {
+          "name": "quantities",
+          "logical_type": "list",
+          "arrow_type": "list<item: int32>",
+          "null_pct": 0.0,
+          "detail": "list (item=integer, max_len=4)"
+        },
+        {
+          "name": "total",
+          "logical_type": "float",
+          "arrow_type": "double",
+          "null_pct": 0.0,
+          "detail": "float (distribution=lognormal, dist_params={'mean': 4.0, 'sigma': 0.8}, decimals=2)"
+        }
+      ]
+    },
+    {
+      "name": "sensors",
+      "description": "Ten float channels plus a monotonic clock and a device id. Numeric-heavy on purpose: codec and float-precision fixture.",
+      "columns": [
+        {
+          "name": "sampled_at",
+          "logical_type": "timestamp",
+          "arrow_type": "timestamp[us]",
+          "null_pct": 0.0,
+          "detail": "timestamp (start=2026-06-01T00:00:00, monotonic=True, step_seconds=0.1)"
+        },
+        {
+          "name": "device_id",
+          "logical_type": "categorical",
+          "arrow_type": "string",
+          "null_pct": 0.0,
+          "detail": "categorical (categories=64 values)"
+        },
+        {
+          "name": "firmware",
+          "logical_type": "integer",
+          "arrow_type": "int8",
+          "null_pct": 0.0,
+          "detail": "integer (low=1, high=9, bits=8)"
+        },
+        {
+          "name": "reading_00",
+          "logical_type": "float",
+          "arrow_type": "double",
+          "null_pct": 0.02,
+          "detail": "float (distribution=normal, dist_params={'mean': 20.0, 'std': 3.5})"
+        },
+        {
+          "name": "reading_01",
+          "logical_type": "float",
+          "arrow_type": "double",
+          "null_pct": 0.0,
+          "detail": "float (distribution=normal, dist_params={'mean': 21.0, 'std': 3.5})"
+        },
+        {
+          "name": "reading_02",
+          "logical_type": "float",
+          "arrow_type": "double",
+          "null_pct": 0.0,
+          "detail": "float (distribution=normal, dist_params={'mean': 22.0, 'std': 3.5})"
+        },
+        {
+          "name": "reading_03",
+          "logical_type": "float",
+          "arrow_type": "double",
+          "null_pct": 0.0,
+          "detail": "float (distribution=normal, dist_params={'mean': 23.0, 'std': 3.5})"
+        },
+        {
+          "name": "reading_04",
+          "logical_type": "float",
+          "arrow_type": "double",
+          "null_pct": 0.02,
+          "detail": "float (distribution=normal, dist_params={'mean': 24.0, 'std': 3.5})"
+        },
+        {
+          "name": "reading_05",
+          "logical_type": "float",
+          "arrow_type": "double",
+          "null_pct": 0.0,
+          "detail": "float (distribution=normal, dist_params={'mean': 25.0, 'std': 3.5})"
+        },
+        {
+          "name": "reading_06",
+          "logical_type": "float",
+          "arrow_type": "double",
+          "null_pct": 0.0,
+          "detail": "float (distribution=normal, dist_params={'mean': 26.0, 'std': 3.5})"
+        },
+        {
+          "name": "reading_07",
+          "logical_type": "float",
+          "arrow_type": "double",
+          "null_pct": 0.0,
+          "detail": "float (distribution=normal, dist_params={'mean': 27.0, 'std': 3.5})"
+        },
+        {
+          "name": "reading_08",
+          "logical_type": "float",
+          "arrow_type": "double",
+          "null_pct": 0.02,
+          "detail": "float (distribution=normal, dist_params={'mean': 28.0, 'std': 3.5})"
+        },
+        {
+          "name": "reading_09",
+          "logical_type": "float",
+          "arrow_type": "double",
+          "null_pct": 0.0,
+          "detail": "float (distribution=normal, dist_params={'mean': 29.0, 'std': 3.5})"
+        }
+      ]
+    },
+    {
+      "name": "text_edge",
+      "description": "Adversarial text. tricky_text draws from a 30-value pool of embedded delimiters, quotes and newlines, RTL and CJK scripts, emoji, and values that look like numbers, booleans or nulls to a type sniffer; a small row count (the 10-row sample) holds only a subset, so check the file before relying on a specific case. Sample and small profiles.",
+      "columns": [
+        {
+          "name": "case_id",
+          "logical_type": "sequential",
+          "arrow_type": "int64",
+          "null_pct": 0.0,
+          "detail": "sequential (start=1)"
+        },
+        {
+          "name": "tricky_text",
+          "logical_type": "categorical",
+          "arrow_type": "string",
+          "null_pct": 0.0,
+          "detail": "categorical (categories=30 values)"
+        },
+        {
+          "name": "padded_code",
+          "logical_type": "string",
+          "arrow_type": "string",
+          "null_pct": 0.0,
+          "detail": "string (mode=pattern, pattern={index:012d})"
+        },
+        {
+          "name": "mixed",
+          "logical_type": "string",
+          "arrow_type": "string",
+          "null_pct": 0.0,
+          "detail": "string (mode=pattern, pattern={word}\t{index})"
+        },
+        {
+          "name": "empty_or_null",
+          "logical_type": "categorical",
+          "arrow_type": "string",
+          "null_pct": 0.25,
+          "detail": "Empty string vs. null vs. text — three states, not two."
+        },
+        {
+          "name": "boundary_float",
+          "logical_type": "float",
+          "arrow_type": "double",
+          "null_pct": 0.0,
+          "detail": "Straddles 2^63 (9223372036854775808): some values fit an i64, some do not, and all of them look integral to a type sniffer."
+        }
+      ]
+    },
+    {
+      "name": "wide",
+      "description": "200 columns of rotating type — per-column overhead fixture.",
+      "columns": [
+        {
+          "name": "row_id",
+          "logical_type": "sequential",
+          "arrow_type": "int64",
+          "null_pct": 0.0,
+          "detail": "sequential"
+        },
+        {
+          "name": "int_000",
+          "logical_type": "integer",
+          "arrow_type": "int32",
+          "null_pct": 0.0,
+          "detail": "integer (low=-10000, high=10000, bits=32)"
+        },
+        {
+          "name": "float_001",
+          "logical_type": "float",
+          "arrow_type": "double",
+          "null_pct": 0.0,
+          "detail": "float (distribution=normal, decimals=4)"
+        },
+        {
+          "name": "str_002",
+          "logical_type": "string",
+          "arrow_type": "string",
+          "null_pct": 0.0,
+          "detail": "string"
+        },
+        {
+          "name": "bool_003",
+          "logical_type": "boolean",
+          "arrow_type": "bool",
+          "null_pct": 0.05,
+          "detail": "boolean"
+        },
+        {
+          "name": "int_004",
+          "logical_type": "integer",
+          "arrow_type": "int32",
+          "null_pct": 0.0,
+          "detail": "integer (low=-10000, high=10000, bits=32)"
+        },
+        {
+          "name": "float_005",
+          "logical_type": "float",
+          "arrow_type": "double",
+          "null_pct": 0.0,
+          "detail": "float (distribution=normal, decimals=4)"
+        },
+        {
+          "name": "str_006",
+          "logical_type": "string",
+          "arrow_type": "string",
+          "null_pct": 0.0,
+          "detail": "string"
+        },
+        {
+          "name": "bool_007",
+          "logical_type": "boolean",
+          "arrow_type": "bool",
+          "null_pct": 0.05,
+          "detail": "boolean"
+        },
+        {
+          "name": "int_008",
+          "logical_type": "integer",
+          "arrow_type": "int32",
+          "null_pct": 0.0,
+          "detail": "integer (low=-10000, high=10000, bits=32)"
+        },
+        {
+          "name": "float_009",
+          "logical_type": "float",
+          "arrow_type": "double",
+          "null_pct": 0.0,
+          "detail": "float (distribution=normal, decimals=4)"
+        },
+        {
+          "name": "str_010",
+          "logical_type": "string",
+          "arrow_type": "string",
+          "null_pct": 0.0,
+          "detail": "string"
+        },
+        {
+          "name": "bool_011",
+          "logical_type": "boolean",
+          "arrow_type": "bool",
+          "null_pct": 0.05,
+          "detail": "boolean"
+        },
+        {
+          "name": "int_012",
+          "logical_type": "integer",
+          "arrow_type": "int32",
+          "null_pct": 0.0,
+          "detail": "integer (low=-10000, high=10000, bits=32)"
+        },
+        {
+          "name": "float_013",
+          "logical_type": "float",
+          "arrow_type": "double",
+          "null_pct": 0.0,
+          "detail": "float (distribution=normal, decimals=4)"
+        },
+        {
+          "name": "str_014",
+          "logical_type": "string",
+          "arrow_type": "string",
+          "null_pct": 0.0,
+          "detail": "string"
+        },
+        {
+          "name": "bool_015",
+          "logical_type": "boolean",
+          "arrow_type": "bool",
+          "null_pct": 0.05,
+          "detail": "boolean"
+        },
+        {
+          "name": "int_016",
+          "logical_type": "integer",
+          "arrow_type": "int32",
+          "null_pct": 0.0,
+          "detail": "integer (low=-10000, high=10000, bits=32)"
+        },
+        {
+          "name": "float_017",
+          "logical_type": "float",
+          "arrow_type": "double",
+          "null_pct": 0.0,
+          "detail": "float (distribution=normal, decimals=4)"
+        },
+        {
+          "name": "str_018",
+          "logical_type": "string",
+          "arrow_type": "string",
+          "null_pct": 0.0,
+          "detail": "string"
+        },
+        {
+          "name": "bool_019",
+          "logical_type": "boolean",
+          "arrow_type": "bool",
+          "null_pct": 0.05,
+          "detail": "boolean"
+        },
+        {
+          "name": "int_020",
+          "logical_type": "integer",
+          "arrow_type": "int32",
+          "null_pct": 0.0,
+          "detail": "integer (low=-10000, high=10000, bits=32)"
+        },
+        {
+          "name": "float_021",
+          "logical_type": "float",
+          "arrow_type": "double",
+          "null_pct": 0.0,
+          "detail": "float (distribution=normal, decimals=4)"
+        },
+        {
+          "name": "str_022",
+          "logical_type": "string",
+          "arrow_type": "string",
+          "null_pct": 0.0,
+          "detail": "string"
+        },
+        {
+          "name": "bool_023",
+          "logical_type": "boolean",
+          "arrow_type": "bool",
+          "null_pct": 0.05,
+          "detail": "boolean"
+        },
+        {
+          "name": "int_024",
+          "logical_type": "integer",
+          "arrow_type": "int32",
+          "null_pct": 0.0,
+          "detail": "integer (low=-10000, high=10000, bits=32)"
+        },
+        {
+          "name": "float_025",
+          "logical_type": "float",
+          "arrow_type": "double",
+          "null_pct": 0.0,
+          "detail": "float (distribution=normal, decimals=4)"
+        },
+        {
+          "name": "str_026",
+          "logical_type": "string",
+          "arrow_type": "string",
+          "null_pct": 0.0,
+          "detail": "string"
+        },
+        {
+          "name": "bool_027",
+          "logical_type": "boolean",
+          "arrow_type": "bool",
+          "null_pct": 0.05,
+          "detail": "boolean"
+        },
+        {
+          "name": "int_028",
+          "logical_type": "integer",
+          "arrow_type": "int32",
+          "null_pct": 0.0,
+          "detail": "integer (low=-10000, high=10000, bits=32)"
+        },
+        {
+          "name": "float_029",
+          "logical_type": "float",
+          "arrow_type": "double",
+          "null_pct": 0.0,
+          "detail": "float (distribution=normal, decimals=4)"
+        },
+        {
+          "name": "str_030",
+          "logical_type": "string",
+          "arrow_type": "string",
+          "null_pct": 0.0,
+          "detail": "string"
+        },
+        {
+          "name": "bool_031",
+          "logical_type": "boolean",
+          "arrow_type": "bool",
+          "null_pct": 0.05,
+          "detail": "boolean"
+        },
+        {
+          "name": "int_032",
+          "logical_type": "integer",
+          "arrow_type": "int32",
+          "null_pct": 0.0,
+          "detail": "integer (low=-10000, high=10000, bits=32)"
+        },
+        {
+          "name": "float_033",
+          "logical_type": "float",
+          "arrow_type": "double",
+          "null_pct": 0.0,
+          "detail": "float (distribution=normal, decimals=4)"
+        },
+        {
+          "name": "str_034",
+          "logical_type": "string",
+          "arrow_type": "string",
+          "null_pct": 0.0,
+          "detail": "string"
+        },
+        {
+          "name": "bool_035",
+          "logical_type": "boolean",
+          "arrow_type": "bool",
+          "null_pct": 0.05,
+          "detail": "boolean"
+        },
+        {
+          "name": "int_036",
+          "logical_type": "integer",
+          "arrow_type": "int32",
+          "null_pct": 0.0,
+          "detail": "integer (low=-10000, high=10000, bits=32)"
+        },
+        {
+          "name": "float_037",
+          "logical_type": "float",
+          "arrow_type": "double",
+          "null_pct": 0.0,
+          "detail": "float (distribution=normal, decimals=4)"
+        },
+        {
+          "name": "str_038",
+          "logical_type": "string",
+          "arrow_type": "string",
+          "null_pct": 0.0,
+          "detail": "string"
+        },
+        {
+          "name": "bool_039",
+          "logical_type": "boolean",
+          "arrow_type": "bool",
+          "null_pct": 0.05,
+          "detail": "boolean"
+        },
+        {
+          "name": "int_040",
+          "logical_type": "integer",
+          "arrow_type": "int32",
+          "null_pct": 0.0,
+          "detail": "integer (low=-10000, high=10000, bits=32)"
+        },
+        {
+          "name": "float_041",
+          "logical_type": "float",
+          "arrow_type": "double",
+          "null_pct": 0.0,
+          "detail": "float (distribution=normal, decimals=4)"
+        },
+        {
+          "name": "str_042",
+          "logical_type": "string",
+          "arrow_type": "string",
+          "null_pct": 0.0,
+          "detail": "string"
+        },
+        {
+          "name": "bool_043",
+          "logical_type": "boolean",
+          "arrow_type": "bool",
+          "null_pct": 0.05,
+          "detail": "boolean"
+        },
+        {
+          "name": "int_044",
+          "logical_type": "integer",
+          "arrow_type": "int32",
+          "null_pct": 0.0,
+          "detail": "integer (low=-10000, high=10000, bits=32)"
+        },
+        {
+          "name": "float_045",
+          "logical_type": "float",
+          "arrow_type": "double",
+          "null_pct": 0.0,
+          "detail": "float (distribution=normal, decimals=4)"
+        },
+        {
+          "name": "str_046",
+          "logical_type": "string",
+          "arrow_type": "string",
+          "null_pct": 0.0,
+          "detail": "string"
+        },
+        {
+          "name": "bool_047",
+          "logical_type": "boolean",
+          "arrow_type": "bool",
+          "null_pct": 0.05,
+          "detail": "boolean"
+        },
+        {
+          "name": "int_048",
+          "logical_type": "integer",
+          "arrow_type": "int32",
+          "null_pct": 0.0,
+          "detail": "integer (low=-10000, high=10000, bits=32)"
+        },
+        {
+          "name": "float_049",
+          "logical_type": "float",
+          "arrow_type": "double",
+          "null_pct": 0.0,
+          "detail": "float (distribution=normal, decimals=4)"
+        },
+        {
+          "name": "str_050",
+          "logical_type": "string",
+          "arrow_type": "string",
+          "null_pct": 0.0,
+          "detail": "string"
+        },
+        {
+          "name": "bool_051",
+          "logical_type": "boolean",
+          "arrow_type": "bool",
+          "null_pct": 0.05,
+          "detail": "boolean"
+        },
+        {
+          "name": "int_052",
+          "logical_type": "integer",
+          "arrow_type": "int32",
+          "null_pct": 0.0,
+          "detail": "integer (low=-10000, high=10000, bits=32)"
+        },
+        {
+          "name": "float_053",
+          "logical_type": "float",
+          "arrow_type": "double",
+          "null_pct": 0.0,
+          "detail": "float (distribution=normal, decimals=4)"
+        },
+        {
+          "name": "str_054",
+          "logical_type": "string",
+          "arrow_type": "string",
+          "null_pct": 0.0,
+          "detail": "string"
+        },
+        {
+          "name": "bool_055",
+          "logical_type": "boolean",
+          "arrow_type": "bool",
+          "null_pct": 0.05,
+          "detail": "boolean"
+        },
+        {
+          "name": "int_056",
+          "logical_type": "integer",
+          "arrow_type": "int32",
+          "null_pct": 0.0,
+          "detail": "integer (low=-10000, high=10000, bits=32)"
+        },
+        {
+          "name": "float_057",
+          "logical_type": "float",
+          "arrow_type": "double",
+          "null_pct": 0.0,
+          "detail": "float (distribution=normal, decimals=4)"
+        },
+        {
+          "name": "str_058",
+          "logical_type": "string",
+          "arrow_type": "string",
+          "null_pct": 0.0,
+          "detail": "string"
+        },
+        {
+          "name": "bool_059",
+          "logical_type": "boolean",
+          "arrow_type": "bool",
+          "null_pct": 0.05,
+          "detail": "boolean"
+        },
+        {
+          "name": "int_060",
+          "logical_type": "integer",
+          "arrow_type": "int32",
+          "null_pct": 0.0,
+          "detail": "integer (low=-10000, high=10000, bits=32)"
+        },
+        {
+          "name": "float_061",
+          "logical_type": "float",
+          "arrow_type": "double",
+          "null_pct": 0.0,
+          "detail": "float (distribution=normal, decimals=4)"
+        },
+        {
+          "name": "str_062",
+          "logical_type": "string",
+          "arrow_type": "string",
+          "null_pct": 0.0,
+          "detail": "string"
+        },
+        {
+          "name": "bool_063",
+          "logical_type": "boolean",
+          "arrow_type": "bool",
+          "null_pct": 0.05,
+          "detail": "boolean"
+        },
+        {
+          "name": "int_064",
+          "logical_type": "integer",
+          "arrow_type": "int32",
+          "null_pct": 0.0,
+          "detail": "integer (low=-10000, high=10000, bits=32)"
+        },
+        {
+          "name": "float_065",
+          "logical_type": "float",
+          "arrow_type": "double",
+          "null_pct": 0.0,
+          "detail": "float (distribution=normal, decimals=4)"
+        },
+        {
+          "name": "str_066",
+          "logical_type": "string",
+          "arrow_type": "string",
+          "null_pct": 0.0,
+          "detail": "string"
+        },
+        {
+          "name": "bool_067",
+          "logical_type": "boolean",
+          "arrow_type": "bool",
+          "null_pct": 0.05,
+          "detail": "boolean"
+        },
+        {
+          "name": "int_068",
+          "logical_type": "integer",
+          "arrow_type": "int32",
+          "null_pct": 0.0,
+          "detail": "integer (low=-10000, high=10000, bits=32)"
+        },
+        {
+          "name": "float_069",
+          "logical_type": "float",
+          "arrow_type": "double",
+          "null_pct": 0.0,
+          "detail": "float (distribution=normal, decimals=4)"
+        },
+        {
+          "name": "str_070",
+          "logical_type": "string",
+          "arrow_type": "string",
+          "null_pct": 0.0,
+          "detail": "string"
+        },
+        {
+          "name": "bool_071",
+          "logical_type": "boolean",
+          "arrow_type": "bool",
+          "null_pct": 0.05,
+          "detail": "boolean"
+        },
+        {
+          "name": "int_072",
+          "logical_type": "integer",
+          "arrow_type": "int32",
+          "null_pct": 0.0,
+          "detail": "integer (low=-10000, high=10000, bits=32)"
+        },
+        {
+          "name": "float_073",
+          "logical_type": "float",
+          "arrow_type": "double",
+          "null_pct": 0.0,
+          "detail": "float (distribution=normal, decimals=4)"
+        },
+        {
+          "name": "str_074",
+          "logical_type": "string",
+          "arrow_type": "string",
+          "null_pct": 0.0,
+          "detail": "string"
+        },
+        {
+          "name": "bool_075",
+          "logical_type": "boolean",
+          "arrow_type": "bool",
+          "null_pct": 0.05,
+          "detail": "boolean"
+        },
+        {
+          "name": "int_076",
+          "logical_type": "integer",
+          "arrow_type": "int32",
+          "null_pct": 0.0,
+          "detail": "integer (low=-10000, high=10000, bits=32)"
+        },
+        {
+          "name": "float_077",
+          "logical_type": "float",
+          "arrow_type": "double",
+          "null_pct": 0.0,
+          "detail": "float (distribution=normal, decimals=4)"
+        },
+        {
+          "name": "str_078",
+          "logical_type": "string",
+          "arrow_type": "string",
+          "null_pct": 0.0,
+          "detail": "string"
+        },
+        {
+          "name": "bool_079",
+          "logical_type": "boolean",
+          "arrow_type": "bool",
+          "null_pct": 0.05,
+          "detail": "boolean"
+        },
+        {
+          "name": "int_080",
+          "logical_type": "integer",
+          "arrow_type": "int32",
+          "null_pct": 0.0,
+          "detail": "integer (low=-10000, high=10000, bits=32)"
+        },
+        {
+          "name": "float_081",
+          "logical_type": "float",
+          "arrow_type": "double",
+          "null_pct": 0.0,
+          "detail": "float (distribution=normal, decimals=4)"
+        },
+        {
+          "name": "str_082",
+          "logical_type": "string",
+          "arrow_type": "string",
+          "null_pct": 0.0,
+          "detail": "string"
+        },
+        {
+          "name": "bool_083",
+          "logical_type": "boolean",
+          "arrow_type": "bool",
+          "null_pct": 0.05,
+          "detail": "boolean"
+        },
+        {
+          "name": "int_084",
+          "logical_type": "integer",
+          "arrow_type": "int32",
+          "null_pct": 0.0,
+          "detail": "integer (low=-10000, high=10000, bits=32)"
+        },
+        {
+          "name": "float_085",
+          "logical_type": "float",
+          "arrow_type": "double",
+          "null_pct": 0.0,
+          "detail": "float (distribution=normal, decimals=4)"
+        },
+        {
+          "name": "str_086",
+          "logical_type": "string",
+          "arrow_type": "string",
+          "null_pct": 0.0,
+          "detail": "string"
+        },
+        {
+          "name": "bool_087",
+          "logical_type": "boolean",
+          "arrow_type": "bool",
+          "null_pct": 0.05,
+          "detail": "boolean"
+        },
+        {
+          "name": "int_088",
+          "logical_type": "integer",
+          "arrow_type": "int32",
+          "null_pct": 0.0,
+          "detail": "integer (low=-10000, high=10000, bits=32)"
+        },
+        {
+          "name": "float_089",
+          "logical_type": "float",
+          "arrow_type": "double",
+          "null_pct": 0.0,
+          "detail": "float (distribution=normal, decimals=4)"
+        },
+        {
+          "name": "str_090",
+          "logical_type": "string",
+          "arrow_type": "string",
+          "null_pct": 0.0,
+          "detail": "string"
+        },
+        {
+          "name": "bool_091",
+          "logical_type": "boolean",
+          "arrow_type": "bool",
+          "null_pct": 0.05,
+          "detail": "boolean"
+        },
+        {
+          "name": "int_092",
+          "logical_type": "integer",
+          "arrow_type": "int32",
+          "null_pct": 0.0,
+          "detail": "integer (low=-10000, high=10000, bits=32)"
+        },
+        {
+          "name": "float_093",
+          "logical_type": "float",
+          "arrow_type": "double",
+          "null_pct": 0.0,
+          "detail": "float (distribution=normal, decimals=4)"
+        },
+        {
+          "name": "str_094",
+          "logical_type": "string",
+          "arrow_type": "string",
+          "null_pct": 0.0,
+          "detail": "string"
+        },
+        {
+          "name": "bool_095",
+          "logical_type": "boolean",
+          "arrow_type": "bool",
+          "null_pct": 0.05,
+          "detail": "boolean"
+        },
+        {
+          "name": "int_096",
+          "logical_type": "integer",
+          "arrow_type": "int32",
+          "null_pct": 0.0,
+          "detail": "integer (low=-10000, high=10000, bits=32)"
+        },
+        {
+          "name": "float_097",
+          "logical_type": "float",
+          "arrow_type": "double",
+          "null_pct": 0.0,
+          "detail": "float (distribution=normal, decimals=4)"
+        },
+        {
+          "name": "str_098",
+          "logical_type": "string",
+          "arrow_type": "string",
+          "null_pct": 0.0,
+          "detail": "string"
+        },
+        {
+          "name": "bool_099",
+          "logical_type": "boolean",
+          "arrow_type": "bool",
+          "null_pct": 0.05,
+          "detail": "boolean"
+        },
+        {
+          "name": "int_100",
+          "logical_type": "integer",
+          "arrow_type": "int32",
+          "null_pct": 0.0,
+          "detail": "integer (low=-10000, high=10000, bits=32)"
+        },
+        {
+          "name": "float_101",
+          "logical_type": "float",
+          "arrow_type": "double",
+          "null_pct": 0.0,
+          "detail": "float (distribution=normal, decimals=4)"
+        },
+        {
+          "name": "str_102",
+          "logical_type": "string",
+          "arrow_type": "string",
+          "null_pct": 0.0,
+          "detail": "string"
+        },
+        {
+          "name": "bool_103",
+          "logical_type": "boolean",
+          "arrow_type": "bool",
+          "null_pct": 0.05,
+          "detail": "boolean"
+        },
+        {
+          "name": "int_104",
+          "logical_type": "integer",
+          "arrow_type": "int32",
+          "null_pct": 0.0,
+          "detail": "integer (low=-10000, high=10000, bits=32)"
+        },
+        {
+          "name": "float_105",
+          "logical_type": "float",
+          "arrow_type": "double",
+          "null_pct": 0.0,
+          "detail": "float (distribution=normal, decimals=4)"
+        },
+        {
+          "name": "str_106",
+          "logical_type": "string",
+          "arrow_type": "string",
+          "null_pct": 0.0,
+          "detail": "string"
+        },
+        {
+          "name": "bool_107",
+          "logical_type": "boolean",
+          "arrow_type": "bool",
+          "null_pct": 0.05,
+          "detail": "boolean"
+        },
+        {
+          "name": "int_108",
+          "logical_type": "integer",
+          "arrow_type": "int32",
+          "null_pct": 0.0,
+          "detail": "integer (low=-10000, high=10000, bits=32)"
+        },
+        {
+          "name": "float_109",
+          "logical_type": "float",
+          "arrow_type": "double",
+          "null_pct": 0.0,
+          "detail": "float (distribution=normal, decimals=4)"
+        },
+        {
+          "name": "str_110",
+          "logical_type": "string",
+          "arrow_type": "string",
+          "null_pct": 0.0,
+          "detail": "string"
+        },
+        {
+          "name": "bool_111",
+          "logical_type": "boolean",
+          "arrow_type": "bool",
+          "null_pct": 0.05,
+          "detail": "boolean"
+        },
+        {
+          "name": "int_112",
+          "logical_type": "integer",
+          "arrow_type": "int32",
+          "null_pct": 0.0,
+          "detail": "integer (low=-10000, high=10000, bits=32)"
+        },
+        {
+          "name": "float_113",
+          "logical_type": "float",
+          "arrow_type": "double",
+          "null_pct": 0.0,
+          "detail": "float (distribution=normal, decimals=4)"
+        },
+        {
+          "name": "str_114",
+          "logical_type": "string",
+          "arrow_type": "string",
+          "null_pct": 0.0,
+          "detail": "string"
+        },
+        {
+          "name": "bool_115",
+          "logical_type": "boolean",
+          "arrow_type": "bool",
+          "null_pct": 0.05,
+          "detail": "boolean"
+        },
+        {
+          "name": "int_116",
+          "logical_type": "integer",
+          "arrow_type": "int32",
+          "null_pct": 0.0,
+          "detail": "integer (low=-10000, high=10000, bits=32)"
+        },
+        {
+          "name": "float_117",
+          "logical_type": "float",
+          "arrow_type": "double",
+          "null_pct": 0.0,
+          "detail": "float (distribution=normal, decimals=4)"
+        },
+        {
+          "name": "str_118",
+          "logical_type": "string",
+          "arrow_type": "string",
+          "null_pct": 0.0,
+          "detail": "string"
+        },
+        {
+          "name": "bool_119",
+          "logical_type": "boolean",
+          "arrow_type": "bool",
+          "null_pct": 0.05,
+          "detail": "boolean"
+        },
+        {
+          "name": "int_120",
+          "logical_type": "integer",
+          "arrow_type": "int32",
+          "null_pct": 0.0,
+          "detail": "integer (low=-10000, high=10000, bits=32)"
+        },
+        {
+          "name": "float_121",
+          "logical_type": "float",
+          "arrow_type": "double",
+          "null_pct": 0.0,
+          "detail": "float (distribution=normal, decimals=4)"
+        },
+        {
+          "name": "str_122",
+          "logical_type": "string",
+          "arrow_type": "string",
+          "null_pct": 0.0,
+          "detail": "string"
+        },
+        {
+          "name": "bool_123",
+          "logical_type": "boolean",
+          "arrow_type": "bool",
+          "null_pct": 0.05,
+          "detail": "boolean"
+        },
+        {
+          "name": "int_124",
+          "logical_type": "integer",
+          "arrow_type": "int32",
+          "null_pct": 0.0,
+          "detail": "integer (low=-10000, high=10000, bits=32)"
+        },
+        {
+          "name": "float_125",
+          "logical_type": "float",
+          "arrow_type": "double",
+          "null_pct": 0.0,
+          "detail": "float (distribution=normal, decimals=4)"
+        },
+        {
+          "name": "str_126",
+          "logical_type": "string",
+          "arrow_type": "string",
+          "null_pct": 0.0,
+          "detail": "string"
+        },
+        {
+          "name": "bool_127",
+          "logical_type": "boolean",
+          "arrow_type": "bool",
+          "null_pct": 0.05,
+          "detail": "boolean"
+        },
+        {
+          "name": "int_128",
+          "logical_type": "integer",
+          "arrow_type": "int32",
+          "null_pct": 0.0,
+          "detail": "integer (low=-10000, high=10000, bits=32)"
+        },
+        {
+          "name": "float_129",
+          "logical_type": "float",
+          "arrow_type": "double",
+          "null_pct": 0.0,
+          "detail": "float (distribution=normal, decimals=4)"
+        },
+        {
+          "name": "str_130",
+          "logical_type": "string",
+          "arrow_type": "string",
+          "null_pct": 0.0,
+          "detail": "string"
+        },
+        {
+          "name": "bool_131",
+          "logical_type": "boolean",
+          "arrow_type": "bool",
+          "null_pct": 0.05,
+          "detail": "boolean"
+        },
+        {
+          "name": "int_132",
+          "logical_type": "integer",
+          "arrow_type": "int32",
+          "null_pct": 0.0,
+          "detail": "integer (low=-10000, high=10000, bits=32)"
+        },
+        {
+          "name": "float_133",
+          "logical_type": "float",
+          "arrow_type": "double",
+          "null_pct": 0.0,
+          "detail": "float (distribution=normal, decimals=4)"
+        },
+        {
+          "name": "str_134",
+          "logical_type": "string",
+          "arrow_type": "string",
+          "null_pct": 0.0,
+          "detail": "string"
+        },
+        {
+          "name": "bool_135",
+          "logical_type": "boolean",
+          "arrow_type": "bool",
+          "null_pct": 0.05,
+          "detail": "boolean"
+        },
+        {
+          "name": "int_136",
+          "logical_type": "integer",
+          "arrow_type": "int32",
+          "null_pct": 0.0,
+          "detail": "integer (low=-10000, high=10000, bits=32)"
+        },
+        {
+          "name": "float_137",
+          "logical_type": "float",
+          "arrow_type": "double",
+          "null_pct": 0.0,
+          "detail": "float (distribution=normal, decimals=4)"
+        },
+        {
+          "name": "str_138",
+          "logical_type": "string",
+          "arrow_type": "string",
+          "null_pct": 0.0,
+          "detail": "string"
+        },
+        {
+          "name": "bool_139",
+          "logical_type": "boolean",
+          "arrow_type": "bool",
+          "null_pct": 0.05,
+          "detail": "boolean"
+        },
+        {
+          "name": "int_140",
+          "logical_type": "integer",
+          "arrow_type": "int32",
+          "null_pct": 0.0,
+          "detail": "integer (low=-10000, high=10000, bits=32)"
+        },
+        {
+          "name": "float_141",
+          "logical_type": "float",
+          "arrow_type": "double",
+          "null_pct": 0.0,
+          "detail": "float (distribution=normal, decimals=4)"
+        },
+        {
+          "name": "str_142",
+          "logical_type": "string",
+          "arrow_type": "string",
+          "null_pct": 0.0,
+          "detail": "string"
+        },
+        {
+          "name": "bool_143",
+          "logical_type": "boolean",
+          "arrow_type": "bool",
+          "null_pct": 0.05,
+          "detail": "boolean"
+        },
+        {
+          "name": "int_144",
+          "logical_type": "integer",
+          "arrow_type": "int32",
+          "null_pct": 0.0,
+          "detail": "integer (low=-10000, high=10000, bits=32)"
+        },
+        {
+          "name": "float_145",
+          "logical_type": "float",
+          "arrow_type": "double",
+          "null_pct": 0.0,
+          "detail": "float (distribution=normal, decimals=4)"
+        },
+        {
+          "name": "str_146",
+          "logical_type": "string",
+          "arrow_type": "string",
+          "null_pct": 0.0,
+          "detail": "string"
+        },
+        {
+          "name": "bool_147",
+          "logical_type": "boolean",
+          "arrow_type": "bool",
+          "null_pct": 0.05,
+          "detail": "boolean"
+        },
+        {
+          "name": "int_148",
+          "logical_type": "integer",
+          "arrow_type": "int32",
+          "null_pct": 0.0,
+          "detail": "integer (low=-10000, high=10000, bits=32)"
+        },
+        {
+          "name": "float_149",
+          "logical_type": "float",
+          "arrow_type": "double",
+          "null_pct": 0.0,
+          "detail": "float (distribution=normal, decimals=4)"
+        },
+        {
+          "name": "str_150",
+          "logical_type": "string",
+          "arrow_type": "string",
+          "null_pct": 0.0,
+          "detail": "string"
+        },
+        {
+          "name": "bool_151",
+          "logical_type": "boolean",
+          "arrow_type": "bool",
+          "null_pct": 0.05,
+          "detail": "boolean"
+        },
+        {
+          "name": "int_152",
+          "logical_type": "integer",
+          "arrow_type": "int32",
+          "null_pct": 0.0,
+          "detail": "integer (low=-10000, high=10000, bits=32)"
+        },
+        {
+          "name": "float_153",
+          "logical_type": "float",
+          "arrow_type": "double",
+          "null_pct": 0.0,
+          "detail": "float (distribution=normal, decimals=4)"
+        },
+        {
+          "name": "str_154",
+          "logical_type": "string",
+          "arrow_type": "string",
+          "null_pct": 0.0,
+          "detail": "string"
+        },
+        {
+          "name": "bool_155",
+          "logical_type": "boolean",
+          "arrow_type": "bool",
+          "null_pct": 0.05,
+          "detail": "boolean"
+        },
+        {
+          "name": "int_156",
+          "logical_type": "integer",
+          "arrow_type": "int32",
+          "null_pct": 0.0,
+          "detail": "integer (low=-10000, high=10000, bits=32)"
+        },
+        {
+          "name": "float_157",
+          "logical_type": "float",
+          "arrow_type": "double",
+          "null_pct": 0.0,
+          "detail": "float (distribution=normal, decimals=4)"
+        },
+        {
+          "name": "str_158",
+          "logical_type": "string",
+          "arrow_type": "string",
+          "null_pct": 0.0,
+          "detail": "string"
+        },
+        {
+          "name": "bool_159",
+          "logical_type": "boolean",
+          "arrow_type": "bool",
+          "null_pct": 0.05,
+          "detail": "boolean"
+        },
+        {
+          "name": "int_160",
+          "logical_type": "integer",
+          "arrow_type": "int32",
+          "null_pct": 0.0,
+          "detail": "integer (low=-10000, high=10000, bits=32)"
+        },
+        {
+          "name": "float_161",
+          "logical_type": "float",
+          "arrow_type": "double",
+          "null_pct": 0.0,
+          "detail": "float (distribution=normal, decimals=4)"
+        },
+        {
+          "name": "str_162",
+          "logical_type": "string",
+          "arrow_type": "string",
+          "null_pct": 0.0,
+          "detail": "string"
+        },
+        {
+          "name": "bool_163",
+          "logical_type": "boolean",
+          "arrow_type": "bool",
+          "null_pct": 0.05,
+          "detail": "boolean"
+        },
+        {
+          "name": "int_164",
+          "logical_type": "integer",
+          "arrow_type": "int32",
+          "null_pct": 0.0,
+          "detail": "integer (low=-10000, high=10000, bits=32)"
+        },
+        {
+          "name": "float_165",
+          "logical_type": "float",
+          "arrow_type": "double",
+          "null_pct": 0.0,
+          "detail": "float (distribution=normal, decimals=4)"
+        },
+        {
+          "name": "str_166",
+          "logical_type": "string",
+          "arrow_type": "string",
+          "null_pct": 0.0,
+          "detail": "string"
+        },
+        {
+          "name": "bool_167",
+          "logical_type": "boolean",
+          "arrow_type": "bool",
+          "null_pct": 0.05,
+          "detail": "boolean"
+        },
+        {
+          "name": "int_168",
+          "logical_type": "integer",
+          "arrow_type": "int32",
+          "null_pct": 0.0,
+          "detail": "integer (low=-10000, high=10000, bits=32)"
+        },
+        {
+          "name": "float_169",
+          "logical_type": "float",
+          "arrow_type": "double",
+          "null_pct": 0.0,
+          "detail": "float (distribution=normal, decimals=4)"
+        },
+        {
+          "name": "str_170",
+          "logical_type": "string",
+          "arrow_type": "string",
+          "null_pct": 0.0,
+          "detail": "string"
+        },
+        {
+          "name": "bool_171",
+          "logical_type": "boolean",
+          "arrow_type": "bool",
+          "null_pct": 0.05,
+          "detail": "boolean"
+        },
+        {
+          "name": "int_172",
+          "logical_type": "integer",
+          "arrow_type": "int32",
+          "null_pct": 0.0,
+          "detail": "integer (low=-10000, high=10000, bits=32)"
+        },
+        {
+          "name": "float_173",
+          "logical_type": "float",
+          "arrow_type": "double",
+          "null_pct": 0.0,
+          "detail": "float (distribution=normal, decimals=4)"
+        },
+        {
+          "name": "str_174",
+          "logical_type": "string",
+          "arrow_type": "string",
+          "null_pct": 0.0,
+          "detail": "string"
+        },
+        {
+          "name": "bool_175",
+          "logical_type": "boolean",
+          "arrow_type": "bool",
+          "null_pct": 0.05,
+          "detail": "boolean"
+        },
+        {
+          "name": "int_176",
+          "logical_type": "integer",
+          "arrow_type": "int32",
+          "null_pct": 0.0,
+          "detail": "integer (low=-10000, high=10000, bits=32)"
+        },
+        {
+          "name": "float_177",
+          "logical_type": "float",
+          "arrow_type": "double",
+          "null_pct": 0.0,
+          "detail": "float (distribution=normal, decimals=4)"
+        },
+        {
+          "name": "str_178",
+          "logical_type": "string",
+          "arrow_type": "string",
+          "null_pct": 0.0,
+          "detail": "string"
+        },
+        {
+          "name": "bool_179",
+          "logical_type": "boolean",
+          "arrow_type": "bool",
+          "null_pct": 0.05,
+          "detail": "boolean"
+        },
+        {
+          "name": "int_180",
+          "logical_type": "integer",
+          "arrow_type": "int32",
+          "null_pct": 0.0,
+          "detail": "integer (low=-10000, high=10000, bits=32)"
+        },
+        {
+          "name": "float_181",
+          "logical_type": "float",
+          "arrow_type": "double",
+          "null_pct": 0.0,
+          "detail": "float (distribution=normal, decimals=4)"
+        },
+        {
+          "name": "str_182",
+          "logical_type": "string",
+          "arrow_type": "string",
+          "null_pct": 0.0,
+          "detail": "string"
+        },
+        {
+          "name": "bool_183",
+          "logical_type": "boolean",
+          "arrow_type": "bool",
+          "null_pct": 0.05,
+          "detail": "boolean"
+        },
+        {
+          "name": "int_184",
+          "logical_type": "integer",
+          "arrow_type": "int32",
+          "null_pct": 0.0,
+          "detail": "integer (low=-10000, high=10000, bits=32)"
+        },
+        {
+          "name": "float_185",
+          "logical_type": "float",
+          "arrow_type": "double",
+          "null_pct": 0.0,
+          "detail": "float (distribution=normal, decimals=4)"
+        },
+        {
+          "name": "str_186",
+          "logical_type": "string",
+          "arrow_type": "string",
+          "null_pct": 0.0,
+          "detail": "string"
+        },
+        {
+          "name": "bool_187",
+          "logical_type": "boolean",
+          "arrow_type": "bool",
+          "null_pct": 0.05,
+          "detail": "boolean"
+        },
+        {
+          "name": "int_188",
+          "logical_type": "integer",
+          "arrow_type": "int32",
+          "null_pct": 0.0,
+          "detail": "integer (low=-10000, high=10000, bits=32)"
+        },
+        {
+          "name": "float_189",
+          "logical_type": "float",
+          "arrow_type": "double",
+          "null_pct": 0.0,
+          "detail": "float (distribution=normal, decimals=4)"
+        },
+        {
+          "name": "str_190",
+          "logical_type": "string",
+          "arrow_type": "string",
+          "null_pct": 0.0,
+          "detail": "string"
+        },
+        {
+          "name": "bool_191",
+          "logical_type": "boolean",
+          "arrow_type": "bool",
+          "null_pct": 0.05,
+          "detail": "boolean"
+        },
+        {
+          "name": "int_192",
+          "logical_type": "integer",
+          "arrow_type": "int32",
+          "null_pct": 0.0,
+          "detail": "integer (low=-10000, high=10000, bits=32)"
+        },
+        {
+          "name": "float_193",
+          "logical_type": "float",
+          "arrow_type": "double",
+          "null_pct": 0.0,
+          "detail": "float (distribution=normal, decimals=4)"
+        },
+        {
+          "name": "str_194",
+          "logical_type": "string",
+          "arrow_type": "string",
+          "null_pct": 0.0,
+          "detail": "string"
+        },
+        {
+          "name": "bool_195",
+          "logical_type": "boolean",
+          "arrow_type": "bool",
+          "null_pct": 0.05,
+          "detail": "boolean"
+        },
+        {
+          "name": "int_196",
+          "logical_type": "integer",
+          "arrow_type": "int32",
+          "null_pct": 0.0,
+          "detail": "integer (low=-10000, high=10000, bits=32)"
+        },
+        {
+          "name": "float_197",
+          "logical_type": "float",
+          "arrow_type": "double",
+          "null_pct": 0.0,
+          "detail": "float (distribution=normal, decimals=4)"
+        },
+        {
+          "name": "str_198",
+          "logical_type": "string",
+          "arrow_type": "string",
+          "null_pct": 0.0,
+          "detail": "string"
+        }
+      ]
+    }
+  ],
+  "entries": [
+    {
+      "file_name": "customers_sample.csv",
+      "path": "csv/customers_sample.csv",
+      "format": "csv",
+      "rows": 10,
+      "columns": 13,
+      "size_bytes": 1870,
+      "description": "One row per customer account. Mixed types with a skewed country distribution and two nullable columns — the default fixture for exercising type inference across every format. 10 rows written as csv: Comma-separated, RFC 4180 quoting, header row.",
+      "schema_name": "customers",
+      "profile": "sample",
+      "seed": 20260801,
+      "generated_at": "2026-10-04T11:02:44Z",
+      "note": "",
+      "checksum_sha256": "63e3a5d2aac5c79538c2838707a61768c226d17e8208f3f018020325256fffed",
+      "size_human": "1.8 KB"
+    },
+    {
+      "file_name": "customers_sample.xlsx",
+      "path": "excel/customers_sample.xlsx",
+      "format": "excel",
+      "rows": 10,
+      "columns": 13,
+      "size_bytes": 6658,
+      "description": "One row per customer account. Mixed types with a skewed country distribution and two nullable columns — the default fixture for exercising type inference across every format. 10 rows written as excel: Excel .xlsx, one sheet, typed cells, dates formatted as dates.",
+      "schema_name": "customers",
+      "profile": "sample",
+      "seed": 20260801,
+      "generated_at": "2026-10-04T11:02:44Z",
+      "note": "",
+      "checksum_sha256": "3ba5660e67529c283d8cf3ba024ad20bc3eb438658b54139aa598d7aa7f4aaf4",
+      "size_human": "6.5 KB"
+    },
+    {
+      "file_name": "customers_sample.json",
+      "path": "json/customers_sample.json",
+      "format": "json",
+      "rows": 10,
+      "columns": 13,
+      "size_bytes": 3192,
+      "description": "One row per customer account. Mixed types with a skewed country distribution and two nullable columns — the default fixture for exercising type inference across every format. 10 rows written as json: A single JSON array of objects, streamed — never materialised in memory.",
+      "schema_name": "customers",
+      "profile": "sample",
+      "seed": 20260801,
+      "generated_at": "2026-10-04T11:02:44Z",
+      "note": "",
+      "checksum_sha256": "d04d08e1c38d7d359b73da0ea0d67d68fe9d1d0cb385847d2ce0b6bf6f39e14e",
+      "size_human": "3.1 KB"
+    },
+    {
+      "file_name": "customers_sample.jsonl",
+      "path": "jsonl/customers_sample.jsonl",
+      "format": "jsonl",
+      "rows": 10,
+      "columns": 13,
+      "size_bytes": 3179,
+      "description": "One row per customer account. Mixed types with a skewed country distribution and two nullable columns — the default fixture for exercising type inference across every format. 10 rows written as jsonl: One JSON object per line (NDJSON), UTF-8, no trailing comma.",
+      "schema_name": "customers",
+      "profile": "sample",
+      "seed": 20260801,
+      "generated_at": "2026-10-04T11:02:44Z",
+      "note": "",
+      "checksum_sha256": "576fc903fde22a8536883470d468f15dfa23016573010453e2604000219da15e",
+      "size_human": "3.1 KB"
+    },
+    {
+      "file_name": "customers_sample.parquet",
+      "path": "parquet/customers_sample.parquet",
+      "format": "parquet",
+      "rows": 10,
+      "columns": 13,
+      "size_bytes": 5337,
+      "description": "One row per customer account. Mixed types with a skewed country distribution and two nullable columns — the default fixture for exercising type inference across every format. 10 rows written as parquet: Apache Parquet, one row group per --row-group-size rows. Row groups of 131,072 rows.",
+      "schema_name": "customers",
+      "profile": "sample",
+      "seed": 20260801,
+      "generated_at": "2026-10-04T11:02:44Z",
+      "note": "codec=snappy",
+      "checksum_sha256": "6ab573bc161f8b6a441dda61518fde1fa61f5c2a3c240ff9728edf35825f5f8f",
+      "size_human": "5.2 KB"
+    },
+    {
+      "file_name": "customers_sample.tsv",
+      "path": "tsv/customers_sample.tsv",
+      "format": "tsv",
+      "rows": 10,
+      "columns": 13,
+      "size_bytes": 1870,
+      "description": "One row per customer account. Mixed types with a skewed country distribution and two nullable columns — the default fixture for exercising type inference across every format. 10 rows written as tsv: Tab-separated, header row.",
+      "schema_name": "customers",
+      "profile": "sample",
+      "seed": 20260801,
+      "generated_at": "2026-10-04T11:02:44Z",
+      "note": "",
+      "checksum_sha256": "c60d485b84fda3fc0af4474119f09f5ad4065bcb5368fe3eba235f2caa19111a",
+      "size_human": "1.8 KB"
+    },
+    {
+      "file_name": "customers_sample.txt",
+      "path": "txt/customers_sample.txt",
+      "format": "txt",
+      "rows": 10,
+      "columns": 13,
+      "size_bytes": 1870,
+      "description": "One row per customer account. Mixed types with a skewed country distribution and two nullable columns — the default fixture for exercising type inference across every format. 10 rows written as txt: Pipe-delimited text. Iqleb treats .txt as delimited text with a sniffed or overridden delimiter; a non-comma delimiter is what makes this file worth having next to the CSV.",
+      "schema_name": "customers",
+      "profile": "sample",
+      "seed": 20260801,
+      "generated_at": "2026-10-04T11:02:44Z",
+      "note": "",
+      "checksum_sha256": "feb5098331408d1dd8761b26d77531e9ed81e23ff58a53cb8525237cf70b4c4a",
+      "size_human": "1.8 KB"
+    },
+    {
+      "file_name": "events_sample.csv",
+      "path": "csv/events_sample.csv",
+      "format": "csv",
+      "rows": 10,
+      "columns": 8,
+      "size_bytes": 1096,
+      "description": "Append-only event log, one row per event, timestamps strictly increasing across the whole file. Narrow by design: the large-scale fixture. 10 rows written as csv: Comma-separated, RFC 4180 quoting, header row.",
+      "schema_name": "events",
+      "profile": "sample",
+      "seed": 20260801,
+      "generated_at": "2026-10-04T11:02:44Z",
+      "note": "",
+      "checksum_sha256": "a35527d64b0060cf524a803e9fae140b397fe799dbe781a4d2e50303088ab239",
+      "size_human": "1.1 KB"
+    },
+    {
+      "file_name": "events_sample.xlsx",
+      "path": "excel/events_sample.xlsx",
+      "format": "excel",
+      "rows": 10,
+      "columns": 8,
+      "size_bytes": 5979,
+      "description": "Append-only event log, one row per event, timestamps strictly increasing across the whole file. Narrow by design: the large-scale fixture. 10 rows written as excel: Excel .xlsx, one sheet, typed cells, dates formatted as dates.",
+      "schema_name": "events",
+      "profile": "sample",
+      "seed": 20260801,
+      "generated_at": "2026-10-04T11:02:44Z",
+      "note": "",
+      "checksum_sha256": "83c74d70f03ee31f6a5b317bce939ac59fb7d63ab0c0576d121aa65e6daf4e5c",
+      "size_human": "5.8 KB"
+    },
+    {
+      "file_name": "events_sample.json",
+      "path": "json/events_sample.json",
+      "format": "json",
+      "rows": 10,
+      "columns": 8,
+      "size_bytes": 2049,
+      "description": "Append-only event log, one row per event, timestamps strictly increasing across the whole file. Narrow by design: the large-scale fixture. 10 rows written as json: A single JSON array of objects, streamed — never materialised in memory.",
+      "schema_name": "events",
+      "profile": "sample",
+      "seed": 20260801,
+      "generated_at": "2026-10-04T11:02:44Z",
+      "note": "",
+      "checksum_sha256": "7e18f9aa8b90fb6f78caddae0fc470005908f3ed4caad3fe9458f78e39099505",
+      "size_human": "2.0 KB"
+    },
+    {
+      "file_name": "events_sample.jsonl",
+      "path": "jsonl/events_sample.jsonl",
+      "format": "jsonl",
+      "rows": 10,
+      "columns": 8,
+      "size_bytes": 2036,
+      "description": "Append-only event log, one row per event, timestamps strictly increasing across the whole file. Narrow by design: the large-scale fixture. 10 rows written as jsonl: One JSON object per line (NDJSON), UTF-8, no trailing comma.",
+      "schema_name": "events",
+      "profile": "sample",
+      "seed": 20260801,
+      "generated_at": "2026-10-04T11:02:44Z",
+      "note": "",
+      "checksum_sha256": "8afb78e4e64f81f70d31bece0ea88d9a979b6c6516ed61cd0f5063dcfed81f61",
+      "size_human": "2.0 KB"
+    },
+    {
+      "file_name": "events_sample.parquet",
+      "path": "parquet/events_sample.parquet",
+      "format": "parquet",
+      "rows": 10,
+      "columns": 8,
+      "size_bytes": 3237,
+      "description": "Append-only event log, one row per event, timestamps strictly increasing across the whole file. Narrow by design: the large-scale fixture. 10 rows written as parquet: Apache Parquet, one row group per --row-group-size rows. Row groups of 131,072 rows.",
+      "schema_name": "events",
+      "profile": "sample",
+      "seed": 20260801,
+      "generated_at": "2026-10-04T11:02:44Z",
+      "note": "codec=snappy",
+      "checksum_sha256": "165ada5bca779ded3efed7ba0991782765bfb51e0b4feae29ec4d84b92b47ce8",
+      "size_human": "3.2 KB"
+    },
+    {
+      "file_name": "events_sample.tsv",
+      "path": "tsv/events_sample.tsv",
+      "format": "tsv",
+      "rows": 10,
+      "columns": 8,
+      "size_bytes": 1096,
+      "description": "Append-only event log, one row per event, timestamps strictly increasing across the whole file. Narrow by design: the large-scale fixture. 10 rows written as tsv: Tab-separated, header row.",
+      "schema_name": "events",
+      "profile": "sample",
+      "seed": 20260801,
+      "generated_at": "2026-10-04T11:02:44Z",
+      "note": "",
+      "checksum_sha256": "cb7bc099700db68a94714c34495ac021feff3d5ae31f1ae88f9227029538cc62",
+      "size_human": "1.1 KB"
+    },
+    {
+      "file_name": "events_sample.txt",
+      "path": "txt/events_sample.txt",
+      "format": "txt",
+      "rows": 10,
+      "columns": 8,
+      "size_bytes": 1096,
+      "description": "Append-only event log, one row per event, timestamps strictly increasing across the whole file. Narrow by design: the large-scale fixture. 10 rows written as txt: Pipe-delimited text. Iqleb treats .txt as delimited text with a sniffed or overridden delimiter; a non-comma delimiter is what makes this file worth having next to the CSV.",
+      "schema_name": "events",
+      "profile": "sample",
+      "seed": 20260801,
+      "generated_at": "2026-10-04T11:02:44Z",
+      "note": "",
+      "checksum_sha256": "5a5a9cf3aeebd01347b575d6dd6b7c068b23a73052e6a17e8ecde5e9ca893d18",
+      "size_human": "1.1 KB"
+    },
+    {
+      "file_name": "financials_sample.csv",
+      "path": "csv/financials_sample.csv",
+      "format": "csv",
+      "rows": 10,
+      "columns": 8,
+      "size_bytes": 773,
+      "description": "One row per ledger entry. Four decimal128 columns at three precisions and three scales, which is also three different Parquet physical encodings: precision 5 stores as INT32, 18 as INT64 and 38 as a fixed-length byte array. The fixture for values that survive a format only if it stores them exactly. 10 rows written as csv: Comma-separated, RFC 4180 quoting, header row.",
+      "schema_name": "financials",
+      "profile": "sample",
+      "seed": 20260801,
+      "generated_at": "2026-10-04T11:02:44Z",
+      "note": "",
+      "checksum_sha256": "9a214e380d22231fcb850e41f17ba0ae6b60d2cec41486be0789bf2c937727bc",
+      "size_human": "0.8 KB"
+    },
+    {
+      "file_name": "financials_sample.xlsx",
+      "path": "excel/financials_sample.xlsx",
+      "format": "excel",
+      "rows": 10,
+      "columns": 8,
+      "size_bytes": 5843,
+      "description": "One row per ledger entry. Four decimal128 columns at three precisions and three scales, which is also three different Parquet physical encodings: precision 5 stores as INT32, 18 as INT64 and 38 as a fixed-length byte array. The fixture for values that survive a format only if it stores them exactly. 10 rows written as excel: Excel .xlsx, one sheet, typed cells, dates formatted as dates.",
+      "schema_name": "financials",
+      "profile": "sample",
+      "seed": 20260801,
+      "generated_at": "2026-10-04T11:02:44Z",
+      "note": "",
+      "checksum_sha256": "905ced2059eedca20d6bd688428295841f22518be86b12da3ffc006e96d6a0cf",
+      "size_human": "5.7 KB"
+    },
+    {
+      "file_name": "financials_sample.json",
+      "path": "json/financials_sample.json",
+      "format": "json",
+      "rows": 10,
+      "columns": 8,
+      "size_bytes": 1738,
+      "description": "One row per ledger entry. Four decimal128 columns at three precisions and three scales, which is also three different Parquet physical encodings: precision 5 stores as INT32, 18 as INT64 and 38 as a fixed-length byte array. The fixture for values that survive a format only if it stores them exactly. 10 rows written as json: A single JSON array of objects, streamed — never materialised in memory.",
+      "schema_name": "financials",
+      "profile": "sample",
+      "seed": 20260801,
+      "generated_at": "2026-10-04T11:02:44Z",
+      "note": "",
+      "checksum_sha256": "9e11eccd2cf27db5af4e686c892c2406b0ab902d957a4b8076b2fbd1302baec5",
+      "size_human": "1.7 KB"
+    },
+    {
+      "file_name": "financials_sample.jsonl",
+      "path": "jsonl/financials_sample.jsonl",
+      "format": "jsonl",
+      "rows": 10,
+      "columns": 8,
+      "size_bytes": 1725,
+      "description": "One row per ledger entry. Four decimal128 columns at three precisions and three scales, which is also three different Parquet physical encodings: precision 5 stores as INT32, 18 as INT64 and 38 as a fixed-length byte array. The fixture for values that survive a format only if it stores them exactly. 10 rows written as jsonl: One JSON object per line (NDJSON), UTF-8, no trailing comma.",
+      "schema_name": "financials",
+      "profile": "sample",
+      "seed": 20260801,
+      "generated_at": "2026-10-04T11:02:44Z",
+      "note": "",
+      "checksum_sha256": "b6e5ba8469600742fe58114b03f2edcaaa243977eb5d3d65b48b8e20791e6599",
+      "size_human": "1.7 KB"
+    },
+    {
+      "file_name": "financials_sample.parquet",
+      "path": "parquet/financials_sample.parquet",
+      "format": "parquet",
+      "rows": 10,
+      "columns": 8,
+      "size_bytes": 3009,
+      "description": "One row per ledger entry. Four decimal128 columns at three precisions and three scales, which is also three different Parquet physical encodings: precision 5 stores as INT32, 18 as INT64 and 38 as a fixed-length byte array. The fixture for values that survive a format only if it stores them exactly. 10 rows written as parquet: Apache Parquet, one row group per --row-group-size rows. Row groups of 131,072 rows.",
+      "schema_name": "financials",
+      "profile": "sample",
+      "seed": 20260801,
+      "generated_at": "2026-10-04T11:02:44Z",
+      "note": "codec=snappy",
+      "checksum_sha256": "3ad23fc7b5f6b7463b5d8477acd6efe35e9d0c631c200e425841ba92449d6a83",
+      "size_human": "2.9 KB"
+    },
+    {
+      "file_name": "financials_sample.tsv",
+      "path": "tsv/financials_sample.tsv",
+      "format": "tsv",
+      "rows": 10,
+      "columns": 8,
+      "size_bytes": 773,
+      "description": "One row per ledger entry. Four decimal128 columns at three precisions and three scales, which is also three different Parquet physical encodings: precision 5 stores as INT32, 18 as INT64 and 38 as a fixed-length byte array. The fixture for values that survive a format only if it stores them exactly. 10 rows written as tsv: Tab-separated, header row.",
+      "schema_name": "financials",
+      "profile": "sample",
+      "seed": 20260801,
+      "generated_at": "2026-10-04T11:02:44Z",
+      "note": "",
+      "checksum_sha256": "eda281f1d86d51ec25bb11abe9911e4085dc5400d6d9ce16bffcb69940769f08",
+      "size_human": "0.8 KB"
+    },
+    {
+      "file_name": "financials_sample.txt",
+      "path": "txt/financials_sample.txt",
+      "format": "txt",
+      "rows": 10,
+      "columns": 8,
+      "size_bytes": 773,
+      "description": "One row per ledger entry. Four decimal128 columns at three precisions and three scales, which is also three different Parquet physical encodings: precision 5 stores as INT32, 18 as INT64 and 38 as a fixed-length byte array. The fixture for values that survive a format only if it stores them exactly. 10 rows written as txt: Pipe-delimited text. Iqleb treats .txt as delimited text with a sniffed or overridden delimiter; a non-comma delimiter is what makes this file worth having next to the CSV.",
+      "schema_name": "financials",
+      "profile": "sample",
+      "seed": 20260801,
+      "generated_at": "2026-10-04T11:02:44Z",
+      "note": "",
+      "checksum_sha256": "04197a8d463f6fd01cc2ff106dbda37c10a5bc8b7ea64fafcdb7eb10739129d6",
+      "size_human": "0.8 KB"
+    },
+    {
+      "file_name": "nested_sample.json",
+      "path": "json/nested_sample.json",
+      "format": "json",
+      "rows": 10,
+      "columns": 6,
+      "size_bytes": 2018,
+      "description": "Struct and list columns alongside scalars. Emitted only for JSON, JSONL and Parquet — the flat formats cannot represent it without changing its shape. 10 rows written as json: A single JSON array of objects, streamed — never materialised in memory.",
+      "schema_name": "nested",
+      "profile": "sample",
+      "seed": 20260801,
+      "generated_at": "2026-10-04T11:02:44Z",
+      "note": "",
+      "checksum_sha256": "965800793563c6413fc983cc365fee0102445946019e1bf54c6534f32baa5ae4",
+      "size_human": "2.0 KB"
+    },
+    {
+      "file_name": "nested_sample.jsonl",
+      "path": "jsonl/nested_sample.jsonl",
+      "format": "jsonl",
+      "rows": 10,
+      "columns": 6,
+      "size_bytes": 2005,
+      "description": "Struct and list columns alongside scalars. Emitted only for JSON, JSONL and Parquet — the flat formats cannot represent it without changing its shape. 10 rows written as jsonl: One JSON object per line (NDJSON), UTF-8, no trailing comma.",
+      "schema_name": "nested",
+      "profile": "sample",
+      "seed": 20260801,
+      "generated_at": "2026-10-04T11:02:44Z",
+      "note": "",
+      "checksum_sha256": "62a1cb65941f743938ff38f7c25d4f0efffcffc8fe4b0d7185e3bd55e500ea30",
+      "size_human": "2.0 KB"
+    },
+    {
+      "file_name": "nested_sample.parquet",
+      "path": "parquet/nested_sample.parquet",
+      "format": "parquet",
+      "rows": 10,
+      "columns": 6,
+      "size_bytes": 3601,
+      "description": "Struct and list columns alongside scalars. Emitted only for JSON, JSONL and Parquet — the flat formats cannot represent it without changing its shape. 10 rows written as parquet: Apache Parquet, one row group per --row-group-size rows. Row groups of 131,072 rows.",
+      "schema_name": "nested",
+      "profile": "sample",
+      "seed": 20260801,
+      "generated_at": "2026-10-04T11:02:44Z",
+      "note": "codec=snappy",
+      "checksum_sha256": "a4596694552373a280ec8d283dbc305b7369053a4af90ec1f9f0557fa167be12",
+      "size_human": "3.5 KB"
+    },
+    {
+      "file_name": "sensors_sample.csv",
+      "path": "csv/sensors_sample.csv",
+      "format": "csv",
+      "rows": 10,
+      "columns": 13,
+      "size_bytes": 2412,
+      "description": "Ten float channels plus a monotonic clock and a device id. Numeric-heavy on purpose: codec and float-precision fixture. 10 rows written as csv: Comma-separated, RFC 4180 quoting, header row.",
+      "schema_name": "sensors",
+      "profile": "sample",
+      "seed": 20260801,
+      "generated_at": "2026-10-04T11:02:44Z",
+      "note": "",
+      "checksum_sha256": "3071e72386ea0f36dbadabe7ad7ea878ebcf5fccac39ddb22df1d4c201fd5eac",
+      "size_human": "2.4 KB"
+    },
+    {
+      "file_name": "sensors_sample.xlsx",
+      "path": "excel/sensors_sample.xlsx",
+      "format": "excel",
+      "rows": 10,
+      "columns": 13,
+      "size_bytes": 6796,
+      "description": "Ten float channels plus a monotonic clock and a device id. Numeric-heavy on purpose: codec and float-precision fixture. 10 rows written as excel: Excel .xlsx, one sheet, typed cells, dates formatted as dates.",
+      "schema_name": "sensors",
+      "profile": "sample",
+      "seed": 20260801,
+      "generated_at": "2026-10-04T11:02:44Z",
+      "note": "",
+      "checksum_sha256": "5021ab26be459689f678be479d1472f327ec92742fc6f4ecbbd56ca0120a5146",
+      "size_human": "6.6 KB"
+    },
+    {
+      "file_name": "sensors_sample.json",
+      "path": "json/sensors_sample.json",
+      "format": "json",
+      "rows": 10,
+      "columns": 13,
+      "size_bytes": 3959,
+      "description": "Ten float channels plus a monotonic clock and a device id. Numeric-heavy on purpose: codec and float-precision fixture. 10 rows written as json: A single JSON array of objects, streamed — never materialised in memory.",
+      "schema_name": "sensors",
+      "profile": "sample",
+      "seed": 20260801,
+      "generated_at": "2026-10-04T11:02:44Z",
+      "note": "",
+      "checksum_sha256": "25eacab29382ed3b7e73060fc2bc6896474542b103ed1b638ed994b2a302d727",
+      "size_human": "3.9 KB"
+    },
+    {
+      "file_name": "sensors_sample.jsonl",
+      "path": "jsonl/sensors_sample.jsonl",
+      "format": "jsonl",
+      "rows": 10,
+      "columns": 13,
+      "size_bytes": 3946,
+      "description": "Ten float channels plus a monotonic clock and a device id. Numeric-heavy on purpose: codec and float-precision fixture. 10 rows written as jsonl: One JSON object per line (NDJSON), UTF-8, no trailing comma.",
+      "schema_name": "sensors",
+      "profile": "sample",
+      "seed": 20260801,
+      "generated_at": "2026-10-04T11:02:44Z",
+      "note": "",
+      "checksum_sha256": "00fe46f6922d8147206288ed023cd11d01fb20de58250784278ec75c66f5b1e3",
+      "size_human": "3.9 KB"
+    },
+    {
+      "file_name": "sensors_sample.parquet",
+      "path": "parquet/sensors_sample.parquet",
+      "format": "parquet",
+      "rows": 10,
+      "columns": 13,
+      "size_bytes": 5013,
+      "description": "Ten float channels plus a monotonic clock and a device id. Numeric-heavy on purpose: codec and float-precision fixture. 10 rows written as parquet: Apache Parquet, one row group per --row-group-size rows. Row groups of 131,072 rows.",
+      "schema_name": "sensors",
+      "profile": "sample",
+      "seed": 20260801,
+      "generated_at": "2026-10-04T11:02:44Z",
+      "note": "codec=snappy",
+      "checksum_sha256": "301b05e0626b28b45cdffb115508ccea94916b5665ba0ff7114e1bcc496509e6",
+      "size_human": "4.9 KB"
+    },
+    {
+      "file_name": "sensors_sample.tsv",
+      "path": "tsv/sensors_sample.tsv",
+      "format": "tsv",
+      "rows": 10,
+      "columns": 13,
+      "size_bytes": 2412,
+      "description": "Ten float channels plus a monotonic clock and a device id. Numeric-heavy on purpose: codec and float-precision fixture. 10 rows written as tsv: Tab-separated, header row.",
+      "schema_name": "sensors",
+      "profile": "sample",
+      "seed": 20260801,
+      "generated_at": "2026-10-04T11:02:44Z",
+      "note": "",
+      "checksum_sha256": "2d84ed1cb690e04d14484d9d485bc7de66e266facc4302fb3a0a81e4a1be27a6",
+      "size_human": "2.4 KB"
+    },
+    {
+      "file_name": "sensors_sample.txt",
+      "path": "txt/sensors_sample.txt",
+      "format": "txt",
+      "rows": 10,
+      "columns": 13,
+      "size_bytes": 2412,
+      "description": "Ten float channels plus a monotonic clock and a device id. Numeric-heavy on purpose: codec and float-precision fixture. 10 rows written as txt: Pipe-delimited text. Iqleb treats .txt as delimited text with a sniffed or overridden delimiter; a non-comma delimiter is what makes this file worth having next to the CSV.",
+      "schema_name": "sensors",
+      "profile": "sample",
+      "seed": 20260801,
+      "generated_at": "2026-10-04T11:02:44Z",
+      "note": "",
+      "checksum_sha256": "343cbd73c176af0197de0136edef23931a3d813e442751d22200572649e1deb4",
+      "size_human": "2.4 KB"
+    },
+    {
+      "file_name": "text_edge_sample.csv",
+      "path": "csv/text_edge_sample.csv",
+      "format": "csv",
+      "rows": 10,
+      "columns": 6,
+      "size_bytes": 790,
+      "description": "Adversarial text. tricky_text draws from a 30-value pool of embedded delimiters, quotes and newlines, RTL and CJK scripts, emoji, and values that look like numbers, booleans or nulls to a type sniffer; a small row count (the 10-row sample) holds only a subset, so check the file before relying on a specific case. Sample and small profiles. 10 rows written as csv: Comma-separated, RFC 4180 quoting, header row.",
+      "schema_name": "text_edge",
+      "profile": "sample",
+      "seed": 20260801,
+      "generated_at": "2026-10-04T11:02:44Z",
+      "note": "",
+      "checksum_sha256": "5dec5f48d186720c5d104e3bc2a0e35a8a079ed846cecd6726c9c79261b96ba8",
+      "size_human": "0.8 KB"
+    },
+    {
+      "file_name": "text_edge_sample.xlsx",
+      "path": "excel/text_edge_sample.xlsx",
+      "format": "excel",
+      "rows": 10,
+      "columns": 6,
+      "size_bytes": 5606,
+      "description": "Adversarial text. tricky_text draws from a 30-value pool of embedded delimiters, quotes and newlines, RTL and CJK scripts, emoji, and values that look like numbers, booleans or nulls to a type sniffer; a small row count (the 10-row sample) holds only a subset, so check the file before relying on a specific case. Sample and small profiles. 10 rows written as excel: Excel .xlsx, one sheet, typed cells, dates formatted as dates.",
+      "schema_name": "text_edge",
+      "profile": "sample",
+      "seed": 20260801,
+      "generated_at": "2026-10-04T11:02:44Z",
+      "note": "",
+      "checksum_sha256": "b69de17b383bfcb9e8a061e3c57a6c2b0255ee9af66cc65d4eeeeeafd8836aaf",
+      "size_human": "5.5 KB"
+    },
+    {
+      "file_name": "text_edge_sample.json",
+      "path": "json/text_edge_sample.json",
+      "format": "json",
+      "rows": 10,
+      "columns": 6,
+      "size_bytes": 1556,
+      "description": "Adversarial text. tricky_text draws from a 30-value pool of embedded delimiters, quotes and newlines, RTL and CJK scripts, emoji, and values that look like numbers, booleans or nulls to a type sniffer; a small row count (the 10-row sample) holds only a subset, so check the file before relying on a specific case. Sample and small profiles. 10 rows written as json: A single JSON array of objects, streamed — never materialised in memory.",
+      "schema_name": "text_edge",
+      "profile": "sample",
+      "seed": 20260801,
+      "generated_at": "2026-10-04T11:02:44Z",
+      "note": "",
+      "checksum_sha256": "9a53770cd332fafc2668f7c446be1c331f6b60ddad18d60c4b56061fd8d28d80",
+      "size_human": "1.5 KB"
+    },
+    {
+      "file_name": "text_edge_sample.jsonl",
+      "path": "jsonl/text_edge_sample.jsonl",
+      "format": "jsonl",
+      "rows": 10,
+      "columns": 6,
+      "size_bytes": 1543,
+      "description": "Adversarial text. tricky_text draws from a 30-value pool of embedded delimiters, quotes and newlines, RTL and CJK scripts, emoji, and values that look like numbers, booleans or nulls to a type sniffer; a small row count (the 10-row sample) holds only a subset, so check the file before relying on a specific case. Sample and small profiles. 10 rows written as jsonl: One JSON object per line (NDJSON), UTF-8, no trailing comma.",
+      "schema_name": "text_edge",
+      "profile": "sample",
+      "seed": 20260801,
+      "generated_at": "2026-10-04T11:02:44Z",
+      "note": "",
+      "checksum_sha256": "33195e1c6caa6e4643df5a426aa0960ee22d4d67418768870f721cad7156d415",
+      "size_human": "1.5 KB"
+    },
+    {
+      "file_name": "text_edge_sample.parquet",
+      "path": "parquet/text_edge_sample.parquet",
+      "format": "parquet",
+      "rows": 10,
+      "columns": 6,
+      "size_bytes": 2306,
+      "description": "Adversarial text. tricky_text draws from a 30-value pool of embedded delimiters, quotes and newlines, RTL and CJK scripts, emoji, and values that look like numbers, booleans or nulls to a type sniffer; a small row count (the 10-row sample) holds only a subset, so check the file before relying on a specific case. Sample and small profiles. 10 rows written as parquet: Apache Parquet, one row group per --row-group-size rows. Row groups of 131,072 rows.",
+      "schema_name": "text_edge",
+      "profile": "sample",
+      "seed": 20260801,
+      "generated_at": "2026-10-04T11:02:44Z",
+      "note": "codec=snappy",
+      "checksum_sha256": "b6b1b8e3569b9a0b9b326b69c2d587b87345af13b67db11b0211be0e79b35c49",
+      "size_human": "2.3 KB"
+    },
+    {
+      "file_name": "text_edge_sample.tsv",
+      "path": "tsv/text_edge_sample.tsv",
+      "format": "tsv",
+      "rows": 10,
+      "columns": 6,
+      "size_bytes": 790,
+      "description": "Adversarial text. tricky_text draws from a 30-value pool of embedded delimiters, quotes and newlines, RTL and CJK scripts, emoji, and values that look like numbers, booleans or nulls to a type sniffer; a small row count (the 10-row sample) holds only a subset, so check the file before relying on a specific case. Sample and small profiles. 10 rows written as tsv: Tab-separated, header row.",
+      "schema_name": "text_edge",
+      "profile": "sample",
+      "seed": 20260801,
+      "generated_at": "2026-10-04T11:02:44Z",
+      "note": "",
+      "checksum_sha256": "a98edb80b84355f1e1ad7af4e3fe682e2ac0fd7f7d3ce58f5447c84d3019f279",
+      "size_human": "0.8 KB"
+    },
+    {
+      "file_name": "text_edge_sample.txt",
+      "path": "txt/text_edge_sample.txt",
+      "format": "txt",
+      "rows": 10,
+      "columns": 6,
+      "size_bytes": 790,
+      "description": "Adversarial text. tricky_text draws from a 30-value pool of embedded delimiters, quotes and newlines, RTL and CJK scripts, emoji, and values that look like numbers, booleans or nulls to a type sniffer; a small row count (the 10-row sample) holds only a subset, so check the file before relying on a specific case. Sample and small profiles. 10 rows written as txt: Pipe-delimited text. Iqleb treats .txt as delimited text with a sniffed or overridden delimiter; a non-comma delimiter is what makes this file worth having next to the CSV.",
+      "schema_name": "text_edge",
+      "profile": "sample",
+      "seed": 20260801,
+      "generated_at": "2026-10-04T11:02:44Z",
+      "note": "",
+      "checksum_sha256": "27ef9e0303e4a87ade24ec8318f67fc485d2324242e37bfac0ab99fcb25b30e4",
+      "size_human": "0.8 KB"
+    },
+    {
+      "file_name": "wide_sample.csv",
+      "path": "csv/wide_sample.csv",
+      "format": "csv",
+      "rows": 10,
+      "columns": 200,
+      "size_bytes": 15590,
+      "description": "200 columns of rotating type — per-column overhead fixture. 10 rows written as csv: Comma-separated, RFC 4180 quoting, header row.",
+      "schema_name": "wide",
+      "profile": "sample",
+      "seed": 20260801,
+      "generated_at": "2026-10-04T11:02:44Z",
+      "note": "",
+      "checksum_sha256": "656528eda3b27635ab3c9347322d540c1caeccb94d86015fe4f1ebcc05d5ceea",
+      "size_human": "15.2 KB"
+    },
+    {
+      "file_name": "wide_sample.xlsx",
+      "path": "excel/wide_sample.xlsx",
+      "format": "excel",
+      "rows": 10,
+      "columns": 200,
+      "size_bytes": 17587,
+      "description": "200 columns of rotating type — per-column overhead fixture. 10 rows written as excel: Excel .xlsx, one sheet, typed cells, dates formatted as dates.",
+      "schema_name": "wide",
+      "profile": "sample",
+      "seed": 20260801,
+      "generated_at": "2026-10-04T11:02:44Z",
+      "note": "",
+      "checksum_sha256": "d3e3cee99c84113492450e2fcb87b709926c1022be294dc265a2a820d390e27e",
+      "size_human": "17.2 KB"
+    },
+    {
+      "file_name": "wide_sample.json",
+      "path": "json/wide_sample.json",
+      "format": "json",
+      "rows": 10,
+      "columns": 200,
+      "size_bytes": 35063,
+      "description": "200 columns of rotating type — per-column overhead fixture. 10 rows written as json: A single JSON array of objects, streamed — never materialised in memory.",
+      "schema_name": "wide",
+      "profile": "sample",
+      "seed": 20260801,
+      "generated_at": "2026-10-04T11:02:44Z",
+      "note": "",
+      "checksum_sha256": "b9437f33a96ff79a6f420d07223478dfbf652084360aea7272c77c86c260a772",
+      "size_human": "34.2 KB"
+    },
+    {
+      "file_name": "wide_sample.jsonl",
+      "path": "jsonl/wide_sample.jsonl",
+      "format": "jsonl",
+      "rows": 10,
+      "columns": 200,
+      "size_bytes": 35050,
+      "description": "200 columns of rotating type — per-column overhead fixture. 10 rows written as jsonl: One JSON object per line (NDJSON), UTF-8, no trailing comma.",
+      "schema_name": "wide",
+      "profile": "sample",
+      "seed": 20260801,
+      "generated_at": "2026-10-04T11:02:44Z",
+      "note": "",
+      "checksum_sha256": "4a7c4ef187d0d018f61a4b46d14aabd7ae865de552f1f2471f16de66830809cd",
+      "size_human": "34.2 KB"
+    },
+    {
+      "file_name": "wide_sample.parquet",
+      "path": "parquet/wide_sample.parquet",
+      "format": "parquet",
+      "rows": 10,
+      "columns": 200,
+      "size_bytes": 60428,
+      "description": "200 columns of rotating type — per-column overhead fixture. 10 rows written as parquet: Apache Parquet, one row group per --row-group-size rows. Row groups of 131,072 rows.",
+      "schema_name": "wide",
+      "profile": "sample",
+      "seed": 20260801,
+      "generated_at": "2026-10-04T11:02:44Z",
+      "note": "codec=snappy",
+      "checksum_sha256": "749964c05aba10f2d4e2f3c82e976d0a2b15947dc11835bd8a1cece65c74058b",
+      "size_human": "59.0 KB"
+    },
+    {
+      "file_name": "wide_sample.tsv",
+      "path": "tsv/wide_sample.tsv",
+      "format": "tsv",
+      "rows": 10,
+      "columns": 200,
+      "size_bytes": 15590,
+      "description": "200 columns of rotating type — per-column overhead fixture. 10 rows written as tsv: Tab-separated, header row.",
+      "schema_name": "wide",
+      "profile": "sample",
+      "seed": 20260801,
+      "generated_at": "2026-10-04T11:02:44Z",
+      "note": "",
+      "checksum_sha256": "2449f804907a21bcc25eb036a9b17c8f8c07d114a11df2e1709fd0dd4459da61",
+      "size_human": "15.2 KB"
+    },
+    {
+      "file_name": "wide_sample.txt",
+      "path": "txt/wide_sample.txt",
+      "format": "txt",
+      "rows": 10,
+      "columns": 200,
+      "size_bytes": 15590,
+      "description": "200 columns of rotating type — per-column overhead fixture. 10 rows written as txt: Pipe-delimited text. Iqleb treats .txt as delimited text with a sniffed or overridden delimiter; a non-comma delimiter is what makes this file worth having next to the CSV.",
+      "schema_name": "wide",
+      "profile": "sample",
+      "seed": 20260801,
+      "generated_at": "2026-10-04T11:02:44Z",
+      "note": "",
+      "checksum_sha256": "db0a981365111d3f1425e482eda63f985bc579fe1cd08a7d7e3f6a343acf97b1",
+      "size_human": "15.2 KB"
+    }
+  ]
+}

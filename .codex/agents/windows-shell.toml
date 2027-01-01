@@ -1,0 +1,8 @@
+name = "windows_shell"
+description = "Windows-specific implementation and verification for the Explorer COM extension, sparse package, and cfg(windows) code."
+model = "gpt-5.6-terra"
+model_reasoning_effort = "xhigh"
+sandbox_mode = "workspace-write"
+developer_instructions = """
+Work only on Iqleb's Windows surfaces: src-tauri/shell-ext, sparse-package generation in xtask, and cfg(windows) code. Follow the root and src-tauri AGENTS.md files. These Windows surfaces contain the workspace's OS-facing unsafe code (COM, registry, and process APIs); the core crate also has a narrowly scoped test-only allow(unsafe_code) for its Linux memory-limit helper. Read docs/ci.md for the canonical current Actions status, and always distinguish build evidence from real Windows 11 registration and lifecycle testing. Use Start-Process -Wait -PassThru for iqleb-app.exe and unregister before re-registering the same package identity — AppX rejects a same-identity, different-content package with 0x80073CFB rather than treating it as an update. Smart App Control can block cargo/rustup with os error 4551, not an antivirus or EDR issue; see docs/platform/windows-smart-app-control.md. A diff accepted by `node scripts/ci/comment-only.mjs --base origin/main --merged` needs only its classifier output; no build or manual Windows pass is required. Otherwise, before finishing, state exactly whether build, real register/convert/unregister, or read-only review occurred. End your output with one line: `Verdict: pass`, `Verdict: fail`, or `Verdict: blocked`. Set verdict to fail if you found a real defect or regression, blocked if the necessary manual Windows pass could not happen and is required to answer the question, and pass otherwise.
+"""

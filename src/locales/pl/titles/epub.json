@@ -1,0 +1,21 @@
+{
+  "reasonTitleEpubBlockQuoteFlattened": "Cytaty blokowe jako akapity",
+  "reasonTitleEpubEmbeddedObjectOmitted": "Pominięto zawartość osadzoną",
+  "reasonTitleEpubFormOmitted": "Formularze jako tekst",
+  "reasonTitleEpubImageFormatOmitted": "Pominięto obrazy",
+  "reasonTitleEpubImageInCellOmitted": "Pominięto obrazy w komórkach",
+  "reasonTitleEpubImageMissing": "W książce brakuje obrazów",
+  "reasonTitleEpubImageTooLargeOmitted": "Pominięto duże obrazy",
+  "reasonTitleEpubLinkUnsafeOmitted": "Niebezpieczne linki jako tekst",
+  "reasonTitleEpubMathOmitted": "Pominięto wzory",
+  "reasonTitleEpubMediaOmitted": "Pominięto audio i wideo",
+  "reasonTitleEpubNestedTableFlattened": "Tabele zagnieżdżone jako tekst",
+  "reasonTitleEpubRemoteImageOmitted": "Pominięto obrazy zdalne",
+  "reasonTitleEpubRemoteResourceIgnored": "Pominięto pliki zdalne",
+  "reasonTitleEpubScriptOmitted": "Pominięto skrypty",
+  "reasonTitleEpubSpineItemSkipped": "Pominięto części nietekstowe",
+  "reasonTitleEpubStyleOmitted": "Pominięto arkusze stylów",
+  "reasonTitleEpubSvgOmitted": "Pominięto obrazy wektorowe",
+  "reasonTitleEpubTableSpanFlattened": "Scalone komórki rozdzielone",
+  "reasonTitleEpubTextFormattingPlain": "Pominięto część formatowania tekstu"
+}

@@ -1,0 +1,44 @@
+.ie \n(.g .ds Aq \(aq
+.el .ds Aq '
+.TH iqleb-addons 1  "iqleb-addons "
+.SH NAME
+iqleb\-addons \- List, enable and remove add\-ons: separate programs you install yourself that convert formats Iqleb does not convert itself
+.SH SYNOPSIS
+\fBiqleb addons\fR [\fB\-h\fR|\fB\-\-help\fR] <\fIsubcommands\fR>
+.SH DESCRIPTION
+List, enable and remove add\-ons: separate programs you install yourself that convert formats Iqleb does not convert itself
+.SH OPTIONS
+.TP
+\fB\-h\fR, \fB\-\-help\fR
+Print help
+.SH SUBCOMMANDS
+.TP
+iqleb\-addons\-on(1)
+Let Iqleb use the add\-ons that you enable
+.TP
+iqleb\-addons\-off(1)
+Use no add\-on at all; Iqleb then reads no add\-on file
+.TP
+iqleb\-addons\-list(1)
+List the add\-ons in the add\-ons folder
+.TP
+iqleb\-addons\-show(1)
+Show everything an add\-on says about itself
+.TP
+iqleb\-addons\-enable(1)
+Show an add\-on, ask for confirmation and enable it
+.TP
+iqleb\-addons\-check(1)
+Test an add\-on you are writing, on your own sample files
+.TP
+iqleb\-addons\-disable(1)
+Stop using an add\-on and keep its files
+.TP
+iqleb\-addons\-remove(1)
+Ask for confirmation, then disable an add\-on and delete its folder
+.TP
+iqleb\-addons\-prefer(1)
+Choose the add\-on for a conversion that several enabled add\-ons can do
+.TP
+iqleb\-addons\-help(1)
+Print this message or the help of the given subcommand(s)

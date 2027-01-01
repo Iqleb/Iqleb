@@ -1,0 +1,5 @@
+# AUTO-GENERATED — do not edit by hand. Run `cargo xtask gen-agent-skills`.
+interface:
+  display_name: "Capture Learning"
+  short_description: "Turn recurring problems into lasting repo fixes"
+  default_prompt: "Use $capture-learning to turn a recurring problem or repeated task into the smallest lasting repository fix."

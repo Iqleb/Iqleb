@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<FictionBook xmlns="http://www.gribuser.ru/xml/fictionbook/2.0" xmlns:l="http://www.w3.org/1999/xlink">
+ <description>
+  <title-info>
+   <genre>poetry</genre>
+   <author><first-name>أبو الطيب</first-name><last-name>المتنبي</last-name></author>
+   <book-title>ديوان المتنبي</book-title>
+   <lang>ar</lang>
+  </title-info>
+ </description>
+ <body>
+  <section>
+   <title><p>الفصل الأول</p></title>
+   <p>الخيل والليل والبيداء تعرفني</p>
+   <p>والسيف والرمح والقرطاس والقلم</p>
+   <p>1965</p>
+  </section>
+ </body>
+</FictionBook>

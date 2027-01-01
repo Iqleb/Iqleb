@@ -1,0 +1,21 @@
+{
+  "reasonTitleEpubBlockQuoteFlattened": "Les citations deviennent des paragraphes",
+  "reasonTitleEpubEmbeddedObjectOmitted": "Contenu intégré omis",
+  "reasonTitleEpubFormOmitted": "Les formulaires deviennent du texte",
+  "reasonTitleEpubImageFormatOmitted": "Images omises",
+  "reasonTitleEpubImageInCellOmitted": "Images dans les cellules omises",
+  "reasonTitleEpubImageMissing": "Images absentes du livre",
+  "reasonTitleEpubImageTooLargeOmitted": "Grandes images omises",
+  "reasonTitleEpubLinkUnsafeOmitted": "Liens non sûrs conservés comme texte",
+  "reasonTitleEpubMathOmitted": "Formules omises",
+  "reasonTitleEpubMediaOmitted": "Audio et vidéo omis",
+  "reasonTitleEpubNestedTableFlattened": "Les tableaux imbriqués deviennent du texte",
+  "reasonTitleEpubRemoteImageOmitted": "Images distantes omises",
+  "reasonTitleEpubRemoteResourceIgnored": "Fichiers distants omis",
+  "reasonTitleEpubScriptOmitted": "Scripts omis",
+  "reasonTitleEpubSpineItemSkipped": "Parties non textuelles ignorées",
+  "reasonTitleEpubStyleOmitted": "Feuilles de style omises",
+  "reasonTitleEpubSvgOmitted": "Images vectorielles omises",
+  "reasonTitleEpubTableSpanFlattened": "Cellules fusionnées séparées",
+  "reasonTitleEpubTextFormattingPlain": "Une partie de la mise en forme omise"
+}

@@ -1,0 +1,74 @@
+{
+  "duplicateColumn": "Kolumna '{name}' występuje dwa razy w schemacie {format} — Iqleb wymaga unikatowych nazw, więc zmień jedną w programie, który zapisał plik.",
+  "englishWords": [],
+  "fixedCount": [
+    "failedSuffix",
+    "cancelledSuffix",
+    "skippedSuffix"
+  ],
+  "leftOutPhrases": [
+    "Most multimedialny",
+    "Dodatki i aktualizacje",
+    "Aktualizuj automatycznie",
+    "Konwertuje naprawdę",
+    "Zapisz wszystko jako ZIP",
+    "Twoje pobrane pliki",
+    "w przeglądarce",
+    "w tym widoku"
+  ],
+  "notConfirmed": "nie potwierdzono",
+  "raggedRow": {
+    "oneField": "ma 1 pole zamiast",
+    "twoFields": "ma 2 pola zamiast",
+    "shortFix": "dodaj brakujące wartości",
+    "longFix": "usuń nadmiarowe wartości"
+  },
+  "readFromOriginal": "Iqleb odczytał z oryginału|odczytał z oryginału",
+  "recordLimit": "16,0 MiB",
+  "sameAsEnglish": [
+    "outlinePixels"
+  ],
+  "savedNothing": {
+    "retired": "niczego nie zapisano",
+    "stopped": "Zatrzymano.",
+    "sentence": "Nie zapisano nowego pliku; oryginał bez zmian."
+  },
+  "shownValues": "[Ww]yświetlan",
+  "sideWords": "(?:^|[^A-Za-ząćęłńóśźż])(?:[Ll]ewo|[Pp]rawo|[Ll]ew(?:a|ą|y|ym|ej|e)|[Pp]raw(?:a|ą|y|ym|ej|e))(?![a-ząćęłńóśźż])",
+  "tryAgainThenRestart": "[Ss]próbuj ponownie[^]*uruchom ponownie Iqleb",
+  "wholeFile": "(?:[Ww] całym pliku|całego pliku|[Ww]szystkie wiersze|[Ww]szystkich wierszy)",
+  "says": {
+    "byDefault": "Domyślnie ",
+    "checkFolder": "Sprawdź, czy możesz zapisywać w jego folderze i czy dysk nie jest pełny, a potem spróbuj ponownie.",
+    "chooseDocument": "Wybierz Word lub inny format dokumentu.",
+    "choosePreset": "Wybierz inny preset.",
+    "comicFiles": [
+      "Pominięto 1 dodatkowy plik",
+      "Pominięto 3 dodatkowe pliki"
+    ],
+    "converted": "Skonwertowano 41 z 42",
+    "deleteOrSaveNew": "Usuń ten preset lub zapisz nowy ",
+    "deleteThenSave": "Usuń go, a potem zapisz ponownie ",
+    "eachKind": "format docelowy dla każdego rodzaju pliku",
+    "encrypted": "Plik jest zaszyfrowany",
+    "enterScale": "Wpisz skalę, np. 2x",
+    "mapItems": [
+      "Pominięto 3 elementy mapy",
+      "wierszy bez lokalizacji"
+    ],
+    "openFile": "Otwórz go samodzielnie w menedżerze plików.",
+    "openFolder": "Otwórz folder samodzielnie w menedżerze plików.",
+    "otherWindow": "Spróbuj ponownie za chwilę lub najpierw zamknij drugie okno.",
+    "pressAnother": "Naciśnij inny.",
+    "saveAgain": "Otwórz go w programie, w którym powstał, zapisz nową kopię, a potem ją skonwertuj.",
+    "saveAsUtf8": "Zapisz plik ponownie jako UTF-8, a potem go otwórz.",
+    "savePresetsAgain": "Zapisz je ponownie ",
+    "saveWithoutPassword": "Zapisz kopię bez hasła, a potem otwórz tę kopię.",
+    "scansInWord": "Word zachowuje zeskanowane strony jako obrazy.",
+    "target": "format\\w* docelow",
+    "tryFolderAgain": "Spróbuj ponownie;",
+    "updateIqleb": "Zaktualizuj Iqleb, ",
+    "warningColour": "bursztyn|żółt|pomarańcz",
+    "warningMark": "znakiem ostrzeżenia"
+  }
+}

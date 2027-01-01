@@ -1,0 +1,17 @@
+{
+  "reasonTitleMarkupBlockFlattened": "结构变为段落",
+  "reasonTitleMarkupCodeBlockNormalized": "代码变为一个段落",
+  "reasonTitleMarkupConditionalDropped": "已略去条件行",
+  "reasonTitleMarkupDefinitionDropped": "已略去定义",
+  "reasonTitleMarkupHeadingLevelClamped": "深层标题按第 6 级写出",
+  "reasonTitleMarkupImageReferenced": "已略去图片",
+  "reasonTitleMarkupIncludeDropped": "已略去包含的文件",
+  "reasonTitleMarkupLinkUnsafe": "不安全链接保留为文本",
+  "reasonTitleMarkupMacroDropped": "已略去宏",
+  "reasonTitleMarkupRawDropped": "已略去原始输出",
+  "reasonTitleMarkupReferenceLiteral": "引用按原文保留",
+  "reasonTitleMarkupScriptFormattingPlain": "上标和下标变为纯文本",
+  "reasonTitleMarkupSourceKept": "源文本按原文保留",
+  "reasonTitleMarkupTableSimplified": "表格已简化",
+  "reasonTitleMarkupThematicBreakOmitted": "已略去分隔线"
+}

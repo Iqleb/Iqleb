@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<catalog>
+  <book id="b1" lang="en">
+    <title>Rust &#38; Data</title>
+    <authors>
+      <author>Ann</author>
+      <author>Bo</author>
+    </authors>
+    <price currency="USD">10.50</price>
+  </book>
+  <book id="b2">
+    <title>Plain <em>mixed</em> text</title>
+    <authors><author>Cy</author></authors>
+    <price currency="EUR">8</price>
+  </book>
+</catalog>

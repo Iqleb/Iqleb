@@ -1,0 +1,17 @@
+{
+  "reasonTitleMarkupBlockFlattened": "La struttura diventa paragrafi",
+  "reasonTitleMarkupCodeBlockNormalized": "Il codice diventa un paragrafo",
+  "reasonTitleMarkupConditionalDropped": "Righe condizionali escluse",
+  "reasonTitleMarkupDefinitionDropped": "Definizioni escluse",
+  "reasonTitleMarkupHeadingLevelClamped": "Titoli profondi scritti al livello 6",
+  "reasonTitleMarkupImageReferenced": "Immagini escluse",
+  "reasonTitleMarkupIncludeDropped": "File inclusi esclusi",
+  "reasonTitleMarkupLinkUnsafe": "Link non sicuri lasciati come testo",
+  "reasonTitleMarkupMacroDropped": "Macro escluse",
+  "reasonTitleMarkupRawDropped": "Output grezzo escluso",
+  "reasonTitleMarkupReferenceLiteral": "Riferimenti lasciati come scritti",
+  "reasonTitleMarkupScriptFormattingPlain": "Apice e pedice diventano testo normale",
+  "reasonTitleMarkupSourceKept": "Testo sorgente lasciato come scritto",
+  "reasonTitleMarkupTableSimplified": "Tabelle semplificate",
+  "reasonTitleMarkupThematicBreakOmitted": "Linee divisorie escluse"
+}

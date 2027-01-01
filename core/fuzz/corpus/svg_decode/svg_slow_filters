@@ -1,0 +1,1 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="3000" height="3000"><filter id="f" x="0" y="0" width="1" height="1"><feMorphology radius="200"/><feTurbulence baseFrequency="0.01" numOctaves="100000"/></filter><rect width="3000" height="3000" filter="url(#f)"/></svg>

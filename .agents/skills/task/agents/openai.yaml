@@ -1,0 +1,5 @@
+# AUTO-GENERATED — do not edit by hand. Run `cargo xtask gen-agent-skills`.
+interface:
+  display_name: "Start Task"
+  short_description: "Start a scoped task on a compliant branch"
+  default_prompt: "Use $task to pick up a GitHub Issue safely."

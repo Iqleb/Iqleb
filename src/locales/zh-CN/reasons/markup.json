@@ -1,0 +1,17 @@
+{
+  "reasonMarkupBlockFlattened": "{construct}：不表现其结构；文字按正文顺序保留；发现：{count}。",
+  "reasonMarkupCodeBlockNormalized": "代码块：由于规范模型只支持行内代码段，代码块按一个代码样式文本段落保留；发现：{count}。",
+  "reasonMarkupConditionalDropped": "条件指令：条件指令不求值，其所在行会丢弃，而指令之间的内容保留；丢弃：{count}。",
+  "reasonMarkupDefinitionDropped": "属性或定义：属性条目以及替换、角色或元数据定义不求值；丢弃：{count}。",
+  "reasonMarkupHeadingLevelClamped": "章节级别：低于第六级的章节级别按第六级写出；受影响：{count}。",
+  "reasonMarkupImageReferenced": "图像：引用的图像仅计数，从不获取；保留带描述的占位符；引用：{count}。",
+  "reasonMarkupIncludeDropped": "包含指令：从不执行包含指令，因此未读取其他文件；丢弃：{count}。",
+  "reasonMarkupLinkUnsafe": "不安全的超链接目标：只保留无害的 http、https 和简单 mailto 链接；链接文字仍在本地；受影响：{count}。",
+  "reasonMarkupMacroDropped": "宏或指令：会运行代码、读取文件或嵌入媒体的宏和指令不求值；丢弃：{count}。",
+  "reasonMarkupRawDropped": "原始输出块：原始和直通输出从不传递；丢弃：{count}。",
+  "reasonMarkupReferenceLiteral": "属性引用：属性引用按原文保留，从不求值；发现：{count}。",
+  "reasonMarkupScriptFormattingPlain": "上标和下标格式：规范模型没有对应能力，上标和下标保留为纯文本；发现：{count}。",
+  "reasonMarkupSourceKept": "{construct}：由于 {construct} 需要渲染器，源文本按原文保留；发现：{count}。",
+  "reasonMarkupTableSimplified": "表格：单元格跨度、对齐和嵌套内容展平为普通单元格；受影响：{count}。",
+  "reasonMarkupThematicBreakOmitted": "主题分隔：规范模型没有主题分隔；发现：{count}。"
+}

@@ -1,0 +1,55 @@
+{
+  "container": "mov",
+  "durationSeconds": null,
+  "bitrateBps": null,
+  "streams": [
+    {
+      "index": 0,
+      "kind": "video",
+      "codec": "HEVC",
+      "selected": true,
+      "bitrateBps": 4000000,
+      "width": 1920,
+      "height": 1080,
+      "frameRate": {
+        "variable": false,
+        "fps": 30.0
+      },
+      "rotationDegrees": 0,
+      "colorRange": "limited",
+      "hdr": {
+        "pq": false,
+        "hlg": false,
+        "masteringDisplay": false,
+        "contentLightLevel": false,
+        "dolbyVision": false
+      },
+      "sampleRate": null,
+      "channels": null,
+      "editListSegments": 2
+    },
+    {
+      "index": 1,
+      "kind": "audio",
+      "codec": "AAC",
+      "selected": true,
+      "bitrateBps": 128000,
+      "width": null,
+      "height": null,
+      "frameRate": null,
+      "rotationDegrees": null,
+      "colorRange": null,
+      "hdr": null,
+      "sampleRate": 48000,
+      "channels": 2,
+      "editListSegments": 0
+    }
+  ],
+  "chapterCount": 0,
+  "metadataCount": 0,
+  "remuxTargets": [
+    "mp4",
+    "mkv",
+    "m4v"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "reasonHtmlWriteControlRemoved": "caratteri di controllo: caratteri di controllo rimossi: {count}. HTML non può contenerli.",
+  "reasonHtmlWriteFixedPagesOmitted": "pagine fisse: la geometria a pagine fisse non rientra nell’output HTML ridisponibile.",
+  "reasonHtmlWriteHeadersFootersOmitted": "intestazioni e piè di pagina: l’output HTML non include il loro contenuto.",
+  "reasonHtmlWriteImageEmpty": "immagine vuota: immagini senza byte: {count}. Una parte immagine vuota non può essere mostrata; una nota segnala ogni omissione.",
+  "reasonHtmlWriteImageMismatched": "immagine danneggiata: immagini i cui byte non sono del tipo dichiarato: {count}. L’output HTML le omette; una nota segnala ogni omissione.",
+  "reasonHtmlWriteImageOmitted": "immagine: immagini omesse: {count}. L’output HTML incorpora solo immagini PNG, JPEG, GIF, WebP e BMP entro i limiti di dimensione per immagine e totale; una nota segnala ogni omissione.",
+  "reasonHtmlWriteImageTransformOmitted": "trasformazione immagine: immagini capovolte o ruotate: {count}. L’output HTML le mostra non capovolte e non ruotate.",
+  "reasonHtmlWriteInlineImageOmitted": "immagine in linea: immagini in linea scritte come testo: {count}. Il modello di documento non ha i dati dei pixel; la descrizione è conservata come testo.",
+  "reasonHtmlWriteLinkInert": "destinazione del collegamento: link scritti come testo semplice: {count}. Si conservano solo link http, https e mailto; il testo del link resta.",
+  "reasonHtmlWriteMetadataOmitted": "metadati: l’oggetto del documento non ha un equivalente HTML e non è stato scritto.",
+  "reasonHtmlWriteTextStyleOmitted": "stile del testo: parti con font, dimensione o colore: {count}. L’output HTML usa i propri valori predefiniti leggibili; grassetto, corsivo, sottolineato e codice sono conservati.",
+  "reasonHtmlWriteListMarkerChanged": "marcatore di elenco: voci con un altro marcatore: {count}. Gli elenchi HTML ammettono cifre, lettere e numeri romani; ogni altro marcatore, come 2.1, è scritto come numero della voce."
+}

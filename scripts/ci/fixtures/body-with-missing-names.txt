@@ -1,0 +1,32 @@
+Refs #3147
+
+## Summary
+
+`large_string_map.brotli.parquet` (apache/parquet-testing, 4,325 bytes, two rows, one `map<string,int32>` column; pyarrow reads it) was refused as `isn't valid — expected Parquet: invalid page size`. The cause was `MAX_PAGE_UNCOMPRESSED_BYTES` (1 GiB) being checked in `validate_page` as damage.
+
+- The 1 GiB cap moves from `validate_page` (damage) to `check_page_memory`, which refuses with the memory sentence and names the limit that was exceeded.
+- `max_expansion` is now a function of each codec's real output per compressed byte, including brotli (2^21 per byte).
+
+## Where else
+
+- Nothing else in the guard allocates from a page body sized by the declared size. The one place that reads a page body, `page_body_agrees` in `core/src/read/parquet_guard/pages.rs` (from #3437), returns before reading when the declared size or the compressed size is above `MAX_CHECKED_PAGE_BYTES` (2 MiB, `levels.rs`), and `inflate` in `levels.rs` allocates only that checked size (it returns `None` for brotli and LZO); `check_page_memory` runs before it. `page_header.rs` only parses the declared size.
+- Other codec arms of `max_expansion` (snappy 22, lz4 and lz4_raw 256, gzip 1032, zstd 65,536): unchanged, now also tested at and one above their bound. LZO has no bound and relies on the budget and cap checks.
+- The ORC, Avro and Arrow IPC readers have no per-codec page-size header check of this kind: searched `uncompressed_page_size|MAX_PAGE` under `core/src`: among the data readers it matches only `parquet_guard`; the other hits are PDF and DOCX layout code with unrelated fields of the same name.
+- `cargo run -q -p xtask -- alloc-lint`: 293 allowlisted sites, none new, none stale; no allocation was added.
+
+## Left undone
+
+- #3487: the file still does not convert because the fixed 1 GiB page cap is below its 1025 MiB page.
+
+## Tests changed
+
+- `core/tests/parquet_brotli_page_size.rs` (new, in `integration.rs`): a 14-byte brotli page that expands 74,898-fold converts.
+
+## Not exercised
+
+- Windows-only code is untouched; `other-platform` compiled it.
+
+### Evidence
+- Base: f132701ccc485993bd19ef02999aff1724028742 (origin/main, merged: yes)
+- Head: d46f4761bd5b84805eaaa7898f3244fa901f6c66
+- Tree: abf824e72ca2322cc8400a01f63e6939620e22f5

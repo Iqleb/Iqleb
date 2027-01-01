@@ -1,0 +1,22 @@
+{
+  "reasonHtmlAttributeDropped": "atributos grandes demais: Atributos maiores que o limite do leitor foram descartados: {count}.",
+  "reasonHtmlBlockQuoteFlattened": "citação em bloco: A estrutura de citação em bloco não é representada; o texto citado é mantido na ordem de leitura.",
+  "reasonHtmlCodeBlockNormalized": "bloco pré-formatado: Blocos pré-formatados são mantidos como um parágrafo de texto em estilo de código porque o modelo canônico só suporta trechos de código.",
+  "reasonHtmlDefinitionListFlattened": "lista de definições: A estrutura de lista de definições não é representada; os termos ficam em negrito e as descrições os seguem na ordem de leitura.",
+  "reasonHtmlEmbeddedContentRemoved": "conteúdo incorporado: Quadros, objetos, embeds, applets, canvas, áudio, vídeo e gráficos vetoriais foram removidos e nada foi carregado: {count}.",
+  "reasonHtmlEncodingAssumed": "codificação de texto: A página não declara codificação e não é UTF-8 válido; foi lida como {encoding}.",
+  "reasonHtmlEquationLinear": "equação: As equações são lidas como texto linear, por exemplo a/b, x^2 e √(x); seu layout não é representado: {count}.",
+  "reasonHtmlEventAttributeRemoved": "atributos de evento: Atributos de manipuladores de evento foram removidos e nunca executados: {count}.",
+  "reasonHtmlFormFlattened": "formulários: Formulários e controles foram removidos e o texto deles foi mantido: {count}.",
+  "reasonHtmlFormattingPlain": "formatação de texto: Tachado, subscrito e sobrescrito não são representados; o texto é mantido simples.",
+  "reasonHtmlImageDropped": "imagens: Só imagens PNG e JPEG incorporadas como dados são lidas; as demais foram descartadas e nada foi buscado: {count}.",
+  "reasonHtmlInvalidBytesReplaced": "bytes inválidos: Bytes que não são {encoding} válido foram substituídos por U+FFFD: {count}.",
+  "reasonHtmlLinkNotInert": "destino de link inseguro: Só links absolutos http, https e mailto e links dentro da página são mantidos; os demais destinos foram descartados e o texto do link permanece: {count}.",
+  "reasonHtmlListDepthClamped": "lista: Níveis além dos 9 do Word são gravados no nível 9; o texto e a ordem dos itens são mantidos.",
+  "reasonHtmlNestedTableFlattened": "tabelas aninhadas: Tabelas dentro de células são achatadas no texto da célula: {count}.",
+  "reasonHtmlScriptRemoved": "scripts: Elementos de script foram removidos e nunca executados: {count}.",
+  "reasonHtmlStyleRemoved": "folhas de estilo: Elementos de estilo foram removidos e o CSS não é renderizado: {count}.",
+  "reasonHtmlTableMergedCells": "células mescladas: Células que ocupam várias linhas ou colunas são gravadas com células vazias nas posições ocupadas: {count}.",
+  "reasonHtmlTemplateRemoved": "modelos: Elementos template foram removidos sem serem instanciados: {count}.",
+  "reasonHtmlThematicBreakOmitted": "linha horizontal: As linhas horizontais são omitidas."
+}

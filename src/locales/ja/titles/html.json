@@ -1,0 +1,22 @@
+{
+  "reasonTitleHtmlAttributeDropped": "大きすぎる属性を除外",
+  "reasonTitleHtmlBlockQuoteFlattened": "引用ブロックは段落に",
+  "reasonTitleHtmlCodeBlockNormalized": "コードは1段落に",
+  "reasonTitleHtmlDefinitionListFlattened": "定義リストは段落に",
+  "reasonTitleHtmlEmbeddedContentRemoved": "埋め込みコンテンツを除外",
+  "reasonTitleHtmlEncodingAssumed": "文字コードを推定",
+  "reasonTitleHtmlEquationLinear": "数式はプレーンテキストに",
+  "reasonTitleHtmlEventAttributeRemoved": "イベントハンドラーを除外",
+  "reasonTitleHtmlFormFlattened": "フォームはテキストに",
+  "reasonTitleHtmlFormattingPlain": "一部の文字書式を除外",
+  "reasonTitleHtmlImageDropped": "画像を除外",
+  "reasonTitleHtmlInvalidBytesReplaced": "読めないバイトを置換",
+  "reasonTitleHtmlLinkNotInert": "安全でないリンクはテキストに",
+  "reasonTitleHtmlListDepthClamped": "深いリストはレベル9で書き込み",
+  "reasonTitleHtmlNestedTableFlattened": "入れ子のテーブルはテキストに",
+  "reasonTitleHtmlScriptRemoved": "スクリプトを除外",
+  "reasonTitleHtmlStyleRemoved": "スタイルシートを除外",
+  "reasonTitleHtmlTableMergedCells": "結合セルを分割",
+  "reasonTitleHtmlTemplateRemoved": "テンプレートを除外",
+  "reasonTitleHtmlThematicBreakOmitted": "区切り線を除外"
+}

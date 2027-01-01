@@ -1,0 +1,14 @@
+{
+  "reasonHtmlWriteControlRemoved": "control characters: Removed control characters: {count}. HTML cannot carry them.",
+  "reasonHtmlWriteFixedPagesOmitted": "fixed pages: Fixed-page geometry is outside the reflowable HTML output.",
+  "reasonHtmlWriteHeadersFootersOmitted": "headers and footers: HTML output does not include header or footer content.",
+  "reasonHtmlWriteImageEmpty": "empty image: Images with no bytes: {count}. An empty image part cannot be shown; a note marks each omission.",
+  "reasonHtmlWriteImageMismatched": "damaged image: Images whose bytes are not their declared type: {count}. HTML output leaves them out; a note marks each omission.",
+  "reasonHtmlWriteImageOmitted": "image: Omitted images: {count}. HTML output embeds only PNG, JPEG, GIF, WebP and BMP images within the per-image and total size caps; a note marks each omission.",
+  "reasonHtmlWriteImageTransformOmitted": "image transform: Images with a flip or rotation: {count}. HTML output shows them unflipped and unrotated.",
+  "reasonHtmlWriteInlineImageOmitted": "inline image: Inline images written as text: {count}. The document model carries no pixel data for inline images; their description is kept as text.",
+  "reasonHtmlWriteLinkInert": "hyperlink target: Links written as plain text: {count}. Only http, https and mailto links are retained; link text remains.",
+  "reasonHtmlWriteMetadataOmitted": "metadata: The document subject has no HTML equivalent and was not written.",
+  "reasonHtmlWriteTextStyleOmitted": "text style: Runs with a font, size or colour: {count}. HTML output uses its own readable defaults; bold, italic, underline and code are kept.",
+  "reasonHtmlWriteListMarkerChanged": "list marker: List items with another marker: {count}. HTML lists hold digits, letters and roman numbers; any other marker, such as 2.1, is written as the item's number."
+}

@@ -1,0 +1,37 @@
+From sender1@example.com Mon Oct 26 10:01:00 2026
+From: sender1@example.com
+To: me@example.com
+Subject: Message number 1
+Date: Mon, 26 Oct 2026 10:01:00 +0000
+
+Body of message 1.
+Second line.
+
+From sender2@example.com Mon Oct 26 10:02:00 2026
+From: sender2@example.com
+To: me@example.com
+Subject: Message number 2
+Date: Mon, 26 Oct 2026 10:02:00 +0000
+
+Quoted history:
+>From the earlier thread
+>>From deeper
+
+From sender3@example.com Mon Oct 26 10:03:00 2026
+From: sender3@example.com
+To: me@example.com
+Subject: Message number 3
+Date: Mon, 26 Oct 2026 10:03:00 +0000
+
+Body of message 3.
+Second line.
+
+From sender4@example.com Mon Oct 26 10:04:00 2026
+From: sender4@example.com
+To: me@example.com
+Subject: Message number 4
+Date: Mon, 26 Oct 2026 10:04:00 +0000
+
+Body of message 4.
+Second line.
+

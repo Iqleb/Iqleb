@@ -1,0 +1,5 @@
+# AUTO-GENERATED — do not edit by hand. Run `cargo xtask gen-agent-skills`.
+interface:
+  display_name: "Independent Verification"
+  short_description: "Independently verify a branch or pull request"
+  default_prompt: "Use $verify to re-derive the claims made by a branch or pull request."

@@ -1,0 +1,1457 @@
+[
+ {
+  "id": "autofit-shrink",
+  "file": "deck-render/decks/autofit-shrink.pptx",
+  "sha256": "74c65274ad30dfef57baa8bfb42cf7933adb11dfc96aa5ee97bcad5bdbc1d417",
+  "slides": 1,
+  "source": "make_corpus.py (python-pptx)",
+  "licence": "project licence, generated or written for Iqleb",
+  "pixels": true,
+  "lines": [
+   {
+    "width": 959.98,
+    "height": 540.0,
+    "lines": [
+     {
+      "x": 79.06,
+      "baseline": 100.52
+     },
+     {
+      "x": 79.06,
+      "baseline": 130.51
+     },
+     {
+      "x": 79.06,
+      "baseline": 160.5
+     },
+     {
+      "x": 79.06,
+      "baseline": 190.49
+     },
+     {
+      "x": 79.06,
+      "baseline": 220.48
+     },
+     {
+      "x": 79.06,
+      "baseline": 250.47
+     },
+     {
+      "x": 79.06,
+      "baseline": 280.46
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "bold-italic",
+  "file": "deck-render/decks/bold-italic.pptx",
+  "sha256": "12952feed49109f0af2b694a10764ccde1d38980b27587c652383431513ffb05",
+  "slides": 1,
+  "source": "make_corpus.py (python-pptx)",
+  "licence": "project licence, generated or written for Iqleb",
+  "pixels": true,
+  "lines": [
+   {
+    "width": 959.98,
+    "height": 540.0,
+    "lines": [
+     {
+      "x": 57.46,
+      "baseline": 74.72
+     },
+     {
+      "x": 57.46,
+      "baseline": 108.34
+     },
+     {
+      "x": 57.46,
+      "baseline": 141.96
+     },
+     {
+      "x": 57.46,
+      "baseline": 175.58
+     },
+     {
+      "x": 57.46,
+      "baseline": 209.2
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "bullets",
+  "file": "deck-render/decks/bullets.pptx",
+  "sha256": "bbcecfb2bfabe5ac4e9245894a451b7f57fbce886e91985be2ae0bd95b10cc95",
+  "slides": 1,
+  "source": "make_corpus.py (python-pptx)",
+  "licence": "project licence, generated or written for Iqleb",
+  "pixels": true,
+  "lines": [
+   {
+    "width": 959.98,
+    "height": 540.0,
+    "lines": [
+     {
+      "x": 64.66,
+      "baseline": 84.59
+     },
+     {
+      "x": 91.67,
+      "baseline": 89.12
+     },
+     {
+      "x": 64.66,
+      "baseline": 118.2
+     },
+     {
+      "x": 91.67,
+      "baseline": 122.74
+     },
+     {
+      "x": 91.67,
+      "baseline": 156.36
+     },
+     {
+      "x": 64.66,
+      "baseline": 185.44
+     },
+     {
+      "x": 91.67,
+      "baseline": 189.98
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "dense",
+  "file": "deck-render/decks/dense.pptx",
+  "sha256": "f71bb9dc75509f43e2487ca1efeb198c3af0961ab706fced50d97944793d5b65",
+  "slides": 1,
+  "source": "make_corpus.py (python-pptx)",
+  "licence": "project licence, generated or written for Iqleb",
+  "pixels": true,
+  "lines": [
+   {
+    "width": 959.98,
+    "height": 540.0,
+    "lines": [
+     {
+      "x": 43.06,
+      "baseline": 46.32
+     },
+     {
+      "x": 43.06,
+      "baseline": 63.13
+     },
+     {
+      "x": 43.06,
+      "baseline": 79.94
+     },
+     {
+      "x": 43.06,
+      "baseline": 96.75
+     },
+     {
+      "x": 43.06,
+      "baseline": 113.56
+     },
+     {
+      "x": 43.06,
+      "baseline": 130.37
+     },
+     {
+      "x": 43.06,
+      "baseline": 147.18
+     },
+     {
+      "x": 43.06,
+      "baseline": 163.98
+     },
+     {
+      "x": 43.06,
+      "baseline": 180.79
+     },
+     {
+      "x": 43.06,
+      "baseline": 197.6
+     },
+     {
+      "x": 43.06,
+      "baseline": 214.41
+     },
+     {
+      "x": 43.06,
+      "baseline": 231.22
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "fills-and-strokes",
+  "file": "deck-render/decks/fills-and-strokes.pptx",
+  "sha256": "1b5f7f9c79a055fd3bf24dd0209c8d883eadaf8154e63cf7619f7543c630aaa1",
+  "slides": 1,
+  "source": "make_corpus.py (python-pptx)",
+  "licence": "project licence, generated or written for Iqleb",
+  "pixels": true,
+  "lines": [
+   {
+    "width": 959.98,
+    "height": 540.0,
+    "lines": []
+   }
+  ]
+ },
+ {
+  "id": "flips",
+  "file": "deck-render/decks/flips.pptx",
+  "sha256": "b1b3087b894188444f4b380a1d5fa3f841cef8dba2106d5f9c1dca84fed33f0f",
+  "slides": 1,
+  "source": "make_corpus.py (python-pptx)",
+  "licence": "project licence, generated or written for Iqleb",
+  "pixels": true,
+  "lines": [
+   {
+    "width": 959.98,
+    "height": 540.0,
+    "lines": []
+   }
+  ]
+ },
+ {
+  "id": "fonts",
+  "file": "deck-render/decks/fonts.pptx",
+  "sha256": "98bd467eef18f079f454a626bfee8db9ada0b9496f1114e53e9f3b6c7016527e",
+  "slides": 1,
+  "source": "make_corpus.py (python-pptx)",
+  "licence": "project licence, generated or written for Iqleb",
+  "pixels": true,
+  "lines": [
+   {
+    "width": 959.98,
+    "height": 540.0,
+    "lines": [
+     {
+      "x": 57.46,
+      "baseline": 56.32
+     },
+     {
+      "x": 57.46,
+      "baseline": 85.12
+     },
+     {
+      "x": 57.46,
+      "baseline": 113.92
+     },
+     {
+      "x": 57.46,
+      "baseline": 142.72
+     },
+     {
+      "x": 57.46,
+      "baseline": 171.52
+     },
+     {
+      "x": 57.46,
+      "baseline": 200.32
+     },
+     {
+      "x": 57.46,
+      "baseline": 229.12
+     },
+     {
+      "x": 57.46,
+      "baseline": 257.92
+     },
+     {
+      "x": 57.46,
+      "baseline": 286.72
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "group",
+  "file": "deck-render/decks/group.pptx",
+  "sha256": "756344cb7651e6be22ba3a48940f985cca40e305c4de26e22000efe70d665d48",
+  "slides": 1,
+  "source": "make_corpus.py (python-pptx)",
+  "licence": "project licence, generated or written for Iqleb",
+  "pixels": true,
+  "lines": [
+   {
+    "width": 959.98,
+    "height": 540.0,
+    "lines": []
+   }
+  ]
+ },
+ {
+  "id": "hidden-slide",
+  "file": "deck-render/decks/hidden-slide.pptx",
+  "sha256": "2fd20767220c6716f7eeb65de285cefa5ca6aabe9529830a6906b5e85fdf1515",
+  "slides": 3,
+  "source": "make_corpus.py (python-pptx)",
+  "licence": "project licence, generated or written for Iqleb",
+  "pixels": true,
+  "lines": [
+   {
+    "width": 959.98,
+    "height": 540.0,
+    "lines": [
+     {
+      "x": 79.06,
+      "baseline": 115.54
+     }
+    ]
+   },
+   {
+    "width": 959.98,
+    "height": 540.0,
+    "lines": [
+     {
+      "x": 79.06,
+      "baseline": 115.54
+     }
+    ]
+   },
+   {
+    "width": 959.98,
+    "height": 540.0,
+    "lines": [
+     {
+      "x": 79.06,
+      "baseline": 115.54
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "indents",
+  "file": "deck-render/decks/indents.pptx",
+  "sha256": "aa9148d5ebd885373b0ce2ce2a72bdb97ebbc3ce7ecd687851c09a31bb77e293",
+  "slides": 1,
+  "source": "make_corpus.py (python-pptx)",
+  "licence": "project licence, generated or written for Iqleb",
+  "pixels": true,
+  "lines": [
+   {
+    "width": 959.98,
+    "height": 540.0,
+    "lines": [
+     {
+      "x": 64.66,
+      "baseline": 85.12
+     },
+     {
+      "x": 100.66,
+      "baseline": 113.92
+     },
+     {
+      "x": 136.66,
+      "baseline": 142.72
+     },
+     {
+      "x": 100.66,
+      "baseline": 171.52
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "layout-placeholders",
+  "file": "deck-render/decks/layout-placeholders.pptx",
+  "sha256": "d326fc1ee64f454990b2734b6e16dba0c83e0798c1a32f5fc5e942fa32853d8e",
+  "slides": 2,
+  "source": "make_corpus.py (python-pptx)",
+  "licence": "project licence, generated or written for Iqleb",
+  "pixels": true,
+  "lines": [
+   {
+    "width": 720.0,
+    "height": 540.0,
+    "lines": [
+     {
+      "x": 205.85,
+      "baseline": 243.21
+     },
+     {
+      "x": 270.76,
+      "baseline": 341.6
+     }
+    ]
+   },
+   {
+    "width": 720.0,
+    "height": 540.0,
+    "lines": [
+     {
+      "x": 242.28,
+      "baseline": 84.22
+     },
+     {
+      "x": 43.2,
+      "baseline": 159.93
+     },
+     {
+      "x": 70.21,
+      "baseline": 161.6
+     },
+     {
+      "x": 43.2,
+      "baseline": 204.75
+     },
+     {
+      "x": 70.21,
+      "baseline": 206.42
+     },
+     {
+      "x": 43.2,
+      "baseline": 249.56
+     },
+     {
+      "x": 70.21,
+      "baseline": 251.24
+     },
+     {
+      "x": 70.21,
+      "baseline": 289.64
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "lines",
+  "file": "deck-render/decks/lines.pptx",
+  "sha256": "1d6c3b43901cf1f0d972407ff63f4f42283510efc32c361c106ec3bdd943438e",
+  "slides": 1,
+  "source": "make_corpus.py (python-pptx)",
+  "licence": "project licence, generated or written for Iqleb",
+  "pixels": true,
+  "lines": [
+   {
+    "width": 959.98,
+    "height": 540.0,
+    "lines": []
+   }
+  ]
+ },
+ {
+  "id": "long-word",
+  "file": "deck-render/decks/long-word.pptx",
+  "sha256": "678a56fbc9424b650f9ec64e62a67b28912a4ebd4bcfb843dadbaf8cd1831d36",
+  "slides": 1,
+  "source": "make_corpus.py (python-pptx)",
+  "licence": "project licence, generated or written for Iqleb",
+  "pixels": true,
+  "lines": [
+   {
+    "width": 959.98,
+    "height": 540.0,
+    "lines": [
+     {
+      "x": 79.06,
+      "baseline": 95.56
+     },
+     {
+      "x": 79.06,
+      "baseline": 119.56
+     },
+     {
+      "x": 79.06,
+      "baseline": 143.57
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "mixed-sizes",
+  "file": "deck-render/decks/mixed-sizes.pptx",
+  "sha256": "4f3c33444a2a5e50170a9021bee776c9975646096c1a0f9345931fecc13468f3",
+  "slides": 1,
+  "source": "make_corpus.py (python-pptx)",
+  "licence": "project licence, generated or written for Iqleb",
+  "pixels": true,
+  "lines": [
+   {
+    "width": 959.98,
+    "height": 540.0,
+    "lines": [
+     {
+      "x": 144.82,
+      "baseline": 123.51
+     },
+     {
+      "x": 311.16,
+      "baseline": 123.51
+     },
+     {
+      "x": 79.06,
+      "baseline": 123.51
+     },
+     {
+      "x": 282.95,
+      "baseline": 123.51
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "multi-slide",
+  "file": "deck-render/decks/multi-slide.pptx",
+  "sha256": "cf8211af14b55f9790b4f8f7230af87e826669b01ca5780657abecd0277507d3",
+  "slides": 5,
+  "source": "make_corpus.py (python-pptx)",
+  "licence": "project licence, generated or written for Iqleb",
+  "pixels": true,
+  "lines": [
+   {
+    "width": 959.98,
+    "height": 540.0,
+    "lines": [
+     {
+      "x": 79.06,
+      "baseline": 119.51
+     }
+    ]
+   },
+   {
+    "width": 959.98,
+    "height": 540.0,
+    "lines": [
+     {
+      "x": 79.06,
+      "baseline": 119.51
+     }
+    ]
+   },
+   {
+    "width": 959.98,
+    "height": 540.0,
+    "lines": [
+     {
+      "x": 79.06,
+      "baseline": 119.51
+     }
+    ]
+   },
+   {
+    "width": 959.98,
+    "height": 540.0,
+    "lines": [
+     {
+      "x": 79.06,
+      "baseline": 119.51
+     }
+    ]
+   },
+   {
+    "width": 959.98,
+    "height": 540.0,
+    "lines": [
+     {
+      "x": 79.06,
+      "baseline": 119.51
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "numbering",
+  "file": "deck-render/decks/numbering.pptx",
+  "sha256": "1bde128563e8e884956fc8200024ee8e1c084887dd3d0cbca9fb9f73bc27bff5",
+  "slides": 1,
+  "source": "make_corpus.py (python-pptx)",
+  "licence": "project licence, generated or written for Iqleb",
+  "pixels": true,
+  "lines": [
+   {
+    "width": 959.98,
+    "height": 540.0,
+    "lines": [
+     {
+      "x": 64.66,
+      "baseline": 87.11
+     },
+     {
+      "x": 64.66,
+      "baseline": 118.29
+     },
+     {
+      "x": 64.66,
+      "baseline": 149.47
+     },
+     {
+      "x": 64.66,
+      "baseline": 180.65
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "picture-jpeg",
+  "file": "deck-render/decks/picture-jpeg.pptx",
+  "sha256": "6318bedf19fd616f1f09cf46b4b3f4075de3748260fd3a0e1f0b44dcb0b48696",
+  "slides": 1,
+  "source": "make_corpus.py (python-pptx)",
+  "licence": "project licence, generated or written for Iqleb",
+  "pixels": true,
+  "lines": [
+   {
+    "width": 959.98,
+    "height": 540.0,
+    "lines": []
+   }
+  ]
+ },
+ {
+  "id": "picture-png",
+  "file": "deck-render/decks/picture-png.pptx",
+  "sha256": "e00fbd7dddd0daf36bfadb877e41203573cf2ac5f71d514dfac963312cbb6926",
+  "slides": 1,
+  "source": "make_corpus.py (python-pptx)",
+  "licence": "project licence, generated or written for Iqleb",
+  "pixels": true,
+  "lines": [
+   {
+    "width": 959.98,
+    "height": 540.0,
+    "lines": []
+   }
+  ]
+ },
+ {
+  "id": "picture-transform",
+  "file": "deck-render/decks/picture-transform.pptx",
+  "sha256": "48effcbc715a6d6e513eab9ffe62490feb7e50bd8299b13bdb8da43759c023c6",
+  "slides": 1,
+  "source": "make_corpus.py (python-pptx)",
+  "licence": "project licence, generated or written for Iqleb",
+  "pixels": true,
+  "lines": [
+   {
+    "width": 959.98,
+    "height": 540.0,
+    "lines": []
+   }
+  ]
+ },
+ {
+  "id": "presets",
+  "file": "deck-render/decks/presets.pptx",
+  "sha256": "d0532404cd592c89d254d0596e12f7108b1410f3547e6bd1176bee57306ec3f5",
+  "slides": 1,
+  "source": "make_corpus.py (python-pptx)",
+  "licence": "project licence, generated or written for Iqleb",
+  "pixels": true,
+  "lines": [
+   {
+    "width": 959.98,
+    "height": 540.0,
+    "lines": []
+   }
+  ]
+ },
+ {
+  "id": "rotation",
+  "file": "deck-render/decks/rotation.pptx",
+  "sha256": "e4404c2a410d8c29b706395482cd45babf56a2e12326cad63368acf4e9ce991d",
+  "slides": 1,
+  "source": "make_corpus.py (python-pptx)",
+  "licence": "project licence, generated or written for Iqleb",
+  "pixels": true,
+  "lines": [
+   {
+    "width": 959.98,
+    "height": 540.0,
+    "lines": []
+   }
+  ]
+ },
+ {
+  "id": "rtl-arabic",
+  "file": "deck-render/decks/rtl-arabic.pptx",
+  "sha256": "4002dc3ce39138436f0cc080f8335c1ec709c463fce542d3098acb89632bcd1c",
+  "slides": 1,
+  "source": "make_corpus.py (python-pptx)",
+  "licence": "project licence, generated or written for Iqleb",
+  "pixels": true,
+  "lines": [
+   {
+    "width": 959.98,
+    "height": 540.0,
+    "lines": [
+     {
+      "x": 486.68,
+      "baseline": 107.55
+     },
+     {
+      "x": 95.41,
+      "baseline": 243.52
+     },
+     {
+      "x": 122.4,
+      "baseline": 272.32
+     },
+     {
+      "x": 124.27,
+      "baseline": 301.12
+     },
+     {
+      "x": 390.84,
+      "baseline": 329.92
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "rtl-bullets",
+  "file": "deck-render/decks/rtl-bullets.pptx",
+  "sha256": "a716c28bd89503224456e214cf45ae32669b20717b8102db701704f246e40b98",
+  "slides": 1,
+  "source": "make_corpus.py (python-pptx)",
+  "licence": "project licence, generated or written for Iqleb",
+  "pixels": true,
+  "lines": [
+   {
+    "width": 959.98,
+    "height": 540.0,
+    "lines": [
+     {
+      "x": 847.11,
+      "baseline": 98.99
+     },
+     {
+      "x": 436.14,
+      "baseline": 103.52
+     },
+     {
+      "x": 847.11,
+      "baseline": 132.61
+     },
+     {
+      "x": 506.3,
+      "baseline": 137.14
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "rtl-hebrew",
+  "file": "deck-render/decks/rtl-hebrew.pptx",
+  "sha256": "97b7a00fc0600913eb6c9e6182e86d4d8720c37e9d562eae7e1f9347050cd5c3",
+  "slides": 1,
+  "source": "make_corpus.py (python-pptx)",
+  "licence": "project licence, generated or written for Iqleb",
+  "pixels": true,
+  "lines": [
+   {
+    "width": 959.98,
+    "height": 540.0,
+    "lines": [
+     {
+      "x": 405.67,
+      "baseline": 107.55
+     },
+     {
+      "x": 122.92,
+      "baseline": 243.52
+     },
+     {
+      "x": 122.92,
+      "baseline": 272.32
+     },
+     {
+      "x": 122.92,
+      "baseline": 301.12
+     },
+     {
+      "x": 122.92,
+      "baseline": 329.92
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "rtl-mixed",
+  "file": "deck-render/decks/rtl-mixed.pptx",
+  "sha256": "a8b2bb3ca068e96c5004eb9ffbf7f3f8bd74495fbc400d52ffc19250bfe85024",
+  "slides": 1,
+  "source": "make_corpus.py (python-pptx)",
+  "licence": "project licence, generated or written for Iqleb",
+  "pixels": true,
+  "lines": [
+   {
+    "width": 959.98,
+    "height": 540.0,
+    "lines": [
+     {
+      "x": 84.44,
+      "baseline": 103.52
+     },
+     {
+      "x": 721.79,
+      "baseline": 137.14
+     },
+     {
+      "x": 79.06,
+      "baseline": 283.52
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "shape-text",
+  "file": "deck-render/decks/shape-text.pptx",
+  "sha256": "6cfde8af23c9d9705ad9221d7635b026e298f3b4bd85373211bd1fb6c2afe4c3",
+  "slides": 1,
+  "source": "make_corpus.py (python-pptx)",
+  "licence": "project licence, generated or written for Iqleb",
+  "pixels": true,
+  "lines": [
+   {
+    "width": 959.98,
+    "height": 540.0,
+    "lines": [
+     {
+      "x": 407.11,
+      "baseline": 182.35
+     },
+     {
+      "x": 64.66,
+      "baseline": 196.78
+     },
+     {
+      "x": 407.11,
+      "baseline": 211.15
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "small-slide",
+  "file": "deck-render/decks/small-slide.pptx",
+  "sha256": "590f2a8986c5d54317a7e37672f0d8a256d582bd51bd66dd57e6ee459a146ac7",
+  "slides": 1,
+  "source": "make_corpus.py (python-pptx)",
+  "licence": "project licence, generated or written for Iqleb",
+  "pixels": true,
+  "lines": [
+   {
+    "width": 720.0,
+    "height": 405.01,
+    "lines": [
+     {
+      "x": 43.06,
+      "baseline": 71.55
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "table-wide",
+  "file": "deck-render/decks/table-wide.pptx",
+  "sha256": "8044da7bdb4bd4e67dcaea35217d5d6cd7d6242930cdcfb0faf5821043283613",
+  "slides": 1,
+  "source": "make_corpus.py (python-pptx)",
+  "licence": "project licence, generated or written for Iqleb",
+  "pixels": true,
+  "lines": [
+   {
+    "width": 959.98,
+    "height": 540.0,
+    "lines": [
+     {
+      "x": 43.2,
+      "baseline": 88.92
+     },
+     {
+      "x": 187.2,
+      "baseline": 105.96
+     },
+     {
+      "x": 331.2,
+      "baseline": 123.0
+     },
+     {
+      "x": 43.2,
+      "baseline": 147.26
+     },
+     {
+      "x": 187.2,
+      "baseline": 164.3
+     },
+     {
+      "x": 331.2,
+      "baseline": 181.33
+     },
+     {
+      "x": 43.2,
+      "baseline": 205.6
+     },
+     {
+      "x": 187.2,
+      "baseline": 222.63
+     },
+     {
+      "x": 331.2,
+      "baseline": 239.67
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "table",
+  "file": "deck-render/decks/table.pptx",
+  "sha256": "59a7a79edd0f2d2e3584c92d9a815881531cd3859f40693f160d8cc5487d5202",
+  "slides": 1,
+  "source": "make_corpus.py (python-pptx)",
+  "licence": "project licence, generated or written for Iqleb",
+  "pixels": true,
+  "lines": [
+   {
+    "width": 959.98,
+    "height": 540.0,
+    "lines": [
+     {
+      "x": 79.2,
+      "baseline": 94.68
+     },
+     {
+      "x": 79.2,
+      "baseline": 148.68
+     },
+     {
+      "x": 79.2,
+      "baseline": 202.68
+     },
+     {
+      "x": 79.2,
+      "baseline": 256.68
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "tabs",
+  "file": "deck-render/decks/tabs.pptx",
+  "sha256": "7cb1e905ffc07137a17180ad471505a54e6b0e91b9b238817ece6c4be4c2f1ba",
+  "slides": 1,
+  "source": "make_corpus.py (python-pptx)",
+  "licence": "project licence, generated or written for Iqleb",
+  "pixels": true,
+  "lines": [
+   {
+    "width": 959.98,
+    "height": 540.0,
+    "lines": [
+     {
+      "x": 79.06,
+      "baseline": 103.52
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "text-align",
+  "file": "deck-render/decks/text-align.pptx",
+  "sha256": "81ce8f4dd182f02c2dcce3c6a6692d5e6a5e33884c1491a307ba40381f24e302",
+  "slides": 1,
+  "source": "make_corpus.py (python-pptx)",
+  "licence": "project licence, generated or written for Iqleb",
+  "pixels": true,
+  "lines": [
+   {
+    "width": 959.98,
+    "height": 540.0,
+    "lines": [
+     {
+      "x": 79.06,
+      "baseline": 103.52
+     },
+     {
+      "x": 399.35,
+      "baseline": 218.72
+     },
+     {
+      "x": 719.63,
+      "baseline": 333.92
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "text-sizes",
+  "file": "deck-render/decks/text-sizes.pptx",
+  "sha256": "da1b4d154f1cb4d3950ca21ef093383a3703527787cb7cdf682fe6a98b4f7344",
+  "slides": 1,
+  "source": "make_corpus.py (python-pptx)",
+  "licence": "project licence, generated or written for Iqleb",
+  "pixels": true,
+  "lines": [
+   {
+    "width": 959.98,
+    "height": 540.0,
+    "lines": [
+     {
+      "x": 57.46,
+      "baseline": 47.54
+     },
+     {
+      "x": 57.46,
+      "baseline": 59.13
+     },
+     {
+      "x": 57.46,
+      "baseline": 73.13
+     },
+     {
+      "x": 57.46,
+      "baseline": 89.55
+     },
+     {
+      "x": 57.46,
+      "baseline": 110.35
+     },
+     {
+      "x": 57.46,
+      "baseline": 137.96
+     },
+     {
+      "x": 57.46,
+      "baseline": 174.76
+     },
+     {
+      "x": 57.46,
+      "baseline": 221.16
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "text-wrap",
+  "file": "deck-render/decks/text-wrap.pptx",
+  "sha256": "91be997fc4f2b48618e495e88955a7f5db6906f8404ab43d5abb028042005646",
+  "slides": 1,
+  "source": "make_corpus.py (python-pptx)",
+  "licence": "project licence, generated or written for Iqleb",
+  "pixels": true,
+  "lines": [
+   {
+    "width": 959.98,
+    "height": 540.0,
+    "lines": [
+     {
+      "x": 50.26,
+      "baseline": 77.1
+     },
+     {
+      "x": 50.26,
+      "baseline": 96.29
+     },
+     {
+      "x": 50.26,
+      "baseline": 115.48
+     },
+     {
+      "x": 50.26,
+      "baseline": 134.67
+     },
+     {
+      "x": 50.26,
+      "baseline": 153.87
+     },
+     {
+      "x": 50.26,
+      "baseline": 173.06
+     },
+     {
+      "x": 50.26,
+      "baseline": 192.25
+     },
+     {
+      "x": 50.26,
+      "baseline": 211.44
+     },
+     {
+      "x": 50.26,
+      "baseline": 230.63
+     },
+     {
+      "x": 50.26,
+      "baseline": 249.82
+     },
+     {
+      "x": 50.26,
+      "baseline": 269.01
+     },
+     {
+      "x": 50.26,
+      "baseline": 288.2
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "underline-colour",
+  "file": "deck-render/decks/underline-colour.pptx",
+  "sha256": "87d22f9716f477c21eb95545e899adeb2192c6fb8faf61b4342c1d8690deaf4a",
+  "slides": 1,
+  "source": "make_corpus.py (python-pptx)",
+  "licence": "project licence, generated or written for Iqleb",
+  "pixels": true,
+  "lines": [
+   {
+    "width": 959.98,
+    "height": 540.0,
+    "lines": [
+     {
+      "x": 64.66,
+      "baseline": 107.55
+     },
+     {
+      "x": 64.66,
+      "baseline": 143.94
+     },
+     {
+      "x": 64.66,
+      "baseline": 179.94
+     },
+     {
+      "x": 64.66,
+      "baseline": 215.94
+     },
+     {
+      "x": 64.66,
+      "baseline": 251.94
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "unsupported-chart",
+  "file": "deck-render/decks/unsupported-chart.pptx",
+  "sha256": "0fc40897953d315d7d82bbf0147b5c011d33797a7a1d72e3c54c43b7575e1ed7",
+  "slides": 1,
+  "source": "make_corpus.py (python-pptx)",
+  "licence": "project licence, generated or written for Iqleb",
+  "pixels": false,
+  "lines": [
+   {
+    "width": 959.98,
+    "height": 540.0,
+    "lines": [
+     {
+      "x": 583.06,
+      "baseline": 99.52
+     },
+     {
+      "x": 283.11,
+      "baseline": 109.1
+     },
+     {
+      "x": 80.64,
+      "baseline": 144.61
+     },
+     {
+      "x": 94.13,
+      "baseline": 171.34
+     },
+     {
+      "x": 80.64,
+      "baseline": 198.07
+     },
+     {
+      "x": 94.13,
+      "baseline": 224.79
+     },
+     {
+      "x": 80.64,
+      "baseline": 251.52
+     },
+     {
+      "x": 94.13,
+      "baseline": 278.25
+     },
+     {
+      "x": 80.64,
+      "baseline": 304.98
+     },
+     {
+      "x": 94.13,
+      "baseline": 331.71
+     },
+     {
+      "x": 169.53,
+      "baseline": 349.68
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "z-order",
+  "file": "deck-render/decks/z-order.pptx",
+  "sha256": "3dd4e5106d1ee204443e4944da3759ff89e29b5f059aa1a238b31bbec7ffd73f",
+  "slides": 1,
+  "source": "make_corpus.py (python-pptx)",
+  "licence": "project licence, generated or written for Iqleb",
+  "pixels": true,
+  "lines": [
+   {
+    "width": 959.98,
+    "height": 540.0,
+    "lines": []
+   }
+  ]
+ },
+ {
+  "id": "google-slides-shaped",
+  "file": "pptx/google-slides-shaped.pptx",
+  "sha256": "8ca179bdfc0231191feff17b0eb17c5d14f750e4f93b2976fe7314f4e0c963e2",
+  "slides": 2,
+  "source": "fixture shared with core/tests/pptx_import",
+  "licence": "project licence, generated or written for Iqleb",
+  "pixels": true,
+  "lines": [
+   {
+    "width": 720.0,
+    "height": 405.01,
+    "lines": [
+     {
+      "x": 31.75,
+      "baseline": 86.23
+     },
+     {
+      "x": 40.73,
+      "baseline": 121.41
+     },
+     {
+      "x": 78.75,
+      "baseline": 155.03
+     }
+    ]
+   },
+   {
+    "width": 720.0,
+    "height": 405.01,
+    "lines": []
+   }
+  ]
+ },
+ {
+  "id": "keynote-shaped",
+  "file": "pptx/keynote-shaped.pptx",
+  "sha256": "0299886bb189197310f5c3d76f9eb6b6d887d60f40090584d63d5b041ea98e5e",
+  "slides": 2,
+  "source": "fixture shared with core/tests/pptx_import",
+  "licence": "project licence, generated or written for Iqleb",
+  "pixels": true,
+  "lines": [
+   {
+    "width": 1023.99,
+    "height": 576.0,
+    "lines": [
+     {
+      "x": 58.25,
+      "baseline": 185.16
+     }
+    ]
+   },
+   {
+    "width": 1023.99,
+    "height": 576.0,
+    "lines": []
+   }
+  ]
+ },
+ {
+  "id": "libreoffice-export",
+  "file": "pptx/libreoffice-export.pptx",
+  "sha256": "c72c2fc99f08ff9ecccf4ecf7b04af56ebff24044dc95df620dae157d69b3217",
+  "slides": 2,
+  "source": "fixture shared with core/tests/pptx_import",
+  "licence": "project licence, generated or written for Iqleb",
+  "pixels": true,
+  "lines": [
+   {
+    "width": 793.76,
+    "height": 446.51,
+    "lines": [
+     {
+      "x": 56.66,
+      "baseline": 52.33
+     },
+     {
+      "x": 73.67,
+      "baseline": 165.71
+     },
+     {
+      "x": 56.66,
+      "baseline": 158.63
+     },
+     {
+      "x": 73.67,
+      "baseline": 194.51
+     },
+     {
+      "x": 56.66,
+      "baseline": 187.43
+     }
+    ]
+   },
+   {
+    "width": 793.76,
+    "height": 446.51,
+    "lines": [
+     {
+      "x": 552.76,
+      "baseline": 80.67
+     },
+     {
+      "x": 596.81,
+      "baseline": 109.47
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "powerpoint-shaped",
+  "file": "pptx/powerpoint-shaped.pptx",
+  "sha256": "300b2a6dcd48c5ef9409cc058ecca5ff348c6a21a5066faf233ae040683c89e3",
+  "slides": 4,
+  "source": "fixture shared with core/tests/pptx_import",
+  "licence": "project licence, generated or written for Iqleb",
+  "pixels": true,
+  "lines": [
+   {
+    "width": 960.01,
+    "height": 540.0,
+    "lines": [
+     {
+      "x": 127.08,
+      "baseline": 135.92
+     },
+     {
+      "x": 73.08,
+      "baseline": 179.29
+     }
+    ]
+   },
+   {
+    "width": 960.01,
+    "height": 540.0,
+    "lines": [
+     {
+      "x": 73.08,
+      "baseline": 76.28
+     },
+     {
+      "x": 73.08,
+      "baseline": 175.24
+     },
+     {
+      "x": 73.08,
+      "baseline": 208.77
+     },
+     {
+      "x": 81.58,
+      "baseline": 242.31
+     },
+     {
+      "x": 81.58,
+      "baseline": 275.84
+     },
+     {
+      "x": 73.08,
+      "baseline": 309.37
+     }
+    ]
+   },
+   {
+    "width": 960.01,
+    "height": 540.0,
+    "lines": [
+     {
+      "x": 73.08,
+      "baseline": 76.28
+     },
+     {
+      "x": 73.19,
+      "baseline": 164.49
+     },
+     {
+      "x": 73.19,
+      "baseline": 193.69
+     }
+    ]
+   },
+   {
+    "width": 960.01,
+    "height": 540.0,
+    "lines": [
+     {
+      "x": 73.08,
+      "baseline": 76.28
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "arabic-hebrew-slideshow",
+  "file": "pptx/arabic-hebrew-slideshow.ppsx",
+  "sha256": "8c668af8bf753df985359b6a80156b85bbd7b3725c5f0156277c785a1fd175d9",
+  "slides": 1,
+  "source": "fixture shared with core/tests/pptx_import",
+  "licence": "project licence, generated or written for Iqleb",
+  "pixels": true,
+  "lines": [
+   {
+    "width": 960.01,
+    "height": 540.0,
+    "lines": [
+     {
+      "x": 686.61,
+      "baseline": 165.29
+     },
+     {
+      "x": 757.45,
+      "baseline": 186.89
+     },
+     {
+      "x": 73.02,
+      "baseline": 208.49
+     }
+    ]
+   }
+  ]
+ }
+]

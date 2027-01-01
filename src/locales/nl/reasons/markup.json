@@ -1,0 +1,17 @@
+{
+  "reasonMarkupBlockFlattened": "{construct}: De structuur wordt niet weergegeven; de tekst blijft in leesvolgorde behouden; gevonden: {count}.",
+  "reasonMarkupCodeBlockNormalized": "codeblok: Codeblokken blijven als alinea tekst in codestijl behouden omdat het canonieke model alleen codefragmenten ondersteunt; gevonden: {count}.",
+  "reasonMarkupConditionalDropped": "voorwaardelijke instructie: Voorwaardelijke instructies worden niet geëvalueerd en hun regels worden weggelaten, de inhoud ertussen blijft; weggelaten: {count}.",
+  "reasonMarkupDefinitionDropped": "attribuut of definitie: Attribuutregels en definities voor substitutie, rollen of metadata worden niet geëvalueerd; weggelaten: {count}.",
+  "reasonMarkupHeadingLevelClamped": "sectieniveau: Sectieniveaus dieper dan zes worden op niveau zes geschreven; betroffen: {count}.",
+  "reasonMarkupImageReferenced": "afbeelding: Gekoppelde afbeeldingen worden geteld en nooit opgehaald; een tijdelijke aanduiding met de beschrijving blijft staan; gekoppeld: {count}.",
+  "reasonMarkupIncludeDropped": "include-instructie: Include-instructies worden nooit gevolgd, dus er is geen ander bestand gelezen; weggelaten: {count}.",
+  "reasonMarkupLinkUnsafe": "onveilig linkdoel: Alleen inerte http-, https- en eenvoudige mailto-links blijven behouden; de linktekst blijft staan; betroffen: {count}.",
+  "reasonMarkupMacroDropped": "macro of instructie: Macro's en instructies die code uitvoeren, bestanden lezen of media insluiten, worden niet geëvalueerd; weggelaten: {count}.",
+  "reasonMarkupRawDropped": "ruw uitvoerblok: Ruwe en doorgegeven uitvoer wordt nooit doorgezet; weggelaten: {count}.",
+  "reasonMarkupReferenceLiteral": "attribuutverwijzing: Attribuutverwijzingen blijven zoals geschreven en worden nooit geëvalueerd; gevonden: {count}.",
+  "reasonMarkupScriptFormattingPlain": "superscript en subscript: Superscript en subscript worden als platte tekst behouden omdat het canonieke model geen overeenkomstige mogelijkheid heeft; gevonden: {count}.",
+  "reasonMarkupSourceKept": "{construct}: De brontekst blijft zoals geschreven omdat {construct} een renderer nodig heeft; gevonden: {count}.",
+  "reasonMarkupTableSimplified": "tabel: Celbereiken, uitlijning en geneste inhoud zijn platgemaakt tot gewone cellen; betroffen: {count}.",
+  "reasonMarkupThematicBreakOmitted": "thematische scheiding: Het canonieke model kent geen thematische scheiding; gevonden: {count}."
+}

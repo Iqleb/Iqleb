@@ -1,0 +1,12 @@
+{
+  "reasonTitleMailAttachmentsListed": "Załączniki wymienione, nie wypakowane",
+  "reasonTitleMailCharsetAssumed": "Przyjęte kodowanie tekstu",
+  "reasonTitleMailCharsetUnsupported": "Nie odczytano kodowania tekstu",
+  "reasonTitleMailEncodingUnknown": "Nieznane kodowanie wiadomości pokazano bez zmian",
+  "reasonTitleMailEndsEarly": "Wiadomość może być niepełna",
+  "reasonTitleMailHeaderMalformed": "Pominięto uszkodzone wiersze nagłówka",
+  "reasonTitleMailInlineImagesCounted": "Pominięto część obrazów w treści",
+  "reasonTitleMailInvalidBytesReplaced": "Zastąpiono nieczytelne bajty",
+  "reasonTitleMailMessageUnreadable": "Oznaczono nieczytelne wiadomości",
+  "reasonTitleMailSignatureNotVerified": "Podpisy niesprawdzone"
+}

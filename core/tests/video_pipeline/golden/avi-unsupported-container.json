@@ -1,0 +1,51 @@
+{
+  "container": "avi",
+  "durationSeconds": null,
+  "bitrateBps": null,
+  "streams": [
+    {
+      "index": 0,
+      "kind": "video",
+      "codec": "H.264",
+      "selected": false,
+      "bitrateBps": 4000000,
+      "width": 1920,
+      "height": 1080,
+      "frameRate": {
+        "variable": false,
+        "fps": 30.0
+      },
+      "rotationDegrees": 0,
+      "colorRange": "limited",
+      "hdr": {
+        "pq": false,
+        "hlg": false,
+        "masteringDisplay": false,
+        "contentLightLevel": false,
+        "dolbyVision": false
+      },
+      "sampleRate": null,
+      "channels": null,
+      "editListSegments": 0
+    },
+    {
+      "index": 1,
+      "kind": "audio",
+      "codec": "MP3",
+      "selected": false,
+      "bitrateBps": 128000,
+      "width": null,
+      "height": null,
+      "frameRate": null,
+      "rotationDegrees": null,
+      "colorRange": null,
+      "hdr": null,
+      "sampleRate": 48000,
+      "channels": 2,
+      "editListSegments": 0
+    }
+  ],
+  "chapterCount": 0,
+  "metadataCount": 0,
+  "remuxTargets": []
+}

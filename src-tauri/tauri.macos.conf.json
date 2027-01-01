@@ -1,0 +1,34 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "app": {
+    "windows": [
+      {
+        "title": "Iqleb",
+        "width": 1024,
+        "height": 640,
+        "minWidth": 560,
+        "minHeight": 480,
+        "decorations": true,
+        "dragDropEnabled": true,
+        "visible": false
+      }
+    ]
+  },
+  "bundle": {
+    "licenseFile": null,
+    "fileAssociations": [
+      { "name": "CSV", "ext": ["csv"], "role": "Viewer", "rank": "Alternate", "contentTypes": ["public.comma-separated-values-text"] },
+      { "name": "TSV", "ext": ["tsv"], "role": "Viewer", "rank": "Alternate", "contentTypes": ["public.tab-separated-values-text"] },
+      { "name": "Excel workbook", "ext": ["xlsx"], "role": "Viewer", "rank": "Alternate", "contentTypes": ["org.openxmlformats.spreadsheetml.sheet"] },
+      { "name": "RTFD document", "ext": ["rtfd"], "role": "Viewer", "rank": "Alternate", "contentTypes": ["com.apple.rtfd"] },
+      { "name": "MKV video", "ext": ["mkv"], "role": "Viewer", "rank": "Alternate", "contentTypes": ["org.matroska.mkv"] },
+      { "name": "Document", "ext": ["json", "txt", "html", "htm", "pdf", "rtf", "xml"], "role": "Viewer", "rank": "Alternate" },
+      { "name": "Picture", "ext": ["png", "jpg", "jpeg", "gif", "bmp", "tif", "tiff", "ico", "webp", "svg"], "role": "Viewer", "rank": "Alternate" },
+      { "name": "Audio or video", "ext": ["mp3", "wav", "m4a", "mp4", "mov"], "role": "Viewer", "rank": "Alternate" },
+      { "name": "Data file", "ext": ["psv", "jsonl", "ndjson", "msgpack", "mpk", "bson", "cbor", "xlsm", "xltx", "xltm", "xlam", "xls", "xlsb", "ods", "docx", "md", "markdown", "textclipping", "adoc", "asciidoc", "rst", "epub", "odt", "fb2", "ipynb", "eml", "mbox", "parquet", "avro", "orc", "arrow", "feather", "db", "sqlite", "sqlite3", "vcf", "vcard", "ics", "ical", "icalendar", "dbf", "fwf", "dta", "xpt", "geojson", "gpx", "kml", "kmz", "shp", "gpkg", "jfif", "tga", "pbm", "pgm", "ppm", "pnm", "pam", "qoi", "icns", "wave", "aiff", "aif", "aifc", "flac", "ogg", "oga", "caf", "au", "snd", "psd", "psb", "dng", "cr2", "cr3", "nef", "nrw", "pef", "srw", "webm", "3gp", "3g2", "m4v", "mts", "m2ts", "mpg", "mpeg", "vob", "srt", "vtt", "ass", "ssa", "lrc", "ttml", "dfxp", "sbv", "sub", "zip", "tar", "tgz", "tzst", "txz", "tbz2", "lz4", "cab", "iso", "7z", "cbz", "cb7", "ttf", "otf", "woff", "woff2", "eot", "ttc", "otc", "stl", "obj", "ply", "pptx", "ppsx", "potx", "pptm", "ppsm", "potm", "odp", "fodp", "gz", "zst", "zstd", "bz2", "xz", "lzma"], "role": "Viewer", "rank": "Alternate" }
+    ],
+    "macOS": {
+      "minimumSystemVersion": "13.0"
+    }
+  }
+}

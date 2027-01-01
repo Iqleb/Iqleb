@@ -1,0 +1,3 @@
+{
+  "expectedFailures": ["alltypes_test", "test_lzo"]
+}

@@ -1,0 +1,16 @@
+WEBVTT - title
+Kind: captions
+Language: ar
+
+NOTE comment
+more
+
+STYLE
+::cue { color: red }
+
+REGION
+id:r1
+
+id1
+00:00:01.000 --> 00:00:02.500 align:start line:0
+text

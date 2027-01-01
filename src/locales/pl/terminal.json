@@ -1,0 +1,19 @@
+{
+  "terminal": "Terminal",
+  "terminalShow": "Pokaż terminal",
+  "terminalHide": "Ukryj terminal",
+  "terminalHideShort": "Ukryj",
+  "terminalCopy": "Kopiuj",
+  "terminalOpened": "otwarto",
+  "terminalStopped": "zatrzymano",
+  "terminalSummary": "one Skonwertowane pliki: {done} z {count}|few Skonwertowane pliki: {done} z {count}|many Skonwertowane pliki: {done} z {count}|other Skonwertowane pliki: {done} z {count}",
+  "terminalEmpty": "Widać tu tylko to, co robi to okno.",
+  "copyAsCommand": "Kopiuj jako polecenie",
+  "copiedCommand": "Skopiowano polecenie",
+  "copyCommandFailed": "Nie udało się skopiować polecenia",
+  "commandLineTitle": "Ta sama konwersja jako polecenie",
+  "commandNeedsCli": "Wymaga narzędzia wiersza poleceń Iqleb, którego nie ma w tej instalacji",
+  "commandNeedsCliMac": "Narzędzie wiersza poleceń Iqleb znajduje się w Iqleb.app, w Contents/MacOS/iqleb",
+  "commandHintConversion": "Konwersja",
+  "commandHintPanel": "Panel"
+}

@@ -1,0 +1,477 @@
+{
+ "convert|fastavro/tests/avro-files/double_float.avro|csv": {
+  "exit": 0,
+  "kind": null,
+  "message": ""
+ },
+ "convert|fastavro/tests/avro-files/lines.avro|csv": {
+  "exit": 0,
+  "kind": null,
+  "message": ""
+ },
+ "convert|fastavro/tests/avro-files/part-00000.avro|csv": {
+  "exit": 0,
+  "kind": null,
+  "message": ""
+ },
+ "convert|fastavro/tests/avro-files/test.avro|csv": {
+  "exit": 0,
+  "kind": null,
+  "message": ""
+ },
+ "convert|natural-earth-dbf/110m_cultural/ne_110m_admin_0_pacific_groupings.dbf|arrow": {
+  "exit": 1,
+  "kind": "invalid-data",
+  "message": "'{in}/ne_110m_admin_0_pacific_groupings.dbf' isn't valid — expected a dBase table: its language driver byte is 0x00, which Iqleb does not map to a text encoding — name the encoding with --input-encoding"
+ },
+ "convert|natural-earth-dbf/110m_cultural/ne_110m_admin_0_pacific_groupings.dbf|bson": {
+  "exit": 1,
+  "kind": "invalid-data",
+  "message": "'{in}/ne_110m_admin_0_pacific_groupings.dbf' isn't valid — expected a dBase table: its language driver byte is 0x00, which Iqleb does not map to a text encoding — name the encoding with --input-encoding"
+ },
+ "convert|natural-earth-dbf/110m_cultural/ne_110m_admin_0_pacific_groupings.dbf|cbor": {
+  "exit": 1,
+  "kind": "invalid-data",
+  "message": "'{in}/ne_110m_admin_0_pacific_groupings.dbf' isn't valid — expected a dBase table: its language driver byte is 0x00, which Iqleb does not map to a text encoding — name the encoding with --input-encoding"
+ },
+ "convert|natural-earth-dbf/110m_cultural/ne_110m_admin_0_pacific_groupings.dbf|csv": {
+  "exit": 1,
+  "kind": "invalid-data",
+  "message": "'{in}/ne_110m_admin_0_pacific_groupings.dbf' isn't valid — expected a dBase table: its language driver byte is 0x00, which Iqleb does not map to a text encoding — name the encoding with --input-encoding"
+ },
+ "convert|natural-earth-dbf/110m_cultural/ne_110m_admin_0_pacific_groupings.dbf|delimited-text": {
+  "exit": 1,
+  "kind": "invalid-data",
+  "message": "'{in}/ne_110m_admin_0_pacific_groupings.dbf' isn't valid — expected a dBase table: its language driver byte is 0x00, which Iqleb does not map to a text encoding — name the encoding with --input-encoding"
+ },
+ "convert|natural-earth-dbf/110m_cultural/ne_110m_admin_0_pacific_groupings.dbf|json": {
+  "exit": 1,
+  "kind": "invalid-data",
+  "message": "'{in}/ne_110m_admin_0_pacific_groupings.dbf' isn't valid — expected a dBase table: its language driver byte is 0x00, which Iqleb does not map to a text encoding — name the encoding with --input-encoding"
+ },
+ "convert|natural-earth-dbf/110m_cultural/ne_110m_admin_0_pacific_groupings.dbf|jsonl": {
+  "exit": 1,
+  "kind": "invalid-data",
+  "message": "'{in}/ne_110m_admin_0_pacific_groupings.dbf' isn't valid — expected a dBase table: its language driver byte is 0x00, which Iqleb does not map to a text encoding — name the encoding with --input-encoding"
+ },
+ "convert|natural-earth-dbf/110m_cultural/ne_110m_admin_0_pacific_groupings.dbf|msgpack": {
+  "exit": 1,
+  "kind": "invalid-data",
+  "message": "'{in}/ne_110m_admin_0_pacific_groupings.dbf' isn't valid — expected a dBase table: its language driver byte is 0x00, which Iqleb does not map to a text encoding — name the encoding with --input-encoding"
+ },
+ "convert|natural-earth-dbf/110m_cultural/ne_110m_admin_0_pacific_groupings.dbf|ods": {
+  "exit": 1,
+  "kind": "invalid-data",
+  "message": "'{in}/ne_110m_admin_0_pacific_groupings.dbf' isn't valid — expected a dBase table: its language driver byte is 0x00, which Iqleb does not map to a text encoding — name the encoding with --input-encoding"
+ },
+ "convert|natural-earth-dbf/110m_cultural/ne_110m_admin_0_pacific_groupings.dbf|parquet": {
+  "exit": 1,
+  "kind": "invalid-data",
+  "message": "'{in}/ne_110m_admin_0_pacific_groupings.dbf' isn't valid — expected a dBase table: its language driver byte is 0x00, which Iqleb does not map to a text encoding — name the encoding with --input-encoding"
+ },
+ "convert|natural-earth-dbf/110m_cultural/ne_110m_admin_0_pacific_groupings.dbf|psv": {
+  "exit": 1,
+  "kind": "invalid-data",
+  "message": "'{in}/ne_110m_admin_0_pacific_groupings.dbf' isn't valid — expected a dBase table: its language driver byte is 0x00, which Iqleb does not map to a text encoding — name the encoding with --input-encoding"
+ },
+ "convert|natural-earth-dbf/110m_cultural/ne_110m_admin_0_pacific_groupings.dbf|tsv": {
+  "exit": 1,
+  "kind": "invalid-data",
+  "message": "'{in}/ne_110m_admin_0_pacific_groupings.dbf' isn't valid — expected a dBase table: its language driver byte is 0x00, which Iqleb does not map to a text encoding — name the encoding with --input-encoding"
+ },
+ "convert|natural-earth-dbf/110m_cultural/ne_110m_admin_0_pacific_groupings.dbf|xlsx": {
+  "exit": 1,
+  "kind": "invalid-data",
+  "message": "'{in}/ne_110m_admin_0_pacific_groupings.dbf' isn't valid — expected a dBase table: its language driver byte is 0x00, which Iqleb does not map to a text encoding — name the encoding with --input-encoding"
+ },
+ "convert|natural-earth-dbf/110m_cultural/ne_110m_admin_0_scale_rank.dbf|arrow": {
+  "exit": 1,
+  "kind": "invalid-data",
+  "message": "'{in}/ne_110m_admin_0_scale_rank.dbf' isn't valid — expected a dBase table: its language driver byte is 0x00, which Iqleb does not map to a text encoding — name the encoding with --input-encoding"
+ },
+ "convert|natural-earth-dbf/110m_cultural/ne_110m_admin_0_scale_rank.dbf|bson": {
+  "exit": 1,
+  "kind": "invalid-data",
+  "message": "'{in}/ne_110m_admin_0_scale_rank.dbf' isn't valid — expected a dBase table: its language driver byte is 0x00, which Iqleb does not map to a text encoding — name the encoding with --input-encoding"
+ },
+ "convert|natural-earth-dbf/110m_cultural/ne_110m_admin_0_scale_rank.dbf|cbor": {
+  "exit": 1,
+  "kind": "invalid-data",
+  "message": "'{in}/ne_110m_admin_0_scale_rank.dbf' isn't valid — expected a dBase table: its language driver byte is 0x00, which Iqleb does not map to a text encoding — name the encoding with --input-encoding"
+ },
+ "convert|natural-earth-dbf/110m_cultural/ne_110m_admin_0_scale_rank.dbf|csv": {
+  "exit": 1,
+  "kind": "invalid-data",
+  "message": "'{in}/ne_110m_admin_0_scale_rank.dbf' isn't valid — expected a dBase table: its language driver byte is 0x00, which Iqleb does not map to a text encoding — name the encoding with --input-encoding"
+ },
+ "convert|natural-earth-dbf/110m_cultural/ne_110m_admin_0_scale_rank.dbf|delimited-text": {
+  "exit": 1,
+  "kind": "invalid-data",
+  "message": "'{in}/ne_110m_admin_0_scale_rank.dbf' isn't valid — expected a dBase table: its language driver byte is 0x00, which Iqleb does not map to a text encoding — name the encoding with --input-encoding"
+ },
+ "convert|natural-earth-dbf/110m_cultural/ne_110m_admin_0_scale_rank.dbf|json": {
+  "exit": 1,
+  "kind": "invalid-data",
+  "message": "'{in}/ne_110m_admin_0_scale_rank.dbf' isn't valid — expected a dBase table: its language driver byte is 0x00, which Iqleb does not map to a text encoding — name the encoding with --input-encoding"
+ },
+ "convert|natural-earth-dbf/110m_cultural/ne_110m_admin_0_scale_rank.dbf|jsonl": {
+  "exit": 1,
+  "kind": "invalid-data",
+  "message": "'{in}/ne_110m_admin_0_scale_rank.dbf' isn't valid — expected a dBase table: its language driver byte is 0x00, which Iqleb does not map to a text encoding — name the encoding with --input-encoding"
+ },
+ "convert|natural-earth-dbf/110m_cultural/ne_110m_admin_0_scale_rank.dbf|msgpack": {
+  "exit": 1,
+  "kind": "invalid-data",
+  "message": "'{in}/ne_110m_admin_0_scale_rank.dbf' isn't valid — expected a dBase table: its language driver byte is 0x00, which Iqleb does not map to a text encoding — name the encoding with --input-encoding"
+ },
+ "convert|natural-earth-dbf/110m_cultural/ne_110m_admin_0_scale_rank.dbf|ods": {
+  "exit": 1,
+  "kind": "invalid-data",
+  "message": "'{in}/ne_110m_admin_0_scale_rank.dbf' isn't valid — expected a dBase table: its language driver byte is 0x00, which Iqleb does not map to a text encoding — name the encoding with --input-encoding"
+ },
+ "convert|natural-earth-dbf/110m_cultural/ne_110m_admin_0_scale_rank.dbf|parquet": {
+  "exit": 1,
+  "kind": "invalid-data",
+  "message": "'{in}/ne_110m_admin_0_scale_rank.dbf' isn't valid — expected a dBase table: its language driver byte is 0x00, which Iqleb does not map to a text encoding — name the encoding with --input-encoding"
+ },
+ "convert|natural-earth-dbf/110m_cultural/ne_110m_admin_0_scale_rank.dbf|psv": {
+  "exit": 1,
+  "kind": "invalid-data",
+  "message": "'{in}/ne_110m_admin_0_scale_rank.dbf' isn't valid — expected a dBase table: its language driver byte is 0x00, which Iqleb does not map to a text encoding — name the encoding with --input-encoding"
+ },
+ "convert|natural-earth-dbf/110m_cultural/ne_110m_admin_0_scale_rank.dbf|tsv": {
+  "exit": 1,
+  "kind": "invalid-data",
+  "message": "'{in}/ne_110m_admin_0_scale_rank.dbf' isn't valid — expected a dBase table: its language driver byte is 0x00, which Iqleb does not map to a text encoding — name the encoding with --input-encoding"
+ },
+ "convert|natural-earth-dbf/110m_cultural/ne_110m_admin_0_scale_rank.dbf|xlsx": {
+  "exit": 1,
+  "kind": "invalid-data",
+  "message": "'{in}/ne_110m_admin_0_scale_rank.dbf' isn't valid — expected a dBase table: its language driver byte is 0x00, which Iqleb does not map to a text encoding — name the encoding with --input-encoding"
+ },
+ "convert|natural-earth-dbf/110m_cultural/ne_110m_admin_1_states_provinces_scale_rank.dbf|arrow": {
+  "exit": 1,
+  "kind": "invalid-data",
+  "message": "'{in}/ne_110m_admin_1_states_provinces_scale_rank.dbf' isn't valid — expected a dBase table: its language driver byte is 0x00, which Iqleb does not map to a text encoding — name the encoding with --input-encoding"
+ },
+ "convert|natural-earth-dbf/110m_cultural/ne_110m_admin_1_states_provinces_scale_rank.dbf|bson": {
+  "exit": 1,
+  "kind": "invalid-data",
+  "message": "'{in}/ne_110m_admin_1_states_provinces_scale_rank.dbf' isn't valid — expected a dBase table: its language driver byte is 0x00, which Iqleb does not map to a text encoding — name the encoding with --input-encoding"
+ },
+ "convert|natural-earth-dbf/110m_cultural/ne_110m_admin_1_states_provinces_scale_rank.dbf|cbor": {
+  "exit": 1,
+  "kind": "invalid-data",
+  "message": "'{in}/ne_110m_admin_1_states_provinces_scale_rank.dbf' isn't valid — expected a dBase table: its language driver byte is 0x00, which Iqleb does not map to a text encoding — name the encoding with --input-encoding"
+ },
+ "convert|natural-earth-dbf/110m_cultural/ne_110m_admin_1_states_provinces_scale_rank.dbf|csv": {
+  "exit": 1,
+  "kind": "invalid-data",
+  "message": "'{in}/ne_110m_admin_1_states_provinces_scale_rank.dbf' isn't valid — expected a dBase table: its language driver byte is 0x00, which Iqleb does not map to a text encoding — name the encoding with --input-encoding"
+ },
+ "convert|natural-earth-dbf/110m_cultural/ne_110m_admin_1_states_provinces_scale_rank.dbf|delimited-text": {
+  "exit": 1,
+  "kind": "invalid-data",
+  "message": "'{in}/ne_110m_admin_1_states_provinces_scale_rank.dbf' isn't valid — expected a dBase table: its language driver byte is 0x00, which Iqleb does not map to a text encoding — name the encoding with --input-encoding"
+ },
+ "convert|natural-earth-dbf/110m_cultural/ne_110m_admin_1_states_provinces_scale_rank.dbf|json": {
+  "exit": 1,
+  "kind": "invalid-data",
+  "message": "'{in}/ne_110m_admin_1_states_provinces_scale_rank.dbf' isn't valid — expected a dBase table: its language driver byte is 0x00, which Iqleb does not map to a text encoding — name the encoding with --input-encoding"
+ },
+ "convert|natural-earth-dbf/110m_cultural/ne_110m_admin_1_states_provinces_scale_rank.dbf|jsonl": {
+  "exit": 1,
+  "kind": "invalid-data",
+  "message": "'{in}/ne_110m_admin_1_states_provinces_scale_rank.dbf' isn't valid — expected a dBase table: its language driver byte is 0x00, which Iqleb does not map to a text encoding — name the encoding with --input-encoding"
+ },
+ "convert|natural-earth-dbf/110m_cultural/ne_110m_admin_1_states_provinces_scale_rank.dbf|msgpack": {
+  "exit": 1,
+  "kind": "invalid-data",
+  "message": "'{in}/ne_110m_admin_1_states_provinces_scale_rank.dbf' isn't valid — expected a dBase table: its language driver byte is 0x00, which Iqleb does not map to a text encoding — name the encoding with --input-encoding"
+ },
+ "convert|natural-earth-dbf/110m_cultural/ne_110m_admin_1_states_provinces_scale_rank.dbf|ods": {
+  "exit": 1,
+  "kind": "invalid-data",
+  "message": "'{in}/ne_110m_admin_1_states_provinces_scale_rank.dbf' isn't valid — expected a dBase table: its language driver byte is 0x00, which Iqleb does not map to a text encoding — name the encoding with --input-encoding"
+ },
+ "convert|natural-earth-dbf/110m_cultural/ne_110m_admin_1_states_provinces_scale_rank.dbf|parquet": {
+  "exit": 1,
+  "kind": "invalid-data",
+  "message": "'{in}/ne_110m_admin_1_states_provinces_scale_rank.dbf' isn't valid — expected a dBase table: its language driver byte is 0x00, which Iqleb does not map to a text encoding — name the encoding with --input-encoding"
+ },
+ "convert|natural-earth-dbf/110m_cultural/ne_110m_admin_1_states_provinces_scale_rank.dbf|psv": {
+  "exit": 1,
+  "kind": "invalid-data",
+  "message": "'{in}/ne_110m_admin_1_states_provinces_scale_rank.dbf' isn't valid — expected a dBase table: its language driver byte is 0x00, which Iqleb does not map to a text encoding — name the encoding with --input-encoding"
+ },
+ "convert|natural-earth-dbf/110m_cultural/ne_110m_admin_1_states_provinces_scale_rank.dbf|tsv": {
+  "exit": 1,
+  "kind": "invalid-data",
+  "message": "'{in}/ne_110m_admin_1_states_provinces_scale_rank.dbf' isn't valid — expected a dBase table: its language driver byte is 0x00, which Iqleb does not map to a text encoding — name the encoding with --input-encoding"
+ },
+ "convert|natural-earth-dbf/110m_cultural/ne_110m_admin_1_states_provinces_scale_rank.dbf|xlsx": {
+  "exit": 1,
+  "kind": "invalid-data",
+  "message": "'{in}/ne_110m_admin_1_states_provinces_scale_rank.dbf' isn't valid — expected a dBase table: its language driver byte is 0x00, which Iqleb does not map to a text encoding — name the encoding with --input-encoding"
+ },
+ "convert|natural-earth-dbf/110m_cultural/ne_110m_populated_places_simple.dbf|arrow": {
+  "exit": 1,
+  "kind": "invalid-data",
+  "message": "'{in}/ne_110m_populated_places_simple.dbf' isn't valid — expected a dBase table: its language driver byte is 0x00, which Iqleb does not map to a text encoding — name the encoding with --input-encoding"
+ },
+ "convert|natural-earth-dbf/110m_cultural/ne_110m_populated_places_simple.dbf|bson": {
+  "exit": 1,
+  "kind": "invalid-data",
+  "message": "'{in}/ne_110m_populated_places_simple.dbf' isn't valid — expected a dBase table: its language driver byte is 0x00, which Iqleb does not map to a text encoding — name the encoding with --input-encoding"
+ },
+ "convert|natural-earth-dbf/110m_cultural/ne_110m_populated_places_simple.dbf|cbor": {
+  "exit": 1,
+  "kind": "invalid-data",
+  "message": "'{in}/ne_110m_populated_places_simple.dbf' isn't valid — expected a dBase table: its language driver byte is 0x00, which Iqleb does not map to a text encoding — name the encoding with --input-encoding"
+ },
+ "convert|natural-earth-dbf/110m_cultural/ne_110m_populated_places_simple.dbf|csv": {
+  "exit": 1,
+  "kind": "invalid-data",
+  "message": "'{in}/ne_110m_populated_places_simple.dbf' isn't valid — expected a dBase table: its language driver byte is 0x00, which Iqleb does not map to a text encoding — name the encoding with --input-encoding"
+ },
+ "convert|natural-earth-dbf/110m_cultural/ne_110m_populated_places_simple.dbf|delimited-text": {
+  "exit": 1,
+  "kind": "invalid-data",
+  "message": "'{in}/ne_110m_populated_places_simple.dbf' isn't valid — expected a dBase table: its language driver byte is 0x00, which Iqleb does not map to a text encoding — name the encoding with --input-encoding"
+ },
+ "convert|natural-earth-dbf/110m_cultural/ne_110m_populated_places_simple.dbf|json": {
+  "exit": 1,
+  "kind": "invalid-data",
+  "message": "'{in}/ne_110m_populated_places_simple.dbf' isn't valid — expected a dBase table: its language driver byte is 0x00, which Iqleb does not map to a text encoding — name the encoding with --input-encoding"
+ },
+ "convert|natural-earth-dbf/110m_cultural/ne_110m_populated_places_simple.dbf|jsonl": {
+  "exit": 1,
+  "kind": "invalid-data",
+  "message": "'{in}/ne_110m_populated_places_simple.dbf' isn't valid — expected a dBase table: its language driver byte is 0x00, which Iqleb does not map to a text encoding — name the encoding with --input-encoding"
+ },
+ "convert|natural-earth-dbf/110m_cultural/ne_110m_populated_places_simple.dbf|msgpack": {
+  "exit": 1,
+  "kind": "invalid-data",
+  "message": "'{in}/ne_110m_populated_places_simple.dbf' isn't valid — expected a dBase table: its language driver byte is 0x00, which Iqleb does not map to a text encoding — name the encoding with --input-encoding"
+ },
+ "convert|natural-earth-dbf/110m_cultural/ne_110m_populated_places_simple.dbf|ods": {
+  "exit": 1,
+  "kind": "invalid-data",
+  "message": "'{in}/ne_110m_populated_places_simple.dbf' isn't valid — expected a dBase table: its language driver byte is 0x00, which Iqleb does not map to a text encoding — name the encoding with --input-encoding"
+ },
+ "convert|natural-earth-dbf/110m_cultural/ne_110m_populated_places_simple.dbf|parquet": {
+  "exit": 1,
+  "kind": "invalid-data",
+  "message": "'{in}/ne_110m_populated_places_simple.dbf' isn't valid — expected a dBase table: its language driver byte is 0x00, which Iqleb does not map to a text encoding — name the encoding with --input-encoding"
+ },
+ "convert|natural-earth-dbf/110m_cultural/ne_110m_populated_places_simple.dbf|psv": {
+  "exit": 1,
+  "kind": "invalid-data",
+  "message": "'{in}/ne_110m_populated_places_simple.dbf' isn't valid — expected a dBase table: its language driver byte is 0x00, which Iqleb does not map to a text encoding — name the encoding with --input-encoding"
+ },
+ "convert|natural-earth-dbf/110m_cultural/ne_110m_populated_places_simple.dbf|tsv": {
+  "exit": 1,
+  "kind": "invalid-data",
+  "message": "'{in}/ne_110m_populated_places_simple.dbf' isn't valid — expected a dBase table: its language driver byte is 0x00, which Iqleb does not map to a text encoding — name the encoding with --input-encoding"
+ },
+ "convert|natural-earth-dbf/110m_cultural/ne_110m_populated_places_simple.dbf|xlsx": {
+  "exit": 1,
+  "kind": "invalid-data",
+  "message": "'{in}/ne_110m_populated_places_simple.dbf' isn't valid — expected a dBase table: its language driver byte is 0x00, which Iqleb does not map to a text encoding — name the encoding with --input-encoding"
+ },
+ "convert|parquet-testing/data/alltypes_plain.parquet|csv": {
+  "exit": 0,
+  "kind": null,
+  "message": ""
+ },
+ "convert|pypdf-samples/001-trivial/minimal-document.pdf|docx": {
+  "exit": 0,
+  "kind": null,
+  "message": ""
+ },
+ "convert|pypdf-samples/004-pdflatex-4-pages/pdflatex-4-pages.pdf|docx": {
+  "exit": 0,
+  "kind": null,
+  "message": ""
+ },
+ "convert|pypdf-samples/025-attachment/with-attachment.pdf|docx": {
+  "exit": 0,
+  "kind": null,
+  "message": ""
+ },
+ "inspect|arrow-testing/data/arrow-ipc-stream/integration/1.0.0-littleendian/generated_custom_metadata.arrow_file": {
+  "exit": 0,
+  "kind": null,
+  "message": "note: Lost detail in columns: unregistered_extension !nonexistent extension -> stored values (extension meaning not applied)"
+ },
+ "inspect|arrow-testing/data/arrow-ipc-stream/integration/1.0.0-littleendian/generated_custom_metadata.stream": {
+  "exit": 1,
+  "kind": null,
+  "message": "Failed while reading '{in}/generated_custom_metadata.arrow': it is an Arrow IPC stream, and Iqleb reads the Arrow IPC file format (Feather V2) — save it as a file instead."
+ },
+ "inspect|arrow-testing/data/avro/alltypes_plain.avro": {
+  "exit": 0,
+  "kind": null,
+  "message": "note: Changed column types: float_col float32 -> float64"
+ },
+ "inspect|arrow-testing/data/avro/alltypes_plain.xz.avro": {
+  "exit": 1,
+  "kind": null,
+  "message": "Failed while reading '{in}/alltypes_plain.xz.avro': the Avro codec 'xz' isn't supported — Iqleb reads null, deflate, snappy and zstandard."
+ },
+ "inspect|avro/lang/c/tests/avro-1237-good.avro": {
+  "exit": 1,
+  "kind": null,
+  "message": "Failed while reading '{in}/avro-1237-good.avro': its rows are union values, and Iqleb reads Avro files whose rows are records."
+ },
+ "inspect|calamine/tests/any_sheets.ods": {
+  "exit": 0,
+  "kind": null,
+  "message": ""
+ },
+ "inspect|calamine/tests/any_sheets.xlsb": {
+  "exit": 0,
+  "kind": null,
+  "message": ""
+ },
+ "inspect|calamine/tests/issue_594_dos.ods": {
+  "exit": 1,
+  "kind": null,
+  "message": "'{in}/issue_594_dos.ods' needs more memory to convert than is safe to use — sheet 'Sheet1' declares 999,999,998,000,000,001 cells (~16384.0 PiB) — above the <N> safety limit. Split the workbook or export a smaller range."
+ },
+ "inspect|calamine/tests/issue_714.xls": {
+  "exit": 1,
+  "kind": null,
+  "message": "'{in}/issue_714.xls' isn't valid — expected XLS: its header declares 4278190081 FAT sectors, but the file holds only 1 sectors"
+ },
+ "inspect|fastavro/tests/avro-files/double_float.avro": {
+  "exit": 0,
+  "kind": null,
+  "message": "note: Changed column types: float_field float32 -> float64"
+ },
+ "inspect|fastavro/tests/avro-files/lines.avro": {
+  "exit": 0,
+  "kind": null,
+  "message": ""
+ },
+ "inspect|fastavro/tests/avro-files/part-00000.avro": {
+  "exit": 0,
+  "kind": null,
+  "message": ""
+ },
+ "inspect|fastavro/tests/avro-files/test.avro": {
+  "exit": 0,
+  "kind": null,
+  "message": ""
+ },
+ "inspect|libjpeg-turbo/testimages/monkey12.jpg": {
+  "exit": 1,
+  "kind": null,
+  "message": "Failed while reading '{in}/monkey12.jpg': it is a JPEG variant Iqleb can't read (12-bit precision (SOF1)); re-save it as a baseline or progressive Huffman JPEG"
+ },
+ "inspect|libtiff/test/images/minisblack-1c-16b.tiff": {
+  "exit": 0,
+  "kind": null,
+  "message": ""
+ },
+ "inspect|natural-earth-dbf/110m_cultural/ne_110m_admin_0_pacific_groupings.dbf": {
+  "exit": 1,
+  "kind": null,
+  "message": "'{in}/ne_110m_admin_0_pacific_groupings.dbf' isn't valid — expected a dBase table: its language driver byte is 0x00, which Iqleb does not map to a text encoding — name the encoding with --input-encoding"
+ },
+ "inspect|natural-earth-dbf/110m_cultural/ne_110m_admin_0_scale_rank.dbf": {
+  "exit": 1,
+  "kind": null,
+  "message": "'{in}/ne_110m_admin_0_scale_rank.dbf' isn't valid — expected a dBase table: its language driver byte is 0x00, which Iqleb does not map to a text encoding — name the encoding with --input-encoding"
+ },
+ "inspect|natural-earth-dbf/110m_cultural/ne_110m_admin_1_states_provinces_scale_rank.dbf": {
+  "exit": 1,
+  "kind": null,
+  "message": "'{in}/ne_110m_admin_1_states_provinces_scale_rank.dbf' isn't valid — expected a dBase table: its language driver byte is 0x00, which Iqleb does not map to a text encoding — name the encoding with --input-encoding"
+ },
+ "inspect|natural-earth-dbf/110m_cultural/ne_110m_populated_places_simple.dbf": {
+  "exit": 1,
+  "kind": null,
+  "message": "'{in}/ne_110m_populated_places_simple.dbf' isn't valid — expected a dBase table: its language driver byte is 0x00, which Iqleb does not map to a text encoding — name the encoding with --input-encoding"
+ },
+ "inspect|orc/examples/TestOrcFile.test1.orc": {
+  "exit": 0,
+  "kind": null,
+  "message": "note: Changed column types: float1 float32 -> float64"
+ },
+ "inspect|orc/examples/decimal.orc": {
+  "exit": 0,
+  "kind": null,
+  "message": "note: Changed column types: _col0 decimal128(10, 5) -> text"
+ },
+ "inspect|parquet-testing/bad_data/ARROW-GH-45185.parquet": {
+  "exit": 1,
+  "kind": null,
+  "message": "'{in}/ARROW-GH-45185.parquet' isn't valid — expected Parquet: a data page is damaged"
+ },
+ "inspect|parquet-testing/data/alltypes_plain.parquet": {
+  "exit": 0,
+  "kind": null,
+  "message": "note: Changed column types: float_col float32 -> float64"
+ },
+ "inspect|parquet-testing/data/alp_extended.zstd.parquet": {
+  "exit": 1,
+  "kind": null,
+  "message": "Failed while reading '{in}/alp_extended.zstd.parquet': the file uses the Parquet encoding ALP, which Iqleb can't read. Re-save the file without it."
+ },
+ "inspect|parquet-testing/data/delta_byte_array.parquet": {
+  "exit": 0,
+  "kind": null,
+  "message": ""
+ },
+ "inspect|parquet-testing/data/nested_structs.rust.parquet": {
+  "exit": 0,
+  "kind": null,
+  "message": "note: Lost detail in columns: ul_observation_date nested leaves timestamp tz=UTC -> naive (UTC instants)"
+ },
+ "inspect|pdfjs/test/pdfs/REDHAT-1531897-0.pdf": {
+  "exit": 1,
+  "kind": null,
+  "message": "'{in}/REDHAT-1531897-0.pdf' was refused during document processing (malformed at pdf-parser): PDF catalog is missing"
+ },
+ "inspect|pngsuite/contrib/pngsuite/basn0g01.png": {
+  "exit": 0,
+  "kind": null,
+  "message": ""
+ },
+ "inspect|pngsuite/contrib/testpngs/crashers/badcrc.png": {
+  "exit": 1,
+  "kind": null,
+  "message": "'{in}/badcrc.png' isn't valid — expected PNG: the checksum (CRC) of the IDAT chunk does not match its data; the file is damaged"
+ },
+ "inspect|poi/test-data/document/51921-Word-Crash067.docx": {
+  "exit": 0,
+  "kind": null,
+  "message": "note: Read-only semantic DOCX inspection; rendered layout and full Word compatibility are not claimed."
+ },
+ "inspect|poi/test-data/document/ExternalEntityInText.docx": {
+  "exit": 1,
+  "kind": null,
+  "message": "'{in}/ExternalEntityInText.docx' was refused during document processing (unsupported-feature at xml): word/document.xml: DTD and DOCTYPE declarations are refused"
+ },
+ "inspect|poi/test-data/spreadsheet/123233_charts.xlsx": {
+  "exit": 0,
+  "kind": null,
+  "message": ""
+ },
+ "inspect|poi/test-data/spreadsheet/1900DateWindowing.xls": {
+  "exit": 1,
+  "kind": null,
+  "message": "Column '2000-01-01' appears twice — fix the header row and try again."
+ },
+ "inspect|pypdf-samples/001-trivial/minimal-document.pdf": {
+  "exit": 0,
+  "kind": null,
+  "message": "note: Bounded semantic PDF inspection; conversion produces reflowed, editable Word content rather than a pixel-identical rendering."
+ },
+ "inspect|pypdf-samples/026-latex-multicolumn/multicolumn.pdf": {
+  "exit": 1,
+  "kind": null,
+  "message": "'{in}/multicolumn.pdf' was refused during document processing (unsupported-feature at pdf-parser): text sits side by side (columns, a table that is not a rectangular grid, or parts of one line placed separately), so the page has no single-column reading order in PDF-1"
+ }
+}

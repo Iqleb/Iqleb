@@ -1,0 +1,13 @@
+{
+  "reasonTitleRtfHeadersFootersOmitted": "En-têtes et pieds de page omis",
+  "reasonTitleRtfObjectOmitted": "Objets intégrés omis",
+  "reasonTitleRtfFieldFlattened": "Champs conservés comme texte",
+  "reasonTitleRtfPictureOmitted": "Images omises",
+  "reasonTitleRtfFootnoteOmitted": "Notes de bas de page omises",
+  "reasonTitleRtfTextFormattingOmitted": "Polices et couleurs omises",
+  "reasonTitleRtfHiddenTextOmitted": "Texte masqué omis",
+  "reasonTitleRtfDeletedTextOmitted": "Texte supprimé omis",
+  "reasonTitleRtfLinkUnsafeOmitted": "Liens non sûrs conservés comme texte",
+  "reasonTitleRtfSymbolUnmapped": "Symboles omis",
+  "reasonTitleRtfAttachmentOmitted": "Pièces jointes omises"
+}

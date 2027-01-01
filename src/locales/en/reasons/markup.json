@@ -1,0 +1,17 @@
+{
+  "reasonMarkupBlockFlattened": "{construct}: Structure is not represented; its text is retained in flow order; found: {count}.",
+  "reasonMarkupCodeBlockNormalized": "code block: Code blocks are retained as a paragraph of code-styled text because the canonical model supports code spans only; found: {count}.",
+  "reasonMarkupConditionalDropped": "conditional directive: Conditional directives are not evaluated and their lines are dropped, while the content between them is kept; dropped: {count}.",
+  "reasonMarkupDefinitionDropped": "attribute or definition: Attribute entries and substitution, role or metadata definitions are not evaluated; dropped: {count}.",
+  "reasonMarkupHeadingLevelClamped": "section level: Section levels below level six are written at level six; affected: {count}.",
+  "reasonMarkupImageReferenced": "image: Referenced images are counted and never fetched; a placeholder with the description is kept; referenced: {count}.",
+  "reasonMarkupIncludeDropped": "include directive: Include directives are never followed, so no other file was read; dropped: {count}.",
+  "reasonMarkupLinkUnsafe": "unsafe hyperlink target: Only inert http, https, and simple mailto links are retained; link text remains local; affected: {count}.",
+  "reasonMarkupMacroDropped": "macro or directive: Macros and directives that run code, read files or embed media are not evaluated; dropped: {count}.",
+  "reasonMarkupRawDropped": "raw output block: Raw and passthrough output is never passed on; dropped: {count}.",
+  "reasonMarkupReferenceLiteral": "attribute reference: Attribute references are kept as written and never evaluated; found: {count}.",
+  "reasonMarkupScriptFormattingPlain": "script formatting: Superscript and subscript are retained as plain text because the canonical model has no matching capability; found: {count}.",
+  "reasonMarkupSourceKept": "{construct}: Source text is kept as written because {construct} needs a renderer; found: {count}.",
+  "reasonMarkupTableSimplified": "table: Cell spans, alignment and nested content are flattened into plain cells; affected: {count}.",
+  "reasonMarkupThematicBreakOmitted": "thematic break: The canonical model has no thematic break; found: {count}."
+}

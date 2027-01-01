@@ -1,0 +1,50 @@
+.glow {
+  position: absolute;
+  z-index: 0;
+  inset-block-start: calc(100% - 4px);
+  inset-inline: 40px;
+  block-size: 20px;
+  opacity: var(--v8-gl-o);
+  pointer-events: none;
+  mask-image: var(--v8-gl-fade);
+}
+
+.glow::before {
+  content: "";
+  position: absolute;
+  inset-block: 3px 7px;
+  inset-inline: 32px;
+  border-radius: var(--radius-pill);
+  background: var(--gl-paint);
+  filter: blur(9px);
+}
+
+:root[dir="rtl"] .glow {
+  --gl-dir: 270deg;
+}
+
+.glow[data-state="done"] {
+  opacity: 0;
+  animation: glow-bloom 2100ms var(--ease) 1 both;
+}
+
+.glow[data-state="stopped"] {
+  opacity: 0;
+  animation: glow-out var(--dur-gl-out) var(--ease) 1 both;
+}
+
+.frame[data-maximized="true"] .glow {
+  display: none;
+}
+
+@media (forced-colors: active) {
+  .glow {
+    display: none;
+  }
+}
+
+@media print {
+  .glow {
+    display: none;
+  }
+}

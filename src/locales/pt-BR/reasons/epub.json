@@ -1,0 +1,21 @@
+{
+  "reasonEpubBlockQuoteFlattened": "citação em bloco: Citações em bloco gravadas como parágrafos comuns: {count}.",
+  "reasonEpubEmbeddedObjectOmitted": "objeto incorporado: Elementos de quadro ou objeto incorporado descartados e nunca carregados: {count}.",
+  "reasonEpubFormOmitted": "formulário: Formulários e controles, como caixas de seleção, descartados: {count}; o texto ao redor foi mantido.",
+  "reasonEpubImageFormatOmitted": "formato de imagem: Imagens descartadas porque só PNG e JPEG são levados: {count}.",
+  "reasonEpubImageInCellOmitted": "imagem em célula de tabela: Imagens dentro de células descartadas porque uma célula leva só texto: {count}.",
+  "reasonEpubImageMissing": "imagem ausente: Referências de imagem que apontam para um arquivo que não está no pacote: {count}.",
+  "reasonEpubImageTooLargeOmitted": "tamanho de imagem: Imagens descartadas porque as imagens do livro excedem o limite de tamanho mantido: {count}.",
+  "reasonEpubLinkUnsafeOmitted": "destino de link: Destinos de link descartados porque só links http, https e mailto são mantidos: {count}.",
+  "reasonEpubMathOmitted": "mathml: Fórmulas MathML descartadas: {count}.",
+  "reasonEpubMediaOmitted": "áudio ou vídeo: Elementos de áudio ou vídeo descartados: {count}.",
+  "reasonEpubNestedTableFlattened": "tabela aninhada: Tabelas aninhadas achatadas no texto da célula que as contém: {count}.",
+  "reasonEpubRemoteImageOmitted": "imagem remota: Imagens não armazenadas no pacote, descartadas e nunca buscadas: {count}.",
+  "reasonEpubRemoteResourceIgnored": "recurso remoto: Itens do manifesto armazenados fora do pacote, ignorados e nunca buscados: {count}.",
+  "reasonEpubScriptOmitted": "script: Elementos de script descartados e nunca executados: {count}.",
+  "reasonEpubSpineItemSkipped": "item de spine sem texto: Itens da spine que não são documentos XHTML, ignorados: {count}.",
+  "reasonEpubStyleOmitted": "estilos: Folhas de estilo não aplicadas porque o modelo de documento não leva CSS: {count}.",
+  "reasonEpubSvgOmitted": "svg: Gráficos SVG descartados porque o modelo de documento só leva imagens PNG e JPEG: {count}.",
+  "reasonEpubTableSpanFlattened": "mesclagem de células: Células mescladas gravadas como células separadas: {count}.",
+  "reasonEpubTextFormattingPlain": "formatação de texto: Trechos de texto tachado, sobrescrito ou subscrito mantidos como texto simples: {count}."
+}

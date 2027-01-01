@@ -1,0 +1,25 @@
+Delivered-To: me@example.com
+Received: by 2002:a05:6000:1 with SMTP id abc; Thu, 22 Oct 2026 07:00:00 -0700 (PDT)
+MIME-Version: 1.0
+From: =?UTF-8?Q?Ren=C3=A9e_Dupont?= <renee@example.fr>
+Date: Thu, 22 Oct 2026 16:00:00 +0200
+Message-ID: <CAB+xyz@mail.gmail.example>
+Subject: =?UTF-8?Q?Rappel_=E2=80=94_s=C3=A9minaire?=
+To: Me <me@example.com>
+Content-Type: multipart/alternative; boundary="000000000000a1b2c3"
+X-Gm-Message-State: AOJu0Y
+
+--000000000000a1b2c3
+Content-Type: text/plain; charset="UTF-8"
+
+Reminder: the offsite starts at 10:00.
+Agenda: https://example.com/agenda
+
+--000000000000a1b2c3
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div dir=3D"ltr">Reminder: the offsite starts at <b>10:00</b>.<br><a href=
+=3D"https://example.com/agenda">Agenda</a></div>
+
+--000000000000a1b2c3--

@@ -1,0 +1,101 @@
+%PDF-1.7
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R /StructTreeRoot 7 0 R /MarkInfo << /Marked true >> >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 5 0 R /F2 6 0 R >> >> /Contents 4 0 R >>
+endobj
+4 0 obj
+<< /Length 675 >>
+stream
+/H1 <</MCID 0>> BDC
+BT /F1 12 Tf 1 0 0 1 72 700 Tm (Overview) Tj ET
+EMC
+/P <</MCID 1>> BDC
+BT /F1 12 Tf 1 0 0 1 72 680 Tm (Plain paragraph text.) Tj ET
+EMC
+/H2 <</MCID 2>> BDC
+BT /F1 12 Tf 1 0 0 1 72 660 Tm (Details) Tj ET
+EMC
+BT /F1 12 Tf 1 0 0 1 72 640 Tm
+/Lbl <</MCID 3>> BDC (1.) Tj EMC
+1 0 0 1 84 640 Tm
+/LBody <</MCID 4>> BDC (first) Tj EMC ET
+BT /F1 12 Tf 1 0 0 1 72 620 Tm
+/Lbl <</MCID 5>> BDC (2.) Tj EMC
+1 0 0 1 84 620 Tm
+/LBody <</MCID 6>> BDC (second) Tj EMC ET
+BT /F1 12 Tf 1 0 0 1 90 600 Tm
+/Lbl <</MCID 7>> BDC (-) Tj EMC
+1 0 0 1 102 600 Tm
+/LBody <</MCID 8>> BDC (nested) Tj EMC ET
+/P <</MCID 9>> BDC
+BT /F1 12 Tf 1 0 0 1 72 570 Tm (Closing words.) Tj ET
+EMC
+endstream
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+6 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+7 0 obj
+<< /Type /StructTreeRoot /K [8 0 R 9 0 R 10 0 R 11 0 R 22 0 R] >>
+endobj
+8 0 obj
+<< /Type /StructElem /S /H1 /P 7 0 R /Pg 3 0 R /K [0] >>
+endobj
+9 0 obj
+<< /Type /StructElem /S /P /P 7 0 R /Pg 3 0 R /K [1] >>
+endobj
+10 0 obj
+<< /Type /StructElem /S /H2 /P 7 0 R /Pg 3 0 R /K [2] >>
+endobj
+11 0 obj
+<< /Type /StructElem /S /L /P 7 0 R /Pg 3 0 R /K [12 0 R 15 0 R] >>
+endobj
+12 0 obj
+<< /Type /StructElem /S /LI /P 11 0 R /Pg 3 0 R /K [13 0 R 14 0 R] >>
+endobj
+13 0 obj
+<< /Type /StructElem /S /Lbl /P 12 0 R /Pg 3 0 R /K [3] >>
+endobj
+14 0 obj
+<< /Type /StructElem /S /LBody /P 12 0 R /Pg 3 0 R /K [4] >>
+endobj
+15 0 obj
+<< /Type /StructElem /S /LI /P 11 0 R /Pg 3 0 R /K [16 0 R 17 0 R 18 0 R] >>
+endobj
+16 0 obj
+<< /Type /StructElem /S /Lbl /P 15 0 R /Pg 3 0 R /K [5] >>
+endobj
+17 0 obj
+<< /Type /StructElem /S /LBody /P 15 0 R /Pg 3 0 R /K [6] >>
+endobj
+18 0 obj
+<< /Type /StructElem /S /L /P 15 0 R /Pg 3 0 R /K [19 0 R] >>
+endobj
+19 0 obj
+<< /Type /StructElem /S /LI /P 18 0 R /Pg 3 0 R /K [20 0 R 21 0 R] >>
+endobj
+20 0 obj
+<< /Type /StructElem /S /Lbl /P 19 0 R /Pg 3 0 R /K [7] >>
+endobj
+21 0 obj
+<< /Type /StructElem /S /LBody /P 19 0 R /Pg 3 0 R /K [8] >>
+endobj
+22 0 obj
+<< /Type /StructElem /S /P /P 7 0 R /Pg 3 0 R /K [9] >>
+endobj
+xref
+0 1
+0000000000 65535 f 
+trailer
+<< /Size 23 /Root 1 0 R >>
+startxref
+0
+%%EOF

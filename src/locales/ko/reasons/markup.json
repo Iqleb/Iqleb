@@ -1,0 +1,17 @@
+{
+  "reasonMarkupBlockFlattened": "{construct}: 구조는 표현하지 않으며 텍스트는 흐름 순서대로 유지합니다. 발견: {count}개.",
+  "reasonMarkupCodeBlockNormalized": "코드 블록: 표준 모델은 코드 구간만 지원하므로 코드 블록은 코드 스타일 텍스트 단락으로 유지합니다. 발견: {count}개.",
+  "reasonMarkupConditionalDropped": "조건 지시문: 조건 지시문은 평가하지 않고 해당 줄은 제거하며, 그 사이의 내용은 유지합니다. 제거: {count}개.",
+  "reasonMarkupDefinitionDropped": "속성 또는 정의: 속성 항목과 치환, 역할, 메타데이터 정의는 평가하지 않습니다. 제거: {count}개.",
+  "reasonMarkupHeadingLevelClamped": "구역 수준: 6수준보다 낮은 구역 수준은 6수준으로 저장합니다. 해당: {count}개.",
+  "reasonMarkupImageReferenced": "이미지: 참조된 이미지는 개수만 세며 가져오지 않고, 설명이 담긴 자리 표시자를 유지합니다. 참조: {count}개.",
+  "reasonMarkupIncludeDropped": "include 지시문: include 지시문은 따라가지 않으므로 다른 파일을 읽지 않았습니다. 제거: {count}개.",
+  "reasonMarkupLinkUnsafe": "안전하지 않은 하이퍼링크 대상: 비활성 http, https, 단순 mailto 링크만 유지하며, 링크 텍스트는 로컬에 남습니다. 해당: {count}개.",
+  "reasonMarkupMacroDropped": "매크로 또는 지시문: 코드를 실행하거나 파일을 읽거나 미디어를 포함하는 매크로와 지시문은 평가하지 않습니다. 제거: {count}개.",
+  "reasonMarkupRawDropped": "원시 출력 블록: 원시 및 통과 출력은 전달하지 않습니다. 제거: {count}개.",
+  "reasonMarkupReferenceLiteral": "속성 참조: 속성 참조는 적힌 그대로 유지하며 평가하지 않습니다. 발견: {count}개.",
+  "reasonMarkupScriptFormattingPlain": "위 첨자 및 아래 첨자 서식: 표준 모델에 해당하는 기능이 없으므로 위 첨자와 아래 첨자는 일반 텍스트로 유지됩니다. 발견: {count}개.",
+  "reasonMarkupSourceKept": "{construct}: {construct}에는 렌더러가 필요하므로 원본 텍스트를 적힌 그대로 유지합니다. 발견: {count}개.",
+  "reasonMarkupTableSimplified": "표: 셀 병합, 정렬, 중첩 콘텐츠는 일반 셀로 평면화합니다. 해당: {count}개.",
+  "reasonMarkupThematicBreakOmitted": "주제 구분선: 표준 모델에는 주제 구분선이 없습니다. 발견: {count}개."
+}

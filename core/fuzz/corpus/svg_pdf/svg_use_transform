@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="160" height="110">
+  <defs>
+    <symbol id="s" viewBox="0 0 20 20"><rect width="20" height="20" rx="4" fill="#0b7285"/><circle cx="10" cy="10" r="5" fill="#fff"/></symbol>
+    <g id="arrow"><path d="M0 0 L24 0 L24 -6 L36 4 L24 14 L24 8 L0 8 Z" fill="#c92a2a"/></g>
+  </defs>
+  <use xlink:href="#s" x="10" y="10" width="40" height="40"/>
+  <use xlink:href="#s" x="60" y="10" width="20" height="20"/>
+  <use href="#arrow" transform="translate(20 80)"/>
+  <use href="#arrow" transform="translate(110 100) rotate(-45) scale(0.8)"/>
+  <rect x="100" y="12" width="40" height="30" fill="#5c7cfa" transform="matrix(1 0.3 0 1 -2 6)"/>
+</svg>

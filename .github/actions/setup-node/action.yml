@@ -1,0 +1,30 @@
+name: Set up Node and pnpm
+description: >-
+  Installs pnpm at the version package.json pins, Node, the pnpm store cache,
+  and (by default) the frontend dependencies. Node is pinned to 22, not read
+  from package.json's `engines.node`, because setup-node resolves ">=22" to
+  the newest Node in existence.
+
+inputs:
+  install:
+    description: Run `pnpm install --frozen-lockfile` after setting up.
+    default: "true"
+
+runs:
+  using: composite
+  steps:
+    # Must precede setup-node: `cache: pnpm` resolves the store path by
+    # running pnpm.
+    - name: Install pnpm
+      uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+
+    - name: Install Node
+      uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+      with:
+        node-version: "22"
+        cache: ${{ inputs.install == 'true' && 'pnpm' || '' }}
+
+    - name: Install dependencies
+      if: inputs.install == 'true'
+      shell: bash
+      run: pnpm install --frozen-lockfile

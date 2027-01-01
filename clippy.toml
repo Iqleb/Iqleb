@@ -1,0 +1,10 @@
+disallowed-methods = [
+    { path = "alloc::vec::Vec::reserve", reason = "unbounded growth; size through the charge helpers (docs/engineering/alloc-lint.md)" },
+    { path = "alloc::vec::Vec::try_reserve", reason = "unbounded growth; size through the charge helpers (docs/engineering/alloc-lint.md)" },
+    { path = "alloc::string::String::reserve", reason = "unbounded growth; size through the charge helpers (docs/engineering/alloc-lint.md)" },
+    { path = "alloc::string::String::reserve_exact", reason = "unbounded growth; size through the charge helpers (docs/engineering/alloc-lint.md)" },
+    { path = "alloc::string::String::try_reserve", reason = "unbounded growth; size through the charge helpers (docs/engineering/alloc-lint.md)" },
+    { path = "alloc::string::String::try_reserve_exact", reason = "unbounded growth; size through the charge helpers (docs/engineering/alloc-lint.md)" },
+    { path = "alloc::collections::vec_deque::VecDeque::with_capacity", reason = "size through the charge helpers (docs/engineering/alloc-lint.md)" },
+    { path = "std::collections::HashMap::with_capacity", reason = "size through the charge helpers (docs/engineering/alloc-lint.md)" },
+]

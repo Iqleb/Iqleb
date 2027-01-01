@@ -1,0 +1,13 @@
+{
+  "reasonTextControlRemoved": "other 제어 문자 {codePoint}: XML 1.0에 담을 수 없어 {codePoint} {count}개를 제거했습니다.",
+  "reasonTextControlRemovedAtLine": "other 제어 문자 {codePoint}: XML 1.0에 담을 수 없어 {codePoint} {count}개를 제거했습니다. 첫 위치: {line}번 줄, {column}번 열.",
+  "reasonTextControlRemovedOnPage": "other 제어 문자 {codePoint}: XML 1.0에 담을 수 없어 이 페이지 텍스트에서 {codePoint} {count}개를 제거했습니다.",
+  "reasonTextControlRemovedOnPages": "other 제어 문자 {codePoint}: XML 1.0에 담을 수 없어 {pages}개 페이지(첫 페이지: {page})의 텍스트에서 {codePoint} {count}개를 제거했습니다.",
+  "reasonTextCarriageReturnReplaced": "other 제어 문자 {codePoint}: {codePoint} {count}개를 줄 바꿈으로 대체했습니다.",
+  "reasonTextCarriageReturnReplacedAtLine": "other 제어 문자 {codePoint}: {codePoint} {count}개를 줄 바꿈으로 대체했습니다. 첫 위치: {line}번 줄, {column}번 열.",
+  "reasonTextCarriageReturnReplacedOnPage": "other 제어 문자 {codePoint}: 이 페이지 텍스트에서 {codePoint} {count}개를 줄 바꿈으로 대체했습니다.",
+  "reasonTextCarriageReturnReplacedOnPages": "other 제어 문자 {codePoint}: {pages}개 페이지(첫 페이지: {page})의 텍스트에서 {codePoint} {count}개를 줄 바꿈으로 대체했습니다.",
+  "reasonTextHeadersFootersOmitted": "머리글과 바닥글: 일반 텍스트 출력에는 머리글과 바닥글 내용이 포함되지 않습니다.",
+  "reasonTextDocumentFormattingFlattened": "문서 서식: 일반 텍스트 출력은 논리적 텍스트를 유지하지만 제목, 단락 배치, 코드 스타일, 표, 링크, 방향 메타데이터는 평면화합니다.",
+  "reasonContentLeftOut": "{name}: Iqleb이 읽지 않는 내용을 뺐습니다: {count}."
+}

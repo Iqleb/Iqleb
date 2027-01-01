@@ -1,0 +1,70 @@
+{
+  "duplicateColumn": "La columna '{name}' aparece dos veces en el esquema de {format}; Iqleb necesita nombres de columna únicos, así que cambia el nombre de una en el programa que escribió el archivo.",
+  "englishWords": [],
+  "fixedCount": [],
+  "leftOutPhrases": [
+    "Puente multimedia",
+    "Complementos y actualizaciones",
+    "Actualizar automáticamente",
+    "Convierte de verdad",
+    "Guardar todo como ZIP",
+    "tus descargas",
+    "en el navegador",
+    "en esta vista"
+  ],
+  "notConfirmed": "no se ha confirmado",
+  "raggedRow": {
+    "oneField": "tiene 1 campo donde",
+    "twoFields": "tiene 2 campos donde",
+    "shortFix": "añade los valores que faltan",
+    "longFix": "quita los valores sobrantes"
+  },
+  "readFromOriginal": "lo que (Iqleb )?leyó del original",
+  "recordLimit": "16,0 MiB",
+  "sameAsEnglish": [
+    "outlinePixels"
+  ],
+  "savedNothing": {
+    "retired": "no se escribió nada",
+    "stopped": "Detenido.",
+    "sentence": "No se guardó ningún archivo nuevo; el original no ha cambiado."
+  },
+  "shownValues": "\\bmostrad[oa]s\\b",
+  "sideWords": "\\b(izquierda|derecha)\\b",
+  "tryAgainThenRestart": "vuelve a intentarlo.*reinicia Iqleb",
+  "wholeFile": "\\b(en|de) todo el archivo\\b|\\btodas las filas\\b",
+  "says": {
+    "byDefault": "De forma predeterminada, ",
+    "checkFolder": "Comprueba que puedes escribir en su carpeta y que el disco no está lleno, y vuelve a intentarlo.",
+    "chooseDocument": "Elige Word u otro formato de documento.",
+    "choosePreset": "Elige otro preajuste.",
+    "comicFiles": [
+      "1 archivo adicional omitido",
+      "3 archivos adicionales omitidos"
+    ],
+    "converted": "41 de 42 convertidos",
+    "deleteOrSaveNew": "Elimínalo o guarda uno nuevo ",
+    "deleteThenSave": "Elimínalo y vuelve a guardarlo ",
+    "eachKind": "un destino para cada tipo de archivo",
+    "encrypted": "El archivo está cifrado",
+    "enterScale": "Escribe una escala como 2x",
+    "mapItems": [
+      "3 elementos del mapa omitidos",
+      "filas sin ubicación"
+    ],
+    "openFile": "Ábrelo tú mismo desde tu gestor de archivos.",
+    "openFolder": "Abre la carpeta tú mismo desde tu gestor de archivos.",
+    "otherWindow": "Vuelve a intentarlo en un momento o cierra antes la otra ventana.",
+    "pressAnother": "Pulsa otro.",
+    "saveAgain": "Ábrelo en el programa que lo creó, guarda una copia nueva y convierte esa copia.",
+    "saveAsUtf8": "Vuelve a guardar el archivo como UTF-8 y ábrelo.",
+    "savePresetsAgain": "Vuelve a guardarlos ",
+    "saveWithoutPassword": "Guarda una copia sin la contraseña y abre esa copia.",
+    "scansInWord": "Word conserva las páginas escaneadas como imágenes.",
+    "target": "el destino",
+    "tryFolderAgain": "Vuelve a intentarlo;",
+    "updateIqleb": "Actualiza Iqleb ",
+    "warningColour": "ámbar|amarill|naranja",
+    "warningMark": "marca de aviso"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "reasonTitleHtmlWriteControlRemoved": "Stuurtekens verwijderd",
+  "reasonTitleHtmlWriteFixedPagesOmitted": "Pagina-indeling weggelaten",
+  "reasonTitleHtmlWriteHeadersFootersOmitted": "Kop- en voetteksten weggelaten",
+  "reasonTitleHtmlWriteImageEmpty": "Lege afbeeldingen weggelaten",
+  "reasonTitleHtmlWriteImageMismatched": "Beschadigde afbeeldingen weggelaten",
+  "reasonTitleHtmlWriteImageOmitted": "Afbeeldingen weggelaten",
+  "reasonTitleHtmlWriteImageTransformOmitted": "Spiegelen en draaien weggelaten",
+  "reasonTitleHtmlWriteInlineImageOmitted": "Inline-afbeeldingen als tekst geschreven",
+  "reasonTitleHtmlWriteLinkInert": "Onveilige links als tekst geschreven",
+  "reasonTitleHtmlWriteMetadataOmitted": "Metadata weggelaten",
+  "reasonTitleHtmlWriteTextStyleOmitted": "Lettertypen, groottes en kleuren weggelaten",
+  "reasonTitleHtmlWriteListMarkerChanged": "Lijstmarkeringen werden nummers"
+}

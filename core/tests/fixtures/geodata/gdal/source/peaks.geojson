@@ -1,0 +1,4 @@
+{"type":"FeatureCollection","features":[
+{"type":"Feature","properties":{"name":"Jabal Shams"},"geometry":{"type":"Point","coordinates":[57.2633,23.2372,3009]}},
+{"type":"Feature","properties":{"name":"Jebel Musa"},"geometry":{"type":"Point","coordinates":[33.9754,28.5394,2285.5]}}
+]}

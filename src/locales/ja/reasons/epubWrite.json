@@ -1,0 +1,13 @@
+{
+  "reasonEpubWriteControlRemoved": "制御文字: 制御文字を除去しました: {count}。EPUBには含められません。",
+  "reasonEpubWriteFixedPagesOmitted": "固定ページ: 固定ページの配置情報は、リフロー型のEPUB出力の対象外です。",
+  "reasonEpubWriteHeadersFootersOmitted": "ヘッダーとフッター: EPUB出力にはヘッダーやフッターの内容は含まれません。",
+  "reasonEpubWriteImageEmpty": "空の画像: バイトのない画像: {count}。空の画像パートは表示できません。除外箇所には注記が入ります。",
+  "reasonEpubWriteImageMismatched": "破損した画像: 内容が宣言された形式と一致しない画像: {count}。EPUB出力では除外します。除外箇所には注記が入ります。",
+  "reasonEpubWriteImageOmitted": "画像: 除外した画像: {count}。EPUB出力に埋め込むのは、1枚ごとと合計のサイズ上限内のPNG、JPEG、GIF、WebP画像だけです。除外箇所には注記が入ります。",
+  "reasonEpubWriteImageTransformOmitted": "画像の変形: 反転や回転のある画像: {count}。EPUB出力では反転も回転もせずに表示します。",
+  "reasonEpubWriteInlineImageOmitted": "インライン画像: テキストとして書き込んだインライン画像: {count}。文書モデルにはインライン画像のピクセルデータがないため、説明をテキストとして保持します。",
+  "reasonEpubWriteLinkInert": "リンク先: 通常のテキストとして書き込んだリンク: {count}。保持するのはhttp、https、mailtoリンクだけです。リンクの文字列は残ります。",
+  "reasonEpubWriteTextStyleOmitted": "文字スタイル: フォント、サイズ、色を指定したテキスト: {count}。EPUB出力では読みやすい既定値を使います。太字、斜体、下線、コードは保持します。",
+  "reasonEpubWriteListMarkerChanged": "リスト記号: 別の記号を持つリスト項目: {count}。EPUBのリストで使えるのは数字、英字、ローマ数字です。2.1などのほかの記号は、項目の番号として書き込みます。"
+}

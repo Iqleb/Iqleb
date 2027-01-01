@@ -1,0 +1,13 @@
+{
+  "reasonTitleRtfHeadersFootersOmitted": "Kopf- und Fußzeilen weggelassen",
+  "reasonTitleRtfObjectOmitted": "Eingebettete Objekte weggelassen",
+  "reasonTitleRtfFieldFlattened": "Felder als Text behalten",
+  "reasonTitleRtfPictureOmitted": "Bilder weggelassen",
+  "reasonTitleRtfFootnoteOmitted": "Fußnoten weggelassen",
+  "reasonTitleRtfTextFormattingOmitted": "Schriftarten und Farben weggelassen",
+  "reasonTitleRtfHiddenTextOmitted": "Ausgeblendeter Text weggelassen",
+  "reasonTitleRtfDeletedTextOmitted": "Gelöschter Text weggelassen",
+  "reasonTitleRtfLinkUnsafeOmitted": "Unsichere Links bleiben Text",
+  "reasonTitleRtfSymbolUnmapped": "Symbole weggelassen",
+  "reasonTitleRtfAttachmentOmitted": "Anhänge weggelassen"
+}

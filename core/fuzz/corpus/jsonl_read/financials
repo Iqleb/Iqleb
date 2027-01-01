@@ -1,0 +1,10 @@
+{"entry_id":1,"booked_on":"2026-04-27","currency":"EUR","amount":"5544.03","unit_price":"75375.668255","tax_rate":"0.1608","adjustment":"524.29","reference":"INV-00000000"}
+{"entry_id":2,"booked_on":"2024-06-11","currency":"USD","amount":"161.91","unit_price":"48060.724569","tax_rate":"0.0200","adjustment":"1740.40","reference":"INV-00000001"}
+{"entry_id":3,"booked_on":"2025-06-01","currency":"EUR","amount":"131.07","unit_price":"84036.723125","tax_rate":"0.0519","adjustment":"-1328.48","reference":"INV-00000002"}
+{"entry_id":4,"booked_on":"2026-07-14","currency":"EUR","amount":"107.94","unit_price":"50182.654758","tax_rate":"0.1717","adjustment":null,"reference":"INV-00000003"}
+{"entry_id":5,"booked_on":"2024-06-18","currency":"GBP","amount":"756.73","unit_price":"73910.304081","tax_rate":"0.1498","adjustment":"-4594.49","reference":"INV-00000004"}
+{"entry_id":6,"booked_on":"2026-06-26","currency":"USD","amount":"4051.80","unit_price":"41120.126626","tax_rate":"0.1337","adjustment":"2924.60","reference":"INV-00000005"}
+{"entry_id":7,"booked_on":"2024-10-22","currency":"JPY","amount":"591.75","unit_price":"34834.610663","tax_rate":"0.1815","adjustment":"737.59","reference":"INV-00000006"}
+{"entry_id":8,"booked_on":"2024-04-26","currency":"EUR","amount":"2141.01","unit_price":"31178.302170","tax_rate":"0.2119","adjustment":"1328.24","reference":"INV-00000007"}
+{"entry_id":9,"booked_on":"2024-12-24","currency":"EUR","amount":"153.31","unit_price":"49616.244050","tax_rate":"0.0850","adjustment":null,"reference":"INV-00000008"}
+{"entry_id":10,"booked_on":"2024-12-21","currency":"EUR","amount":"397.83","unit_price":"83452.872217","tax_rate":"0.1559","adjustment":"-2071.16","reference":"INV-00000009"}

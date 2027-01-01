@@ -1,0 +1,13 @@
+{
+  "reasonRtfHeadersFootersOmitted": "other ヘッダーとフッター: ヘッダーとフッターの内容は文書に引き継ぎません。除外した部分: {count}。",
+  "reasonRtfObjectOmitted": "other 埋め込みオブジェクト: 埋め込みOLEオブジェクトは読み込みも実行もしません。除外したオブジェクト: {count}。",
+  "reasonRtfFieldFlattened": "other フィールド: ハイパーリンク以外のフィールドは評価せず、保存された結果テキストを保持します。展開したフィールド: {count}。",
+  "reasonRtfPictureOmitted": "other 画像: テーブル外のPNGとJPEG画像のみ引き継ぎます。除外した画像: {count}。",
+  "reasonRtfFootnoteOmitted": "other 脚注: 脚注と文末脚注の内容は文書に引き継ぎません。除外した注: {count}。",
+  "reasonRtfTextFormattingOmitted": "other 文字書式: フォント、色、蛍光ペンは引き継ぎません。該当するテキスト範囲: {count}。",
+  "reasonRtfHiddenTextOmitted": "other 隠し文字: 隠し文字は除外します。除外した範囲: {count}。",
+  "reasonRtfDeletedTextOmitted": "other 変更履歴: 変更履歴で削除または移動元となったテキストは除外します。除外した範囲: {count}。",
+  "reasonRtfLinkUnsafeOmitted": "other 安全でないリンク先: 無害なhttp、https、mailto、文書内リンクだけを保持し、リンクの文字列は残します。除外したリンク: {count}。",
+  "reasonRtfSymbolUnmapped": "other 記号: Unicode文字のないSymbolとWingdingsのコードは除外します。除外した文字: {count}。",
+  "reasonRtfAttachmentOmitted": "other バンドル添付ファイル: RTFDバンドル内のテーブル外にあるPNGとJPEG添付ファイルのみ引き継ぎます。除外した添付ファイル: {count}。"
+}

@@ -1,0 +1,262 @@
+:root {
+  --v8-sans: "Inter", "Readex Pro", system-ui, sans-serif;
+  --v8-mono: "Roboto Mono", "Readex Pro", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --ff-display: var(--v8-sans);
+  --ff-body: var(--v8-sans);
+  --ff-mono: var(--v8-mono);
+
+  --type-headline: 600 20px/28px var(--ff-display);
+  --type-title: 600 15px/20px var(--ff-body);
+  --type-section: 600 13px/20px var(--ff-body);
+  --type-body: 400 13px/20px var(--ff-body);
+  --type-meta: 400 12px/18px var(--ff-body);
+  --type-caption: 400 12px/16px var(--ff-body);
+  --type-mono: 400 12px/20px var(--ff-mono);
+
+  --radius-control: var(--iq-r-xs);
+  --radius-layer: var(--iq-r-sm);
+  --radius-island: var(--iq-r-md);
+  --radius-pill: var(--iq-r-pill);
+
+  --control-h: 36px;
+  --control-h-sm: 32px;
+  --icon-button: 32px;
+  --icon-glyph: 18px;
+  --icon-sm: 16px;
+  --icon-md: 20px;
+  --measure: 800px;
+  --progress-h: 4px;
+  --data-head-h: 32px;
+  --data-row-h: 30px;
+  --data-gutter: 24px;
+  --data-fade: 16px;
+  --focus-w: 2px;
+  --focus-offset: 2px;
+
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+  --ease-light: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --dur-fill: 120ms;
+  --dur-fade: 140ms;
+  --dur-switch: 150ms;
+  --dur-panel: 200ms;
+  --dur-light-out: 240ms;
+  --dur-progress: 300ms;
+  --dur-gl-out: 400ms;
+  --dur-light-in: 1200ms;
+  --dur-1: var(--dur-fill);
+  --dur-2: var(--dur-fill);
+  --dur-3: var(--dur-progress);
+
+  --v8-frame: #E8E8E8;
+  --v8-win: #FFFFFF;
+  --v8-up2: #FFFFFF;
+  --v8-tx: #1A1A1A;
+  --v8-cell: #333333;
+  --v8-mut: #5E5E5E;
+  --v8-faint: #6E6E6E;
+  --v8-icon-dim: #767676;
+  --v8-line: rgba(0, 0, 0, 0.09);
+  --v8-ctl: #808080;
+  --v8-ctl-f: #808080;
+  --v8-sw-on: #4D4D4D;
+  --v8-btn-edge: rgba(0, 0, 0, 0.22);
+  --v8-fill: rgba(0, 0, 0, 0.04);
+  --v8-hover: rgba(0, 0, 0, 0.04);
+  --v8-sel: rgba(0, 0, 0, 0.07);
+  --v8-press: rgba(0, 0, 0, 0.1);
+  --v8-track: rgba(0, 0, 0, 0.12);
+  --v8-pri: #1A1A1A;
+  --v8-pri-hover: #333333;
+  --v8-on-pri: #FFFFFF;
+  --v8-focus: #1A1A1A;
+  --v8-text-sel: rgba(0, 0, 0, 0.12);
+  --v8-ok: #03772F;
+  --v8-warn: #9A5200;
+  --v8-warn-mark: #B86B00;
+  --v8-err: #C8104F;
+  --v8-warn-bg: rgba(154, 82, 0, 0.08);
+  --v8-err-bg: rgba(200, 16, 79, 0.08);
+  --v8-tip: #1A1A1A;
+  --v8-tip-tx: #FAFAFA;
+  --v8-pop-shadow: 0 0 0 1px rgba(0, 0, 0, 0.1), 0 12px 32px rgba(0, 0, 0, 0.12), 0 2px 6px rgba(0, 0, 0, 0.06);
+  --v8-gl-green: 0, 135, 90;
+  --v8-gl-mid: 90, 140, 90;
+  --v8-gl-amber: 150, 128, 96;
+  --v8-gl-o: 0.42;
+  --v8-fl-blend: normal;
+  --v8-fl-green: radial-gradient(closest-side, rgba(0, 200, 83, 0.3) 0%, rgba(0, 190, 84, 0.25) 20%, rgba(0, 180, 86, 0.144) 40%, rgba(0, 170, 87, 0.057) 60%, rgba(0, 160, 89, 0.014) 80%, rgba(0, 150, 90, 0) 100%);
+  --v8-fl-red: radial-gradient(closest-side, rgba(255, 80, 70, 0.28) 0%, rgba(244, 60, 78, 0.233) 20%, rgba(232, 36, 90, 0.135) 40%, rgba(224, 22, 97, 0.053) 60%, rgba(222, 17, 99, 0.013) 80%, rgba(222, 17, 99, 0) 100%);
+  --v8-fl-band: linear-gradient(90deg, rgba(0, 190, 85, 0.32), rgba(0, 190, 85, 0.16) 24%, rgba(0, 190, 85, 0) 46%, rgba(240, 60, 75, 0) 54%, rgba(240, 60, 75, 0.16) 76%, rgba(222, 17, 99, 0.32));
+  --v8-fl-band-drag: var(--v8-fl-band);
+  --v8-fl-rim: radial-gradient(60% 100% at 0 0, rgba(0, 190, 85, 0.55), rgba(0, 175, 88, 0.32) 24%, rgba(0, 150, 90, 0.1) 46%, rgba(0, 150, 90, 0) 66%), radial-gradient(48% 110% at 100% 100%, rgba(250, 70, 70, 0.55), rgba(235, 40, 85, 0.32) 24%, rgba(222, 17, 99, 0.1) 46%, rgba(222, 17, 99, 0) 66%);
+  --v8-fl-calm: radial-gradient(ellipse 620px 250px at 50% 50%, transparent 52%, rgba(0, 0, 0, 0.25) 66%, rgba(0, 0, 0, 0.7) 82%, #000000);
+  --v8-fl-solid: linear-gradient(#000000 0 0);
+  --v8-gl-fade: linear-gradient(180deg, #000000 0, #000000 30%, transparent 100%);
+  --v8-scrim: rgba(0, 0, 0, 0.2);
+  --v8-close: #C42B1C;
+  --v8-on-close: #FFFFFF;
+
+  --v8-t-bg: #282828;
+  --v8-t-tx: #ECECEC;
+  --v8-t-mut: #A6A6A6;
+  --v8-t-dim: #939393;
+  --v8-t-line: rgba(255, 255, 255, 0.10);
+  --v8-t-hover: rgba(255, 255, 255, 0.06);
+  --v8-t-warn: #FFAF4B;
+  --v8-t-err: #FF7189;
+  --v8-t-link-line: rgba(236, 236, 236, 0.42);
+  --v8-gl-grey: 161, 161, 161;
+
+  --canvas: var(--v8-win);
+  --raised: var(--v8-up2);
+  --fill-hover: var(--v8-hover);
+  --fill-selected: var(--v8-sel);
+  --border: var(--v8-line);
+  --border-strong: var(--v8-btn-edge);
+  --border-control: var(--v8-ctl);
+  --text: var(--v8-tx);
+  --text-secondary: var(--v8-mut);
+  --text-tertiary: var(--v8-mut);
+  --text-accent: var(--v8-tx);
+  --focus-ring: var(--v8-focus);
+  --action-bg: var(--v8-pri);
+  --action-bg-hover: var(--v8-pri-hover);
+  --action-bg-pressed: var(--v8-pri-hover);
+  --action-text: var(--v8-on-pri);
+  --progress-fill: var(--v8-ok);
+  --warning-text: var(--v8-warn);
+  --danger-text: var(--v8-err);
+  --danger-surface: var(--v8-err-bg);
+  --danger-border: color-mix(in srgb, var(--v8-err) 30%, transparent);
+  --tooltip-bg: var(--v8-tip);
+  --tooltip-fg: var(--v8-tip-tx);
+  --selection-bg: var(--v8-text-sel);
+  --shadow-raised: var(--v8-pop-shadow);
+}
+
+:root:lang(ar) {
+  --type-headline: 600 20px/32px var(--ff-display);
+  --type-title: 600 15px/24px var(--ff-body);
+  --type-section: 600 13px/22px var(--ff-body);
+  --type-body: 400 13px/22px var(--ff-body);
+  --type-meta: 400 12px/20px var(--ff-body);
+  --type-caption: 400 12px/20px var(--ff-body);
+  --data-row-h: 32px;
+}
+
+[data-theme="dark"] {
+  --v8-frame: #151515;
+  --v8-win: #282828;
+  --v8-up2: #303030;
+  --v8-tx: #ECECEC;
+  --v8-cell: #CCCCCC;
+  --v8-mut: #A6A6A6;
+  --v8-faint: #939393;
+  --v8-icon-dim: #858585;
+  --v8-line: rgba(255, 255, 255, 0.10);
+  --v8-ctl: #7A7A7A;
+  --v8-ctl-f: #6A6A6A;
+  --v8-sw-on: #B5B5B5;
+  --v8-btn-edge: rgba(255, 255, 255, 0.2);
+  --v8-fill: rgba(255, 255, 255, 0.06);
+  --v8-hover: rgba(255, 255, 255, 0.06);
+  --v8-sel: rgba(255, 255, 255, 0.10);
+  --v8-press: rgba(255, 255, 255, 0.14);
+  --v8-track: rgba(255, 255, 255, 0.14);
+  --v8-pri: #ECECEC;
+  --v8-pri-hover: #FFFFFF;
+  --v8-on-pri: #111111;
+  --v8-focus: #ECECEC;
+  --v8-text-sel: rgba(255, 255, 255, 0.2);
+  --v8-ok: #00C853;
+  --v8-warn: #FFAF4B;
+  --v8-warn-mark: #FFAF4B;
+  --v8-err: #FF7189;
+  --v8-warn-bg: rgba(255, 175, 75, 0.12);
+  --v8-err-bg: rgba(255, 113, 137, 0.12);
+  --v8-tip: #3A3A3A;
+  --v8-tip-tx: #ECECEC;
+  --v8-pop-shadow: 0 0 0 1px rgba(255, 255, 255, 0.10), 0 12px 32px rgba(0, 0, 0, 0.5), 0 2px 6px rgba(0, 0, 0, 0.35);
+  --v8-gl-green: 0, 200, 83;
+  --v8-gl-mid: 130, 190, 120;
+  --v8-gl-amber: 196, 178, 150;
+  --v8-gl-o: 0.5;
+  --v8-fl-blend: plus-lighter;
+  --v8-fl-green: radial-gradient(closest-side, rgba(123, 241, 168, 0.74) 0%, rgba(41, 214, 111, 0.62) 20%, rgba(0, 191, 84, 0.37) 40%, rgba(0, 173, 86, 0.15) 60%, rgba(0, 155, 88, 0.036) 80%, rgba(0, 135, 90, 0) 100%);
+  --v8-fl-red: radial-gradient(closest-side, rgba(255, 75, 62, 0.76) 0%, rgba(248, 56, 60, 0.62) 20%, rgba(228, 36, 70, 0.37) 40%, rgba(222, 17, 99, 0.165) 60%, rgba(196, 14, 92, 0.04) 80%, rgba(170, 10, 85, 0) 100%);
+  --v8-fl-band: linear-gradient(90deg, rgba(0, 200, 83, 0.58), rgba(0, 200, 83, 0.34) 22%, rgba(0, 200, 83, 0) 44%, rgba(255, 75, 62, 0) 56%, rgba(255, 75, 62, 0.34) 78%, rgba(222, 17, 99, 0.58));
+  --v8-fl-band-drag: linear-gradient(90deg, rgba(0, 200, 83, 1), rgba(0, 200, 83, 0.75) 24%, rgba(0, 200, 83, 0) 46%, rgba(255, 75, 62, 0) 54%, rgba(255, 75, 62, 0.75) 76%, rgba(222, 17, 99, 1));
+  --v8-fl-rim: radial-gradient(60% 100% at 0 0, rgba(0, 200, 83, 0.8), rgba(0, 200, 83, 0.75) 22%, rgba(0, 175, 88, 0.32) 44%, rgba(0, 135, 90, 0.08) 60%, rgba(0, 135, 90, 0) 72%), radial-gradient(48% 110% at 100% 100%, rgba(255, 75, 62, 0.8), rgba(255, 75, 62, 0.8) 22%, rgba(235, 40, 88, 0.36) 44%, rgba(222, 17, 99, 0.08) 60%, rgba(222, 17, 99, 0) 72%);
+  --v8-scrim: rgba(0, 0, 0, 0.6);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --v8-frame: #151515;
+    --v8-win: #282828;
+    --v8-up2: #303030;
+    --v8-tx: #ECECEC;
+    --v8-cell: #CCCCCC;
+    --v8-mut: #A6A6A6;
+    --v8-faint: #939393;
+    --v8-icon-dim: #858585;
+    --v8-line: rgba(255, 255, 255, 0.10);
+    --v8-ctl: #7A7A7A;
+    --v8-ctl-f: #6A6A6A;
+    --v8-sw-on: #B5B5B5;
+    --v8-btn-edge: rgba(255, 255, 255, 0.2);
+    --v8-fill: rgba(255, 255, 255, 0.06);
+    --v8-hover: rgba(255, 255, 255, 0.06);
+    --v8-sel: rgba(255, 255, 255, 0.10);
+    --v8-press: rgba(255, 255, 255, 0.14);
+    --v8-track: rgba(255, 255, 255, 0.14);
+    --v8-pri: #ECECEC;
+    --v8-pri-hover: #FFFFFF;
+    --v8-on-pri: #111111;
+    --v8-focus: #ECECEC;
+    --v8-text-sel: rgba(255, 255, 255, 0.2);
+    --v8-ok: #00C853;
+    --v8-warn: #FFAF4B;
+    --v8-warn-mark: #FFAF4B;
+    --v8-err: #FF7189;
+    --v8-warn-bg: rgba(255, 175, 75, 0.12);
+    --v8-err-bg: rgba(255, 113, 137, 0.12);
+    --v8-tip: #3A3A3A;
+    --v8-tip-tx: #ECECEC;
+    --v8-pop-shadow: 0 0 0 1px rgba(255, 255, 255, 0.10), 0 12px 32px rgba(0, 0, 0, 0.5), 0 2px 6px rgba(0, 0, 0, 0.35);
+    --v8-gl-green: 0, 200, 83;
+    --v8-gl-mid: 130, 190, 120;
+    --v8-gl-amber: 196, 178, 150;
+    --v8-gl-o: 0.5;
+    --v8-fl-blend: plus-lighter;
+    --v8-fl-green: radial-gradient(closest-side, rgba(123, 241, 168, 0.74) 0%, rgba(41, 214, 111, 0.62) 20%, rgba(0, 191, 84, 0.37) 40%, rgba(0, 173, 86, 0.15) 60%, rgba(0, 155, 88, 0.036) 80%, rgba(0, 135, 90, 0) 100%);
+    --v8-fl-red: radial-gradient(closest-side, rgba(255, 75, 62, 0.76) 0%, rgba(248, 56, 60, 0.62) 20%, rgba(228, 36, 70, 0.37) 40%, rgba(222, 17, 99, 0.165) 60%, rgba(196, 14, 92, 0.04) 80%, rgba(170, 10, 85, 0) 100%);
+    --v8-fl-band: linear-gradient(90deg, rgba(0, 200, 83, 0.58), rgba(0, 200, 83, 0.34) 22%, rgba(0, 200, 83, 0) 44%, rgba(255, 75, 62, 0) 56%, rgba(255, 75, 62, 0.34) 78%, rgba(222, 17, 99, 0.58));
+    --v8-fl-band-drag: linear-gradient(90deg, rgba(0, 200, 83, 1), rgba(0, 200, 83, 0.75) 24%, rgba(0, 200, 83, 0) 46%, rgba(255, 75, 62, 0) 54%, rgba(255, 75, 62, 0.75) 76%, rgba(222, 17, 99, 1));
+    --v8-fl-rim: radial-gradient(60% 100% at 0 0, rgba(0, 200, 83, 0.8), rgba(0, 200, 83, 0.75) 22%, rgba(0, 175, 88, 0.32) 44%, rgba(0, 135, 90, 0.08) 60%, rgba(0, 135, 90, 0) 72%), radial-gradient(48% 110% at 100% 100%, rgba(255, 75, 62, 0.8), rgba(255, 75, 62, 0.8) 22%, rgba(235, 40, 88, 0.36) 44%, rgba(222, 17, 99, 0.08) 60%, rgba(222, 17, 99, 0) 72%);
+    --v8-scrim: rgba(0, 0, 0, 0.6);
+  }
+}
+
+@media (prefers-contrast: more) {
+  :root:root {
+    --v8-mut: var(--v8-cell);
+    --v8-faint: var(--v8-cell);
+    --v8-t-mut: #CCCCCC;
+    --v8-t-dim: #CCCCCC;
+  }
+}
+
+.glow {
+  --p: 50%;
+  --gl-dir: 90deg;
+  --gl-paint: linear-gradient(var(--gl-dir), rgba(var(--v8-gl-green), 0.5) 0%, rgba(var(--v8-gl-green), 0.62) calc(var(--p) - 12%), rgba(var(--v8-gl-mid), 0.46) var(--p), rgba(var(--v8-gl-amber), 0.4) calc(var(--p) + 14%), rgba(var(--v8-gl-amber), 0.22) 100%);
+}
+
+.glow[data-state="done"] {
+  --gl-paint: radial-gradient(60% 140% at 50% 30%, rgba(var(--v8-gl-green), 0.9), rgba(var(--v8-gl-green), 0.35) 70%, transparent 100%);
+}
+
+.glow[data-state="stopped"] {
+  --gl-paint: radial-gradient(56% 130% at 46% 30%, rgba(var(--v8-gl-grey), 0.5), transparent 80%);
+}

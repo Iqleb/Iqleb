@@ -1,0 +1,10 @@
+mod encodings;
+mod icalendar;
+mod legacy_charsets;
+mod limits;
+mod malformed;
+mod producers;
+mod refusal_tags;
+mod support;
+mod vcard;
+mod vcard_details;

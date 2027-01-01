@@ -1,0 +1,21 @@
+{
+  "reasonTitleEpubBlockQuoteFlattened": "Blockzitate werden zu Absätzen",
+  "reasonTitleEpubEmbeddedObjectOmitted": "Eingebettete Inhalte weggelassen",
+  "reasonTitleEpubFormOmitted": "Formulare werden zu Text",
+  "reasonTitleEpubImageFormatOmitted": "Bilder weggelassen",
+  "reasonTitleEpubImageInCellOmitted": "Bilder in Zellen weggelassen",
+  "reasonTitleEpubImageMissing": "Bilder fehlen im Buch",
+  "reasonTitleEpubImageTooLargeOmitted": "Große Bilder weggelassen",
+  "reasonTitleEpubLinkUnsafeOmitted": "Unsichere Links bleiben Text",
+  "reasonTitleEpubMathOmitted": "Formeln weggelassen",
+  "reasonTitleEpubMediaOmitted": "Audio und Video weggelassen",
+  "reasonTitleEpubNestedTableFlattened": "Verschachtelte Tabellen werden zu Text",
+  "reasonTitleEpubRemoteImageOmitted": "Externe Bilder weggelassen",
+  "reasonTitleEpubRemoteResourceIgnored": "Externe Dateien weggelassen",
+  "reasonTitleEpubScriptOmitted": "Skripte weggelassen",
+  "reasonTitleEpubSpineItemSkipped": "Teile ohne Text übersprungen",
+  "reasonTitleEpubStyleOmitted": "Stylesheets weggelassen",
+  "reasonTitleEpubSvgOmitted": "Vektorgrafiken weggelassen",
+  "reasonTitleEpubTableSpanFlattened": "Verbundene Zellen geteilt",
+  "reasonTitleEpubTextFormattingPlain": "Etwas Textformatierung entfällt"
+}

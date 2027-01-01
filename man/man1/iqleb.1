@@ -1,0 +1,34 @@
+.ie \n(.g .ds Aq \(aq
+.el .ds Aq '
+.TH iqleb 1  "iqleb 0.1.0"
+.SH NAME
+iqleb \- Flip a data file from one format to another, on your machine.
+.SH SYNOPSIS
+\fBiqleb\fR [\fB\-h\fR|\fB\-\-help\fR] [\fB\-V\fR|\fB\-\-version\fR] <\fIsubcommands\fR>
+.SH DESCRIPTION
+Flip a data file from one format to another, on your machine.
+.SH OPTIONS
+.TP
+\fB\-h\fR, \fB\-\-help\fR
+Print help
+.TP
+\fB\-V\fR, \fB\-\-version\fR
+Print version
+.SH SUBCOMMANDS
+.TP
+iqleb\-convert(1)
+Convert one or more files to another format (each written next to its input unless \-o/\-\-output\-dir is given)
+.TP
+iqleb\-inspect(1)
+Print a file\*(Aqs schema, row count, per\-column statistics and a small sample — or a bounded semantic PDF/DOCX/Markdown report — without modifying it
+.TP
+iqleb\-formats(1)
+List supported input formats, accepted extensions and conversion targets
+.TP
+iqleb\-addons(1)
+List, enable and remove add\-ons: separate programs you install yourself that convert formats Iqleb does not convert itself
+.TP
+iqleb\-help(1)
+Print this message or the help of the given subcommand(s)
+.SH VERSION
+v0.1.0

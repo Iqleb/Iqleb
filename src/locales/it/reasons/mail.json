@@ -1,0 +1,12 @@
+{
+  "reasonMailAttachmentsListed": "allegati: gli allegati sono elencati per nome, tipo e dimensione e mai estratti: {count}.",
+  "reasonMailCharsetAssumed": "codifica del testo: un'intestazione o una parte di testo non è UTF-8 valida e nessun set di caratteri dichiarato è adatto; è stata letta come {encoding}.",
+  "reasonMailCharsetUnsupported": "codifica del testo: il set di caratteri {encoding} non viene letto; restano solo i caratteri ASCII.",
+  "reasonMailEncodingUnknown": "codifica di trasferimento: le parti di testo che indicano una codifica di trasferimento sconosciuta sono mostrate così come sono scritte: {count}.",
+  "reasonMailEndsEarly": "fine del messaggio: manca la riga che chiude un messaggio in più parti, quindi può mancare anche la fine del messaggio: {count}.",
+  "reasonMailHeaderMalformed": "righe di intestazione: righe di intestazione che non sono campi validi saltate: {count}.",
+  "reasonMailInlineImagesCounted": "immagini in linea: le immagini in linea sono contate; solo le piccole immagini PNG e JPEG citate dal corpo HTML sono incorporate: {count}.",
+  "reasonMailInvalidBytesReplaced": "byte non validi: byte non validi in {encoding} sostituiti con U+FFFD: {count}.",
+  "reasonMailMessageUnreadable": "messaggi illeggibili: i messaggi non leggibili sono segnalati al loro posto: {count}.",
+  "reasonMailSignatureNotVerified": "firma: il contenuto firmato è mostrato e le firme non vengono verificate."
+}

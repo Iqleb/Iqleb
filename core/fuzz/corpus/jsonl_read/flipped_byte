@@ -1,0 +1,10 @@
+{"id": 1, "name": "Amina", "score": 87.5, "active": true, "signup_date": "2024-01-15", "last_seen": "2024-03-01T08:30:00"}
+{"id": 2, "name": "Doe, Jane", "score": 92.25, "active": false, "signup_date": "2023-11-02", "last_seen": "2024-02-28T17:45:10"}
+{"id": 3, "name": "Nour نور", "score": 55.0, "active": true, "signup_date": "2024-02-20", "last_seen": "2024-03-02T09:00:00"}
+{"id": 4, "name": "Zoë", "score": 71.125, "active": false, "signup_date": "2022-06-30", "last_seen": "2023-12-31T23:59:59"}
+{"id": 5, "name": "Sam O'Neil", "score": null, "active": true, "signup_date": "2024-03-05", "last_seen": "20r4-03-06T12:15:30"}
+{"id": 6, "name": "Karim", "score": 63.75, "active": null, "signup_date": "2023-08-14", "last_seen": "2024-01-19T06:05:00"}
+{"id": 7, "name": "Lena", "score": 88.0, "active": true, "signup_date": null, "last_seen": "2024-02-14T20:00:00"}
+{"id": 8, "name": "Ibrahim", "score": 49.5, "active": false, "signup_date": "2024-01-01", "last_seen": null}
+{"id": 9, "name": "Maya", "score": 100.0, "active": true, "signup_date": "2023-05-09", "last_seen": "2024-03-04T14:22:08"}
+{"id": 10, "name": "Omar", "score": 0.25, "active": false, "signup_date": "2023-02-28", "last_seen": "2024-02-29T10:10:10"}

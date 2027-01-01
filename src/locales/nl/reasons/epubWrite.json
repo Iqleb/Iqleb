@@ -1,0 +1,13 @@
+{
+  "reasonEpubWriteControlRemoved": "stuurtekens: Verwijderde stuurtekens: {count}. EPUB kan ze niet bevatten.",
+  "reasonEpubWriteFixedPagesOmitted": "vaste pagina's: De geometrie van vaste pagina's valt buiten de herschikbare EPUB-uitvoer.",
+  "reasonEpubWriteHeadersFootersOmitted": "kop- en voetteksten: EPUB-uitvoer bevat geen inhoud van kop- of voetteksten.",
+  "reasonEpubWriteImageEmpty": "lege afbeelding: Afbeeldingen zonder bytes: {count}. Een leeg afbeeldingsdeel kan niet worden getoond; een notitie markeert elke weglating.",
+  "reasonEpubWriteImageMismatched": "beschadigde afbeelding: Afbeeldingen waarvan de bytes niet van het opgegeven type zijn: {count}. EPUB-uitvoer laat ze weg; een notitie markeert elke weglating.",
+  "reasonEpubWriteImageOmitted": "afbeelding: Weggelaten afbeeldingen: {count}. EPUB-uitvoer sluit alleen PNG-, JPEG-, GIF- en WebP-afbeeldingen in binnen de limieten per afbeelding en in totaal; een notitie markeert elke weglating.",
+  "reasonEpubWriteImageTransformOmitted": "afbeeldingstransformatie: Afbeeldingen met spiegeling of rotatie: {count}. EPUB-uitvoer toont ze ongespiegeld en ongedraaid.",
+  "reasonEpubWriteInlineImageOmitted": "inline-afbeelding: Inline-afbeeldingen als tekst geschreven: {count}. Het documentmodel bevat geen pixelgegevens voor inline-afbeeldingen; hun beschrijving blijft als tekst behouden.",
+  "reasonEpubWriteLinkInert": "linkdoel: Links als platte tekst geschreven: {count}. Alleen http-, https- en mailto-links blijven behouden; de linktekst blijft staan.",
+  "reasonEpubWriteTextStyleOmitted": "tekststijl: Tekstfragmenten met lettertype, grootte of kleur: {count}. EPUB-uitvoer gebruikt eigen leesbare standaardwaarden; vet, cursief, onderstreept en code blijven behouden.",
+  "reasonEpubWriteListMarkerChanged": "lijstmarkering: Lijstitems met een andere markering: {count}. EPUB-lijsten kennen cijfers, letters en Romeinse cijfers; elke andere markering, zoals 2.1, wordt geschreven als het nummer van het item."
+}

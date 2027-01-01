@@ -1,0 +1,23 @@
+mod crafted_headers;
+mod damaged_files;
+mod date64;
+mod delta_dictionary_chains;
+mod delta_dictionary_polars;
+mod empty_dictionary;
+mod encoded_temporal_range;
+mod encoded_values;
+mod experimental_compression;
+mod legacy_messages;
+mod list_view_shapes;
+mod list_views;
+mod narrow_decimals;
+mod nested_columns;
+mod node_null_count;
+mod null_struct_dictionary;
+mod polars_shifted_metadata;
+mod required_fields;
+mod required_fixed_size_list;
+mod round_trips;
+pub(crate) mod support;
+
+pub(crate) use required_fields::{assert_schema_preserved, required_batches};

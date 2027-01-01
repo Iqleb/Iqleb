@@ -1,0 +1,12 @@
+{
+  "reasonMailAttachmentsListed": "المرفقات: تُدرج المرفقات بالاسم والنوع والحجم ولا تُستخرج أبدًا: {count}.",
+  "reasonMailCharsetAssumed": "ترميز النص: ترويسة أو جزء نصي ليس UTF-8 صالحًا ولا مجموعة محارف معلنة تناسبه؛ قُرئ بترميز \u2066{encoding}\u2069.",
+  "reasonMailCharsetUnsupported": "ترميز النص: مجموعة المحارف \u2066{encoding}\u2069 غير مدعومة؛ يُحتفظ بمحارف ASCII فقط.",
+  "reasonMailEncodingUnknown": "ترميز النقل: تُعرض الأجزاء النصية التي تذكر ترميز نقل غير معروف كما كُتبت: {count}.",
+  "reasonMailEndsEarly": "نهاية الرسالة: السطر الذي يُنهي رسالة متعددة الأجزاء مفقود، لذا قد تكون نهاية الرسالة مفقودة أيضًا: {count}.",
+  "reasonMailHeaderMalformed": "أسطر الترويسة: تُخطّيت أسطر الترويسة التي ليست حقولًا صالحة: {count}.",
+  "reasonMailInlineImagesCounted": "الصور المضمّنة: تُحصى الصور المضمّنة؛ لا تُدرج إلا صور PNG وJPEG الصغيرة التي يشير إليها متن HTML: {count}.",
+  "reasonMailInvalidBytesReplaced": "بايتات غير صالحة: استُبدلت البايتات غير الصالحة بترميز \u2066{encoding}\u2069 بالرمز U+FFFD: {count}.",
+  "reasonMailMessageUnreadable": "رسائل غير مقروءة: تُوسَم الرسائل التي تعذّرت قراءتها في موضعها: {count}.",
+  "reasonMailSignatureNotVerified": "التوقيع: يُعرض المحتوى الموقّع ولا يُتحقق من التواقيع."
+}

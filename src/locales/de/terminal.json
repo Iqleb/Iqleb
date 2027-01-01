@@ -1,0 +1,19 @@
+{
+  "terminal": "Terminal",
+  "terminalShow": "Terminal einblenden",
+  "terminalHide": "Terminal ausblenden",
+  "terminalHideShort": "Ausblenden",
+  "terminalCopy": "Kopieren",
+  "terminalOpened": "geöffnet",
+  "terminalStopped": "angehalten",
+  "terminalSummary": "one {done} von {count} Datei konvertiert|other {done} von {count} Dateien konvertiert",
+  "terminalEmpty": "Hier steht nur, was dieses Fenster tut.",
+  "copyAsCommand": "Als Befehl kopieren",
+  "copiedCommand": "Befehl kopiert",
+  "copyCommandFailed": "Befehl konnte nicht kopiert werden",
+  "commandLineTitle": "Dieselbe Konvertierung als Befehl",
+  "commandNeedsCli": "Benötigt das Iqleb-Befehlszeilenwerkzeug, das nicht Teil dieser Installation ist",
+  "commandNeedsCliMac": "Das Iqleb-Befehlszeilenwerkzeug liegt in Iqleb.app unter Contents/MacOS/iqleb",
+  "commandHintConversion": "Konvertierung",
+  "commandHintPanel": "Bereich"
+}

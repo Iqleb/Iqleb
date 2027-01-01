@@ -1,0 +1,15 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "bundle": {
+    "resources": {
+      "../target/installer-files/THIRD-PARTY-NOTICES.md": "THIRD-PARTY-NOTICES.md",
+      "../target/installer-files/LICENSE": "LICENSE",
+      "../target/installer-files/iqleb.exe": "iqleb.exe",
+      "../target/installer-files/iqleb_shell_ext.dll": "iqleb_shell_ext.dll",
+      "../target/installer-files/iqleb-sparse.msix": "iqleb-sparse.msix",
+      "../target/installer-files/Assets/StoreLogo.png": "Assets/StoreLogo.png",
+      "../target/installer-files/Assets/Square150x150Logo.png": "Assets/Square150x150Logo.png",
+      "../target/installer-files/Assets/Square44x44Logo.png": "Assets/Square44x44Logo.png"
+    }
+  }
+}

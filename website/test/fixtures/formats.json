@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "formats": {
+    "csv": { "label": "CSV", "family": "tabular", "routes": [{ "to": "parquet", "maturity": "stable" }] },
+    "parquet": { "label": "Parquet", "family": "tabular", "routes": [{ "to": "csv", "maturity": "stable" }] },
+    "fwf": { "label": "fixed-width text", "family": "tabular", "routes": [{ "to": "csv", "maturity": "stable" }] },
+    "html": { "label": "HTML <document>", "family": "document", "routes": [{ "to": "html", "maturity": "beta" }] },
+    "htmltables": { "label": "HTML tables", "family": "tabular", "routes": [{ "to": "csv", "maturity": "stable" }] }
+  },
+  "outputs": { "csv": "to CSV", "parquet": "to Parquet", "html": "to HTML" },
+  "extensions": {
+    "csv": { "format": "csv", "since": "0.1.0" },
+    "parquet": { "format": "parquet", "since": "0.2.0" },
+    "dat": { "format": "fwf", "option": "--fixed-widths <LAYOUT>", "since": "0.1.0" },
+    "html": { "format": "html", "since": null }
+  },
+  "optionInputs": { "html-tables": { "format": "htmltables", "appliesTo": ["html"], "option": "--from html-tables", "since": null } },
+  "wrappers": {
+    "reads": ["csv"],
+    "extensions": { "gz": { "standalone": true, "since": "0.1.0" }, "lzma": { "standalone": false, "since": "0.2.0" } }
+  },
+  "addons": { "heic": { "name": "HEIC", "to": ["png", "jpg"], "platforms": ["linux-x64"], "since": null } },
+  "unsupported": { "avif": { "name": "AVIF", "reason": "patent" }, "heic": { "name": "HEIC", "reason": "patent" } }
+}

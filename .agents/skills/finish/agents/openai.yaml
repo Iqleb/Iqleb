@@ -1,0 +1,5 @@
+# AUTO-GENERATED — do not edit by hand. Run `cargo xtask gen-agent-skills`.
+interface:
+  display_name: "Finish Task"
+  short_description: "Publish and merge an Iqleb task"
+  default_prompt: "Use $finish to open the pull request for the current task and merge it."

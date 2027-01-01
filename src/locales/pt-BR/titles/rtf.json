@@ -1,0 +1,13 @@
+{
+  "reasonTitleRtfHeadersFootersOmitted": "Cabeçalhos e rodapés omitidos",
+  "reasonTitleRtfObjectOmitted": "Objetos incorporados omitidos",
+  "reasonTitleRtfFieldFlattened": "Campos mantidos como texto",
+  "reasonTitleRtfPictureOmitted": "Imagens omitidas",
+  "reasonTitleRtfFootnoteOmitted": "Notas de rodapé omitidas",
+  "reasonTitleRtfTextFormattingOmitted": "Fontes e cores omitidas",
+  "reasonTitleRtfHiddenTextOmitted": "Texto oculto omitido",
+  "reasonTitleRtfDeletedTextOmitted": "Texto excluído omitido",
+  "reasonTitleRtfLinkUnsafeOmitted": "Links inseguros viram texto",
+  "reasonTitleRtfSymbolUnmapped": "Símbolos omitidos",
+  "reasonTitleRtfAttachmentOmitted": "Anexos omitidos"
+}

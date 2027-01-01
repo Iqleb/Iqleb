@@ -1,0 +1,13 @@
+{
+  "reasonRtfHeadersFootersOmitted": "other 머리글과 바닥글: 머리글과 바닥글 내용은 문서로 옮기지 않습니다. 제외한 부분: {count}개.",
+  "reasonRtfObjectOmitted": "other 포함 개체: 포함된 OLE 개체는 읽거나 실행하지 않습니다. 제외한 개체: {count}개.",
+  "reasonRtfFieldFlattened": "other 필드: 하이퍼링크 외의 필드는 평가하지 않고 저장된 결과 텍스트를 유지합니다. 평면화한 필드: {count}개.",
+  "reasonRtfPictureOmitted": "other 그림: 표 밖의 PNG와 JPEG 그림만 옮깁니다. 제외한 그림: {count}개.",
+  "reasonRtfFootnoteOmitted": "other 각주: 각주와 미주 내용은 문서로 옮기지 않습니다. 제외한 주석: {count}개.",
+  "reasonRtfTextFormattingOmitted": "other 텍스트 서식: 글꼴, 색상, 강조 표시는 옮기지 않습니다. 영향받은 텍스트 구간: {count}개.",
+  "reasonRtfHiddenTextOmitted": "other 숨김 텍스트: 숨김 텍스트는 제거합니다. 제외한 구간: {count}개.",
+  "reasonRtfDeletedTextOmitted": "other 변경 내용 추적: 변경 내용 추적으로 삭제되거나 이동된 텍스트는 제외합니다. 제외한 구간: {count}개.",
+  "reasonRtfLinkUnsafeOmitted": "other 안전하지 않은 하이퍼링크 대상: 비활성 http, https, mailto 및 문서 내 링크만 유지하며 링크 텍스트는 남습니다. 제거한 링크: {count}개.",
+  "reasonRtfSymbolUnmapped": "other 기호: 유니코드 문자가 없는 Symbol 및 Wingdings 코드는 제외합니다. 제외한 문자: {count}개.",
+  "reasonRtfAttachmentOmitted": "other 번들 첨부 파일: RTFD 번들 안의 표 밖에 있는 PNG 및 JPEG 첨부 파일만 옮깁니다. 제외한 첨부 파일: {count}개."
+}

@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+<Document id="root_doc">
+<Schema name="places" id="places">
+	<SimpleField name="pop" type="int"></SimpleField>
+	<SimpleField name="area" type="float"></SimpleField>
+	<SimpleField name="capital" type="int"></SimpleField>
+</Schema>
+<Folder><name>places</name>
+  <Placemark>
+	<name>القدس</name>
+	<ExtendedData><SchemaData schemaUrl="#places">
+		<SimpleData name="pop">971800</SimpleData>
+		<SimpleData name="area">125.156</SimpleData>
+		<SimpleData name="capital">1</SimpleData>
+	</SchemaData></ExtendedData>
+      <Point><coordinates>35.2332,31.7767,754</coordinates></Point>
+  </Placemark>
+  <Placemark>
+	<name>طريق المطار</name>
+	<Style><LineStyle><color>ff0000ff</color></LineStyle><PolyStyle><fill>0</fill></PolyStyle></Style>
+	<ExtendedData><SchemaData schemaUrl="#places">
+		<SimpleData name="capital">0</SimpleData>
+	</SchemaData></ExtendedData>
+      <LineString><coordinates>35.9106,31.9539 35.9304,31.9632 35.95,31.97</coordinates></LineString>
+  </Placemark>
+  <Placemark>
+	<name>الرياض</name>
+	<Style><LineStyle><color>ff0000ff</color></LineStyle><PolyStyle><fill>0</fill></PolyStyle></Style>
+	<ExtendedData><SchemaData schemaUrl="#places">
+		<SimpleData name="pop">7676654</SimpleData>
+		<SimpleData name="area">1973</SimpleData>
+		<SimpleData name="capital">1</SimpleData>
+	</SchemaData></ExtendedData>
+      <Polygon><outerBoundaryIs><LinearRing><coordinates>46.6,24.6 46.8,24.6 46.8,24.8 46.6,24.8 46.6,24.6</coordinates></LinearRing></outerBoundaryIs><innerBoundaryIs><LinearRing><coordinates>46.65,24.65 46.7,24.65 46.7,24.7 46.65,24.7 46.65,24.65</coordinates></LinearRing></innerBoundaryIs></Polygon>
+  </Placemark>
+  <Placemark>
+	<name>بلا موقع</name>
+	<ExtendedData><SchemaData schemaUrl="#places">
+		<SimpleData name="pop">0</SimpleData>
+		<SimpleData name="area">0.5</SimpleData>
+		<SimpleData name="capital">0</SimpleData>
+	</SchemaData></ExtendedData>
+  </Placemark>
+</Folder>
+</Document></kml>

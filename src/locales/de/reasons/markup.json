@@ -1,0 +1,17 @@
+{
+  "reasonMarkupBlockFlattened": "{construct}: Die Struktur wird nicht abgebildet; der Text bleibt in Lesereihenfolge; gefunden: {count}.",
+  "reasonMarkupCodeBlockNormalized": "Codeblock: Codeblöcke bleiben als Absatz im Codestil, weil das kanonische Modell nur Code-Spans unterstützt; gefunden: {count}.",
+  "reasonMarkupConditionalDropped": "Bedingte Direktive: Bedingte Direktiven werden nicht ausgewertet, ihre Zeilen entfallen, der Inhalt dazwischen bleibt; entfernt: {count}.",
+  "reasonMarkupDefinitionDropped": "Attribut oder Definition: Attributeinträge sowie Ersetzungs-, Rollen- oder Metadatendefinitionen werden nicht ausgewertet; entfernt: {count}.",
+  "reasonMarkupHeadingLevelClamped": "Abschnittsebene: Ebenen unter Stufe sechs werden auf Stufe sechs geschrieben; betroffen: {count}.",
+  "reasonMarkupImageReferenced": "Bild: Verknüpfte Bilder werden gezählt und nie abgerufen; ein Platzhalter mit Beschreibung bleibt; verknüpft: {count}.",
+  "reasonMarkupIncludeDropped": "Include-Direktive: Include-Direktiven wird nie gefolgt, daher wurde keine andere Datei gelesen; entfernt: {count}.",
+  "reasonMarkupLinkUnsafe": "Unsicheres Linkziel: Nur inaktive http-, https- und einfache mailto-Links bleiben; der Linktext bleibt lokal erhalten; betroffen: {count}.",
+  "reasonMarkupMacroDropped": "Makro oder Direktive: Makros und Direktiven, die Code ausführen, Dateien lesen oder Medien einbetten, werden nicht ausgewertet; entfernt: {count}.",
+  "reasonMarkupRawDropped": "Rohausgabeblock: Roh- und Passthrough-Ausgaben werden nie weitergegeben; entfernt: {count}.",
+  "reasonMarkupReferenceLiteral": "Attributverweis: Attributverweise bleiben wie geschrieben und werden nie ausgewertet; gefunden: {count}.",
+  "reasonMarkupScriptFormattingPlain": "Hoch- und Tiefstellung: Hoch- und tiefgestellter Text wird als Klartext beibehalten, da das kanonische Modell keine entsprechende Funktion hat; gefunden: {count}.",
+  "reasonMarkupSourceKept": "{construct}: Der Quelltext bleibt wie geschrieben, weil {construct} einen Renderer braucht; gefunden: {count}.",
+  "reasonMarkupTableSimplified": "Tabelle: Zellverbünde, Ausrichtung und verschachtelte Inhalte werden in einfache Zellen aufgelöst; betroffen: {count}.",
+  "reasonMarkupThematicBreakOmitted": "Thematischer Umbruch: Das kanonische Modell hat keinen thematischen Umbruch; gefunden: {count}."
+}

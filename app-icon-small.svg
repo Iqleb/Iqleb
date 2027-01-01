@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" fill="none">
+  <title>Iqleb — mirror point</title>
+  <defs>
+    <linearGradient id="iq-green" gradientUnits="userSpaceOnUse" x1="64" y1="96" x2="192" y2="416">
+      <stop offset="0" stop-color="#7BF1A8"/>
+      <stop offset="0.5" stop-color="#00C853"/>
+      <stop offset="1" stop-color="#00875A"/>
+    </linearGradient>
+    <linearGradient id="iq-warm" gradientUnits="userSpaceOnUse" x1="448" y1="96" x2="320" y2="416">
+      <stop offset="0" stop-color="#FFAF4B"/>
+      <stop offset="0.5" stop-color="#FF4B3E"/>
+      <stop offset="1" stop-color="#DE1163"/>
+    </linearGradient>
+  </defs>
+  <polyline points="64,96 192,256 64,416" stroke="url(#iq-green)" stroke-width="64" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="448,96 320,256 448,416" stroke="url(#iq-warm)" stroke-width="64" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

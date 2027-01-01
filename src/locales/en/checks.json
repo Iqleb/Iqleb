@@ -1,0 +1,72 @@
+{
+  "duplicateColumn": "Column '{name}' appears twice in the {format} schema — Iqleb needs unique column names, so rename one in the program that wrote the file.",
+  "englishWords": [],
+  "fixedCount": [
+    "failedSuffix",
+    "cancelledSuffix",
+    "skippedSuffix"
+  ],
+  "leftOutPhrases": [
+    "Media bridge",
+    "Add-ons and updates",
+    "Update automatically",
+    "Converts for real",
+    "Save all as ZIP",
+    "your downloads",
+    "in the browser",
+    "in this view"
+  ],
+  "notConfirmed": "isn’t confirmed",
+  "raggedRow": {
+    "oneField": "has 1 field where",
+    "twoFields": "has 2 fields where",
+    "shortFix": "add the missing values",
+    "longFix": "remove the extra values"
+  },
+  "readFromOriginal": "what (Iqleb|it) read from the original",
+  "recordLimit": "16.0 MiB",
+  "sameAsEnglish": [],
+  "savedNothing": {
+    "retired": "nothing\\s+was\\s+written",
+    "stopped": "Stopped.",
+    "sentence": "No new file was saved; the original is unchanged."
+  },
+  "shownValues": "\\bshown\\b",
+  "sideWords": "\\b(left|right)\\b",
+  "tryAgainThenRestart": "try again.*restart Iqleb",
+  "wholeFile": "\\b(in|of) the (whole )?file\\b|\\bin all\\b|\\bevery row\\b",
+  "says": {
+    "byDefault": "By default, ",
+    "checkFolder": "Check that you can write to its folder and that the disk isn’t full, then try again.",
+    "chooseDocument": "Choose Word or another document format instead.",
+    "choosePreset": "Choose another preset.",
+    "comicFiles": [
+      "1 extra file left out",
+      "3 extra files left out"
+    ],
+    "converted": "41 of 42 converted",
+    "deleteOrSaveNew": "Delete it, or save a new one ",
+    "deleteThenSave": "Delete it, then save it again ",
+    "eachKind": "a target for each kind of file",
+    "encrypted": "The file is encrypted",
+    "enterScale": "Enter a scale such as 2x",
+    "mapItems": [
+      "3 map items left out",
+      "rows with no location"
+    ],
+    "openFile": "Open it yourself from your file manager.",
+    "openFolder": "Open the folder yourself from your file manager.",
+    "otherWindow": "Try again in a moment, or close the other window first.",
+    "pressAnother": "Press another one.",
+    "saveAgain": "Open it in the program that made it, save a new copy, then convert that copy.",
+    "saveAsUtf8": "Save the file again as UTF-8, then open it.",
+    "savePresetsAgain": "Save them again ",
+    "saveWithoutPassword": "Save a copy without the password, then open that copy.",
+    "scansInWord": "Word keeps scanned pages as pictures.",
+    "target": "the target",
+    "tryFolderAgain": "so nothing changed. Try again;",
+    "updateIqleb": "Update Iqleb to ",
+    "warningColour": "amber|yellow|orange",
+    "warningMark": "warning mark"
+  }
+}

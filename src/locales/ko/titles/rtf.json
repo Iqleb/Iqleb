@@ -1,0 +1,13 @@
+{
+  "reasonTitleRtfHeadersFootersOmitted": "머리글·바닥글 제외",
+  "reasonTitleRtfObjectOmitted": "포함 개체 제외",
+  "reasonTitleRtfFieldFlattened": "필드는 텍스트로 유지",
+  "reasonTitleRtfPictureOmitted": "그림 제외",
+  "reasonTitleRtfFootnoteOmitted": "각주 제외",
+  "reasonTitleRtfTextFormattingOmitted": "글꼴·색상 제외",
+  "reasonTitleRtfHiddenTextOmitted": "숨김 텍스트 제외",
+  "reasonTitleRtfDeletedTextOmitted": "삭제된 텍스트 제외",
+  "reasonTitleRtfLinkUnsafeOmitted": "안전하지 않은 링크는 텍스트로 유지",
+  "reasonTitleRtfSymbolUnmapped": "기호 제외",
+  "reasonTitleRtfAttachmentOmitted": "첨부 파일 제외"
+}

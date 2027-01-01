@@ -1,0 +1,99 @@
+[
+  {
+    "name": "PDF image embedding",
+    "paths": ["iqleb-image/src/pdf_embed.rs"],
+    "failing": ["independent-readers"]
+  },
+  {
+    "name": "image PDF layout",
+    "paths": ["core/src/image_pdf.rs", "core/src/image_pdf/layout.rs", "core-formats/src/model.rs"],
+    "failing": ["independent-readers"]
+  },
+  {
+    "name": "calamine bump",
+    "paths": ["Cargo.toml", "Cargo.lock", "core/Cargo.toml"],
+    "failing": ["test"]
+  },
+  {
+    "name": "mixed reader fix with test and docs",
+    "paths": ["core/src/read/excel/xls.rs", "core/tests/xls_stale_mini_fat_header.rs", "docs/reference/formats/tabular/spreadsheets.md"],
+    "failing": ["test", "clippy"]
+  },
+  {
+    "name": "rename out of the frontend",
+    "paths": ["src/format-help.ts", "docs/format-help.md"],
+    "failing": ["typecheck", "frontend"]
+  },
+  {
+    "name": "seeded cross-family fixture failure",
+    "paths": ["iqleb-image/tests/support/zero_png.rs"],
+    "failing": ["test"]
+  },
+  {
+    "name": "seeded locale failure seen by Rust tests",
+    "paths": ["src/i18n.ts"],
+    "failing": ["test", "frontend"]
+  },
+  {
+    "name": "reason sources read by a frontend test",
+    "paths": ["core/src/rich_content/reasons/mod.rs"],
+    "failing": ["frontend", "test"]
+  },
+  {
+    "name": "video refusals read by a frontend test",
+    "paths": ["core/src/video/error.rs"],
+    "failing": ["frontend", "test"]
+  },
+  {
+    "name": "design pages read by a frontend test and the browser check",
+    "paths": ["DESIGN.md", "docs/design/accessibility-table.md"],
+    "failing": ["frontend", "gui-smoke", "test"]
+  },
+  {
+    "name": "documents read by Rust tests",
+    "paths": ["README.md", "docs/ci/gates.md", "docs/changes/issue-1.md"],
+    "failing": ["test"]
+  },
+  {
+    "name": "bundled notices embedded by the desktop crate",
+    "paths": ["public/licenses/THIRD-PARTY-NOTICES.md"],
+    "failing": ["clippy", "other-platform", "frontend"]
+  },
+  {
+    "name": "root notices file read by the desktop crate and the frontend",
+    "paths": ["THIRD-PARTY-NOTICES.md"],
+    "failing": ["clippy", "typecheck", "frontend", "gui-smoke"]
+  },
+  {
+    "name": "fixture read by the viewer comparison",
+    "paths": ["iqleb-image/tests/support/raw_samples_four.jpg"],
+    "failing": ["independent-readers"]
+  },
+  {
+    "name": "seeded list numbering failure in a helper the ODT writer calls",
+    "paths": ["core/src/rich_content/odt/lists.rs"],
+    "failing": ["independent-readers"]
+  },
+  {
+    "name": "PNG conversion the viewer comparison uses as its reference",
+    "paths": ["core/src/image.rs"],
+    "failing": ["independent-readers"]
+  },
+  {
+    "name": "format definitions compiled into the reader tests",
+    "paths": ["core-formats/src/model.rs"],
+    "failing": ["independent-readers"]
+  },
+  {
+    "name": "seeded CSP failure seen by the formats crate",
+    "paths": ["src-tauri/tauri.conf.json"],
+    "failing": ["test"],
+    "failingPackages": ["iqleb-formats"]
+  },
+  {
+    "name": "seeded notes document failure beside a CLI change",
+    "paths": ["cli/src/main.rs", "docs/reference/notes.md"],
+    "failing": ["test"],
+    "failingPackages": ["iqleb-core"]
+  }
+]

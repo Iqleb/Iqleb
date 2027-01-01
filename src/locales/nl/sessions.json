@@ -1,0 +1,23 @@
+{
+  "conversions": "Conversies",
+  "statusWaiting": "Wachten",
+  "statusStoppedFailures": "Gestopt, enkele bestanden mislukt",
+  "statusPartly": "{done} van {total} geconverteerd",
+  "dayToday": "Vandaag",
+  "dayYesterday": "Gisteren",
+  "whenToday": "Vandaag {time}",
+  "whenYesterday": "Gisteren {time}",
+  "startPresets": "Voorinstellingen",
+  "pastMissing": "Het resultaat staat niet meer in {folder}.",
+  "convertWaitFor": "Wacht tot {name} klaar is",
+  "clearConversions": "Conversielijst wissen",
+  "conversionsCleared": "De conversielijst is gewist.",
+  "pastConversionsCleared": "Eerdere conversies zijn gewist. Die van deze sessie blijven in de lijst.",
+  "conversionsNotCleared": "Er is niets gewist: een nieuwere versie van Iqleb heeft deze lijst geschreven.",
+  "pastSource": "Bron",
+  "pastOutput": "Uitvoer",
+  "pastOutputsUnavailable": "Uitvoerpaden zijn niet beschikbaar voor deze eerdere conversie.",
+  "pastVerification": "Controle",
+  "pastDuration": "Duur",
+  "pastOptions": "Opties"
+}

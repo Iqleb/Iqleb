@@ -1,0 +1,77 @@
+{
+  "duplicateColumn": "A coluna '{name}' aparece duas vezes no esquema {format} — o Iqleb precisa de nomes de colunas únicos, então renomeie uma no programa que gravou o arquivo.",
+  "englishWords": [],
+  "fixedCount": [
+    "failedSuffix",
+    "cancelledSuffix",
+    "skippedSuffix"
+  ],
+  "leftOutPhrases": [
+    "Ponte de mídia",
+    "Complementos e atualizações",
+    "Atualizar automaticamente",
+    "Converte de verdade",
+    "Salvar tudo como ZIP",
+    "seus downloads",
+    "no navegador",
+    "nesta visualização"
+  ],
+  "notConfirmed": "não se confirmou",
+  "raggedRow": {
+    "oneField": "tem 1 campo onde",
+    "twoFields": "tem 2 campos onde",
+    "shortFix": "adicione os valores que faltam",
+    "longFix": "remova os valores excedentes"
+  },
+  "readFromOriginal": "o que (o Iqleb )?leu do original",
+  "recordLimit": "16,0 MiB",
+  "sameAsEnglish": [
+    "outlinePixels",
+    "outlineSlide",
+    "outlineSlides",
+    "viewTags"
+  ],
+  "savedNothing": {
+    "retired": "nada foi gravado",
+    "stopped": "Parado.",
+    "sentence": "Nenhum arquivo novo foi salvo; o original não foi alterado."
+  },
+  "shownValues": "exibid[oa]s?",
+  "sideWords": "\\b(?:esquerd[ao]|direit[ao])\\b",
+  "tryAgainThenRestart": "Tente novamente[^.]*reinicie o Iqleb",
+  "wholeFile": "(no|do) arquivo (inteiro|todo)|em todo o arquivo|de todo o arquivo|todas as linhas",
+  "says": {
+    "byDefault": "Por padrão, ",
+    "checkFolder": "Verifique se você pode gravar na pasta dele e se o disco não está cheio, e tente novamente.",
+    "chooseDocument": "Escolha Word ou outro formato de documento.",
+    "choosePreset": "Escolha outra predefinição.",
+    "comicFiles": [
+      "1 arquivo extra ficou de fora",
+      "3 arquivos extras ficaram de fora"
+    ],
+    "converted": "41 de 42 convertidos",
+    "deleteOrSaveNew": "Exclua-a ou salve uma nova ",
+    "deleteThenSave": "Exclua-a e salve-a de novo ",
+    "eachKind": "um destino para cada tipo de arquivo",
+    "encrypted": "O arquivo está criptografado",
+    "enterScale": "Informe uma escala como 2x",
+    "mapItems": [
+      "3 itens do mapa ficaram de fora",
+      "linhas sem localização"
+    ],
+    "openFile": "Abra-o pelo seu gerenciador de arquivos.",
+    "openFolder": "Abra a pasta pelo seu gerenciador de arquivos.",
+    "otherWindow": "Tente novamente daqui a pouco ou feche antes a outra janela.",
+    "pressAnother": "Pressione outro.",
+    "saveAgain": "Abra-o no programa que o criou, salve uma nova cópia e converta essa cópia.",
+    "saveAsUtf8": "Salve o arquivo de novo como UTF-8 e abra-o.",
+    "savePresetsAgain": "Salve-as de novo ",
+    "saveWithoutPassword": "Salve uma cópia sem a senha e abra essa cópia.",
+    "scansInWord": "O Word mantém as páginas digitalizadas como imagens.",
+    "target": "(o|do) destino",
+    "tryFolderAgain": "Tente novamente;",
+    "updateIqleb": "Atualize o Iqleb ",
+    "warningColour": "âmbar|amarel|laranja",
+    "warningMark": "marca de aviso"
+  }
+}

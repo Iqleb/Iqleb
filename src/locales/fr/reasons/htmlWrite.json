@@ -1,0 +1,14 @@
+{
+  "reasonHtmlWriteControlRemoved": "caractères de contrôle\u202f: Caractères de contrôle supprimés\u202f: {count}. HTML ne peut pas les contenir.",
+  "reasonHtmlWriteFixedPagesOmitted": "pages fixes\u202f: La géométrie des pages fixes est hors du champ de la sortie HTML fluide.",
+  "reasonHtmlWriteHeadersFootersOmitted": "en-têtes et pieds de page\u202f: La sortie HTML n’inclut pas le contenu des en-têtes ni des pieds de page.",
+  "reasonHtmlWriteImageEmpty": "image vide\u202f: Images sans octets\u202f: {count}. Une partie d’image vide ne peut pas être affichée\u202f; une note signale chaque omission.",
+  "reasonHtmlWriteImageMismatched": "image endommagée\u202f: Images dont les octets ne correspondent pas à leur type déclaré\u202f: {count}. La sortie HTML les omet\u202f; une note signale chaque omission.",
+  "reasonHtmlWriteImageOmitted": "image\u202f: Images omises\u202f: {count}. La sortie HTML n’intègre que des images PNG, JPEG, GIF, WebP et BMP dans les limites de taille par image et au total\u202f; une note signale chaque omission.",
+  "reasonHtmlWriteImageTransformOmitted": "transformation d’image\u202f: Images retournées ou pivotées\u202f: {count}. La sortie HTML les affiche sans retournement ni rotation.",
+  "reasonHtmlWriteInlineImageOmitted": "image en ligne\u202f: Images en ligne écrites sous forme de texte\u202f: {count}. Le modèle du document ne contient pas de pixels pour les images en ligne\u202f; leur description est conservée sous forme de texte.",
+  "reasonHtmlWriteLinkInert": "cible de lien hypertexte\u202f: Liens écrits en texte brut\u202f: {count}. Seuls les liens http, https et mailto sont conservés\u202f; le texte du lien reste.",
+  "reasonHtmlWriteMetadataOmitted": "métadonnées\u202f: Le sujet du document n’a pas d’équivalent en HTML et n’a pas été écrit.",
+  "reasonHtmlWriteTextStyleOmitted": "style de texte\u202f: Segments avec police, taille ou couleur\u202f: {count}. La sortie HTML utilise ses propres valeurs lisibles\u202f; le gras, l’italique, le soulignement et le code sont conservés.",
+  "reasonHtmlWriteListMarkerChanged": "marqueur de liste\u202f: Éléments de liste avec un autre marqueur\u202f: {count}. Les listes HTML acceptent les chiffres, les lettres et les chiffres romains\u202f; tout autre marqueur, comme 2.1, est écrit sous la forme du numéro de l’élément."
+}

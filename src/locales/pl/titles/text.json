@@ -1,0 +1,13 @@
+{
+  "reasonTitleTextControlRemoved": "Usunięto znaki sterujące",
+  "reasonTitleTextControlRemovedAtLine": "Usunięto znaki sterujące",
+  "reasonTitleTextControlRemovedOnPage": "Usunięto znaki sterujące",
+  "reasonTitleTextControlRemovedOnPages": "Usunięto znaki sterujące",
+  "reasonTitleTextCarriageReturnReplaced": "Powroty karetki jako podziały wiersza",
+  "reasonTitleTextCarriageReturnReplacedAtLine": "Powroty karetki jako podziały wiersza",
+  "reasonTitleTextCarriageReturnReplacedOnPage": "Powroty karetki jako podziały wiersza",
+  "reasonTitleTextCarriageReturnReplacedOnPages": "Powroty karetki jako podziały wiersza",
+  "reasonTitleTextHeadersFootersOmitted": "Pominięto nagłówki i stopki",
+  "reasonTitleTextDocumentFormattingFlattened": "Formatowanie jako zwykły tekst",
+  "reasonTitleContentLeftOut": "Pominięto nieodczytywaną zawartość"
+}
