@@ -39,7 +39,7 @@ apache-avro = { workspace = true }
 # `apache-avro` already carries this exact crate. The reader needs the public
 # `BigInt` conversion to render Avro decimals into the taxonomy's text
 # fallback without losing their scale; this direct edge adds no package.
-num-bigint = "0.4"
+num-bigint = "0.5"
 calamine = { workspace = true }
 # Direct use for the Excel dimension pre-flight. Matches calamine's
 # own `zip` version and feature set exactly (`deflate`, no defaults), so this
