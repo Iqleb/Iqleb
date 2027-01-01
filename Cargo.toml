@@ -60,7 +60,7 @@ bytes = "1"
 # every Iqleb binary.
 apache-avro = { version = "0.22", default-features = false, features = ["snappy", "zstandard"] }
 calamine = { version = "0.40", features = ["dates"] }
-rust_xlsxwriter = { version = "0.106", features = ["constant_memory", "chrono"] }
+rust_xlsxwriter = { version = "0.107", features = ["constant_memory", "chrono"] }
 serde = { version = "1.0.230", features = ["derive"] }
 # `float_roundtrip` makes serde_json's float parser correctly rounded: without
 # it the fast parser can land a full-precision literal on the neighboring
