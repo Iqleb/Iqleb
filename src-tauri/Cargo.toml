@@ -74,7 +74,7 @@ windows-sys = { version = "0.61", features = [
 ] }
 # WinRT + Win32 for the Win11 sparse-package registration, OS-build detection,
 # and package-identity (AUMID) toast branding — see packaged_menu.rs.
-windows = { version = "0.62", features = [
+windows = { version = "0.101", features = [
     "Foundation",
     "ApplicationModel",
     "Management_Deployment",
