@@ -58,15 +58,20 @@ test("builds without a release", () => {
 });
 
 test("sends visitors of the front page to the main website", () => {
-  const page = build("front").read("index.html");
+  const { read, out } = build("front");
+  const page = read("index.html");
   assert.match(page, /<meta http-equiv="refresh" content="0; url=https:\/\/iqleb\.com\/">/);
-  assert.match(page, /<link rel="canonical" href="https:\/\/iqleb\.com\/">/);
-  assert.match(page, /<a href="https:\/\/iqleb\.com\/">/);
-  assert.match(page, /<a href="update\.html">/);
+  assert.match(page, /The Iqleb website is at <a href="https:\/\/iqleb\.com\/">iqleb\.com<\/a>/);
+  assert.doesNotMatch(page, /noindex|name="robots"/);
+  assert.ok(!existsSync(path.join(out, "robots.txt")));
 });
 
-test("never sends the update page elsewhere", () => {
-  assert.doesNotMatch(build("update").read("update.html"), /http-equiv="refresh"|rel="canonical"/);
+test("keeps the update page in place and out of search results", () => {
+  const page = build("update").read("update.html");
+  assert.doesNotMatch(page, /http-equiv="refresh"/);
+  assert.match(page, /<meta name="robots" content="noindex">/);
+  for (const [, file] of page.matchAll(/href="(fonts\/[^"]+)"/g)) assert.ok(existsSync(path.join(work, "update", file)), file);
+  assert.equal(page.match(/href="fonts\//g).length, 2);
 });
 
 test("describes a release from its assets and changelog", () => {
@@ -102,7 +107,7 @@ test("publishes pages with a strict policy, no inline code and only local resour
     const html = read(page);
     assert.match(html, /Content-Security-Policy" content="default-src 'self';/);
     assert.doesNotMatch(html, /<style|\sstyle=|\son[a-z]+=|<script(?![^>]*\ssrc=)/);
-    assert.doesNotMatch(html, /(?:src=|<link (?!rel="canonical")[^>]*href=)"(?:https?:)?\/\//);
+    assert.doesNotMatch(html, /(?:src=|<link[^>]*href=)"(?:https?:)?\/\//);
     assert.doesNotMatch(html, /(?:src|href)="\//);
   }
   for (const file of readdirSync(out).filter((name) => /\.(mjs|css)$/.test(name))) {

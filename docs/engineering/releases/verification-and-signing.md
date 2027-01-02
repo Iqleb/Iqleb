@@ -81,7 +81,7 @@ Or use PowerShell alone:
 Get-AuthenticodeSignature iqleb-cli-x64.exe | Format-List Status, SignerCertificate
 ```
 
-A correctly signed file shows `Status : Valid` and the expected signer.
+A correctly signed file shows `Status : Valid` and the expected signer. The Windows files of v0.1.0 show `NotSigned`. Run the check on `.exe` and `.dll` files: unpack `iqleb-windows-x64.zip` first and check the files in it.
 
 [While signing is off](#while-signing-is-off), no signer is fixed, and a signature on a download does not show that the file comes from Iqleb. Check the [checksum](#verifying-the-checksums) and the [build provenance](#verifying-build-provenance) instead. Once the Azure steps are on, the signer is the certificate subject that the project owner stores as [`TRUSTED_SIGNING_CERT_SUBJECT`](#github-setup).
 
