@@ -108,8 +108,10 @@ export function groupByDay(rows: readonly RunRow[], now: number): RunGroup[] {
   for (const row of rows) {
     const ago = daysAgo(row.at, now);
     const last = groups[groups.length - 1];
-    if (last && last.daysAgo === ago) last.rows.push(row);
-    else groups.push({ day: dayNumber(row.at), daysAgo: ago, at: row.at, rows: [row] });
+    if (last && last.daysAgo === ago) {
+      last.day = dayNumber(row.at);
+      last.rows.push(row);
+    } else groups.push({ day: dayNumber(row.at), daysAgo: ago, at: row.at, rows: [row] });
   }
   return groups;
 }
