@@ -12,6 +12,7 @@ import {
   isDockFlush,
   languageScript,
   loadReady,
+  middayZone,
   openFileReady,
   readSettled,
   resolveWaitMs,
@@ -252,4 +253,12 @@ test("a style is read only after the transitions that draw it have finished", as
   assert.deepEqual(await readSettled(drawn.evalJs, drawn.read, 1000, async () => slow.shift()), { moving: false, seen: "finished" });
   const stuck = page(["running"]);
   assert.deepEqual(await readSettled(stuck.evalJs, stuck.read, 5), { moving: true, seen: "running" });
+});
+
+test("the smoke test starts at midday whatever the hour is", () => {
+  for (let hour = 0; hour < 24; hour += 1) {
+    const now = new Date(Date.UTC(2027, 0, 1, hour, 55));
+    const zone = middayZone(now);
+    assert.equal(now.toLocaleTimeString("en-GB", { timeZone: zone }), "12:55:00", `${hour} ${zone}`);
+  }
 });

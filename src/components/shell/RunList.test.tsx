@@ -131,6 +131,39 @@ describe("RunList", () => {
     expect(list.map((button) => button.tabIndex)).toEqual([-1, 0, -1, -1, -1]);
   });
 
+  it("keeps the focus on a row when midnight moves its day group", () => {
+    const listAt = (now: number) => (
+      <I18nContext.Provider value={makeTranslator("en")}>
+        <RunList rows={ROWS} openId="wait" now={now} onSelect={() => {}} />
+      </I18nContext.Provider>
+    );
+    const { rerender } = render(listAt(at(30, 23)));
+    const before = buttons();
+    act(() => before[2].focus());
+    rerender(listAt(at(31, 0)));
+    expect(screen.getAllByRole("heading", { level: 2 }).map((heading) => heading.textContent)).toEqual(["Yesterday", "29 Nov", "18 Nov"]);
+    expect(buttons()).toEqual(before);
+    expect(document.activeElement).toBe(before[2]);
+  });
+
+  it("keeps the focus on a row when a conversion starts after midnight, before the clock is read again", () => {
+    const late = row("late", "done", at(30, 23));
+    const early = row("early", "converting", at(31, 0));
+    const listAt = (rows: RunRow[], now: number) => (
+      <I18nContext.Provider value={makeTranslator("en")}>
+        <RunList rows={rows} openId="late" now={now} onSelect={() => {}} />
+      </I18nContext.Provider>
+    );
+    const { rerender } = render(listAt([late], at(30, 23)));
+    const [focused] = buttons();
+    act(() => focused.focus());
+    rerender(listAt([early, late], at(30, 23)));
+    expect(document.activeElement).toBe(focused);
+    rerender(listAt([early, late], at(31, 0)));
+    expect(screen.getAllByRole("heading", { level: 2 }).map((heading) => heading.textContent)).toEqual(["Today", "Yesterday"]);
+    expect(document.activeElement).toBe(focused);
+  });
+
   it("leaves Alt and arrow to the selection shortcut", () => {
     renderList();
     const list = buttons();

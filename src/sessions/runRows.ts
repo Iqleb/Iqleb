@@ -23,16 +23,17 @@ export type RunRow = {
   entry: HistoryEntry | null;
 };
 
-type RunGroup = { daysAgo: number; at: number; rows: RunRow[] };
+type RunGroup = { day: number; daysAgo: number; at: number; rows: RunRow[] };
 
 const DAY_MS = 86_400_000;
 
+function dayNumber(at: number): number {
+  const date = new Date(at);
+  return Math.round(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) / DAY_MS);
+}
+
 export function daysAgo(at: number, now: number): number {
-  const day = (ms: number) => {
-    const date = new Date(ms);
-    return Math.round(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) / DAY_MS);
-  };
-  return Math.max(0, day(now) - day(at));
+  return Math.max(0, dayNumber(now) - dayNumber(at));
 }
 
 function liveStatus(phase: Phase): RunStatus {
@@ -107,8 +108,10 @@ export function groupByDay(rows: readonly RunRow[], now: number): RunGroup[] {
   for (const row of rows) {
     const ago = daysAgo(row.at, now);
     const last = groups[groups.length - 1];
-    if (last && last.daysAgo === ago) last.rows.push(row);
-    else groups.push({ daysAgo: ago, at: row.at, rows: [row] });
+    if (last && last.daysAgo === ago) {
+      last.day = dayNumber(row.at);
+      last.rows.push(row);
+    } else groups.push({ day: dayNumber(row.at), daysAgo: ago, at: row.at, rows: [row] });
   }
   return groups;
 }

@@ -242,6 +242,8 @@ These steps run after both lanes:
 
 The output of `gui-smoke` is held back and printed under `=== gui-smoke output ===` once it has finished. `--skip frontend` skips `gui-smoke` too.
 
+`gui-smoke` runs in a time zone where it is midday, so a run never crosses midnight, when "Today" turns into "Yesterday".
+
 `gui-smoke` looks for a browser in this order:
 
 1. `$CHROME`

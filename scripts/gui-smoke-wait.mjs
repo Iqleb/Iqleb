@@ -197,3 +197,8 @@ export const FANOUT_ROW_REFLOW_SCRIPT = `(() => {
     targets: buttons.every((b) => b.width >= 24 && b.height >= 24),
   };
 })()`;
+
+export function middayZone(now) {
+  const offset = 12 - now.getUTCHours();
+  return `Etc/GMT${offset > 0 ? "-" : "+"}${Math.abs(offset)}`;
+}

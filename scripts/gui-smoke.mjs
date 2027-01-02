@@ -22,6 +22,7 @@ import {
   isDockFlush,
   languageScript,
   loadReady,
+  middayZone,
   openFileReady,
   readSettled,
   resolveWaitMs,
@@ -33,6 +34,7 @@ import { DEFAULT_MAX_RATIO, DEFAULT_TOLERANCE, decodePng, diffPng, encodePng } f
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const DIST = path.join(ROOT, "dist", "frontend");
+process.env.TZ = middayZone(new Date());
 
 // Ephemeral port allocation.
 async function freePort() {
@@ -172,6 +174,7 @@ await send("Runtime.enable", {}, session);
 await send("Log.enable", {}, session);
 await send("Page.enable", {}, session);
 await send("Emulation.setFocusEmulationEnabled", { enabled: true }, session);
+await send("Emulation.setTimezoneOverride", { timezoneId: process.env.TZ }, session);
 const hostNeutralMedia = [
   { name: "forced-colors", value: "none" },
   { name: "prefers-contrast", value: "no-preference" },
