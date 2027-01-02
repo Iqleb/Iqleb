@@ -121,5 +121,4 @@ only in the public `Iqleb/Iqleb` repository. It starts:
 
 Once a release exists, the workflow takes the format data and the change list
 from the latest release tag, so the site never offers a format that no release
-has. The one-time setup is in the
-[launch steps](../ci/public-repository.md#launch).
+has. Under Settings, Pages, the source has to be "GitHub Actions".

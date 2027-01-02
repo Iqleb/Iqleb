@@ -366,7 +366,7 @@ fn a_known_diff_runs_only_the_node_suites_it_can_affect() {
     assert!(narrows_node_suites(&changed(&["docs/ci.md", "README.md"])));
     assert!(narrows_node_suites(&changed(&[
         "core/src/lib.rs",
-        "scripts/merge-batch.mjs"
+        "scripts/mutation-sweep.mjs"
     ])));
     assert!(!narrows_node_suites(&changed(&[])));
     assert!(!narrows_node_suites(&Err("no diff".to_string())));

@@ -27,18 +27,6 @@
             "statusMessage": "Checking protected files"
           }
         ]
-      },
-      {
-        "matcher": "^Bash$|merge_pull_request",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "node \"$(git rev-parse --show-toplevel 2>/dev/null || pwd)/.codex/hooks/guard-merge.mjs\"",
-            "commandWindows": "powershell -NoProfile -Command \"$root = git rev-parse --show-toplevel 2>$null; if (-not $root) { $root = (Get-Location).Path }; node (Join-Path $root '.codex/hooks/guard-merge.mjs')\"",
-            "timeout": 30,
-            "statusMessage": "Checking the merge lock"
-          }
-        ]
       }
     ],
     "PostToolUse": [

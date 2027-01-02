@@ -35,8 +35,8 @@ step has its own arguments, so run it only through `cargo xtask preflight`,
 never as a hand-typed `cargo test`.
 `cargo xtask preflight --merged` runs these commands and that test step
 plus frontend, Node script suite and generated-file checks.
-A merge needs only the tests that the change can affect, on the merged result
-(`docs/contributing/merging.md`), so for a PR iterate with narrow tests and do
+The merge queue runs the tests that the change can affect on the merged result
+(`docs/ci/public-repository.md#what-runs-when`), so for a PR iterate with narrow tests and do
 not run a full preflight only to merge
 (`docs/contributing/workflow.md#one-check-of-the-merged-tree-run-last`).
 It skips a step the diff against `origin/main` cannot reach and prints

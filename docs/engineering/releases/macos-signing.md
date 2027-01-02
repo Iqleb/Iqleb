@@ -49,7 +49,7 @@ Unlike the Azure identifiers, the certificate, the `.p8` key and the passwords a
 
 ### Protecting the environment
 
-- Give the environment a required reviewer before you add the secrets: a workflow that names an environment without a protection rule can read its secrets. The [launch steps](../../ci/public-repository.md#launch) put the reviewer first. Where the secrets are already set, add the rule before anything else.
+- Give the environment a required reviewer before you add the secrets: a workflow that names an environment without a protection rule can read its secrets. The [release environment](../../ci/public-repository.md#the-release-environment) steps put the reviewer first. Where the secrets are already set, add the rule before anything else.
 - A deployment protection rule on refs, when the environment has one, can refuse the branch of a dispatched run. The job then fails before its first step. Keep such a rule, and build a signed candidate from a branch that it admits.
 - Do not dispatch a dry run from a tag, because [that run publishes](packaging-and-publishing.md#dry-runs).
 

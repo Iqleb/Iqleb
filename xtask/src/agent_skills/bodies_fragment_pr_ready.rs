@@ -240,8 +240,7 @@ pub(super) const BODY_PR_READY: &str = r#"
 # Check PR readiness
 
 Do this after the commit through the gate and the independent review with
-its fixes, before the tests on the merged result and the merge
-(`docs/contributing/merging.md`).
+its fixes, before auto-merge.
 
 1. Do not merge `origin/main` for the evidence; merge it only to resolve a
    conflict GitHub reports, never rebase a pushed branch, and never
@@ -259,8 +258,8 @@ its fixes, before the tests on the merged result and the merge
 3. Read the canonical current Actions status in
    [`docs/ci.md`](../../../docs/ci.md#current-actions-status): its
    `Live checks` line alone says which checks, if any, run on a PR. Never
-   dispatch a workflow or claim a check. Wait for each listed check, and no
-   other, before the merge.
+   dispatch a workflow or claim a check. Auto-merge waits for each listed
+   check; wait for no other.
 4. Confirm scope and acceptance criteria against the issue, and check open
    issues and PRs for overlap (`gh issue view <num>`, `gh issue list`, or your
    GitHub tooling). Follow `docs/architecture/concurrency-and-hot-files.md`

@@ -22,8 +22,8 @@ typechecks, manual tests, or a broad audit. When it rejects, run:
 cargo xtask preflight --merged <optional repeated --skip step>
 ```
 
-An implementation session does not run it for a merge, which needs only the
-affected tests on the merged result (`docs/contributing/merging.md`). When a
+An implementation session does not run it for a merge: the merge queue runs the
+affected tests on the merged result. When a
 change needs every test, run it once,
 last, after the independent review, the mutation sweep and the merge of
 `origin/main`

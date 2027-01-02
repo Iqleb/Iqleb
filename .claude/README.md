@@ -48,9 +48,6 @@ live in on-demand skills and agents.
   those paths in any letter case on every platform, because the checkout's
   file system decides whether case matters: under Linux, a WSL checkout on
   `/mnt/c` or a bind mount from macOS or Windows ignores it.
-- A merge guard before shell commands and GitHub merge tools. It refuses a
-  merge while another session holds the merge lock; see
-  [what the hook refuses](../docs/contributing/merge-lock.md#what-the-hook-refuses).
 - A SessionStart hook that records the commit the Stop gate compares with. In a
   cloud session it also
   [installs what the checks need](../docs/contributing/cloud-sessions.md#session-start-hook).
@@ -135,7 +132,6 @@ claude --version
 claude doctor
 node --check scripts/agent-hooks/lib.mjs
 node --check scripts/agent-hooks/guard-files.mjs
-node --check scripts/agent-hooks/guard-merge.mjs
 node --check scripts/agent-hooks/fmt-rust.mjs
 node --check scripts/agent-hooks/gate-changed.mjs
 node --check scripts/agent-hooks/smoke.mjs
@@ -143,7 +139,6 @@ node --check .claude/hooks/statusline.mjs
 node --check .claude/hooks/fmt-rust.mjs
 node --check .claude/hooks/gate-changed.mjs
 node --check .claude/hooks/guard-files.mjs
-node --check .claude/hooks/guard-merge.mjs
 node --check .agents/policy/changed-files.mjs
 node .claude/hooks/smoke.mjs
 ```

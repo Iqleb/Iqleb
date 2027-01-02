@@ -13,11 +13,11 @@ The entry point is [`docs/ci.md`](../ci.md):
 |---|---|
 | [`ci.md`](../ci.md) | Canonical entry point, current Actions status, and solo-maintainer policy. |
 | [`gates.md`](gates.md) | Hub for CI job gates (`gates/ci-jobs.md`) and PR/script gates (`gates/pr-and-script-gates.md`), and the `node-script-tests` gate. |
-| [`public-repository.md`](public-repository.md) | What runs on pull requests, in the merge queue and on `main` once the repository is public. |
+| [`public-repository.md`](public-repository.md) | What runs on pull requests, in the merge queue and on `main`, the release environment, and what outside the repository has to keep working. |
 | [`local-preflight.md`](local-preflight.md) | Local preflight checks: `staged-guard`, `other-platform`, `network-crates`, `pe-imports`, and `alloc-lint`. |
 | [`test-map.md`](test-map.md) | The recorded test map and `--affected`: how the tests that a change can affect are chosen. |
 | [`sweep-benchmark.md`](sweep-benchmark.md) | Capturing and comparing full sweeps: named test inventories, timings and host pressure. |
-| [`host-resources.md`](host-resources.md) | Disk budgets, sandbox resources, build job parallelism, test lanes, the merge benchmark, the Windows linker, and the builds that preflight steps share. |
+| [`host-resources.md`](host-resources.md) | Disk budgets, sandbox resources, build job parallelism, test lanes, the Windows linker, and the builds that preflight steps share. |
 | [`solo-maintainer-policy.md`](solo-maintainer-policy.md) | Solo-maintainer merge policy, `pr-evidence`, `--carry-test`, `merge-check`, and test timing output. |
 | [`environment.md`](environment.md) | Runner environments, toolchains (`RUSTUP_TOOLCHAIN`), system dependencies, `actionlint`, where to add a check, and coverage boundaries. |
 

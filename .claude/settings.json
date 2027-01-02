@@ -122,19 +122,6 @@
             "timeout": 30
           }
         ]
-      },
-      {
-        "matcher": "Bash|PowerShell|mcp__.*merge_pull_request",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "node",
-            "args": [
-              "${CLAUDE_PROJECT_DIR}/.claude/hooks/guard-merge.mjs"
-            ],
-            "timeout": 30
-          }
-        ]
       }
     ],
     "Stop": [

@@ -26,8 +26,8 @@ refusal by one check does not skip the others.
 
 ## Before a merge
 
-[Merging](../../contributing/merging.md#what-a-merge-needs) says which tests a merge
-needs. For a risky change to these boundaries, run every test:
+The [`CI` check](../../ci/public-repository.md#what-runs-when) runs the tests that a
+change can affect. For a risky change to these boundaries, run every test:
 
 ```sh
 cargo xtask preflight --merged

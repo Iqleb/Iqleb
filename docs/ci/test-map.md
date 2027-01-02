@@ -1,6 +1,6 @@
 # Test map: run only the tests a change can affect
 
-`cargo xtask preflight --merged --affected` runs the tests that a change can affect instead of all of them. Use it while iterating and for the tests before a [merge](../contributing/merging.md). It is not evidence on its own: the summary shows `test` as `SKIP`, and [`pr-evidence`](solo-maintainer-policy.md#the-saved-preflight-and-pr-evidence) refuses it.
+`cargo xtask preflight --merged --affected` runs the tests that a change can affect instead of all of them. Use it while iterating; `CI` [selects the tests](public-repository.md#what-runs-when) of a pull request with the same map. It is not evidence on its own: the summary shows `test` as `SKIP`, and [`pr-evidence`](solo-maintainer-policy.md#the-saved-preflight-and-pr-evidence) refuses it.
 
 ## Commands
 

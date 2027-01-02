@@ -39,7 +39,7 @@ engineer.
    a diff that changes an existing test's expected values without a stated reason under `## Tests changed`,
    a PR whose own verification names a regression the PR does not fix, and an unmet criterion with no numbered issue.
 3. Run only focused, read-only diagnostics or tests that materially resolve a
-   question. Leave the tests of the merged tree to the session that merges,
+   question. Leave the tests of the merged tree to the merge queue,
    which runs them after this review and its fixes
    (`docs/contributing/workflow.md#one-check-of-the-merged-tree-run-last`).
 4. Do not edit, generate, stage, commit, or check out files. Report the fix
