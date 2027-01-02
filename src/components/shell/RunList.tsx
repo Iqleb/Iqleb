@@ -88,8 +88,8 @@ export function RunList({
       {...chords}
     >
       {groupByDay(rows, now).map((group) => (
-        <section key={group.daysAgo} className="runlist__group" aria-labelledby={`${base}-${group.daysAgo}`}>
-          <h2 id={`${base}-${group.daysAgo}`} className="runlist__day">
+        <section key={group.day} className="runlist__group" aria-labelledby={`${base}-${group.day}`}>
+          <h2 id={`${base}-${group.day}`} className="runlist__day">
             {dayLabel(group, now, t)}
           </h2>
           <ul className="runlist__rows">
