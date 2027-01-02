@@ -57,7 +57,12 @@ fn a_dry_run_and_a_run_refuse_when_the_system_has_no_sandbox() {
 fn a_data_folder_that_cannot_be_reached_counts_as_off() {
     let home = Home::new(&copying());
     let program = home.at("iqleb-copy");
-    std::fs::copy(home.command(&[]).get_program(), &program).unwrap();
+    let copied = Command::new("cp")
+        .arg(home.command(&[]).get_program())
+        .arg(&program)
+        .status()
+        .unwrap();
+    assert!(copied.success());
     allow(&home.at("."), 0o777);
     allow(&program, 0o755);
     allow(&home.at("data"), 0o000);

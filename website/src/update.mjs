@@ -48,7 +48,7 @@ function versionSection(latest, status) {
   if (status.state === "none") {
     return section(
       "No release yet",
-      paragraph("Iqleb has no published release, so there is nothing to download. You can ", link("build it from source", `${REPOSITORY}/blob/main/CONTRIBUTING.md#prerequisites`), "."),
+      paragraph("Iqleb has no published release, so there is nothing to download. You can ", link("build it from source", `${REPOSITORY}/blob/main/README.md#install`), "."),
     );
   }
   const release = link(`Release notes for ${latest.version}`, latest.releaseUrl);

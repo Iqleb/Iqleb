@@ -71,6 +71,7 @@ A test that writes a script, or copies a program, and then executes it must not 
 | --- | --- | --- |
 | `xtask/tests/` | `write_executable` of `xtask/tests/common/mod.rs` | Outside Windows a short `sh` writes the file, so the test process never opens it for writing and needs no lock |
 | Unit tests in `xtask/src/` | `write_executable` of `xtask/src/exec_ready.rs` | It writes the file itself and starts it until that works |
+| `cli/tests/addon_unavailable.rs` | None; it copies the program with `cp` | The test process never opens the copy for writing |
 | The `src-tauri` lib test binary | `write_executable`, `locked_spawn()` and `locked_output()` of `src-tauri/src/test_exec.rs`, and `spawning(..)` for app code that spawns the stub itself | One static `Mutex` is held around both the write and each `spawn()`; the wait for the child is outside the lock |
 
 ### Races with the removal of a folder

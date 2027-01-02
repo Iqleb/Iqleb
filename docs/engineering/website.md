@@ -13,6 +13,17 @@ line builds, bundles or contacts it. The desktop app can ask the system to open
 the update page in the browser
 ([the update page in the security policy](../../SECURITY.md#the-update-page)).
 
+## Search engines
+
+`iqleb.com` is the one website that search results should show.
+
+- The front page redirects at once with `<meta http-equiv="refresh">`, which
+  Google treats as a permanent redirect. Google has to read the page to see it,
+  so the page has no `noindex`, and no `robots.txt` blocks it.
+- It names no canonical address, because a page here has no external address in
+  a `<link>` tag; a test checks this.
+- The update page has `noindex`.
+
 ## Files
 
 | Path | Contents |
@@ -47,7 +58,8 @@ https://iqleb.github.io/Iqleb/update#v=<semver>&os=<windows|linux|macos>-<x64|ar
 
 The values are in the fragment, which a browser does not send to the server.
 The page reads no query parameter, and never receives a file name or a file's
-contents. A link without a fragment shows the latest release.
+contents. A link without a fragment shows the latest release. Its header links go
+to the format list, the download checks and the downloads on `iqleb.com`.
 
 `ext` is looked up as an exact extension, then as a compression wrapper, then
 as an add-on format, then as a format that is not supported.
