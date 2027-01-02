@@ -1,6 +1,6 @@
 # Host resources and build parallelism
 
-Part of the [CI architecture](../ci.md) documentation. Covers disk budgets, sandbox resource constraints, build job parallelism, the merge benchmark, the Windows linker and the builds that preflight steps share.
+Part of the [CI architecture](../ci.md) documentation. Covers disk budgets, sandbox resource constraints, build job parallelism, the Windows linker and the builds that preflight steps share.
 
 ## Low disk
 
@@ -355,122 +355,6 @@ rebuild of `integration` after touching one test file takes 321 s instead of
 108 s. For the commands that it starts, the full preflight sets
 `CARGO_INCREMENTAL=0` when the variable is not set. When `--affected` selects tests,
 it always sets `CARGO_INCREMENTAL=1`, even over a value you set.
-
-## Merge benchmark
-
-`node scripts/bench-merge.mjs` replays fixed workloads on one host, offline, so
-that a change to merge isolation or to check selection can be compared before and
-after. It takes the code under test from `--tree`, builds nothing, and works only
-in temporary folders: no live ref, GitHub call, git configuration or machine
-setting is touched.
-
-| Workload | What runs | What it proves |
-|---|---|---|
-| `prose`, `frontend`, `rust`, `shared-tooling` | `node-suites.mjs`, `classify-changes.mjs` and the shadow plan of `change-impact.mjs` of the tree, on one fixed changed path each (`prose` is `docs/contributing/workflow/developer-commands.md`) | selection only; with `--checks` also a real run of the selected Node suites |
-| `disjoint`, `overlap` | two concurrent sessions run `merge-batch.mjs` `gate` and `merge --no-sweep` of the tree on a pinned local Git fixture; both pass the gate before either merges | isolation, queueing, re-gates and that both heads reach the fixture `main`; the preflight is a sleep of `--check-ms`, and `pnpm`, `gh` and the merge lock are stand-ins |
-
-No workload runs cargo, the frontend checks or the GUI, and the Rust preflight
-selection (`xtask/src/preflight/`) is not observed because it needs a built
-`xtask`. A change that narrows only that selection needs the step list of a real
-preflight as separate evidence.
-
-Because no workload runs these checks, the report's `verified_throughput` is always
-`null`. `fixture_closures_per_hour` counts fixture merges with a simulated check
-and says nothing about real merges per hour.
-
-### Run and compare
-
-Use one copy of the script and one host for both sides. `compare` refuses
-reports whose script, host, Node or git version, `--check-ms`, `--checks`,
-`--headroom` or `IQLEB_BATCH_*` variables (except `IQLEB_BATCH_DIR`) differ, or
-whose tree changed during the run. Each tree must be a git checkout;
-`change_hash` covers its diff and the bytes of its untracked files.
-
-```sh
-git worktree add --detach ../bench-before <base sha>
-node scripts/watch-command.mjs --name bench-before -- node scripts/bench-merge.mjs run --tree ../bench-before --label before --checks --out target/bench-merge/before.json
-node scripts/watch-command.mjs --name bench-after -- node scripts/bench-merge.mjs run --tree <candidate checkout> --label after --checks --out target/bench-merge/after.json
-node scripts/bench-merge.mjs compare target/bench-merge/before.json target/bench-merge/after.json
-git worktree remove ../bench-before
-```
-
-Repeat the pair in the order after, before when a timing difference is small.
-`--repeat` sets the samples per workload (default 3), `--only <id,...>` picks
-workloads. A second failed sample stops its workload. Every sample stays in the
-report with its error.
-
-| Exit | Meaning |
-| --- | --- |
-| 0 | `run`: no sample failed; `compare`: the reports are comparable, whatever the figures say |
-| 1 | `run`: a sample failed; `compare`: `NOT COMPARABLE`; either: another error, such as an unknown workload or an unreadable report |
-| 2 | Usage error |
-
-The checkout pool admits a second slot only with enough free disk (30 GiB),
-memory and idle processors. The default `--headroom real` keeps those limits and
-records the disk and memory the tree read (`headroom_readings`) and why a slot
-was refused (`slot_refusals`). Run a second pair with `--headroom synthetic`, which
-reports ample resources to the tree, to measure isolation on the small
-fixtures; it is not evidence that this host would admit two real checkouts.
-
-To roll back, delete `scripts/bench-merge.mjs`, its test and this section, and
-remove the test from its three registrations: `NODE_SCRIPT_TESTS` in
-`xtask/src/preflight/steps.rs`, the `node-script-tests` job of
-`.github/workflows/ci.yml` and the list in [`gates.md`](gates.md). The script
-keeps no state outside `--out`.
-
-### What the figures mean
-
-| Field | Meaning |
-|---|---|
-| `wall_s` | one sample, including fixture setup |
-| `scenario_s` | the two sessions from start to the last exit |
-| `queue_s` | observed waiting only, summed over both sessions: the pauses after a busy refusal and each pause the tree asks for (slot, merge lock, fetch retry), all shortened to 100 ms; missing when a session never reached a gate or merge |
-| `prepare_s` | active time of admitted attempts from their start to the install or merge lock, such as fetch and merge, without their pauses |
-| `slot_waits`, `slot_refusals` | `QUEUE` lines of a pooled tree and the last one of each session |
-| `busy_retries`, `regates`, `failed_attempts` | refusals retried after 100 ms, gates repeated because `main` changed a shared file, other failures |
-| `checks_run`, `max_concurrent_checks` | simulated preflights, and how many overlapped |
-| `node_cpu_partial_s`, `node_peak_rss_partial_bytes` | summed CPU of the sample's Node processes and the largest single one, including those of a nested benchmark; partial, as git, killed processes and replaced environments are not in them |
-| `host_cpu_s` | OS CPU counters of the whole host at the end minus the start, not a peak; other processes are in it |
-| `host_memory_peak_bytes`, `host_disk_peak_bytes` | largest fall of free memory or disk below its starting value among samples taken every 200 ms; other processes are in it and shorter spikes are missed |
-| `scratch_bytes` | files left in the sample's temporary folder before it is deleted |
-
-A `null` or `missing` value was not measured; it is never zero. Summaries give
-median, minimum and maximum of the successful samples only.
-
-### Baseline figures
-
-Measured on 2026-12-29 from a clean detached tree that has neither the checkout
-pool nor the narrowed checks for contributor prose. The host: Windows, AMD Ryzen 9
-8940HX (32 logical processors), 31 GiB of memory, Node 24.14.0, Git 2.53.0, about
-16 GB of memory and 11 to 12 GiB of disk free at the start, other sessions active
-and not controlled.
-
-Three samples per workload, none failed; medians, with the range of `wall_s`.
-
-`--checks`, `--headroom real`:
-
-| Workload | Node suites | `wall_s` | `node_cpu_partial_s` | `host_cpu_s` | memory peak | disk peak |
-|---|---|---|---|---|---|---|
-| `prose` | 6 of 77 | 289.8 (260.5 to 324.8) | 101 | 1526 | 3.0 GiB | 76 MiB |
-| `frontend` | 3 of 77 | 17.6 (17.5 to 18.6) | 7.4 | 51 | 227 MiB | under 1 MiB |
-| `rust` | 3 of 77 | 17.1 (17.1 to 17.2) | 7.0 | 46 | 203 MiB | 1 MiB |
-| `shared-tooling` | 16 of 77 | 264.4 (262.1 to 265.5) | 158 | 916 | 1.8 GiB | 1.3 GiB |
-
-Merge workloads, simulated 2 s check. This tree pools no checkouts, so
-`--headroom` changes nothing in it, and the difference between the two rows of
-one workload is noise from other load:
-
-| Workload | headroom | `wall_s` | `queue_s` | `prepare_s` | busy retries | checks, at once | re-gates |
-|---|---|---|---|---|---|---|---|
-| `disjoint` | real | 6.8 (6.8 to 6.9) | 2.7 | 0.9 | 26 | 2, 1 | 0 |
-| `disjoint` | synthetic | 8.3 (7.8 to 8.3) | 2.9 | 1.2 | 27 | 2, 1 | 0 |
-| `overlap` | real | 9.4 (9.3 to 9.4) | 2.7 | 1.3 | 26 | 3, 1 | 1 |
-| `overlap` | synthetic | 10.6 (10.6 to 12.6) | 2.9 | 1.7 | 27 | 3, 1 | 1 |
-
-A candidate with another number of suites reports another total; compare the
-selected names: `compare` lists the suites that are no longer or newly selected.
-The JSON reports stay in the ignored `target/bench-merge/` of the checkout that ran
-them.
 
 ## The Windows linker
 

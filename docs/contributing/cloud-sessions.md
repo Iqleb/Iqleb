@@ -62,17 +62,15 @@ The session disk holds about 70 GiB.
 
 - A full preflight builds with incremental builds off unless `CARGO_INCREMENTAL` is set. `--affected`, if it can narrow the tests, and `cargo xtask test-map run` turn incremental builds on, whatever the variable says.
 - `node scripts/prune-target.mjs`, run by hand before a full run or after a merge of `main`, removes the build units that no build used for two hours, such as those of older trees ([Low disk](workflow/developer-commands.md#low-disk)).
-- A batch gate leaves about 30 GiB in the batch worktree's `target/`. Before a full sweep, delete the main checkout's `target/` when the disk is short: both together with a sweep's own build can fill a session's disk.
 
 ### GitHub access
 
 GitHub is reached through a proxy that holds the credentials.
 
 - The proxy rejects GraphQL, so `gh pr ...` and `gh issue ...` fail. Use `gh api` (REST), the built-in GitHub tools, or the scripts that call `gh api` only, such as [`scripts/agent-issue.mjs`](../../scripts/agent-issue.mjs). A doc that names `gh pr view` or `gh pr create` means the same read or write through one of those, as the `gh` rule in `AGENTS.md` says.
-- The proxy refuses to push `refs/verify/*` (HTTP 403), so a sweep run in the cloud is [not recorded](merging.md#sweep).
-- The proxy also refuses to delete a branch (HTTP 403), so leave merged branches and do not let a script stop on that step.
+- The proxy refuses to delete a branch (HTTP 403), so leave merged branches and do not let a script stop on that step.
 
-[`scripts/merge-batch.mjs`](../../scripts/merge-batch.mjs) reaches GitHub through `gh api` only. Its optional sweep covers Linux only there ([merging](merging.md#sweep)): `pe-imports`, the tests that only Windows compiles, and anything that needs the Windows shell or installer do not run there. Wine and a GNU cross-build do not work for them.
+A cloud session tests Linux only: `pe-imports`, the tests that only Windows compiles, and anything that needs the Windows shell or installer do not run there. Wine and a GNU cross-build do not work for them.
 
 ## Permission mode
 
@@ -112,4 +110,4 @@ To hand over such a decision, the session:
 2. adds `status:needs-owner` and removes `status:ready` and `status:in-progress` through the REST labels API;
 3. runs `node scripts/agent-issue.mjs release <issue>`, which keeps `status:needs-owner`, so `agent-issue.mjs next` does not offer the question to the next session.
 
-It ends an implementation the usual way: commit through the pre-commit gate, independent review, push, open the PR through the REST API, and merge it through the same API as [`merging.md`](merging.md#what-a-merge-needs) describes.
+It ends an implementation the usual way: commit through the pre-commit gate, independent review, push, open the PR through the REST API, and turn on auto-merge. The REST API cannot do that, so use the GitHub tools of the session. Without a tool that can, say on the issue that the PR waits for a maintainer.

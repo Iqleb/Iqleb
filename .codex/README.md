@@ -20,9 +20,7 @@ path-scoped instructions.
 - Stable Goals, hooks, Memories, multi-agent support, plugins, shell snapshots,
   live web search, and a native model/context/branch status line.
 - Hooks that record the session baseline, block direct edits to protected or
-  generated files, refuse a merge while another session holds the merge lock
-  ([what the hook refuses](../docs/contributing/merge-lock.md#what-the-hook-refuses)),
-  format Rust files touched by patches, and run cached
+  generated files, format Rust files touched by patches, and run cached
   clippy/typecheck checks before a turn stops. The file guard also checks each
   `*** Move to:` destination, and the formatter formats a moved file at its
   new path. Codex also applies an Add, Update or Delete file header indented
@@ -95,13 +93,11 @@ codex doctor
 codex features list
 node --check scripts/agent-hooks/lib.mjs
 node --check scripts/agent-hooks/guard-files.mjs
-node --check scripts/agent-hooks/guard-merge.mjs
 node --check scripts/agent-hooks/fmt-rust.mjs
 node --check scripts/agent-hooks/gate-changed.mjs
 node --check scripts/agent-hooks/smoke.mjs
 node --check .codex/hooks/session-start.mjs
 node --check .codex/hooks/guard-files.mjs
-node --check .codex/hooks/guard-merge.mjs
 node --check .codex/hooks/fmt-rust.mjs
 node --check .codex/hooks/gate-changed.mjs
 node --check .agents/policy/changed-files.mjs

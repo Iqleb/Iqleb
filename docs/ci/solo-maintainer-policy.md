@@ -2,7 +2,7 @@
 
 This page describes the local evidence for a merge: `pr-evidence`, `--carry-test`, `merge-check`, batch checks, and the test lines of the preflight summary. It is part of the [CI architecture](../ci.md) documentation.
 
-The finishing workflow gets an independent review and opens its own PR with the applicable manual evidence. While no [live check](../ci.md#current-actions-status) is listed, it merges the PR through GitHub ([merging](../contributing/merging.md#what-a-merge-needs)); otherwise it turns on auto-merge. It never dispatches a workflow.
+The finishing workflow gets an independent review and opens its own PR with the applicable manual evidence. It then turns on auto-merge, and the [merge queue](public-repository.md#what-runs-when) merges. It never dispatches a workflow.
 
 ## The saved preflight and `pr-evidence`
 
@@ -62,7 +62,7 @@ The earlier summary is kept under the git common directory as `iqleb-carried-tes
 
 ## Checking the merged tree with `merge-check`
 
-`cargo xtask merge-check [<pr-ref>]` lints the tree a merge will produce: `origin/main` merged with the PR head in a throwaway worktree. Without `<pr-ref>` the head is `HEAD`. The command is optional; [merging](../contributing/merging.md#what-a-merge-needs) says what a merge needs. It runs these steps:
+`cargo xtask merge-check [<pr-ref>]` lints the tree a merge will produce: `origin/main` merged with the PR head in a throwaway worktree. Without `<pr-ref>` the head is `HEAD`. The command is optional. It runs these steps:
 
 - `alloc-lint`, only when the merge changes a file under `core/src` or `iqleb-image/src`
 - `fmt`
@@ -182,7 +182,7 @@ It does not run fuzz smoke (needs cargo-fuzz and ASan), the frontend or GUI smok
 
 ### After the batch is merged
 
-After the maintainer merges the same heads in the same order with `--no-ff`, run `cargo xtask merge-check --expect-tree <tree sha>`. It fetches `origin/main` and compares its tree with the printed one:
+Once the merge queue has merged the same heads in the same order, run `cargo xtask merge-check --expect-tree <tree sha>`. It fetches `origin/main` and compares its tree with the printed one:
 
 | Exit code | Meaning |
 |---|---|

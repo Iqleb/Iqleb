@@ -2,7 +2,7 @@
 
 This page is part of the [CI architecture](../ci.md) documentation. It describes the local pre-commit gate, the full preflight, the platform checks, the replays and the allocation check.
 
-Local checks are the fast inner loop. While the `Live checks` line of [Current Actions status](../ci.md#current-actions-status) names no check, they are also the merge signal. `cargo xtask preflight` has two profiles:
+Local checks are the fast inner loop. `cargo xtask preflight` has two profiles:
 
 | Profile | Started by | Result |
 |---|---|---|
@@ -10,8 +10,6 @@ Local checks are the fast inner loop. While the `Live checks` line of [Current A
 | Full | `cargo xtask preflight`, or `cargo xtask preflight --merged` on a merged branch | The full local check, see [The full profile](#the-full-profile) |
 
 `cargo xtask preflight` exits non-zero when a step ends in `FAIL`. A `SKIP` does not change the exit code. `cargo xtask pr-evidence` checks the saved summary of a full run against the final head and decides which skips it accepts, see [The saved preflight and `pr-evidence`](solo-maintainer-policy.md#the-saved-preflight-and-pr-evidence).
-
-While the `Live checks` line of [Current Actions status](../ci.md#current-actions-status) reads `none`, a merge records its local evidence in a comment on the pull request, not in the PR body ([merging](../contributing/merging.md#test-the-merged-result)).
 
 An agent starts a commit, like preflight, through `scripts/watch-command.mjs` as a background command, so that a hung gate is killed and reported instead of waited on. See [Watching long commands](../contributing/long-command-watch.md).
 
@@ -93,7 +91,7 @@ For the protected paths, a merge commit is judged only on paths that differ from
 
 ### Light commits
 
-A commit whose staged paths are all under `docs/` or `scripts/`, or are Markdown files at the top level, does not wait for the build slot. For such a commit, `node scripts/ci/light-commit.mjs` runs `test-hygiene --staged` and `docs-lint` on the staged files, after the `staged-guard` and `conflict-markers` checks that every commit gets. No other step of the fast profile reads such a file. The affected tests run [before the merge](../contributing/merging.md#what-a-merge-needs).
+A commit whose staged paths are all under `docs/` or `scripts/`, or are Markdown files at the top level, does not wait for the build slot. For such a commit, `node scripts/ci/light-commit.mjs` runs `test-hygiene --staged` and `docs-lint` on the staged files, after the `staged-guard` and `conflict-markers` checks that every commit gets. No other step of the fast profile reads such a file. The affected tests run [before the merge](public-repository.md#what-runs-when).
 
 These take the fast profile instead:
 
@@ -355,20 +353,20 @@ A producer that is not installed prints `SKIPPED (not installed)` and fails only
 
 ## Inert contributor prose
 
-`cargo xtask preflight --merged --affected`, which `merge-batch.mjs gate` runs, narrows the `test` step to the tests that the diff can affect ([test map](test-map.md)). It can also prove that the committed diff against its base is inert contributor prose (`xtask/src/preflight/inert_prose.rs`). It then skips the `test` step as `[diff-safe]` and runs `node-script-tests` as `node-suites.mjs --run prose`.
+`cargo xtask preflight --merged --affected` narrows the `test` step to the tests that the diff can affect ([test map](test-map.md)). It can also prove that the committed diff against its base is inert contributor prose (`xtask/src/preflight/inert_prose.rs`). It then skips the `test` step as `[diff-safe]` and runs `node-script-tests` as `node-suites.mjs --run prose`.
 
 The proof needs all of the following:
 
 - Every changed path is on the audited list. The list holds one guide, `docs/contributing/workflow/developer-commands.md`, modified as a regular file with no add, delete, rename or mode change.
 - The worktree has no uncommitted or untracked file.
-- No tracked non-Markdown file of the merged tree contains the guide's file name without its extension, so a reader that arrived on the base keeps the full selection. The exceptions are the rule's own two Rust files and the exact lines in `KNOWN_LINES`: a `Cargo.toml` comment, the list in `node-suites.mjs` and a workload of `scripts/bench-merge.mjs`.
+- No tracked non-Markdown file of the merged tree contains the guide's file name without its extension, so a reader that arrived on the base keeps the full selection. The exceptions are the rule's own two Rust files and the exact lines in `KNOWN_LINES`: a `Cargo.toml` comment and the list in `node-suites.mjs`.
 - These parts are the same, in the same order, before and after: fenced and indented code, quotes, headings, and issue references. An issue reference is `#<number>` with any letters, digits or `_` that follow it, so a reference with a letter added is a different one.
 - No version has frontmatter, an unclosed fence or a fence mark in the middle of a line, such as a fence that opens inside a list item.
 - Outside fences and inline code, no version has anything that looks like an HTML tag or comment.
 
 Anything else, including a diff that cannot be read or `--skip docs-lint`, keeps the selection described in [Diff-safe skips](#diff-safe-skips). Inline code is prose: these docs are not run.
 
-`docs-lint`, `conflict-markers`, `test-hygiene`, the other static checks and the three integrity suites still run, as does any other selected suite that is not one of the three audited non-readers named below. `gate --full` (no `--affected`), `--all-steps` and `merge-batch.mjs sweep` do not use this rule and run every suite that it skips.
+`docs-lint`, `conflict-markers`, `test-hygiene`, the other static checks and the three integrity suites still run, as does any other selected suite that is not one of the three audited non-readers named below. A run without `--affected` or with `--all-steps` does not use this rule and runs every suite that it skips.
 
 ### Adding a guide
 

@@ -116,7 +116,6 @@ pub(super) fn parse_claude_hook_scripts(content: &str) -> Vec<String> {
 pub(super) const CODEX_HOOK_SCRIPTS: &[&str] = &[
     "session-start.mjs",
     "guard-files.mjs",
-    "guard-merge.mjs",
     "fmt-rust.mjs",
     "gate-changed.mjs",
 ];

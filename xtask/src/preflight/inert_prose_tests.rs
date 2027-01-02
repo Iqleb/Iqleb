@@ -134,7 +134,7 @@ fn every_path_outside_contributor_prose_keeps_the_full_checks() {
     .into_iter()
     .chain([
         "docs/contributing/workflow.md",
-        "docs/contributing/merging.md",
+        "docs/contributing/merge-failures.md",
     ]) {
         let alone = proven_after(&[path], |root| write(root, path, &reworded()));
         assert!(!alone, "{path}");
@@ -161,7 +161,7 @@ fn a_changed_html_body_between_unchanged_tags_is_not_inert() {
 
 #[test]
 fn an_added_deleted_renamed_or_mode_changed_doc_is_not_inert() {
-    let other = "docs/contributing/merge-lock.md";
+    let other = "docs/contributing/resolver-brief.md";
     assert!(!proven_after(&[GUIDE], |root| write(root, other, "new\n")));
     assert!(!proven_after(&[GUIDE, other], |root| {
         std::fs::remove_file(root.join(other)).unwrap()

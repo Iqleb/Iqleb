@@ -128,14 +128,12 @@ An implementation session iterates with narrow tests (`cargo xtask test-map run`
 builds and runs [those its change can affect](docs/ci/test-map.md)), commits
 through the pre-commit gate, gets an independent review and fixes it, pushes and
 opens the PR. A PR that needs a mutation sweep runs it before the merge.
-The session then merges it through GitHub
-([merging](docs/contributing/merging.md)) once the tests it can affect pass on
-the reviewed commit merged with current `origin/main`:
-`gh pr merge <n> --merge --match-head-commit <reviewed sha>`, never while another
-session holds the [merge lock](docs/contributing/merge-lock.md).
-When the `Live checks` line of `docs/ci.md` names `CI`, turn on auto-merge
-instead and end: the merge queue tests and merges the PR
-([public repository](docs/ci/public-repository.md)).
+The session then turns on auto-merge
+(`gh pr merge <n> --auto --merge --match-head-commit <reviewed sha>`) and
+ends: the merge queue tests and merges the PR
+([public repository](docs/ci/public-repository.md)). Before a later push, turn
+it off (`gh pr merge <n> --disable-auto`); the push needs another review before
+auto-merge is turned on again.
 
 Use the selected command's output as PR evidence. Changes under `src-tauri/**`,
 Windows-only code, or sparse packaging that the classifier does not accept
@@ -144,10 +142,8 @@ platforms; see the nested rules there.
 
 Commit through the repository pre-commit gate. Follow the canonical
 [`docs/ci.md`](docs/ci.md#current-actions-status) availability and merge rule:
-its `Live checks` line alone says which checks, if any, run on a PR. While it
-says none, the conditions of [merging](docs/contributing/merging.md) decide a
-merge. Never dispatch a workflow, and never enable Actions: that is the
-owner's decision. Never wait for a check that line does not list; a failing check it lists blocks merging.
+its `Live checks` line alone says which checks, if any, run on a PR. Never
+dispatch a workflow, and never enable Actions: that is the owner's decision. Never wait for a check that line does not list; a failing check it lists blocks merging.
 The full solo-maintainer policy is documented in
 [`docs/ci.md`](docs/ci.md#solo-maintainer-pr-policy).
 

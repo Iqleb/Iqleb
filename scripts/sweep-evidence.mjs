@@ -389,7 +389,7 @@ function compare(args, { cwd, print, now }) {
     print(`COMMAND ${side} ${JSON.stringify(evidence.command)}`);
   }
   if (verdict !== "clear" || critical.size) {
-    print(`OWNER ${candidate?.owner ?? "unassigned"}: repair and merge, or merge-batch.mjs revert <pr>`);
+    print(`OWNER ${candidate?.owner ?? "unassigned"}: repair and merge, or revert the pull request`);
     print("ESCALATE to the repository owner on the issue when the owner cannot repair or revert before the evidence expires");
     print("BLOCKED no release with this failure: this comparison attributes failures and waives nothing");
   }

@@ -15,10 +15,6 @@ pub(super) const KNOWN_LINES: &[(&str, &str)] = &[
         "# docs/contributing/workflow/developer-commands.md#dependency-optimization.",
     ),
     (
-        "scripts/bench-merge.mjs",
-        r#"prose: ["docs/contributing/workflow/developer-commands.md"],"#,
-    ),
-    (
         "scripts/ci/node-suites.mjs",
         r#"export const PROSE_GUIDES = ["docs/contributing/workflow/developer-commands.md"];"#,
     ),

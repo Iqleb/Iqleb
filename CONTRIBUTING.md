@@ -51,8 +51,8 @@ coding agents.
 The [contributor workflow](docs/contributing/workflow.md) has the details, among
 them when a pull request says `Closes #<num>` and when `Refs #<num>`
 ([closing rules](docs/contributing/workflow/verification-and-delivery.md#closing-rules)). Its rules on
-claims, labels, sessions and merging, and the scripts named `merge-batch`,
-`merge-lock` and `agent-*`, are for maintainers and their coding agents. You don't
+claims, labels, sessions and merging, and the scripts named `agent-*`, are for
+maintainers and their coding agents. You don't
 need to claim an issue, and the handoff between a test writer and a builder does not
 apply to you.
 
@@ -209,9 +209,9 @@ not change it, so read the summary to see what did not run. `cargo xtask
 preflight --help` lists the flags, such as `--skip <step>`. Don't paste its
 full output into the pull request; the template says what to write.
 
-In the public repository the `CI` check tests the pull request and the merge
+The `CI` check tests the pull request and the merge
 queue merges it ([public repository](docs/ci/public-repository.md)). On a pull
-request from an outside contributor, `CI` starts only after a maintainer approves
+request from a first-time contributor, `CI` starts only after a maintainer approves
 the run.
 
 ### The commit hook

@@ -159,7 +159,6 @@ pub(super) const NODE_MODULES_STEP: &str = "node-modules";
 pub(super) const GUI_SMOKE_BROWSER_ARGS: &[&str] = &["scripts/gui-smoke-chrome.mjs"];
 pub(super) const NODE_SUITES_SCRIPT: &str = "scripts/ci/node-suites.mjs";
 pub(super) const NODE_SCRIPT_TESTS: &[&str] = &[
-    "scripts/bench-merge.test.mjs",
     "scripts/bench-sweep.test.mjs",
     "scripts/ci/change-impact.test.mjs",
     "scripts/ci/classify-changes.test.mjs",
@@ -214,11 +213,8 @@ pub(super) const NODE_SCRIPT_TESTS: &[&str] = &[
     "scripts/watch-command-names.test.mjs",
     "scripts/watch-command-nested-wait.test.mjs",
     "scripts/watch-command-orphan.test.mjs",
-    "scripts/merge-batch.test.mjs",
-    "scripts/public-export.test.mjs",
     "website/test/build.test.mjs",
     "website/test/resolve.test.mjs",
-    "scripts/merge-lock.test.mjs",
     "scripts/sweep-evidence.test.mjs",
     "scripts/diff-run.test.mjs",
     "scripts/diff-fixtures.test.mjs",

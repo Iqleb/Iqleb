@@ -37,8 +37,8 @@ A batch PR:
   [closing rules](verification-and-delivery.md#closing-rules).
 
 `pr-body-check` refuses `Closes` beside a `Left undone` other than `none`, so when
-any issue leaves something undone every line is `Refs` and the merging session
-closes the finished issues by hand. A revert undoes the whole batch.
+any issue leaves something undone every line is `Refs`. The orchestrator, or else a
+maintainer, closes the finished issues by hand once the PR is merged. A revert undoes the whole batch.
 
 A withheld issue, or a report under the critical-patch runbook, is never batched
 ([Patch flow](../../engineering/critical-patch-runbook.md#patch-flow)).
