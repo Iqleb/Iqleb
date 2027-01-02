@@ -15,6 +15,7 @@
 </p>
 
 <p align="center">
+  <a href="https://iqleb.com/">Website</a> ·
   <a href="#install">Install</a> ·
   <a href="#quick-start">Quick start</a> ·
   <a href="#what-it-converts">What it converts</a> ·
@@ -179,6 +180,7 @@ The app speaks English, Arabic (right to left), Spanish, French, German, Italian
 | [How Iqleb is built](docs/how-iqleb-is-built.md) | What AI wrote, what the maintainer checked, and how to report a wrong result |
 | [Contributing](CONTRIBUTING.md) | How to build, test and propose a change |
 | [All documentation](docs/README.md) | The full index |
+| [Documentation on iqleb.com](https://iqleb.com/docs) | Guides and tutorials on the website |
 
 ## Get help
 
