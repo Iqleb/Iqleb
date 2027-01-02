@@ -8,6 +8,11 @@ and how it is published. It lives in `website/` and is published to
 Released versions of the app open the update page at this address, so it has to
 stay there.
 
+The site is no part of any shipped program. Nothing in the app or the command
+line builds, bundles or contacts it. The desktop app can ask the system to open
+the update page in the browser
+([the update page in the security policy](../../SECURITY.md#the-update-page)).
+
 ## Search engines
 
 `iqleb.com` is the one website that search results should show.
@@ -18,11 +23,6 @@ stay there.
 - It names no canonical address, because a page here has no external address in
   a `<link>` tag; a test checks this.
 - The update page has `noindex`.
-
-The site is no part of any shipped program. Nothing in the app or the command
-line builds, bundles or contacts it. The desktop app can ask the system to open
-the update page in the browser
-([the update page in the security policy](../../SECURITY.md#the-update-page)).
 
 ## Files
 
